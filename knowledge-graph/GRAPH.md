@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-430 nodes, 532 dependency edges. Status counts: BEWIESEN 264, OFFEN 63, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+432 nodes, 534 dependency edges. Status counts: BEWIESEN 266, OFFEN 63, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -586,3 +586,5 @@ graph LR
 | OBL-TWOSCALE-O | obligation | OFFEN | two-scale lower bound via observable O: projected gap of (mu,A) + fibre Poincare for nu(.\|O=y) uniform in y + coupling bound, uniform in L and along beta(a); fibre part = T046 (UV) with G=sigma(O) | T61-P2 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
 | T62-P1 | theorem | BEWIESEN | two-block AT: E Var_A f + E Var_B f >= (1-c_AB) Var f, c_AB=\|\|P_A P_B\|\| on L2_0; nontrivial only for covers A u B = all links | T56-P3 | theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md |
 | T62-W1 | counterwitness | BEWIESEN | recursion with c_k <= 1-delta gives only C_AT ~ L^{log2(1/delta)}; uniformity needs summable c_k (spatial mixing across overlap) | T62-P1 | theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md |
+| T63-P1 | theorem | BEWIESEN | norm-controlled relaxed interface: S=A-B*D^-1B, N=I+B*D^-2B, D>=d; S>=mu N => gap >= mu d/(mu+d) | T58-P1 | theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md |
+| T63-P2 | theorem | BEWIESEN | necessity: gap m => S >= m N; gap ~ min(mu_opt,d) up to factor 2 (equivalent reformulation) | T63-P1 | theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md |

@@ -4683,6 +4683,28 @@
     "T62-P1"
    ],
    "file": "theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md"
+  },
+  {
+   "id": "T63-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "norm-controlled relaxed interface: S=A-B*D^-1B, N=I+B*D^-2B, D>=d; S>=mu N => gap >= mu d/(mu+d)",
+   "deps": [
+    "T58-P1"
+   ],
+   "file": "theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md"
+  },
+  {
+   "id": "T63-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "necessity: gap m => S >= m N; gap ~ min(mu_opt,d) up to factor 2 (equivalent reformulation)",
+   "deps": [
+    "T63-P1"
+   ],
+   "file": "theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md"
   }
  ],
  "edges": [
@@ -7344,6 +7366,16 @@
   {
    "from": "T62-P1",
    "to": "T62-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T58-P1",
+   "to": "T63-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T63-P1",
+   "to": "T63-P2",
    "type": "depends_on"
   }
  ],
