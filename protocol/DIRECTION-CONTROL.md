@@ -97,23 +97,35 @@ analytic proof of the physical contraction constant q_G < 1 (or of continuum clu
 physical domain), including continuum passage; (2) a rigorous counter-witness that excludes a concrete route.
 New reformulations, analogies or general reductions are not accepted as results.
 
-**§2c G10 — REDUCTION CONTROL / NO ARTIFICIAL GAP (owner, 2026-12-03, binding; text T076 §3).**
+**§2c G10 — REDUCTION CONTROL / NO ARTIFICIAL GAP (owner, 2026-12-03, binding; text T076 §3, referee-revised §7).**
 
-A spectral bound on a reduced, compressed, projected, conditioned or re-encoded description (QHQ, Qe^{−tH}Q, an
-effective Hamiltonian, a sub-algebra, a changed kinetic or potential term) proves a gap of H on Ω⊥ only if all of the
-following hold, with Q commuting with Π₀:
-1. **Eliminated states:** an explicit bound on Q⊥HQ⊥ (or on Q⊥ by an energy inequality).
-2. **Back-reaction:** the coupling QHQ⊥ is controlled. Admissible: Q reduces H (QH = HQ); an exact Schur/Feshbach
-   reduction with verified hypotheses; or ‖QHQ⊥‖² ≤ (m_Q − m)(m_{Q⊥} − m), with m_Q, m_{Q⊥} > m the two block bounds.
-   Two separate block bounds are not enough (K_ε = [[1, 1−ε], [1−ε, 1]] has spectrum {ε, 2−ε}).
-3. **Same dynamics:** the kinetic operator, the potential, the domain and the state space are those of H. Knowing the
-   vacuum is not enough: the same ν carries generators with different gaps (T076 §1). No family of states may be lost:
-   the kept family must be total or dense in the relevant sector.
-4. **Vacuum:** Ω, or a controlled approximation of it, lies in the reduced space. T074 shows ‖PΩ‖ → 0 for the adjoint
-   compression.
-Counter-witnesses on record: T74-W1 (adjoint compression), K_ε, T76-W1 (mobility), T75-W2 (barrier).
-Checked: T046 passes (its (UV) hypothesis is the complement bound; δ is defined on the full e^{−ℓH}). T033 passes
-(H_𝒜 is reducing; extension to all of Ω⊥ is explicitly conditioned on totality/GNS density).
+Scope: a spectral bound obtained on a reduced description. This covers QHQ, Qe^{−tH}Q, an effective Hamiltonian, a
+sub-algebra, a re-encoding, or a changed kinetic/potential term. Such a bound proves a gap of H on Ω⊥ only with all of
+the following. Read every bound at form level; Q must preserve the form domain (an indicator multiplication does not).
+
+1. **Eliminated states.** A bound on the complement Q⊥: either on Q⊥HQ⊥, or an energy-relative bound
+   ‖Q⊥ψ‖² ≤ K⟨ψ,(H−E₀)ψ⟩.
+2. **Back-reaction.** The coupling between Ran Q and Ran Q⊥ is controlled. Admissible mechanisms:
+   (a) Q reduces H;
+   (b) an exact Schur/Feshbach reduction, or an exact identity / change of variables of the same measure (RG, cluster
+       expansion);
+   (c) the relative form bound |h(x,y)|² ≤ (h(x) − m|x|²)(h(y) − m|y|²); for bounded coupling this is
+       ‖QHQ⊥‖² ≤ (m_Q − m)(m_{Q⊥} − m);
+   (d) the energy-relative complement bound of item 1, used through the full semigroup, as in T046.
+   Two separate block bounds alone are not enough: K_ε = [[1, 1−ε], [1−ε, 1]] has spectrum {ε, 2−ε}.
+3. **Same dynamics, or quantified comparison.** Either the reduction keeps the operator (kinetic term, potential,
+   domain), or it compares with explicit two-sided bounds. Allowed comparisons: Holley–Stroock with bounded
+   osc log(dν′/dν); kinetic comparison A ≥ cI; form ordering H ≥ H′ plus a trial bound on E₀.
+   - Every inference must depend on the kinetic metric. The vacuum measure alone does not fix the gap (T76-W1).
+   - At fixed a, state which operator is meant: the Wilson transfer matrix T, or KS. They differ: KS is only the a₀ → 0
+     limit of T.
+   - The kept state family must be total or dense in the relevant sector.
+4. **Vacuum.** Either QΠ₀ = Π₀Q, or Q⊥Ω is bounded explicitly and handled by Kato/Davis–Kahan perturbation.
+   T074 is the warning case: ‖PΩ‖ → 0.
+
+Not affected: min-max on the full H, and Perron–Frobenius uniqueness.
+Counter-witnesses on record: T74-W1, K_ε, T76-W1, T75-W2.
+Checked (audit): T033 passes by 2(a), with totality conditioned. T046 passes by 2(d). T060 passes by 2(b).
 
 ## 3. AND/OR proof tree (state 2026-12-03)
 

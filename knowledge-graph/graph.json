@@ -5053,7 +5053,7 @@
    "type": "obligation",
    "status": "SUBSUMED",
    "label": "SUBSUMED",
-   "statement": "SUBSUMED (T075 §4): dz is not a conserved sector; neutral part = ordinary gap (GOAL, OBL-XOR), H^1 flux part = OBL-FLUX; global form does not change R^4 gap (AST + reconstruction)",
+   "statement": "SUBSUMED (T075 §4/§7): exact flux-sector partition; neutral part (incl. vortex dz) = GOAL/OBL-XOR, non-neutral = OBL-FLUX; AST equivalence BEDINGT (R^4, theta=0, local sector, given existence)",
    "deps": [
     "T73-P2"
    ],
@@ -5097,7 +5097,7 @@
    "type": "counterexample",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "sharp centre flips T_b Omega cost >= 16(1-C'g^2)/(g^2 a): excluded as low-energy counter-witnesses",
+   "statement": "sharp centre flips T_b Omega cost >= 16(1-C'g^2)/(g^2 a): excluded as low-energy counter-witnesses (periodic lattice; open boxes |B_b|>=2)",
    "deps": [
     "T67-W1"
    ],
@@ -5162,21 +5162,55 @@
    "type": "counterexample",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "same vacuum nu, different generators L_A: Delta_eps <= kappa eps l/c0 -> 0; vacuum alone does not fix the gap; kinetic operator + Omega fix V",
+   "statement": "same vacuum nu, different generators L_A: Delta_eps <= kappa eps l/c0 -> 0; vacuum alone does not fix the gap; kinetic operator + Omega fix V; excludes only A-invariant inferences (inf A->0); A>=cI gives Delta_A>=c Delta_I",
    "deps": [],
    "file": "theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md"
   },
   {
    "id": "T76-P1",
    "type": "theorem",
-   "status": "BEWIESEN",
-   "label": "BEWIESEN",
-   "statement": "G10 audit: no YM-001 result derives a gap from nu alone; T033, T046, T060 pass G10 (reduction control)",
+   "status": "CHECKED",
+   "label": "CHECKED",
+   "statement": "G10 audit (not a theorem): no YM-001 result infers a gap invariantly under changes of the kinetic metric; T033 (2a), T046 (2d), T060 (2b) pass revised G10",
    "deps": [
     "T74-W1",
     "T76-W1"
    ],
    "file": "theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md"
+  },
+  {
+   "id": "T77-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "parity Dirichlet form: <psi_c,(H-E0)psi_c> = 1/2 sum t_{b,p}(c_b-c_{b+dp})^2, cut bound Delta <= crossing/(pi(S)(1-pi(S))); span{Omega_b} = span{T_z Omega} (Fourier dual of T075 pencil)",
+   "deps": [
+    "T75-P2",
+    "T74-P1"
+   ],
+   "file": "theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md"
+  },
+  {
+   "id": "T77-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "centre/parity mechanism cannot be universal: trivial for G2 and SO(3) (single parity class); lower bounds on parity graph are G10 compressions, OBL-COMPLEMENT = full in-sector gap",
+   "deps": [
+    "T77-P1"
+   ],
+   "file": "theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md"
+  },
+  {
+   "id": "OBL-XOR-ENERGY",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "sign of tau_{b,p} = <Omega,P_b W_p Omega> (positive-definiteness of s -> <Omega,T_s W_p Omega>)",
+   "deps": [
+    "T77-P1"
+   ],
+   "file": "theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md"
   }
  ],
  "edges": [
@@ -8048,6 +8082,26 @@
   {
    "from": "T76-W1",
    "to": "T76-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T75-P2",
+   "to": "T77-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T74-P1",
+   "to": "T77-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T77-P1",
+   "to": "T77-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T77-P1",
+   "to": "OBL-XOR-ENERGY",
    "type": "depends_on"
   }
  ],

@@ -1,6 +1,7 @@
 # YM-T076 — Same vacuum, different gap (mobility counter-witness); G10 reduction control; cause audit
 
 Date: 2026-12-03. Labels: BEWIESEN, BEDINGT, WIDERLEGT, OFFEN, ZITAT, EXTERN BEHAUPTET, heuristic.
+NOTE: §1 rule, §1 OBL-KINETIC and §3 G10 text are superseded by §7 (referee).
 Source: owner audit findings 15–16, the G10 sharpening, and the "Ursachenaudit" proposal (2026-12-03). Claude re-derived
 everything and checked T033 against G10. Referee: pending.
 Direction control: §1 is type (2), a rigorous exclusion of the claim "vacuum knowledge fixes the gap". §3 is a binding
@@ -109,3 +110,30 @@ So far T070 is the only one of these candidates with a proven positive statement
 | G10 sharpened; T033, T046, T060 pass | binding rule; checks BEWIESEN |
 | OBL-KINETIC / OBL-DOMAIN at fixed a | BEWIESEN; continuum in E1 |
 | cause audit | heuristic |
+
+## 7. Referee corrections (adversarial referee, 2026-12-03)
+
+- **§1 witness confirmed.** Tighter constant: E(f) ≤ κεℓ(1−c₀). V is fixed by the kinetic operator and Ω only up to
+  the additive constant E₀.
+- **Rule rephrased (was OVERSTATED).** ν together with the bi-invariant metric does determine H. The Poincaré constant
+  of ν for that metric *is* the gap. T76-W1 excludes only inferences that are invariant under A → A_ε (with inf A → 0).
+  With A ≥ cI, Δ_A ≥ cΔ_I. New wording: **every inference must depend on the kinetic metric.**
+- **"No YM-001 result uses ν alone" is an audit, not a theorem.** Spot checks: T066 and T069 use A = I; T041 concerns
+  the Euclidean path measure, which contains the dynamics. Label: checked (audit).
+- **OBL-KINETIC / OBL-QUANT at fixed a: WRONG as stated.**
+  - T = P_GV^{1/2}KV^{1/2}P_G, where K is the Wilson temporal kernel (Bessel coefficients in the Casimirs), not e^{aκΔ}.
+    So −(1/a)log T ≠ KS.
+  - KS arises only for a_t → 0.
+  - At fixed a there are two candidate dynamics with different gaps.
+  - New status: OBL-KINETIC is BEDINGT on the choice (T or KS); OBL-DOMAIN for KS is BEWIESEN (Kato–Rellich, compact
+    manifold).
+- **G10 revised (G9: the first text wrongly excluded legitimate methods).**
+  - Form-level reading, with Q preserving the form domain.
+  - Relative form bound instead of an operator norm.
+  - Energy-relative complement bound added as mechanism 2(d), which is what T046 uses.
+  - Exact identities / changes of variables (RG, cluster expansions) admitted.
+  - Quantified comparisons admitted: Holley–Stroock, A ≥ cI, form ordering.
+  - Q not commuting with Π₀ admitted, via Kato/Davis–Kahan with bounded ‖Q⊥Ω‖. This also removes the inconsistency
+    between the old preamble and item 4.
+  - The text in DIRECTION-CONTROL.md §2c is replaced.
+- **Checks.** T033 passes by 2(a). T046 passes by 2(d), not under the old letter. Labels changed to "checked (audit)".

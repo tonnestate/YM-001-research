@@ -3,7 +3,7 @@
 Date: 2026-12-03. Labels: BEWIESEN, BEDINGT, WIDERLEGT, OFFEN, ZITAT, EXTERN BEHAUPTET.
 Source: owner derivations "Zustandsaudit Teil III", "Formelaudit Teil IV" and "Tiefenrecherche" (2026-12-03). Claude
 re-derived each item. Numerical checks: quaternion witness, E det² = 2/9, character factorisation (scratch t75.py).
-Referee: pending.
+Referee: §7.
 Direction control: §2 and §5 are type (2) items (rigorous exclusions of concrete candidates or claims). §1, §3 are exact
 formulas, not progress. No mass-gap statement follows.
 
@@ -141,3 +141,23 @@ valley mechanism (g^{2/3}/L); it fails G5 as L → ∞.
 | v_α family = T071 λ ∈ [−½,0], RP, T71-W1 applies | BEWIESEN |
 | orientation witness and rose-graph energy | BEWIESEN (known invariant theory) |
 | YM physically wrong / Clay gap false | not shown |
+
+## 7. Referee corrections (adversarial referee, 2026-12-03)
+
+Nothing WRONG. Corrections:
+- **§2:** |B_b| ≥ 4 holds on the periodic 3D lattice. In open boxes, boundary links lie in 2 or 3 plaquettes, so
+  |B_b| ≥ 2 there; the bound becomes ≥ 8(1−C′g²)/(g²a). C′ is plaquette-independent only on the periodic torus.
+- **§3:** G^⊥ is singular in the z = 0 direction; the pencil is taken over z ≠ 0. The sign of the c*Kc identity is
+  confirmed (T_zW_p = −W_pT_z for p ∈ supp z).
+- **§4, OBL-Z2GAP:** the subsumption follows from the exact sector partition alone. Every state lies in a Z¹/B¹ flux
+  sector; the neutral sector (vortex/dz states included) belongs to GOAL, the others to OBL-FLUX. The AST + OS sentence
+  is downgraded to **BEDINGT**: valid on ℝ⁴, at θ = 0, for the local-operator vacuum sector, and given existence. AST
+  itself is EXTERN BEHAUPTET. It says nothing about line-operator sectors, finite L or θ ≠ 0.
+- **§5c:** hypothesis added: **h even**. With v₀ even this is an extra symmetry, not just the same germ at +I. The
+  closing gap is a tunnelling splitting into the flip-odd sector, confirmed by Perron–Frobenius. The remark on
+  h(g) = e^{−c/g²} is dropped as unclear.
+- **§5f:** E_f holds with s_i = E_Ω(1−w_i²), given that Ω factorises across loops. A sharp s_i has infinite energy. Pure
+  rose (Ω = 1): s = ¾ and E_f = (3g²/8a)Σℓ_i. The rose formula fails once plaquettes couple the loops.
+- **§5g:** "KS = Wilson transfer matrix" is corrected. KS is the time-continuum (a₀ → 0) limit of the Wilson transfer
+  matrix, and Lüscher's positivity concerns the transfer matrix. OBL-QUANT at fixed a: BEWIESEN for the transfer matrix;
+  KS as its a₀ → 0 limit is ZITAT (Creutz 1977).
