@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-465 nodes, 563 dependency edges. Status counts: BEWIESEN 286, OFFEN 70, WIDERLEGT 34, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
+467 nodes, 565 dependency edges. Status counts: BEWIESEN 287, OFFEN 70, WIDERLEGT 35, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
 
 ## Open obligations
 
@@ -628,3 +628,5 @@ graph LR
 | T73-P2 | theorem | BEWIESEN | hidden state psi=(W_p-E[W_p\|Ad-sigma-algebra])Omega: gauge-invariant, E f=0, nonzero; hidden data = dz in B^2 (Bianchi-constrained vortex content) + H^1(Lambda;Z2) flux bits on tori (referee §8) |  | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
 | T73-P3 | theorem | BEWIESEN | audit: phase states e^{ih}Omega lose nothing in L2(nu) (H real, real min formula exact); intertwiner multiplicity does not affect T060; no YM-001 result invalidated |  | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
 | OBL-Z2GAP | obligation | OFFEN | uniform gap on Z2-odd sector: vortex content dz and H^1(Z2) flux sectors; linked to B2 and F1/OBL-FLUX | T73-P2 | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
+| T74-W1 | theorem | WIDERLEGT | route: compress SU(2) Wilson H to flip-invariant (adjoint) functions then bound gap: PW_pP=0, PHP=electric H, gap g^2 l_min/a artificial; \|\|P Omega\|\|<=2 sqrt(C) g+e^{-M/16}->0 | T67-W1 | theory/YM-T074-adjoint-compression-kills-magnetic-term-artificial-gap-vacuum-loss-z2-parity-cycle-space-flux-sectors-2026-12-03.md |
+| T74-P1 | theorem | BEWIESEN | representation parity b=2j mod 2 lies in F2 cycle space (Gauss law); magnetic term acts by b->b+dp; H_1(Lambda;F2) electric flux sectors conserved; Fourier dual of T073 dz+H^1 description | T73-P2 | theory/YM-T074-adjoint-compression-kills-magnetic-term-artificial-gap-vacuum-loss-z2-parity-cycle-space-flux-sectors-2026-12-03.md |

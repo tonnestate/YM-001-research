@@ -5059,6 +5059,28 @@
     "T73-P2"
    ],
    "file": "theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md"
+  },
+  {
+   "id": "T74-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "route: compress SU(2) Wilson H to flip-invariant (adjoint) functions then bound gap: PW_pP=0, PHP=electric H, gap g^2 l_min/a artificial; ||P Omega||<=2 sqrt(C) g+e^{-M/16}->0",
+   "deps": [
+    "T67-W1"
+   ],
+   "file": "theory/YM-T074-adjoint-compression-kills-magnetic-term-artificial-gap-vacuum-loss-z2-parity-cycle-space-flux-sectors-2026-12-03.md"
+  },
+  {
+   "id": "T74-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "representation parity b=2j mod 2 lies in F2 cycle space (Gauss law); magnetic term acts by b->b+dp; H_1(Lambda;F2) electric flux sectors conserved; Fourier dual of T073 dz+H^1 description",
+   "deps": [
+    "T73-P2"
+   ],
+   "file": "theory/YM-T074-adjoint-compression-kills-magnetic-term-artificial-gap-vacuum-loss-z2-parity-cycle-space-flux-sectors-2026-12-03.md"
   }
  ]
 }
