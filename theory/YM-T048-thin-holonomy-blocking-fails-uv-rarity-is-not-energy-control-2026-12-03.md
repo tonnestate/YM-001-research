@@ -74,3 +74,14 @@ not give the functional inequality (P_j).
 
 Order of work (owner): first prove that the blocking keeps low-energy information (Gaussian/Maxwell calibration of the
 averaged transporter). Only after that attempt Poincaré constants.
+
+## 6. Referee corrections (2026-12-03; nothing WRONG, one GAP fixed)
+
+- **§3 step 6 (order of limits).** The relative loss is (b²/a)/(1/|k| + b²/a).
+  - At fixed a it tends to 0 as |k| → 0, so "K ≳ 1/|k| → ∞ in infinite volume" is false at fixed a.
+  - Correct statement: sup_k loss/ω ~ b²/a = bM. This diverges as a → 0 at fixed b.
+  - The refutation of a uniform K ≤ cb stands. Its mechanism is the continuum limit, not infinite volume.
+- **§3 step 3, wording.** Y₂ in channel k contains Â₂(k′) with l₂ = 0. That mode correlates with Â₁(k′) only when
+  l₁ ≠ 0, and those modes are not in Y₁'s channel. Joint independence follows.
+- **§1.** Windings are preserved if L/s_j is an integer.
+- G7 is closed for T048.

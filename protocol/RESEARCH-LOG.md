@@ -121,3 +121,4 @@
 - 2026-12-03 CherryMe 76d29de deployed: main-thesis guard (goal restatement or set/quantifier statements -> MAIN_THESIS, NOT_COMPUTATIONAL). G8 clarifications added.
 - 2026-12-03 T049 (owner): gauge-covariant cube-averaged transporter, alias weight <= 1, OBL-AVG closed for linearised Maxwell (K ~ b). Referee pending. SU(2) OBL-AVG open.
 - 2026-12-03 T050: owner's three energy routes analysed under G5/G8: KS gap = (g^2/2a) Poincare(nu) (frustration-free form); overlap criterion ok but bounded range impossible, reduces to block gaps of nu; transport strictly stronger, curvature fails; continuation: virial-sign lemma + scaling counter-witness. New OBL-SMALLBOX. Referee pending.
+- 2026-12-03 referee T048/T049: nothing wrong; fixes applied (T048 divergence is continuum limit K~b^2/a, not infinite volume; T049 dyadic (1,2,1)/4 formula; curl step needs midpoint-phase pairing). Both main results stand.

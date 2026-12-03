@@ -72,5 +72,20 @@ with C independent of a, L and M. Harmonic (zero) modes are excluded.
 |---|---|
 | averaged transporter gauge-covariant, dyadically composable | BEWIESEN |
 | alias identity Σ\|D_M\|² = 1, alias weight ≤ 1 | BEWIESEN |
-| OBL-AVG for linearised Maxwell: ‖(I − Q_b)ψ‖² ≤ Cb⟨ψ, Hψ⟩ | BEWIESEN (referee pending) |
+| OBL-AVG for linearised Maxwell: ‖(I − Q_b)ψ‖² ≤ Cb⟨ψ, Hψ⟩ | BEWIESEN (refereed, §5) |
 | OBL-AVG for SU(2) Wilson | OFFEN |
+
+## 5. Referee corrections (2026-12-03; nothing WRONG, two GAPs fixed)
+
+- **§1, dyadic composition (formula corrected, conclusion unchanged).**
+  Ā^{(j+1)}(X) = 2⁻⁴ Σ_{v∈{0,1}³, s∈{0,1}} Ā^{(j)}(X + bv + bsê_i). This is a 2×2 transverse average of a (1,2,1)/4
+  combination of three consecutive level-j links, not of two. The §2 filter matches this form. Linearity, and hence
+  nesting, holds.
+- **§3, coarse-curl step.** D_M(aq_i) carries the link-midpoint phase e^{i(b−a)q_i/2}, so diag B(q) = I + O(qb), not
+  I + O((qb)²).
+  - Fix: pair B with the coarse longitudinal vector v_i = (e^{iq_ib} − 1)/b. The phases cancel up to O(aq), and the
+    common factor Π D_M drops out.
+  - The real amplitudes are then 1 + O((qb)²). P_v^⊥ B restricted to q^⊥ is invertible with uniform constants for
+    qb ≤ ε₀.
+- All other steps are OK: the constants (2/π)⁴ and 2/b, the low/high split, and the Fock extension through Γ(P).
+- G7 is closed. Main result: ‖(I − Q_b)ψ‖² ≤ Cb⟨ψ, Hψ⟩ for linearised Maxwell — **BEWIESEN**.
