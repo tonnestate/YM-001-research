@@ -50,7 +50,12 @@ GOAL  continuum mass gap                                                    OFFE
   │     │     │     │    joint bound P(B1..Bk active) ≤ Cρ^k, Dρ < 1,
   │     │     │     │    constants uniform in a
   │     │     │     └─ G4: mechanism fails for compact U(1) Coulomb phase    OFFEN
-  │     │     ├─ B2 Cartan/centre disorder mechanism (non-summable kernel)  OFFEN (T038 pointer)
+  │     │     ├─ B2 Cartan/centre disorder (hypothesis; centre-only not universal, T041) OFFEN
+  │     │     ├─ B4 slab-variance / column factorisation (T041)            OFFEN  <- main attack
+  │     │     │  └─[AND]
+  │     │     │     ├─ OBL-ACYL column factorisation of 4D Wilson mu,         OFFEN (carries the mass; fails for Maxwell)
+  │     │     │     │    uniform in a, L (spatial strong mixing)
+  │     │     │     └─ OBL-BCYL column information loss, fixed beta,b,l       OFFEN (plausible)
   │     │     └─ B3 local energetic blow-up                                 WIDERLEGT (T038)
   │     └─ F1 flux sectors (OBL-FLUX): zero-flux restriction OR flux bound  OFFEN (T040, refereed)
   │            E(e) ≥ m uniformly in L ≥ L₀
