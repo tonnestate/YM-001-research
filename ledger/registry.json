@@ -3713,6 +3713,72 @@
    "statement": "T034 S6 heuristic that late repeated visits break second-moment control",
    "deps": [],
    "file": "theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md"
+  },
+  {
+   "id": "T40-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Single-link replica swap: mixed plaquette Haar given U0 and gauge invariants of U1; P(p not in D) <= C(log b/b)^{3/5} (volume-uniform)",
+   "deps": [
+    "T35-P1"
+   ],
+   "file": "theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "T40-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Deterministic interface: W_eff = W_d prod W_B > 0; joint activity bound C rho^k with D rho<1 (D=80 *-neighbours) => exponential connectivity decay (conditional implication)",
+   "deps": [
+    "T35-P1"
+   ],
+   "file": "theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "T40-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Mixture witness mu_n=1/2N(0,I)+1/2N(0,2I), F=mean X_i^2: E/Var = 12/(n+20) -> 0 with all local controls bounded",
+   "deps": [
+    "T33-P3"
+   ],
+   "file": "theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "T40-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Periodic Euclidean measure sums all 't Hooft flux sectors e in Z2^3; ground state in e=0; compact U(1) E(e)=g^2e^2/(2L)->0",
+   "deps": [
+    "T33-P3"
+   ],
+   "file": "theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "OBL-FLUX",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Node F1: OBL-BRIDGE on the full periodic Hilbert space needs E(e)-E(0) >= m uniformly in L >= L0; else restrict to e=0 or take L_t->inf first",
+   "deps": [
+    "OBL-BRIDGE"
+   ],
+   "file": "theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "OBL-GQXOR",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Gauge-compatible replica XOR (relative gauge fixing; Peierls-level saturation; G4 must fail for compact U(1) Coulomb phase)",
+   "deps": [
+    "OBL-POSBLOCK"
+   ],
+   "file": "theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md"
   }
  ]
 }

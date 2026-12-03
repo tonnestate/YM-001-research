@@ -52,7 +52,7 @@ GOAL  continuum mass gap                                                    OFFE
   │     │     │     └─ G4: mechanism fails for compact U(1) Coulomb phase    OFFEN
   │     │     ├─ B2 Cartan/centre disorder mechanism (non-summable kernel)  OFFEN (T038 pointer)
   │     │     └─ B3 local energetic blow-up                                 WIDERLEGT (T038)
-  │     └─ F1 flux sectors: zero-flux restriction OR flux-energy bound       OFFEN (T040, referee pending)
+  │     └─ F1 flux sectors (OBL-FLUX): zero-flux restriction OR flux bound  OFFEN (T040, refereed)
   │            E(e) ≥ m uniformly in L ≥ L₀
   └─ R2 other complete routes (e.g. Bałaban-type RG + gap)                  OFFEN, not attacked
 

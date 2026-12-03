@@ -98,3 +98,4 @@
 - 2026-12-03 T039: block model FK walk representation, annealed killing, photon correlation decay, spectral weight of linear observables; wave 4 refereed; block-model scope (T038).
 - 2026-12-03 T037 (owner derivation, renumbered from owner's T035): temporal small-ball amplification, AM-GM products, sup_n E|Z_n|^2 < inf; referee: not refuted.
 - 2026-12-03 Direction control (owner): protocol/DIRECTION-CONTROL.md with gates G1–G7 and AND/OR proof tree; block model moved off the tree; FruitStack YM-GAUGEQ-01 and YM-ADVERS-01 submitted with gates.
+- 2026-12-03 T040 (owner: replica saturation, gauge quotient, mixture witness; Claude: flux sectors) refereed and published; OBL-FLUX, OBL-GQXOR registered.

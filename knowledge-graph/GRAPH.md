@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-339 nodes, 448 dependency edges. Status counts: BEWIESEN 207, OFFEN 42, EXTERN BEHAUPTET 22, WIDERLEGT 20, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+345 nodes, 454 dependency edges. Status counts: BEWIESEN 211, OFFEN 44, EXTERN BEHAUPTET 22, WIDERLEGT 20, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -46,6 +46,8 @@
 - **OBL-POSBLOCK** — Positive product representation of renormalised block weights at fixed physical scale with bounded defect probability (replica cancellation survives block integration); P(A<->B) <= C exp(-m d_phys)  (deps: T35-P1)
 - **OBL-GLOBAL** — PRIORITY 1 (owner 2026-12-03): block model Var_mu_n(F) <= C_{g,kappa} E_n(F) for ALL vacuum-orthogonal F, uniform in n, incl. nonlinear coupling of the three component fields | T038: block-model gap would NOT transfer to 4D (no Cartan gauge symmetry)  (deps: OBL-CM, T34-P3, T36-P1, OBL-WINDOW, T39-P2, T37-P3)
 - **OBL-BRIDGE** — PRIORITY 2 (owner 2026-12-03): 4D Wilson theory ||T_hat_{a,L}^{ceil(l/a)}(1-Pi_0)|| <= q_G < 1 uniformly along the continuum trajectory and in L, via energetic blow-up after gauge quotient, Gauss law and renormalisation; plus totality and limit transfer (T033) | T038: local energetic blow-up refuted as mechanism (Ward, pure gauge); must use non-summable kernel / Cartan-centre disorder  (deps: T33-P1, T33-P3, T35-P1, T35-P3, OBL-POSBLOCK, T38-P3)
+- **OBL-FLUX** — Node F1: OBL-BRIDGE on the full periodic Hilbert space needs E(e)-E(0) >= m uniformly in L >= L0; else restrict to e=0 or take L_t->inf first  (deps: OBL-BRIDGE)
+- **OBL-GQXOR** — Gauge-compatible replica XOR (relative gauge fixing; Peierls-level saturation; G4 must fail for compact U(1) Coulomb phase)  (deps: OBL-POSBLOCK)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -474,3 +476,9 @@ graph LR
 | T37-P2 | theorem | BEWIESEN | AM-GM: E prod q <= C_m d^{-m} for arbitrary repeated sites/times; annealed Neumann series summable for all d, uniformly in n |  | theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md |
 | T37-P3 | theorem | BEWIESEN | Uniform conditional covariance row sums; bridge means vanish; sup_n E\|sqrt(n) Xbar\|^2 < inf (necessary, not sufficient for OBL-CM) |  | theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md |
 | T37-W1 | refutation | WIDERLEGT | T034 S6 heuristic that late repeated visits break second-moment control |  | theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md |
+| T40-P1 | theorem | BEWIESEN | Single-link replica swap: mixed plaquette Haar given U0 and gauge invariants of U1; P(p not in D) <= C(log b/b)^{3/5} (volume-uniform) | T35-P1 | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
+| T40-P2 | theorem | BEWIESEN | Deterministic interface: W_eff = W_d prod W_B > 0; joint activity bound C rho^k with D rho<1 (D=80 *-neighbours) => exponential connectivity decay (conditional implication) | T35-P1 | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
+| T40-P3 | theorem | BEWIESEN | Mixture witness mu_n=1/2N(0,I)+1/2N(0,2I), F=mean X_i^2: E/Var = 12/(n+20) -> 0 with all local controls bounded | T33-P3 | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
+| T40-P4 | theorem | BEWIESEN | Periodic Euclidean measure sums all 't Hooft flux sectors e in Z2^3; ground state in e=0; compact U(1) E(e)=g^2e^2/(2L)->0 | T33-P3 | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
+| OBL-FLUX | obligation | OFFEN | Node F1: OBL-BRIDGE on the full periodic Hilbert space needs E(e)-E(0) >= m uniformly in L >= L0; else restrict to e=0 or take L_t->inf first | OBL-BRIDGE | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
+| OBL-GQXOR | obligation | OFFEN | Gauge-compatible replica XOR (relative gauge fixing; Peierls-level saturation; G4 must fail for compact U(1) Coulomb phase) | OBL-POSBLOCK | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
