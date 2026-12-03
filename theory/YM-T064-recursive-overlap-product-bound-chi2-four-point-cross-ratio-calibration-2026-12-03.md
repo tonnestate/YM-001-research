@@ -55,4 +55,25 @@ Two block regions X, Y given ξ, overlap integrated out; joint density p_ξ, mar
 | σ_1 decay: massive e^{−mw}, massless F(w/ℓ) on lattice | OFFEN (calibration) |
 | SU(2) σ_1 summable, C_0 uniform in a | OFFEN — the core |
 
-Verification: Claude re-derived §1–§2 (sharper constant), added §3. Referee: pending.
+Verification: Claude re-derived §1–§2 (sharper constant), added §3. Referee: §6.
+
+## 6. Referee corrections (2026-12-03; numerics 2400 random tables; two WRONG)
+- **§1 citation.** Caputo–Parisi = "Block factorization of the relative entropy via spatial mixing", CMP 388 (2021),
+  arXiv:2004.10574: entropy/MLSI block factorisation from strong spatial mixing for finite nearest-neighbour spins —
+  related, not the source of the averaged L² recursion, and its hypotheses do not cover ν.
+- **§3 WRONG (internal).** "summable for w_k ∝ ℓ_k" contradicts Σ1/m_k < ∞: with w_k ∝ ℓ_k, m_k ≲ ℓ_k/w_k = O(1).
+  Fix: w_k = m_k ~ ℓ_k^{1/3} (Martinelli); massive e^{−mℓ_k^{1/3}} still summable. Massless: w_k/ℓ_k → 0, F → 1 — the
+  failure is stronger.
+- **§2.** c ≤ (e^ε − 1)/2 confirmed (0 violations; loose by ≈ 2). tanh(ε/4): 0 violations, sharp on symmetric 2×2
+  tables (ε = 4 artanh c), but no source found for the L² maximal correlation; rigorous chain gives only
+  c ≤ √tanh(ε/4) (ρ² = η_χ² ≤ η_TV ≤ tanh(ε/4); Birkhoff–Hopf: Cohen–Fausti arXiv:2309.02413, Reeb et al.
+  arXiv:1102.5170). Label c ≤ tanh(ε/4): conjecture, numerically sharp (OFFEN).
+- **§3 WRONG (G9, wrongful exclusion), corrected.** T64-W1 holds for **non-compact** spins only; for compact SU(2) the
+  failure uniform in a is heuristic (G5). "Not a viable target" withdrawn; OFFEN remain: (i) typical-set versions
+  (|D| ≤ ε on q-mass 1 − δ, tail via moments/hypercontractivity — L^p alone is not enough because q is not a product in
+  (Δf, Δg)); (ii) good/bad boundary-condition schemes (Martinelli–Olivieri–Schonmann type: bound only for ξ outside a
+  small set); (iii) L^p(q) bounds on e^D − 1 with an extra moment input.
+- **§3 heuristics.** Massive σ_1 ≲ e^{−mw} without area prefactor (every transverse mode has mass ≥ m; σ_1 is a maximum).
+  Massless σ_1 = F(w/ℓ, aspect ratios) in the continuum limit, O(a/ℓ) lattice corrections, on L²^G with zero modes and
+  holonomies removed.
+- **§4.** c² ≤ χ² is useless once χ² = ∞ (possible in the continuum).

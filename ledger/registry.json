@@ -4712,7 +4712,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "maximal correlation bounds: c^2 <= chi^2; sup|four-point log cross ratio| <= eps => c <= (e^eps-1)/2",
+   "statement": "maximal correlation bounds: c^2 <= chi^2; sup|four-point log cross ratio| <= eps => c <= (e^eps-1)/2 (tanh(eps/4): numerically sharp conjecture; rigorous sqrt(tanh(eps/4)))",
    "deps": [
     "T62-P1"
    ],
@@ -4723,7 +4723,7 @@
    "type": "counterwitness",
    "status": "WIDERLEGT",
    "label": "WIDERLEGT",
-   "statement": "route: gap => uniform sup-norm four-point cross-ratio bound (free massive Gaussian has sup|D|=infinity); calibrated target must be L2-type (top canonical correlation)",
+   "statement": "route: gap => uniform sup-norm four-point cross-ratio bound, refuted for NON-COMPACT spins (massive Gaussian sup|D|=inf); compact SU(2) failure uniform in a only heuristic; typical-set / good-bad-boundary / L^p versions remain OFFEN",
    "deps": [
     "T64-P1"
    ],
