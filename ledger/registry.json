@@ -5052,9 +5052,9 @@
   {
    "id": "OBL-Z2GAP",
    "type": "obligation",
-   "status": "OFFEN",
-   "label": "OFFEN",
-   "statement": "uniform gap on Z2-odd sector: vortex content dz and H^1(Z2) flux sectors; linked to B2 and F1/OBL-FLUX",
+   "status": "SUBSUMED",
+   "label": "SUBSUMED",
+   "statement": "SUBSUMED (T075 §4): dz is not a conserved sector; neutral part = ordinary gap (GOAL, OBL-XOR), H^1 flux part = OBL-FLUX; global form does not change R^4 gap (AST + reconstruction)",
    "deps": [
     "T73-P2"
    ],
@@ -5081,6 +5081,82 @@
     "T73-P2"
    ],
    "file": "theory/YM-T074-adjoint-compression-kills-magnetic-term-artificial-gap-vacuum-loss-z2-parity-cycle-space-flux-sectors-2026-12-03.md"
+  },
+  {
+   "id": "T75-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "exact energy of psi_hidden: (g^2/2a) E[(1-r^2)(1-w^2)+w^2 Gamma(r,r)]/E[w^2(1-r^2)]; norm^2 <= 4C'g^2",
+   "deps": [
+    "T73-P1"
+   ],
+   "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
+  },
+  {
+   "id": "T75-W1",
+   "type": "counterexample",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "sharp centre flips T_b Omega cost >= 16(1-C'g^2)/(g^2 a): excluded as low-energy counter-witnesses",
+   "deps": [
+    "T67-W1"
+   ],
+   "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
+  },
+  {
+   "id": "T75-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "XOR pencil K-zG on span{T_z Omega}, z in B^2: K_zz' over common plaquettes; c*Kc = 2 gamma sum_p <psi_p,(-W_p)psi_p>; Rayleigh-Ritz only (upper bound on gap)",
+   "deps": [
+    "T74-P1"
+   ],
+   "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-XOR",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "pencil floor on span{T_z Omega} cap Omega-perp bounded below uniformly in a, L (else counter-witness)",
+   "deps": [
+    "T75-P2"
+   ],
+   "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
+  },
+  {
+   "id": "T75-W2",
+   "type": "counterexample",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "barrier potential with identical germ at +I: Delta_lambda <= 4 kappa E*/(lambda-E*) -> 0 at fixed lattice; germ at +I does not fix the finite-lattice gap",
+   "deps": [
+    "T71-P1"
+   ],
+   "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
+  },
+  {
+   "id": "T75-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "mixed fundamental-adjoint v_alpha = T071 v_lambda, lambda=-(1-alpha)/2; positive character expansion (RP); T71-W1 applies with c>=3/8",
+   "deps": [
+    "T71-P1",
+    "T71-P2"
+   ],
+   "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
+  },
+  {
+   "id": "T75-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "orientation witness: SU(2) triples agree on singles/pairs, differ on triple trace; rose-graph energy (g^2/8a) sum l_i(3/s_i-1)",
+   "deps": [],
+   "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
   }
  ]
 }

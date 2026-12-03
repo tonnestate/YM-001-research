@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-467 nodes, 565 dependency edges. Status counts: BEWIESEN 287, OFFEN 70, WIDERLEGT 35, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
+474 nodes, 572 dependency edges. Status counts: BEWIESEN 293, OFFEN 70, WIDERLEGT 35, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1
 
 ## Open obligations
 
@@ -73,7 +73,7 @@
 - **OBL-CHI-INF** — inf over regular U of chi_min(U)>0 on a fixed graph (singular-strata limits)  (deps: T70-P1)
 - **OBL-CHI-UNIF** — lower bound on chi_min uniform in lattice size N, in particular near flat connections  (deps: OBL-CHI-INF)
 - **OBL-UNIV** — continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5)  (deps: —)
-- **OBL-Z2GAP** — uniform gap on Z2-odd sector: vortex content dz and H^1(Z2) flux sectors; linked to B2 and F1/OBL-FLUX  (deps: T73-P2)
+- **OBL-XOR** — pencil floor on span{T_z Omega} cap Omega-perp bounded below uniformly in a, L (else counter-witness)  (deps: T75-P2)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -627,6 +627,13 @@ graph LR
 | T73-P1 | theorem | BEWIESEN | kinematic layer (D,S,P,chi,O Neill, orbit volume) invariant under {+-1}^E link flips (isometries commuting with gauge action); Wilson potential not; energetics only via F; B^1 flips = gauge, Z^1/B^1 = exact flux symmetry of H, only C^1/Z^1 broken by V | T71-P2 | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
 | T73-P2 | theorem | BEWIESEN | hidden state psi=(W_p-E[W_p\|Ad-sigma-algebra])Omega: gauge-invariant, E f=0, nonzero; hidden data = dz in B^2 (Bianchi-constrained vortex content) + H^1(Lambda;Z2) flux bits on tori (referee §8) |  | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
 | T73-P3 | theorem | BEWIESEN | audit: phase states e^{ih}Omega lose nothing in L2(nu) (H real, real min formula exact); intertwiner multiplicity does not affect T060; no YM-001 result invalidated |  | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
-| OBL-Z2GAP | obligation | OFFEN | uniform gap on Z2-odd sector: vortex content dz and H^1(Z2) flux sectors; linked to B2 and F1/OBL-FLUX | T73-P2 | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
+| OBL-Z2GAP | obligation | SUBSUMED | SUBSUMED (T075 §4): dz is not a conserved sector; neutral part = ordinary gap (GOAL, OBL-XOR), H^1 flux part = OBL-FLUX; global form does not change R^4 gap (AST + reconstruction) | T73-P2 | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
 | T74-W1 | theorem | WIDERLEGT | route: compress SU(2) Wilson H to flip-invariant (adjoint) functions then bound gap: PW_pP=0, PHP=electric H, gap g^2 l_min/a artificial; \|\|P Omega\|\|<=2 sqrt(C) g+e^{-M/16}->0 | T67-W1 | theory/YM-T074-adjoint-compression-kills-magnetic-term-artificial-gap-vacuum-loss-z2-parity-cycle-space-flux-sectors-2026-12-03.md |
 | T74-P1 | theorem | BEWIESEN | representation parity b=2j mod 2 lies in F2 cycle space (Gauss law); magnetic term acts by b->b+dp; H_1(Lambda;F2) electric flux sectors conserved; Fourier dual of T073 dz+H^1 description | T73-P2 | theory/YM-T074-adjoint-compression-kills-magnetic-term-artificial-gap-vacuum-loss-z2-parity-cycle-space-flux-sectors-2026-12-03.md |
+| T75-P1 | theorem | BEWIESEN | exact energy of psi_hidden: (g^2/2a) E[(1-r^2)(1-w^2)+w^2 Gamma(r,r)]/E[w^2(1-r^2)]; norm^2 <= 4C'g^2 | T73-P1 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
+| T75-W1 | counterexample | BEWIESEN | sharp centre flips T_b Omega cost >= 16(1-C'g^2)/(g^2 a): excluded as low-energy counter-witnesses | T67-W1 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
+| T75-P2 | theorem | BEWIESEN | XOR pencil K-zG on span{T_z Omega}, z in B^2: K_zz' over common plaquettes; c*Kc = 2 gamma sum_p <psi_p,(-W_p)psi_p>; Rayleigh-Ritz only (upper bound on gap) | T74-P1 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
+| OBL-XOR | obligation | OFFEN | pencil floor on span{T_z Omega} cap Omega-perp bounded below uniformly in a, L (else counter-witness) | T75-P2 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
+| T75-W2 | counterexample | BEWIESEN | barrier potential with identical germ at +I: Delta_lambda <= 4 kappa E*/(lambda-E*) -> 0 at fixed lattice; germ at +I does not fix the finite-lattice gap | T71-P1 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
+| T75-P3 | theorem | BEWIESEN | mixed fundamental-adjoint v_alpha = T071 v_lambda, lambda=-(1-alpha)/2; positive character expansion (RP); T71-W1 applies with c>=3/8 | T71-P1, T71-P2 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
+| T75-P4 | theorem | BEWIESEN | orientation witness: SU(2) triples agree on singles/pairs, differ on triple trace; rose-graph energy (g^2/8a) sum l_i(3/s_i-1) |  | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
