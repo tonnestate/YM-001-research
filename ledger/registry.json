@@ -5019,6 +5019,46 @@
     "T72-P1"
    ],
    "file": "theory/YM-T072-division-free-horizontal-projector-reachable-limit-projectors-at-u1-stabiliser-strata-2026-12-03.md"
+  },
+  {
+   "id": "T73-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "kinematic layer (D,S,P,chi,O Neill, orbit volume) invariant under {+-1}^E link flips (isometries commuting with gauge action); Wilson potential not; energetics only via F",
+   "deps": [
+    "T71-P2"
+   ],
+   "file": "theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md"
+  },
+  {
+   "id": "T73-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "hidden state psi=(W_p-E[W_p|Ad-sigma-algebra])Omega: gauge-invariant, vacuum-orthogonal, nonzero; hidden information = plaquette signs (Z2 centre-vortex content)",
+   "deps": [],
+   "file": "theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md"
+  },
+  {
+   "id": "T73-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "audit: phase states e^{ih}Omega lose nothing in L2(nu) (H real, real min formula exact); intertwiner multiplicity does not affect T060; no YM-001 result invalidated",
+   "deps": [],
+   "file": "theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md"
+  },
+  {
+   "id": "OBL-Z2GAP",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "uniform gap on the Z2-odd (centre-vortex) sector; linked to B2 and F1/OBL-FLUX",
+   "deps": [
+    "T73-P2"
+   ],
+   "file": "theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-461 nodes, 561 dependency edges. Status counts: BEWIESEN 283, OFFEN 69, WIDERLEGT 34, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
+465 nodes, 563 dependency edges. Status counts: BEWIESEN 286, OFFEN 70, WIDERLEGT 34, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
 
 ## Open obligations
 
@@ -73,6 +73,7 @@
 - **OBL-CHI-INF** — inf over regular U of chi_min(U)>0 on a fixed graph (singular-strata limits)  (deps: T70-P1)
 - **OBL-CHI-UNIF** — lower bound on chi_min uniform in lattice size N, in particular near flat connections  (deps: OBL-CHI-INF)
 - **OBL-UNIV** — continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5)  (deps: —)
+- **OBL-Z2GAP** — uniform gap on the Z2-odd (centre-vortex) sector; linked to B2 and F1/OBL-FLUX  (deps: T73-P2)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -623,3 +624,7 @@ graph LR
 | OBL-UNIV | obligation | OFFEN | continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5) |  | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
 | T72-P1 | theorem | BEWIESEN | division-free system P^2=P, P*=P, D*P=0, trP=3(\|E\|-\|V\|) determines P_hor on regular stratum; chi=tr(C_X P C_X*); at singular U require PX=X and arc limits (curve selection) | T70-P1 | theory/YM-T072-division-free-horizontal-projector-reachable-limit-projectors-at-u1-stabiliser-strata-2026-12-03.md |
 | T72-P2 | theorem | BEWIESEN | first-order reachable limit projectors at k=dim ker L=1 points: P_hor(U0)-ww*, w in unit sphere of H_perp = ker D*_U0 cap (T3^perp)^E (all of it); chi_lim=chi_U0(X)-\|\|S*[X,w]\|\|^2; conjecture: all arc limits of this form (referee §5) | T72-P1 | theory/YM-T072-division-free-horizontal-projector-reachable-limit-projectors-at-u1-stabiliser-strata-2026-12-03.md |
+| T73-P1 | theorem | BEWIESEN | kinematic layer (D,S,P,chi,O Neill, orbit volume) invariant under {+-1}^E link flips (isometries commuting with gauge action); Wilson potential not; energetics only via F | T71-P2 | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
+| T73-P2 | theorem | BEWIESEN | hidden state psi=(W_p-E[W_p\|Ad-sigma-algebra])Omega: gauge-invariant, vacuum-orthogonal, nonzero; hidden information = plaquette signs (Z2 centre-vortex content) |  | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
+| T73-P3 | theorem | BEWIESEN | audit: phase states e^{ih}Omega lose nothing in L2(nu) (H real, real min formula exact); intertwiner multiplicity does not affect T060; no YM-001 result invalidated |  | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
+| OBL-Z2GAP | obligation | OFFEN | uniform gap on the Z2-odd (centre-vortex) sector; linked to B2 and F1/OBL-FLUX | T73-P2 | theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md |
