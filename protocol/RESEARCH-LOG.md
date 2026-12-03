@@ -106,3 +106,4 @@
 - 2026-12-03 T045: wave 7 evaluated. Sharp (A_cyl) excluded as gap consequence (face-sheet log counter-witness, slice obs.; wave spacetime test 1+6/(abm^2) does not apply to slice obs.). Collared repair: Lemma 2.1 + Gaussian K<=2+2cr'/(wm)^2. Tree: OBL-ACYL-w open core. Reduction F not added (general reduction). Next gate: Proca collared calibration.
 - 2026-12-03 FruitStack bridge01 evaluated: UNRESOLVED; supported claims (K(0)=0, replica XOR bound) already in T038/T035; no new node.
 - 2026-12-03 FruitStack final01 evaluated: UNVERIFIED, no proof and no counter-witness; only restates T038/T042/T043 status (7 steps abandoned). No new node.
+- 2026-12-03 T046: owner two-scale theorem verified + referee; converse (lossless for l~1/m), probabilistic form, Gaussian UV K<=cb mass-free; T044 corrections accepted; tree B6 (OBL-UV, OBL-IR).

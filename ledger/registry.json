@@ -4012,6 +4012,64 @@
    "statement": "Collared column factorisation (A+) for 4D SU(2) Wilson, uniform in a<=a0 and L at physical b,w; restated core of branch B4",
    "deps": [],
    "file": "theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md"
+  },
+  {
+   "id": "T46-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Two-scale theorem: (UV) ||(I-Q)psi||^2<=K<psi,H psi> and (IR) <Q psi,D_l Q psi> >= delta||Q psi||^2 imply gap m >= delta/(delta K+(sqrt l+sqrt K)^2)",
+   "deps": [
+    "OBL-BRIDGE"
+   ],
+   "file": "theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T46-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Converse: gap m implies K<=1/m and delta>=1-e^{-lm} for every Q commuting with the vacuum projector; equivalence up to constants for l ~ 1/m",
+   "deps": [],
+   "file": "theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T46-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Probabilistic form with Q=E_nu[.|G]: IR = slab clustering of G-measurable observables; UV follows from E Var(f|G) <= K'' E Var(f(X0)|Xs)",
+   "deps": [
+    "T41-P2"
+   ],
+   "file": "theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T46-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Gaussian control: block-average Q gives UV with K<=c b uniformly in a for all m>=0 (d>=2, Fock extension); mass sits entirely in IR",
+   "deps": [],
+   "file": "theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md"
+  },
+  {
+   "id": "OBL-IR",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Clustering of all gauge-invariant block observables at time distance 2l uniform in a<=a0 and L (carries the mass)",
+   "deps": [],
+   "file": "theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md"
+  },
+  {
+   "id": "OBL-UV",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Mass-free UV reconstruction E Var(f|G_b) <= K'' E Var(f(X0)|Xs) uniform in a for 4D SU(2) Wilson",
+   "deps": [],
+   "file": "theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md"
   }
  ]
 }

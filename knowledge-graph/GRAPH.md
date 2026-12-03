@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-367 nodes, 473 dependency edges. Status counts: BEWIESEN 222, OFFEN 51, WIDERLEGT 24, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+373 nodes, 475 dependency edges. Status counts: BEWIESEN 226, OFFEN 53, WIDERLEGT 24, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -55,6 +55,8 @@
 - **OBL-PHYS** — TOP NODE: continuum connected correlations of a total family of local gauge-invariant observables decay with rate m>0, unique vacuum (OBL-BRIDGE is one sufficient route)  (deps: —)
 - **OBL-WCYL** — Open core of B4: C* < inf uniformly in a,L for renormalised block-scale column coefficients [RETIRED 2026-12-03 (T045): sharp form strictly stronger than the gap; replaced by OBL-ACYL-w]  (deps: OBL-ACYL, OBL-BCYL)
 - **OBL-ACYL-w** — Collared column factorisation (A+) for 4D SU(2) Wilson, uniform in a<=a0 and L at physical b,w; restated core of branch B4  (deps: —)
+- **OBL-IR** — Clustering of all gauge-invariant block observables at time distance 2l uniform in a<=a0 and L (carries the mass)  (deps: —)
+- **OBL-UV** — Mass-free UV reconstruction E Var(f|G_b) <= K'' E Var(f(X0)|Xs) uniform in a for 4D SU(2) Wilson  (deps: —)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -511,3 +513,9 @@ graph LR
 | T45-P1 | theorem | BEWIESEN | Collared (A+)+(B+) with overlapping columns imply delta >= c/(rC); disjointness not needed | OBL-BRIDGE, T41-P3 | theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md |
 | T45-P2 | theorem | BEWIESEN | Massive Gaussian: collared column factorisation holds for all L2 slice observables with K <= 2+2c r'/(wm)^2, uniform in a and L |  | theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md |
 | OBL-ACYL-w | obligation | OFFEN | Collared column factorisation (A+) for 4D SU(2) Wilson, uniform in a<=a0 and L at physical b,w; restated core of branch B4 |  | theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md |
+| T46-P1 | theorem | BEWIESEN | Two-scale theorem: (UV) \|\|(I-Q)psi\|\|^2<=K<psi,H psi> and (IR) <Q psi,D_l Q psi> >= delta\|\|Q psi\|\|^2 imply gap m >= delta/(delta K+(sqrt l+sqrt K)^2) | OBL-BRIDGE | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
+| T46-P2 | theorem | BEWIESEN | Converse: gap m implies K<=1/m and delta>=1-e^{-lm} for every Q commuting with the vacuum projector; equivalence up to constants for l ~ 1/m |  | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
+| T46-P3 | theorem | BEWIESEN | Probabilistic form with Q=E_nu[.\|G]: IR = slab clustering of G-measurable observables; UV follows from E Var(f\|G) <= K'' E Var(f(X0)\|Xs) | T41-P2 | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
+| T46-P4 | theorem | BEWIESEN | Gaussian control: block-average Q gives UV with K<=c b uniformly in a for all m>=0 (d>=2, Fock extension); mass sits entirely in IR |  | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
+| OBL-IR | obligation | OFFEN | Clustering of all gauge-invariant block observables at time distance 2l uniform in a<=a0 and L (carries the mass) |  | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
+| OBL-UV | obligation | OFFEN | Mass-free UV reconstruction E Var(f\|G_b) <= K'' E Var(f(X0)\|Xs) uniform in a for 4D SU(2) Wilson |  | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
