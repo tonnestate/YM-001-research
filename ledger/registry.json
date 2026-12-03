@@ -3562,6 +3562,35 @@
     "T35-P1"
    ],
    "file": "theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md"
+  },
+  {
+   "id": "OBL-GLOBAL",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "PRIORITY 1 (owner 2026-12-03): block model Var_mu_n(F) <= C_{g,kappa} E_n(F) for ALL vacuum-orthogonal F, uniform in n, incl. nonlinear coupling of the three component fields",
+   "deps": [
+    "OBL-CM",
+    "T34-P3",
+    "T36-P1",
+    "OBL-WINDOW"
+   ],
+   "file": "CHATGPT.md"
+  },
+  {
+   "id": "OBL-BRIDGE",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "PRIORITY 2 (owner 2026-12-03): 4D Wilson theory ||T_hat_{a,L}^{ceil(l/a)}(1-Pi_0)|| <= q_G < 1 uniformly along the continuum trajectory and in L, via energetic blow-up after gauge quotient, Gauss law and renormalisation; plus totality and limit transfer (T033)",
+   "deps": [
+    "T33-P1",
+    "T33-P3",
+    "T35-P1",
+    "T35-P3",
+    "OBL-POSBLOCK"
+   ],
+   "file": "CHATGPT.md"
   }
  ]
 }

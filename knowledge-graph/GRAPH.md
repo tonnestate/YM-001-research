@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-325 nodes, 429 dependency edges. Status counts: BEWIESEN 198, OFFEN 40, EXTERN BEHAUPTET 22, WIDERLEGT 17, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+327 nodes, 438 dependency edges. Status counts: BEWIESEN 198, OFFEN 42, EXTERN BEHAUPTET 22, WIDERLEGT 17, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -44,6 +44,8 @@
 - **OBL-CM** — Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap  (deps: T34-P3)
 - **OBL-WINDOW** — Block-model gap for lambda = kappa g^{2/3} in [lambda0, O(1)]: realistic lambda0 or averaged mechanism (T032/T034) at lambda = O(1)  (deps: T36-P1, T36-P2)
 - **OBL-POSBLOCK** — Positive product representation of renormalised block weights at fixed physical scale with bounded defect probability (replica cancellation survives block integration); P(A<->B) <= C exp(-m d_phys)  (deps: T35-P1)
+- **OBL-GLOBAL** — PRIORITY 1 (owner 2026-12-03): block model Var_mu_n(F) <= C_{g,kappa} E_n(F) for ALL vacuum-orthogonal F, uniform in n, incl. nonlinear coupling of the three component fields  (deps: OBL-CM, T34-P3, T36-P1, OBL-WINDOW)
+- **OBL-BRIDGE** — PRIORITY 2 (owner 2026-12-03): 4D Wilson theory ||T_hat_{a,L}^{ceil(l/a)}(1-Pi_0)|| <= q_G < 1 uniformly along the continuum trajectory and in L, via energetic blow-up after gauge quotient, Gauss law and renormalisation; plus totality and limit transfer (T033)  (deps: T33-P1, T33-P3, T35-P1, T35-P3, OBL-POSBLOCK)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -458,3 +460,5 @@ graph LR
 | T35-P2 | theorem | BEWIESEN | Moment certificate q c_{2k} >= c_{2k+1} for all k is equivalent to supp nu_psi in [0,q]; dense vacuum-orthogonal family with common q gives gap >= -log q / l; finitely many moments insufficient | T33-P2 | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |
 | T35-P3 | theorem | BEWIESEN | Energetic overlap \|\|[u,v]\|\|^2: trace identity sum_j \|\|[X,e_j]\|\|^2 = C_A \|\|X\|\|^2; zero set of one background = centraliser z(X), dim >= rank G; kernel of sum_b ad^T ad = joint centraliser |  | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |
 | OBL-POSBLOCK | obligation | OFFEN | Positive product representation of renormalised block weights at fixed physical scale with bounded defect probability (replica cancellation survives block integration); P(A<->B) <= C exp(-m d_phys) | T35-P1 | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |
+| OBL-GLOBAL | obligation | OFFEN | PRIORITY 1 (owner 2026-12-03): block model Var_mu_n(F) <= C_{g,kappa} E_n(F) for ALL vacuum-orthogonal F, uniform in n, incl. nonlinear coupling of the three component fields | OBL-CM, T34-P3, T36-P1, OBL-WINDOW | CHATGPT.md |
+| OBL-BRIDGE | obligation | OFFEN | PRIORITY 2 (owner 2026-12-03): 4D Wilson theory \|\|T_hat_{a,L}^{ceil(l/a)}(1-Pi_0)\|\| <= q_G < 1 uniformly along the continuum trajectory and in L, via energetic blow-up after gauge quotient, Gauss law and renormalisation; plus totality and limit transfer (T033) | T33-P1, T33-P3, T35-P1, T35-P3, OBL-POSBLOCK | CHATGPT.md |

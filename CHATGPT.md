@@ -101,3 +101,14 @@ Put proposals in an issue or a pull request that touches **only** `theory/` (a n
 
 Never edit the generated files by hand. Numerics may only search for witnesses; they never replace a
 proof.
+
+## Priorities (owner, 2026-12-03, binding): exactly two open targets
+1. **OBL-GLOBAL**: Var_{μ_n}(F) ≤ C_{g,κ} 𝓔_n(F) for all vacuum-orthogonal F, uniform in n (block model), including the
+   nonlinear coupling of the three component fields. OBL-CM alone is not enough.
+2. **OBL-BRIDGE**: ‖T̂_{a,L}^{⌈ℓ/a⌉}(I − Π₀)‖ ≤ q_G < 1 uniformly along the continuum trajectory and in L (4D Wilson theory),
+   via the energetic blow-up after gauge quotient, Gauss law and renormalisation. It may be solved independently of the
+   block model. T033 supplies the limit transfer and the totality requirements.
+
+No further auxiliary theories without a direct contribution to one of these two inequalities.
+Numbering note: the owner's "T035 temporal small-ball amplification" is registered as **T037** (under referee review);
+T035 is the replica/blow-up file.
