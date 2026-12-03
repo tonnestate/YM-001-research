@@ -4427,7 +4427,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "composition: approximate tensorisation (AT) + local block Poincare (LP) => m_G >= 1/(r C_AT C_loc); T046 shape",
+   "statement": "composition: approximate tensorisation (AT) + local block Poincare (LP) => m_G >= 1/(r C_AT C_loc); T046 shape [§8: C_loc not OBL-UV-type (T050 G6); (LP) uniform in L is its own premise]",
    "deps": [
     "T56-P1"
    ],
@@ -4438,7 +4438,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "approximate tensorisation of KS vacuum slice measure over collared physical blocks, uniform in a,L; must fail for Coulomb U(1); carries the mass",
+   "statement": "approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8]",
    "deps": [
     "T56-P3",
     "OBL-IR"

@@ -126,3 +126,9 @@ None of the three routes is excluded:
 - **Continuation:** only the *both-signs-non-negative* sub-route is CONDITIONAL-excluded. Non-monotone but strictly
   positive evolutions are UNRESOLVED.
 - **OBL-SMALLBOX:** UNRESOLVED and pursued, not the only admissible route.
+
+## Note (2026-12-03, from T056 §8)
+
+§2.2 wording corrected: the "local block gaps of the conditional measure ν(· | exterior)" are local Poincaré
+inequalities (LP in T056 §5). The collared OBL-ACYL-w analogue for the vacuum measure is the block heat-bath
+factorisation (AT), i.e. OBL-ATENS. Both are needed in T056's composition lemma.

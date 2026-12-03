@@ -21,7 +21,7 @@ directions but a better-conditioned basis (orthogonal under Haar by Peter–Weyl
   Var_ν F ≤ 𝒞·(g²/2a)∫|∇F|²dν. On a total family (form core: loop products incl. non-simple loops, T054 §7)
   𝒞 = 1/Δ_phys, so m_G ≥ 1/𝒞 is exact and sharp.
 - The owner's inversion "how much information at a given energy budget" has a sharper exact form (min-max):
-  N(E) := max dim{V : K ≤ E·G on V} = number of eigenvalues of H − E₀ below E in the closed span. The gap is
+  N(E) := max dim{V : K < E·G on V∖{0}} (strict; §8) = number of eigenvalues of H − E₀ below E in the closed span. The gap is
   N(m) = 0 on Ω⊥. 𝒞 is only the first level of this counting function.
 - G8: equivalent reformulation. Legitimate as an instrument if 𝒞 or N(E) is estimated independently.
 
@@ -48,8 +48,8 @@ For ν = Haar^{⊗N} (strong-coupling caricature) take γ_t = U·exp(t log(U⁻�
 **4.2 Gaussian / Maxwell: the exact interpolation (ZITAT).** For a Gaussian ν with covariance Σ, the rotation
 γ_t = cos(πt/2)U + sin(πt/2)V keeps the law ν at every t, and the Ornstein–Uhlenbeck covariance identity gives
 Var F ≤ E⟨∇F, Σ∇F⟩ (sharp; ZITAT Houdré–Pérez-Abreu 1995; Chatterjee 2009). For gauge-fixed Maxwell, λ_max(Σ) ~
-1/(a·k_min²) → ∞ as L → ∞, so 𝒞 = ∞: the interface fails for Maxwell, as it must (G4 OK). The gain comes from
-Gaussian integration by parts, not from path length. SU(2) has no linear structure, so no ν-preserving rotation exists.
+g²/(a·k_min) → ∞ as L → ∞ (corrected §8), so 𝒞 = ∞: the interface fails for Maxwell, as it must (G4 OK). The gain comes from
+Gaussian integration by parts, not from path length. SU(2) has no linear structure; ν-preserving interpolations still exist (Moser; corrected §8), congestion control is what is missing.
 
 ## 5. Uniformity needs localisation: the interface meets the open core (BEWIESEN implication; OFFEN premise)
 
@@ -85,5 +85,30 @@ an analogy (G9); PNP colours, 0x16, GF(3) are not identified with gauge variable
 | geodesic interpolation preserves product Haar; non-local paths give only O(N) | BEWIESEN (bound) / heuristic (general) |
 | Gaussian OU interpolation sharp; Maxwell 𝒞 = ∞ | ZITAT |
 | (AT) + (LP) ⇒ m_G ≥ 1/(r C_AT C_loc) | BEWIESEN |
-| OBL-ATENS uniform in a, L | OFFEN — carries the mass |
+| OBL-ATENS uniform in a, L | OFFEN — carries the mass (block heat-bath Poincaré; not new in substance, §8) |
 | (AT) necessary for the gap | OFFEN |
+
+## 8. Referee corrections (adversarial referee, 2026-12-03; accepted)
+
+Core lemma (§5 composition, factor r = max number of collared blocks containing an edge), §2 capacity, §3 congestion
+constants and §4.1 (Haar invariance, cut locus of measure zero, dΠ/dν = N·E d² exactly) hold.
+- **§1.** Spin networks are orthonormal under Haar, not under ν (and centring breaks it); cond(G) is bounded by the
+  density ratio dν/dHaar, which grows with the volume. "Better-conditioned" is heuristic.
+- **§2.** On a non-total family 1/𝒞_fam ≥ Δ is an *upper* bound on the gap. N(E) needs the strict inequality.
+- **§4.1 nit.** The true product-Haar constant is (2a/g²)/λ_Haar.
+- **§4.2.** The rotation path with Cauchy–Schwarz gives the Pisier–Maurey constant π²/8; the sharp
+  Var F ≤ E⟨∇F,Σ∇F⟩ comes from the OU covariance identity (Houdré–Pérez-Abreu 1995) / Gaussian Poincaré, not from
+  the path. Maxwell: per mode the variance is g²/(2a|k|), so λ_max(Σ) ~ g²/(a k_min) and 𝒞 ~ 1/k_min (photon
+  dispersion); conclusion 𝒞 → ∞ unchanged.
+- **§4.2 (G9, WRONG, corrected).** ν-preserving paths exist on SU(2)^E: Moser's theorem gives φ with φ_*Haar = ν,
+  and images of Haar geodesics preserve ν. Missing is congestion control, not existence.
+- **§5 G4 (GAP).** At fixed L both (AT) and (LP) hold trivially. The correct statement for the Coulomb phase is:
+  "(AT) or (LP) uniformly in L fails". Uniform (LP) is unproved even for compact U(1) (Ω is non-local).
+- **§5 C_loc (GAP).** Conditional block gaps of ν are not the small-box periodic theory (T050 §2.2, G6). "OBL-UV-type"
+  is withdrawn; C_loc uniform in a, L is its own open premise.
+- **OBL-ATENS positioning.** (AT) is the block heat-bath Poincaré inequality of ν, i.e. T041 (A) for the vacuum
+  measure; "new" applies only to the slice/collared formulation. T050 §2.2 is corrected accordingly (its "conditional
+  block gaps" are (LP); the collared OBL-ACYL-w analogue is (AT)). Relation to OBL-IR(Q_b): (AT) is spatial
+  factorisation, OBL-IR temporal clustering of block observables; T046 + §5 together show both carry the mass, no
+  implication between them is proved. If (AT) proves necessary, OBL-ATENS is another G8-equivalent of the gap.
+- **§6.** Counter-witnesses may come from finite families; a proof of N(ε) = 0 needs a total family.
