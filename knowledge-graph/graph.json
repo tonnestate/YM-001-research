@@ -4194,6 +4194,46 @@
    "statement": "Compare conditional block gaps of the vacuum measure nu with the perturbatively controlled small-box (b Lambda<<1) Yang-Mills spectrum; candidate non-circular energy source for route 1",
    "deps": [],
    "file": "theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md"
+  },
+  {
+   "id": "T51-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Growing representation diameter forces linear magnetic plaquette energy: coherent character state has energy 1-cos(pi/(N+1))",
+   "deps": [],
+   "file": "theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md"
+  },
+  {
+   "id": "T51-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Phase excitations e^{i theta F} Omega leave H_B unchanged; excess energy purely electric (g^2 theta^2/2a) int |grad F|^2 dnu",
+   "deps": [
+    "T50-P1"
+   ],
+   "file": "theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md"
+  },
+  {
+   "id": "T51-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Quaternion averaging identity 1-|M|^2 = sum w_i w_j (1-Re tr U_i^dag U_j /2); abelian twin for U(1) (G4-blind)",
+   "deps": [
+    "OBL-AVG"
+   ],
+   "file": "theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md"
+  },
+  {
+   "id": "OBL-NAUNC",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Vacuum-relative electric-magnetic uncertainty relation using su(2) commutators (no U(1) analogue), collective",
+   "deps": [],
+   "file": "theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6620,6 +6660,16 @@
   {
    "from": "OBL-PHYS",
    "to": "T50-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T50-P1",
+   "to": "T51-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-AVG",
+   "to": "T51-P2",
    "type": "depends_on"
   }
  ],
