@@ -4563,6 +4563,39 @@
     "T59-P1"
    ],
    "file": "theory/YM-T059-dual-position-hyperedge-ground-state-diffusion-rgb-kernel-gap-g4-2026-12-03.md"
+  },
+  {
+   "id": "T60-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "KS SU(2): H-E0 >= H_el,S - J_S volume-independent; Feshbach elimination of j_e>=s admissible for delta_s(z)>0",
+   "deps": [
+    "T57-P1"
+   ],
+   "file": "theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md"
+  },
+  {
+   "id": "T60-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "eigenstate tail bound ||Q_s psi|| <= (J_e/2delta_s)||P_{s-1/2} psi||, super-exponential decay in s, fixed a, per link",
+   "deps": [
+    "T60-P1"
+   ],
+   "file": "theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md"
+  },
+  {
+   "id": "T60-W1",
+   "type": "counterwitness",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "Casimir-diagonal + nearest-label magnetic shift + 0<=V<=J cannot alone give a gap uniform in a,L (holds verbatim for U(1)); conditional on gapless KS U(1) Coulomb phase",
+   "deps": [
+    "T60-P1"
+   ],
+   "file": "theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md"
   }
  ],
  "edges": [
@@ -7169,6 +7202,21 @@
   {
    "from": "T59-P1",
    "to": "T59-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T57-P1",
+   "to": "T60-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T60-P1",
+   "to": "T60-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T60-P1",
+   "to": "T60-W1",
    "type": "depends_on"
   }
  ],
