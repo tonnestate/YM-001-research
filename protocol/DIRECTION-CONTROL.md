@@ -19,6 +19,30 @@ whose Hamiltonian satisfies σ(H_G) ⊆ {0} ∪ [m_G, ∞), with m_G > 0.
 | G5 scaling | Does it survive a → 0, L → ∞ and constants along β(a)? |
 | G6 transfer | Does it hold for real 4D YM, or only for a surrogate model? |
 | G7 proof check | Is the complete inference independently verified (Claude + adversarial referee)? |
+| G8 non-circular energy origin | Which independently derived estimate excludes the low-energy sequence ψ_ε ⊥ Ω, E(ψ_ε) → 0? (see §2a) |
+
+**§2a G8 — NON-CIRCULAR ENERGY ORIGIN (owner, 2026-12-03, binding).**
+
+Requirements:
+- Every proof mechanism must name the precise mathematical source of a positive physical energy threshold.
+- An equivalent reformulation of the gap is not an independent result. Equivalence alone does not invalidate a strategy,
+  though: at least one decisive estimate must be derived independently from the actual Yang–Mills Hamiltonian, the
+  Wilson measure, the group algebra or the nonperturbative dynamics.
+
+Distinguish explicitly:
+- algebraic information from physical energy;
+- absolute energy from excitation energy above the interacting vacuum;
+- local Casimir costs from collective spectral thresholds;
+- reversible representation changes from genuine energetic estimates.
+
+Tests:
+- Apply the low-energy sequence test ψ_ε and name the independently established property that excludes it.
+- The mechanism must survive gauge quotienting, vacuum subtraction, infinite volume and the continuum limit.
+- Assumed coercivity, contraction or confinement bounds are not explanations of the gap.
+
+Scaling check (Claude, heuristic, added to G5/G8): along β(a) the physical gap in lattice units is a·m ~ e^{−1/(2b₀g²)}
+(asymptotic freedom). A bound of order g² in lattice units, for example a Casimir cost 3g²/2, cannot hold uniformly
+along the trajectory. A valid mechanism must produce a threshold with this dimensional-transmutation scaling.
 
 **Abort / redirect** a branch when:
 - its central premise is refuted;
