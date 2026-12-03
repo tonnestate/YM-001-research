@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T031)
+## Current state of the chain model (2026-12-03, through T032)
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -74,6 +74,8 @@ carries the 4D obstruction (abelian valley / Cartan photons, T013 Sec.27.4/28.2)
    T031 (Claude, refereed): linear confinement, deterministic conditional covariance g/(4 sqrt kappa),
    photon-channel mean map = 1 exactly on the abelian valley; reduced to **OBL-BLOCKGRAD-0** (small-ball
    bound for lambda_min(A_i) + windowed expected-product contraction);
+   T032 (owner, refereed): uniform coercivity/moments of the block model, P(lambda_min<eta)<=C eta,
+   E prod q <= C exp(-c d^{3/8}) for scalar photon factors; open: operator version **OBL-BLOCKGRAD-1**;
 2. chain gap only via the queued FruitStack master mission, no new auxiliary obligations;
 3. continuum scaling of the stabilisation mechanism; 4. OBL-Omega.
 

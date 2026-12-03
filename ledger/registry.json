@@ -3274,6 +3274,7 @@
    "statement": "volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step",
    "deps": [
     "OBL-BLOCKGRAD-0",
+    "OBL-BLOCKGRAD-1",
     "T30-W2"
    ],
    "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
@@ -3327,13 +3328,71 @@
   {
    "id": "OBL-BLOCKGRAD-0",
    "type": "obligation",
-   "status": "OFFEN",
-   "label": "OFFEN",
-   "statement": "small-ball bound P(lambda_min(A_i)<eta)<=C eta^beta uniform in n + windowed expected-product contraction of photon-channel factors",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "small-ball bound P(lambda_min(A_i)<eta)<=C eta^beta uniform in n + windowed expected-product contraction of photon-channel factors [closed for scalar factors by T032; operator part -> OBL-BLOCKGRAD-1]",
    "deps": [
-    "T31-P4"
+    "T31-P4",
+    "T32-P3",
+    "T32-P4"
    ],
    "file": "theory/YM-T031-block-gradient-model-structure-2026-12-03.md"
+  },
+  {
+   "id": "T32-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "block model: sup(E_{n+1}-E_n)<inf via Gaussian-copy insertion",
+   "deps": [
+    "T31-P1"
+   ],
+   "file": "theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T32-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "block model: uniform local coercivity 1/2 E|X_i|F^2 <= D||F||^2+E(F); sup E exp(c|X_i|^{3/2})<inf",
+   "deps": [
+    "T32-P1"
+   ],
+   "file": "theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T32-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "small ball P(lambda_min(A_i(t))<eta) <= C eta (beta=1)",
+   "deps": [
+    "T32-P2",
+    "T31-P3"
+   ],
+   "file": "theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T32-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "E prod_k q_k <= C exp(-c d^{3/8}) for scalar photon factors at distinct sites, no independence",
+   "deps": [
+    "T32-P3"
+   ],
+   "file": "theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md"
+  },
+  {
+   "id": "OBL-BLOCKGRAD-1",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "contraction of matrix-valued time-dependent composed photon mean map (repeated visits, path laws)",
+   "deps": [
+    "T32-P4"
+   ],
+   "file": "theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md"
   }
  ]
 }
