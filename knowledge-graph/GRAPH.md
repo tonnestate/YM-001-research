@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-345 nodes, 454 dependency edges. Status counts: BEWIESEN 211, OFFEN 44, EXTERN BEHAUPTET 22, WIDERLEGT 20, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+352 nodes, 459 dependency edges. Status counts: BEWIESEN 215, OFFEN 46, EXTERN BEHAUPTET 22, WIDERLEGT 21, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -48,6 +48,8 @@
 - **OBL-BRIDGE** — PRIORITY 2 (owner 2026-12-03): 4D Wilson theory ||T_hat_{a,L}^{ceil(l/a)}(1-Pi_0)|| <= q_G < 1 uniformly along the continuum trajectory and in L, via energetic blow-up after gauge quotient, Gauss law and renormalisation; plus totality and limit transfer (T033) | T038: local energetic blow-up refuted as mechanism (Ward, pure gauge); must use non-summable kernel / Cartan-centre disorder  (deps: T33-P1, T33-P3, T35-P1, T35-P3, OBL-POSBLOCK, T38-P3)
 - **OBL-FLUX** — Node F1: OBL-BRIDGE on the full periodic Hilbert space needs E(e)-E(0) >= m uniformly in L >= L0; else restrict to e=0 or take L_t->inf first  (deps: OBL-BRIDGE)
 - **OBL-GQXOR** — Gauge-compatible replica XOR (relative gauge fixing; Peierls-level saturation; G4 must fail for compact U(1) Coulomb phase)  (deps: OBL-POSBLOCK)
+- **OBL-ACYL** — Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing)  (deps: OBL-BRIDGE)
+- **OBL-BCYL** — Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l  (deps: OBL-BRIDGE)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -482,3 +484,10 @@ graph LR
 | T40-P4 | theorem | BEWIESEN | Periodic Euclidean measure sums all 't Hooft flux sectors e in Z2^3; ground state in e=0; compact U(1) E(e)=g^2e^2/(2L)->0 | T33-P3 | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
 | OBL-FLUX | obligation | OFFEN | Node F1: OBL-BRIDGE on the full periodic Hilbert space needs E(e)-E(0) >= m uniformly in L >= L0; else restrict to e=0 or take L_t->inf first | OBL-BRIDGE | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
 | OBL-GQXOR | obligation | OFFEN | Gauge-compatible replica XOR (relative gauge fixing; Peierls-level saturation; G4 must fail for compact U(1) Coulomb phase) | OBL-POSBLOCK | theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md |
+| T41-P1 | theorem | BEWIESEN | Tomboulis SU(2)/Z2: U_p=(-1)^{db}V_p exact; b not covariant, [z] invariant; centre-neutral channels depend only on V-marginal; centre-only mechanism not universal (G2,F4,E8) | T38-P1 | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| T41-P2 | theorem | BEWIESEN | Slab identity E Var(f(X)\|Y)=<f,(I-P^2)f>; delta-form equivalent to OBL-BRIDGE with q^2=1-delta (reformulation) | T33-P1 | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| T41-P3 | theorem | BEWIESEN | (A)+(B) => delta >= c/(rC); local form (A_cyl)+(B_cyl) on the 4D Wilson Gibbs measure |  | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| T41-P4 | theorem | BEWIESEN | Massless field: (A) fails, C >= cR/b (Gagliardo); massive Gaussian: (A) holds; Maxwell failure sits in (A) |  | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| T41-W1 | theorem | WIDERLEGT | T038 rate \|\|K_hat(q)\|\| <= C\|q\| from l1 alone (counterexample \|n\|^{1/2}P_perp); needs first moment | T38-P1 | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| OBL-ACYL | obligation | OFFEN | Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing) | OBL-BRIDGE | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| OBL-BCYL | obligation | OFFEN | Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l | OBL-BRIDGE | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |

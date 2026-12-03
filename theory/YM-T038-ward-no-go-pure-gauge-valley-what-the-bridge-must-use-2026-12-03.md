@@ -7,8 +7,8 @@ applied), checked by Claude. This file decides how OBL-GLOBAL and OBL-BRIDGE rel
 ## 1. Lattice Ward identity: no local Cartan mass (BEWIESEN)
 
 **Thm 1.1.** Let K be a translation-invariant quadratic kernel on Cartan link variables with K ∈ ℓ¹ (summable), and let
-the quadratic form be invariant under a ↦ a + dλ. Then K̂(q)n(q) = 0 with n_μ = e^{iq_μ} − 1, hence K̂(0) = 0 and
-‖K̂(q)‖ ≤ C|q|: no mass term for long-wavelength Cartan modes. (Polarisation gives K dλ = 0; λ = δ₀; continuity.)
+the quadratic form be invariant under a ↦ a + dλ. Then K̂(q)n(q) = 0 with n_μ = e^{iq_μ} − 1, hence K̂(0) = 0: no mass term for long-wavelength Cartan modes. (Correction T041 §5: the rate ‖K̂(q)‖ ≤ C|q|
+needs Σ|x||K(x)| < ∞; from ℓ¹ alone it is WIDERLEGT.) (Polarisation gives K dλ = 0; λ = δ₀; continuity.)
 - **Consequence for the block model (BEWIESEN).** The T031/T032 Hamiltonian is not invariant under any lattice Cartan
   gauge action: (D1) it gives the pure-gauge longitudinal direction stiffness 2κ(1 − cos q), already in the abelian
   control; (D2) its photon factor is an on-site mass K̂(0) ≥ λ_min(A)/g² > 0 (the diamagnetic term). The missing
@@ -70,7 +70,7 @@ the quadratic form be invariant under a ↦ a + dλ. Then K̂(q)n(q) = 0 with n_
 
 | item | label |
 |---|---|
-| lattice Ward identity: summable gauge-invariant Cartan kernel has K̂(0) = 0 | BEWIESEN |
+| lattice Ward identity: summable gauge-invariant Cartan kernel has K̂(0) = 0 | BEWIESEN (linear rate needs first moment, T041 §5) |
 | block model has no Cartan gauge symmetry; its photon mass is an on-site diamagnetic artefact | BEWIESEN |
 | block model as a bridge model for 4D (T030 §6 proposal) | WIDERLEGT |
 | flat Cartan configurations on contractible blocks are pure gauge; no valley lift for embedded blocks | BEWIESEN |

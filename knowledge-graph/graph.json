@@ -3778,6 +3778,79 @@
     "OBL-POSBLOCK"
    ],
    "file": "theory/YM-T040-replica-saturation-gauge-quotient-flux-sectors-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "T41-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Tomboulis SU(2)/Z2: U_p=(-1)^{db}V_p exact; b not covariant, [z] invariant; centre-neutral channels depend only on V-marginal; centre-only mechanism not universal (G2,F4,E8)",
+   "deps": [
+    "T38-P1"
+   ],
+   "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
+  },
+  {
+   "id": "T41-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Slab identity E Var(f(X)|Y)=<f,(I-P^2)f>; delta-form equivalent to OBL-BRIDGE with q^2=1-delta (reformulation)",
+   "deps": [
+    "T33-P1"
+   ],
+   "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
+  },
+  {
+   "id": "T41-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "(A)+(B) => delta >= c/(rC); local form (A_cyl)+(B_cyl) on the 4D Wilson Gibbs measure",
+   "deps": [],
+   "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
+  },
+  {
+   "id": "T41-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Massless field: (A) fails, C >= cR/b (Gagliardo); massive Gaussian: (A) holds; Maxwell failure sits in (A)",
+   "deps": [],
+   "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
+  },
+  {
+   "id": "T41-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "T038 rate ||K_hat(q)|| <= C|q| from l1 alone (counterexample |n|^{1/2}P_perp); needs first moment",
+   "deps": [
+    "T38-P1"
+   ],
+   "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-ACYL",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing)",
+   "deps": [
+    "OBL-BRIDGE"
+   ],
+   "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-BCYL",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l",
+   "deps": [
+    "OBL-BRIDGE"
+   ],
+   "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6049,6 +6122,31 @@
   {
    "from": "OBL-POSBLOCK",
    "to": "OBL-GQXOR",
+   "type": "depends_on"
+  },
+  {
+   "from": "T38-P1",
+   "to": "T41-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T33-P1",
+   "to": "T41-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T38-P1",
+   "to": "T41-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-BRIDGE",
+   "to": "OBL-ACYL",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-BRIDGE",
+   "to": "OBL-BCYL",
    "type": "depends_on"
   }
  ],
