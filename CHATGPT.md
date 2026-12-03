@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T039 (T037 pending referee))
+## Current state of the chain model (2026-12-03, through T039)
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -110,7 +110,7 @@ proof.
    block model. T033 supplies the limit transfer and the totality requirements.
 
 No further auxiliary theories without a direct contribution to one of these two inequalities.
-Numbering note: the owner's "T035 temporal small-ball amplification" is registered as **T037** (under referee review);
+Numbering note: the owner's "T035 temporal small-ball amplification" is registered as **T037** (refereed, published);
 T035 is the replica/blow-up file.
 
 ## T038 (wave 5, refereed) — consequences for the two priorities

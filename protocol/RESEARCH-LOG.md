@@ -96,3 +96,4 @@
 - 2026-12-03 Owner priorities: only OBL-GLOBAL and OBL-BRIDGE; registered.
 - 2026-12-03 T038: Ward no-go, pure-gauge valley, block model refuted as bridge model, energetic blow-up refuted as 4D mechanism; wave 5 refereed.
 - 2026-12-03 T039: block model FK walk representation, annealed killing, photon correlation decay, spectral weight of linear observables; wave 4 refereed; block-model scope (T038).
+- 2026-12-03 T037 (owner derivation, renumbered from owner's T035): temporal small-ball amplification, AM-GM products, sup_n E|Z_n|^2 < inf; referee: not refuted.

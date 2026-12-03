@@ -3479,7 +3479,8 @@
    "label": "OFFEN",
    "statement": "Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap",
    "deps": [
-    "T34-P3"
+    "T34-P3",
+    "T37-P3"
    ],
    "file": "theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md"
   },
@@ -3573,7 +3574,8 @@
     "T34-P3",
     "T36-P1",
     "OBL-WINDOW",
-    "T39-P2"
+    "T39-P2",
+    "T37-P3"
    ],
    "file": "CHATGPT.md"
   },
@@ -3671,6 +3673,45 @@
     "T36-P2"
    ],
    "file": "theory/YM-T039-block-model-feynman-kac-walk-killing-photon-correlation-decay-2026-12-03.md"
+  },
+  {
+   "id": "T37-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Block model temporal small-ball amplification: P(Lambda_i <= eta) <= C_m eta^m for every m, uniformly in n,i,t",
+   "deps": [
+    "T32-P3",
+    "T34-P1"
+   ],
+   "file": "theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md"
+  },
+  {
+   "id": "T37-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "AM-GM: E prod q <= C_m d^{-m} for arbitrary repeated sites/times; annealed Neumann series summable for all d, uniformly in n",
+   "deps": [],
+   "file": "theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md"
+  },
+  {
+   "id": "T37-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Uniform conditional covariance row sums; bridge means vanish; sup_n E|sqrt(n) Xbar|^2 < inf (necessary, not sufficient for OBL-CM)",
+   "deps": [],
+   "file": "theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md"
+  },
+  {
+   "id": "T37-W1",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "T034 S6 heuristic that late repeated visits break second-moment control",
+   "deps": [],
+   "file": "theory/YM-T037-temporal-small-ball-amplification-centre-of-mass-variance-2026-12-03.md"
   }
  ],
  "edges": [
@@ -5800,6 +5841,11 @@
    "type": "depends_on"
   },
   {
+   "from": "T37-P3",
+   "to": "OBL-CM",
+   "type": "depends_on"
+  },
+  {
    "from": "T36-P1",
    "to": "OBL-WINDOW",
    "type": "depends_on"
@@ -5841,6 +5887,11 @@
   },
   {
    "from": "T39-P2",
+   "to": "OBL-GLOBAL",
+   "type": "depends_on"
+  },
+  {
+   "from": "T37-P3",
    "to": "OBL-GLOBAL",
    "type": "depends_on"
   },
@@ -5892,6 +5943,16 @@
   {
    "from": "T36-P2",
    "to": "T39-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T32-P3",
+   "to": "T37-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T34-P1",
+   "to": "T37-P1",
    "type": "depends_on"
   }
  ],
