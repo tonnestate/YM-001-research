@@ -4132,7 +4132,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a",
+   "statement": "Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a [Maxwell control closed by T049; SU(2) open]",
    "deps": [],
    "file": "theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md"
   },
@@ -4144,6 +4144,19 @@
    "statement": "Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions",
    "deps": [],
    "file": "theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md"
+  },
+  {
+   "id": "T49-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Gauge-covariant cube-averaged transporter: alias weight <= 1 (character orthogonality); linearised Maxwell satisfies ||(I-Q_b)psi||^2 <= C b <psi,H psi> uniformly in a, L, M (OBL-AVG in the Maxwell control)",
+   "deps": [
+    "OBL-AVG",
+    "T48-W2",
+    "T46-P4"
+   ],
+   "file": "theory/YM-T049-gauge-covariant-low-pass-blocking-maxwell-obl-avg-2026-12-03.md"
   }
  ]
 }

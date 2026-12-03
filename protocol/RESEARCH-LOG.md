@@ -117,3 +117,6 @@
 - 2026-12-03 FruitStack combine01, obsq01 evaluated: no new math. obsq01 marked the GOAL (spec H_G in {0}u[m_G,inf)) SUPPORTED via PROGRAM_CHECK = FALSE POSITIVE of the old CherryMe checker (inequality treated as quantity); fixed by CherryMe 5cb9873 (deployed 2026-12-03, inequality guard). No new node.
 - 2026-12-03 T048 (owner): exact nesting by path products; rarity != energy control (two-state counter-witness); thin holonomies fail OBL-UV (Maxwell aliasing); T047 citation CMP 98 fixed. New OBL-AVG, OBL-EXIT. Referee pending.
 - 2026-12-03 G8 (non-circular energy origin, owner form) added to DIRECTION-CONTROL + scaling check (dimensional transmutation). Casimir: E_min=3g^2/(8a), Gauss-law cycle >= 3g^2/(2a) verified (electric part only).
+- 2026-12-03 obsq01 (old run) claim "spec(H_G) in {0}u[m_G,inf), m_G>0" SUPPORTED is marked INVALID_VERIFICATION (pre-fix CherryMe; computation cannot settle a main thesis). Regression rerun on CherryMe 76d29de started.
+- 2026-12-03 CherryMe 76d29de deployed: main-thesis guard (goal restatement or set/quantifier statements -> MAIN_THESIS, NOT_COMPUTATIONAL). G8 clarifications added.
+- 2026-12-03 T049 (owner): gauge-covariant cube-averaged transporter, alias weight <= 1, OBL-AVG closed for linearised Maxwell (K ~ b). Referee pending. SU(2) OBL-AVG open.

@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-380 nodes, 481 dependency edges. Status counts: BEWIESEN 228, OFFEN 56, WIDERLEGT 26, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+381 nodes, 484 dependency edges. Status counts: BEWIESEN 229, OFFEN 56, WIDERLEGT 26, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -58,7 +58,7 @@
 - **OBL-IR** — Clustering of all gauge-invariant block observables at time distance 2l uniform in a<=a0 and L (carries the mass)  (deps: —)
 - **OBL-UV** — Mass-free UV reconstruction E Var(f|G_b) <= K'' E Var(f(X0)|Xs) uniform in a for 4D SU(2) Wilson  (deps: —)
 - **OBL-PJ** — (P_j) for 4D SU(2) Wilson, uniform in j<log2(b/a), a<=a0, L; mass-free; large-field functional inequality is the gap  (deps: T47-P1)
-- **OBL-AVG** — Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a  (deps: —)
+- **OBL-AVG** — Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a [Maxwell control closed by T049; SU(2) open]  (deps: —)
 - **OBL-EXIT** — Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions  (deps: —)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
@@ -527,5 +527,6 @@ graph LR
 | T48-P1 | theorem | BEWIESEN | Exact nesting of gauge-invariant block algebras by path products of transporters | T47-P1 | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
 | T48-W1 | theorem | WIDERLEGT | Rarity of large fields implies a functional (Poincare) inequality: two-state model, weight cancels from Rayleigh quotient | OBL-PJ | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
 | T48-W2 | theorem | WIDERLEGT | Thin-holonomy blocking satisfies OBL-UV: Maxwell aliasing gives \|\|(I-Q)psi_k\|\|^2/\|\|psi_k\|\|^2 -> 1, K >~ 1/\|k\| | OBL-UV, T46-P4 | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
-| OBL-AVG | obligation | OFFEN | Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a |  | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
+| OBL-AVG | obligation | OFFEN | Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a [Maxwell control closed by T049; SU(2) open] |  | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
 | OBL-EXIT | obligation | OFFEN | Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions |  | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
+| T49-P1 | theorem | BEWIESEN | Gauge-covariant cube-averaged transporter: alias weight <= 1 (character orthogonality); linearised Maxwell satisfies \|\|(I-Q_b)psi\|\|^2 <= C b <psi,H psi> uniformly in a, L, M (OBL-AVG in the Maxwell control) | OBL-AVG, T48-W2, T46-P4 | theory/YM-T049-gauge-covariant-low-pass-blocking-maxwell-obl-avg-2026-12-03.md |
