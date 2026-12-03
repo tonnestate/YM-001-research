@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T023)
+## Current state of the chain model (2026-12-03, through T024)
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -42,9 +42,14 @@ Refuted:
 - "local properties imply a gap" (Gaussian mixture);
 - "the score detects the mixture's scale mode".
 
+- T024: conditional OU / data-augmentation operator M(t); OBL-MIX => uniform chain gap.
+
+Refuted (T024): OBL-TENS-w (weighted tensorisation), via a single-site tail observable.
+
 Open (current focus):
-- **OBL-TENS / OBL-TENS-w** — weighted approximate tensorisation in path space;
-  - **OBL-SCALE** — necessary test case, Var(sum|X_i|^2) = O(n);
+- **OBL-MIX** — uniform contraction of M(t) on the even sector; needs drift/Lyapunov, not local gaps;
+  its t = inf version is path-form OBL-ANG;
+- **OBL-SCALE** — test case Var(sum|X_i|^2) = O(n);
 - **OBL-ANG** — uniform block angle.
 
 The overall goal remains 4D Yang-Mills; the SU(2) chain is a sub-problem.

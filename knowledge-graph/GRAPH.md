@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-256 nodes, 339 dependency edges. Status counts: BEWIESEN 151, OFFEN 32, ZITAT 16, EXTERN BEHAUPTET 13, CITED 12, WIDERLEGT 11, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+268 nodes, 348 dependency edges. Status counts: BEWIESEN 153, OFFEN 32, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 13, CITED 12, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -34,8 +34,8 @@
 - **OBL-AC** — Anti-concentration of end radius: E|X_end| <= alpha sqrt(M)+beta, alpha<1  (deps: T15-P3.1)
 - **OBL-ANG** — Global even/odd invariant angle <=1-eps plus conditional-independence substitute  (deps: T15-P5.4)
 - **OBL-TENS** — uniform approximate tensorisation Var F <= K sum_i E Var_i(F|omega_{!=i}) on path space => even-sector gap >= delta/K  (deps: T20-C3.2, OBL-ANG)
-- **OBL-TENS-w** — Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector)  (deps: T22-P4, OBL-TENS)
 - **OBL-SCALE** — necessary test case: Var(sum_i |X_i|^2) = O(n) (no global scale mode)  (deps: OBL-TENS-w, OBL-SCORE)
+- **OBL-MIX** — uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation)  (deps: T24-P2b, OBL-ANG)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -70,7 +70,7 @@ graph LR
   T21_P2["T21-P2<br/>BEWIESEN"]
   T21_P3["T21-P3<br/>BEWIESEN"]
   OBL_SCORE["OBL-SCORE<br/>BEWIESEN"]
-  OBL_TENS_w["OBL-TENS-w<br/>OFFEN"]
+  OBL_TENS_w["OBL-TENS-w<br/>WIDERLEGT"]
   T21_W5["T21-W5<br/>WIDERLEGT"]
   T15_P5_4 --> OBL_ANG
   T16_P2_3 --> OBL_K4
@@ -375,9 +375,21 @@ graph LR
 | T22-P2.2 | theorem | BEDINGT | sup E exp(s_{i,omega}^3/4)<inf for conditional covariance top eigenvalue (path DLR technical) | T22-P2.1, T20-P1 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | T22-P3 | theorem | BEWIESEN | ess sup s_{i,omega}=inf (s>=3L/10 when neighbours <=1/L on \|tau\|<=L) | T20-P1 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | T22-P4 | theorem | BEWIESEN | OBL-TENS-w (weighted tensorisation) => even-sector gap >=1/K => uniform chain gap | T22-P1, T20-C3.2 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
-| OBL-TENS-w | obligation | OFFEN | Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector) | T22-P4, OBL-TENS | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| OBL-TENS-w | obligation | WIDERLEGT | Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector) | T22-P4, OBL-TENS | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | OBL-SCALE | obligation | OFFEN | necessary test case: Var(sum_i \|X_i\|^2) = O(n) (no global scale mode) | OBL-TENS-w, OBL-SCORE | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | T23-P1 | theorem | BEWIESEN | score = posterior expectation of conditional Gaussian scores on independent sets (chi^2_3: mean 0, var 3/2) | T20-P1 | theory/YM-T023-score-bound-closes-obl-score-2026-12-03.md |
 | T23-P2 | theorem | BEWIESEN | Var(sum w_i s_i) <= (3/2)k\|w\|^2 (k colour classes): chi_s<=3 open/even periodic, 9/2 odd periodic; limit via duality | T23-P1 | theory/YM-T023-score-bound-closes-obl-score-2026-12-03.md |
 | T23-P4 | theorem | BEWIESEN | dilation test vectors: Rayleigh quotient >= 3/(4 sup E\|X_i\|^2) >= 7.8e-4; not counter-witnesses | T23-P2, T21-P1, T18-C2.5 | theory/YM-T023-score-bound-closes-obl-score-2026-12-03.md |
 | T21-W5 | refutation | WIDERLEGT | T021 claim: mixture example has Var(sum s_i)~n^2 / score detects scale mode | T21-P3 | theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md |
+| T24-P1 | refutation | WIDERLEGT | OBL-TENS-w false: F_R tail observable, RHS/Var -> 0 (tails carried by s~R^{1/2}) | T22-P3, T22-P2.2, OBL-TENS-w | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| T24-P2 | theorem | BEWIESEN | conditional OU data-augmentation kernels M_A,M_B reversible; <F,(I-M(t))F> <= (t/2)E(F) | T20-P1, T22-P1 | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| T24-P2b | theorem | BEWIESEN | OBL-MIX (lambda_max M(t)\|even L2_0 <= 1-eta uniformly) => even-sector gap >= 2eta/t | T24-P2, T20-C3.2 | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| OBL-MIX | obligation | OFFEN | uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation) | T24-P2b, OBL-ANG | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-6063e0 | source | EXTERN BEHAUPTET | Kozitsky-Pasurek Euclidean Gibbs measures quantum anharmonic crystals (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-41bdc7 | source | EXTERN BEHAUPTET | Menz Otto-Reznikoff revisited (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-9590e0 | source | EXTERN BEHAUPTET | Schlichting Poincare/LSI for mixtures (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-d2cb86 | source | EXTERN BEHAUPTET | Chen-Eldan localization schemes (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-5a3b20 | source | EXTERN BEHAUPTET | Caputo-Parisi block factorization spatial mixing (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-f24949 | source | EXTERN BEHAUPTET | Caputo-Chen-Parisi factorizations via stochastic localization (2026) (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-2a21f2 | source | EXTERN BEHAUPTET | Spectral gap bounds for reversible hybrid Gibbs chains (2025) (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| LIT-T24-6fbed2 | source | EXTERN BEHAUPTET | Shen, Anisotropic lattice Yang-Mills: mass gap at semi-strong couplings (2026-11-28) (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |

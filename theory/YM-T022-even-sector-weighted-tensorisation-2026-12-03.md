@@ -79,3 +79,10 @@ Remarks (BEWIESEN):
 | OBL-TENS-w ⇒ uniform chain gap | BEWIESEN |
 | OBL-TENS-w | OFFEN |
 | necessary test case Var(Σ\|X_i\|²) = O(n) | OFFEN |
+
+## 6. Correction (owner, 2026-12-03; see T024)
+
+**OBL-TENS-w is WIDERLEGT** (T024 §1).
+- The implication OBL-TENS-w ⇒ gap (§4) remains formally true but vacuous.
+- The gap itself is not refuted.
+- Remark (d) of §4 was too optimistic. Single-site tail observables already break the weighting 1/s.

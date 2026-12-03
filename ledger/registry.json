@@ -2736,8 +2736,8 @@
   {
    "id": "OBL-TENS-w",
    "type": "obligation",
-   "status": "OFFEN",
-   "label": "OFFEN",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
    "statement": "Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector)",
    "deps": [
     "T22-P4",
@@ -2802,6 +2802,127 @@
     "T21-P3"
    ],
    "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "T24-P1",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "OBL-TENS-w false: F_R tail observable, RHS/Var -> 0 (tails carried by s~R^{1/2})",
+   "deps": [
+    "T22-P3",
+    "T22-P2.2",
+    "OBL-TENS-w"
+   ],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "T24-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "conditional OU data-augmentation kernels M_A,M_B reversible; <F,(I-M(t))F> <= (t/2)E(F)",
+   "deps": [
+    "T20-P1",
+    "T22-P1"
+   ],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "T24-P2b",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-MIX (lambda_max M(t)|even L2_0 <= 1-eta uniformly) => even-sector gap >= 2eta/t",
+   "deps": [
+    "T24-P2",
+    "T20-C3.2"
+   ],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-MIX",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation)",
+   "deps": [
+    "T24-P2b",
+    "OBL-ANG"
+   ],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-6063e0",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Kozitsky-Pasurek Euclidean Gibbs measures quantum anharmonic crystals (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-41bdc7",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Menz Otto-Reznikoff revisited (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-9590e0",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Schlichting Poincare/LSI for mixtures (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-d2cb86",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Chen-Eldan localization schemes (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-5a3b20",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Caputo-Parisi block factorization spatial mixing (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-f24949",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Caputo-Chen-Parisi factorizations via stochastic localization (2026) (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-2a21f2",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Spectral gap bounds for reversible hybrid Gibbs chains (2025) (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "LIT-T24-6fbed2",
+   "type": "source",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "Shen, Anisotropic lattice Yang-Mills: mass gap at semi-strong couplings (2026-11-28) (named by owner, not read)",
+   "deps": [],
+   "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
   }
  ]
 }
