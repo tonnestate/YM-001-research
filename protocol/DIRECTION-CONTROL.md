@@ -1,0 +1,82 @@
+# YM-001 — Scientific direction control and AND/OR proof tree
+
+Status: binding since 2026-12-03 (owner directive "FRUITSTACK — SCIENTIFIC DIRECTION CONTROL").
+Applies to every YM-001 task: Claude's own work, subagent waves, and FruitStack missions.
+
+## 1. Final theorem (fixed)
+
+**GOAL.** For 4D Yang–Mills with compact simple G, there is a continuum theory satisfying the OS/Wightman axioms
+whose Hamiltonian satisfies σ(H_G) ⊆ {0} ∪ [m_G, ∞), with m_G > 0.
+
+## 2. Gates (every task, before execution and again at acceptance)
+
+| gate | question |
+|---|---|
+| G1 relevance | Which node of the tree in §3 does the result close or reduce? |
+| G2 necessity | Is the node necessary, sufficient, equivalent, or only one possible route? |
+| G3 counter-hypothesis | Under which conditions is the whole approach wrong? |
+| G4 negative control | Does the mechanism fail, as it must, for Maxwell / compact U(1) in the Coulomb phase? |
+| G5 scaling | Does it survive a → 0, L → ∞ and constants along β(a)? |
+| G6 transfer | Does it hold for real 4D YM, or only for a surrogate model? |
+| G7 proof check | Is the complete inference independently verified (Claude + adversarial referee)? |
+
+**Abort / redirect** a branch when:
+- its central premise is refuted;
+- it has no proven link to the tree;
+- its constants degenerate in the decisive limit;
+- it only restates a known result;
+- the agreed budget is spent with no relevant node closed and no concrete next attack.
+
+New T-files, graph nodes, passing checks and agent runs are **not** progress metrics. Progress means closed
+relevant obligations only.
+
+## 3. AND/OR proof tree (state 2026-12-03)
+
+Notation: [AND] all children are needed. [OR] one complete child suffices. Labels as in the registry.
+
+```
+GOAL  continuum mass gap                                                    OFFEN
+└─[OR]
+  ├─ R1 transfer route (T033)                                               OFFEN
+  │  └─[AND]
+  │     ├─ E1 continuum limit exists, OS axioms, totality/convergence        EXTERN BEHAUPTET / OFFEN
+  │     │      of correlations (T33-P1/P2 hypotheses)
+  │     ├─ OBL-BRIDGE uniform ‖T̂^{⌈ℓ/a⌉}(1−Π₀)‖ ≤ q_G < 1                    OFFEN
+  │     │  └─[OR]
+  │     │     ├─ B1 gauge-compatible replica defect decay                   OFFEN
+  │     │     │  └─[AND]
+  │     │     │     ├─ T035 cancellation theorem, re-proved on quotient vars BEWIESEN (links) / OFFEN (quotient)
+  │     │     │     ├─ OBL-POSBLOCK-G gauge-quotiented block weights,         OFFEN
+  │     │     │     │    joint bound P(B1..Bk active) ≤ Cρ^k, Dρ < 1,
+  │     │     │     │    constants uniform in a
+  │     │     │     └─ G4: mechanism fails for compact U(1) Coulomb phase    OFFEN
+  │     │     ├─ B2 Cartan/centre disorder mechanism (non-summable kernel)  OFFEN (T038 pointer)
+  │     │     └─ B3 local energetic blow-up                                 WIDERLEGT (T038)
+  │     └─ F1 flux sectors: zero-flux restriction OR flux-energy bound       OFFEN (T040, referee pending)
+  │            E(e) ≥ m uniformly in L ≥ L₀
+  └─ R2 other complete routes (e.g. Bałaban-type RG + gap)                  OFFEN, not attacked
+
+NECESSARY conditions (exclusion only, never sufficient):
+  N1 no vacuum-orthogonal sequence with energy → 0 (T033 mixture criterion);
+     counter-witness families: flux sectors, Cartan/nematic modes, phase mixtures, scale modes   OFFEN (YM-ADVERS-01)
+
+OFF THE TREE (G6 fails, T38-W1): SU(2) block-gradient model — independent mathematical subproblem
+  OBL-GLOBAL, OBL-WINDOW, OBL-CM, OBL-BLOCKGRAD-*, T031–T037, T039
+EQUIVALENCES (G2: no gain in strength): spectral moment certificate (T035 §2) ⇔ spectral bound
+```
+
+## 4. Branch decisions (owner table, 2026-12-03)
+
+| branch | control decision |
+|---|---|
+| PNP blow-up theory | prove or refute energetic transfer (B3 refuted locally; only B1/B2 variants remain) |
+| SU(2) block model | independent subproblem, off the tree |
+| OBL-WINDOW | only as a block-model contribution, or after a proven 4D bridge |
+| OBL-POSBLOCK | direct attack on physical correlation channels (B1) |
+| OBL-CM | necessary but not sufficient (block model) |
+| continuum mass gap | fixed main goal |
+
+## 5. Roles per task
+
+Every task has four separate roles: prover, refuter, verifier, and **relevance checker**. The relevance checker
+answers G1, G2, G5 and G6 against §3 and can stop a branch even when the mathematics is correct.

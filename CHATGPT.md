@@ -102,6 +102,13 @@ Put proposals in an issue or a pull request that touches **only** `theory/` (a n
 Never edit the generated files by hand. Numerics may only search for witnesses; they never replace a
 proof.
 
+## Direction control (owner, 2026-12-03, binding)
+
+Every task must show its AND/OR path to the final theorem and pass gates G1–G7; see `protocol/DIRECTION-CONTROL.md`.
+- The block-gradient model (OBL-GLOBAL, OBL-WINDOW, OBL-CM) is an independent subproblem **off the proof tree** (T38-W1).
+- On the tree: OBL-BRIDGE via B1 (gauge-quotiented replica defects, OBL-POSBLOCK) or B2 (Cartan/centre disorder),
+  plus the flux-sector node F1 and the necessary exclusion N1 (adversarial counter-witness search).
+
 ## Priorities (owner, 2026-12-03, binding): exactly two open targets
 1. **OBL-GLOBAL**: Var_{μ_n}(F) ≤ C_{g,κ} 𝓔_n(F) for all vacuum-orthogonal F, uniform in n (block model), including the
    nonlinear coupling of the three component fields. OBL-CM alone is not enough.
