@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-280 nodes, 367 dependency edges. Status counts: BEWIESEN 160, OFFEN 34, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 13, CITED 12, BEDINGT 12, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+284 nodes, 377 dependency edges. Status counts: BEWIESEN 168, OFFEN 34, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 13, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -374,7 +374,7 @@ graph LR
 | OBL-SCORE | obligation | BEWIESEN | sup_n,w Var(sum w_i s_i)/\|w\|^2 < inf for the true ground state (excludes global scale mode) | T21-P2, OBL-TENS | theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md |
 | T22-P1 | theorem | BEWIESEN | even Gaussian Poincare Var F <= (lambda_max/2) E\|grad F\|^2 (chaos degree >=2) |  | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | T22-P2.1 | theorem | BEWIESEN | sup E exp(c\|X_i\|^{3/2})<inf for c<1.885 from local coercivity | T18-T2.3 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
-| T22-P2.2 | theorem | BEDINGT | sup E exp(s_{i,omega}^3/4)<inf for conditional covariance top eigenvalue (path DLR technical) | T22-P2.1, T20-P1 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| T22-P2.2 | theorem | BEWIESEN | sup E exp(s_{i,omega}^3/4)<inf for conditional covariance top eigenvalue (path DLR technical) [path premise removed by T27-P4] | T22-P2.1, T27-P4, T20-P1 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | T22-P3 | theorem | BEWIESEN | ess sup s_{i,omega}=inf (s>=3L/10 when neighbours <=1/L on \|tau\|<=L) | T20-P1 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | T22-P4 | theorem | BEWIESEN | OBL-TENS-w (weighted tensorisation) => even-sector gap >=1/K => uniform chain gap | T22-P1, T20-C3.2 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
 | OBL-TENS-w | obligation | WIDERLEGT | Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector) | T22-P4, OBL-TENS | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
@@ -397,13 +397,17 @@ graph LR
 | LIT-T24-6fbed2 | source | EXTERN BEHAUPTET | Shen, Anisotropic lattice Yang-Mills: mass gap at semi-strong couplings (2026-11-28) (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | T25-P2 | theorem | BEWIESEN | point variance s<=S on all centres => q_omega >= 3/(16S^2) (IMS triangle localisation) | T22-P2.2 | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
 | T25-P3 | theorem | BEWIESEN | Dirichlet truncation 0<=Sigma-Sigma^L <= C poly e^{-cL/S} on {s<=S} (standard Agmon, constants untracked) [closed by T26-P2] | T25-P2, T26-P2 | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
-| T25-P4 | theorem | BEDINGT | (E\|\|Sigma-Sigma^L\|\|^2)^{1/2} <= C exp(-c L^{3/4}) (path DLR + T25-P3) | T25-P3, T22-P2.2 | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
+| T25-P4 | theorem | BEWIESEN | (E\|\|Sigma-Sigma^L\|\|^2)^{1/2} <= C exp(-c L^{3/4}) (path DLR + T25-P3) [path premise removed by T27-P4] | T22-P2.2, T27-P4, T25-P3 | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
 | T25-P5 | theorem | BEWIESEN | OBL-SCALE reduces to OBL-SCALE-loc with L~(log n)^{4/3} | T25-P4, OBL-SCALE | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
 | T25-P6 | theorem | BEWIESEN | OBL-SCALE is necessary for uniform gap (Var <= E/delta) | OBL-SCALE | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
 | OBL-SCALE-loc | obligation | OFFEN | Var(sum_i tr Sigma_i^{(L)}) = O(n): spatial correlation decay of time-window-local path observables, uniform in L~(log n)^{4/3} | T25-P5, OBL-ANG | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
 | T26-P1 | theorem | BEWIESEN | \|G(t,0)e\|^2 convex and o(t) hence monotone decreasing away from 0 |  | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
 | T26-P2 | theorem | BEWIESEN | Green contraction \|u(t+16S)\|^2 <= \|u(t)\|^2/6 in good region; Dirichlet truncation \|\|Sigma-Sigma^L\|\| <= C S^2 6^{-L/(16S)} | T26-P1, T25-P2 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
-| T26-P4 | theorem | BEDINGT | Sigma^L >= I/(2+int\|A\|); E KL(N(Sigma)\|\|N(Sigma^L)) <= C exp(-cL^{3/4}) (path DLR) | T26-P2, T25-P4, T18-C2.5 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
-| T26-P5 | theorem | BEDINGT | I(X_I(0);W_ext\|W_L) <= C\|I\|exp(-cL^{3/4}) (golden formula, product KL) | T26-P4 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
+| T26-P4 | theorem | BEWIESEN | Sigma^L >= I/(2+int\|A\|); E KL(N(Sigma)\|\|N(Sigma^L)) <= C exp(-cL^{3/4}) (path DLR) [path premise removed by T27-P4] | T18-C2.5, T26-P2, T25-P4, T27-P4 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
+| T26-P5 | theorem | BEWIESEN | I(X_I(0);W_ext\|W_L) <= C\|I\|exp(-cL^{3/4}) (golden formula, product KL) [path premise removed by T27-P4] | T26-P4, T27-P4 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
 | T26-P6 | theorem | BEWIESEN | OBL-SPACE => OBL-SCALE with pair-dependent window L=d^theta, theta<1/(1+p) (single log-window fails) | T26-P4, OBL-SCALE-loc | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
 | OBL-SPACE | obligation | OFFEN | \|Cov(trSigma_i^L,trSigma_j^L)\| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables | T26-P6 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
+| T27-P2 | theorem | BEWIESEN | sup E exp(s_L^3/4) uniform in n,i,L via finite bridges + Anderson/Jensen; Sigma_inf = lim Sigma_L exists | T22-P2.1, T18-T2.3 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |
+| T27-P4 | theorem | BEWIESEN | bridge means m_L -> 0 in L^p (exp(-cL^{3/4})); X_i(0)\|omega_{!=i} ~ N(0,Sigma_inf): infinite Gaussian specification derived, DLR premise removed | T27-P2, T26-P2 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |
+| T27-P5 | theorem | BEWIESEN | \|\|Sigma_M-Sigma_L\|\| <= 2S exp(-c0 L/S) (two-sided boundary contraction) | T27-P4 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |
+| T27-P6 | theorem | BEWIESEN | path sensitivity \|\|d trSigma_{i,L}/dX_j(t)\|\|_p <= C exp(-c\|t\|^{3/4}), integrated square bounded uniformly in n,i,L | T27-P5 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |

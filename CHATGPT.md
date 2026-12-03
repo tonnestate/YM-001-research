@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T026)
+## Current state of the chain model (2026-12-03, through T027)
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -52,6 +52,8 @@ Open (current focus):
 - **OBL-SCALE** — Var(sum|X_i|^2) = O(n); necessary for the gap; T025 reduces it to
   **OBL-SCALE-loc** (spatial correlation decay of time-window-local path observables); T026 proves the
   temporal localisation (Green contraction, KL, mutual information) and reduces it to **OBL-SPACE**;
+  T027 derives the infinite-time conditional Gaussian specification (no technical premise left) and
+  uniform path sensitivity of the covariances;
 - **OBL-ANG** — uniform block angle.
 
 The overall goal remains 4D Yang-Mills; the SU(2) chain is a sub-problem.
