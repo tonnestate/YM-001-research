@@ -25,25 +25,36 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03)
+## Current state of the chain model (2026-12-03, through T023)
 
 Proved:
-- uniform extension energy d_n ≤ 10.4309;
-- OBL-C2, OBL-SB, OBL-K4;
-- boundary energy B ≤ 26.59;
-- local coercivity, and all moments uniformly bounded (T018);
-- every non-trivial ℤ₂ⁿ sign-flip sector has a gap ≥ 1.92·10⁻⁴ (T020);
-- the full chain gap is equivalent to the gap of the fully even sector (T020);
-- virial sum rule (T021).
+- T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
+  all moments.
+- T020: every non-trivial Z2^n sign-flip sector has a gap >= 1.92e-4; full gap <=> even-sector gap.
+- T021: virial sum rule (the mixture-score claim of T021 Sec.3 is corrected in T021 Sec.5).
+- T022: even Gaussian Poincare (s/2); covariance tails E exp(s^3/4) < inf; no uniform covariance bound;
+  weighted tensorisation OBL-TENS-w => uniform chain gap.
+- T023: OBL-SCORE closed (score = conditional expectation of Gaussian scores, chi_s <= 3); dilation test
+  vectors are not counter-witnesses.
 
 Refuted:
-- the radial reduction ([H, L_i²] ≠ 0);
-- local properties alone imply a gap (the Gaussian-mixture counterexample, T021).
+- radial reduction ([H, L_i^2] != 0);
+- "local properties imply a gap" (Gaussian mixture);
+- "the score detects the mixture's scale mode".
 
-Open, the only routes left to the chain gap:
-- **OBL-TENS** — approximate tensorisation in path space;
-- **OBL-SCORE** — bounded score susceptibility; it excludes a global scale mode;
+Open (current focus):
+- **OBL-TENS / OBL-TENS-w** — weighted approximate tensorisation in path space;
+  - **OBL-SCALE** — necessary test case, Var(sum|X_i|^2) = O(n);
 - **OBL-ANG** — uniform block angle.
+
+The overall goal remains 4D Yang-Mills; the SU(2) chain is a sub-problem.
+
+## Collaboration rules (agreed 2026-12-03)
+
+- This file is the binding entry point. `ledger/registry.json` is authoritative for proof status.
+- New mathematical contributions are separate theory files `theory/YM-T0NN-...md`.
+- After independent verification: registry, proof book and knowledge graph are updated and published here
+  after every completed, verified step.
 
 ## How to contribute
 
