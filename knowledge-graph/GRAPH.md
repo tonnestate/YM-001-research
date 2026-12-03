@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-298 nodes, 403 dependency edges. Status counts: BEWIESEN 177, OFFEN 36, EXTERN BEHAUPTET 21, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+303 nodes, 411 dependency edges. Status counts: BEWIESEN 181, OFFEN 37, EXTERN BEHAUPTET 21, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -39,7 +39,8 @@
 - **OBL-SCALE-loc** — Var(sum_i tr Sigma_i^{(L)}) = O(n): spatial correlation decay of time-window-local path observables, uniform in L~(log n)^{4/3}  (deps: T25-P5, OBL-ANG)
 - **OBL-SPACE** — |Cov(trSigma_i^L,trSigma_j^L)| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables  (deps: OBL-INFL, T26-P6)
 - **OBL-INFL** — path-window (radial+angular) influence block matrix with summable expected powers; angular part bounded only by 2theta sqrt(C_ij R_ij), R_ij (parallel Green component) not in energy identity  (deps: T28-P4)
-- **OBL-BLOCKGRAD** — volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step  (deps: T30-W2)
+- **OBL-BLOCKGRAD** — volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step  (deps: OBL-BLOCKGRAD-0, T30-W2)
+- **OBL-BLOCKGRAD-0** — small-ball bound P(lambda_min(A_i)<eta)<=C eta^beta uniform in n + windowed expected-product contraction of photon-channel factors  (deps: T31-P4)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -426,4 +427,9 @@ graph LR
 | T30-W1 | theorem | WIDERLEGT | angular influence deterministically dominated by radial deficit (constant paths, angle theta: d=1/2, dlog trSigma/dtheta ~ -1/theta) | T28-P2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
 | T30-P3 | theorem | BEWIESEN | joint-rotation identity D_W trSigma_i = 2 sum_a int u_a^T W'(t) u_a' dt; only relative angles uncontrolled | T28-P2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
 | T30-W2 | theorem | WIDERLEGT | chain model contains the 4D valley-photon obstruction (no gradient coupling; cf. T013 s27.4/28.2) |  | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
-| OBL-BLOCKGRAD | obligation | OFFEN | volume-uniform gap for Luscher blocks with gradient coupling kappa\|X_i-X_{i+1}\|^2 (abelian control gapless); first verifiable transfer step | T30-W2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| OBL-BLOCKGRAD | obligation | OFFEN | volume-uniform gap for Luscher blocks with gradient coupling kappa\|X_i-X_{i+1}\|^2 (abelian control gapless); first verifiable transfer step | OBL-BLOCKGRAD-0, T30-W2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| T31-P1 | theorem | BEWIESEN | block model: local flips broken (T019/T020 do not transfer); linear confinement -(g^2/4)Lap+V_comm >= 1/2\|X_i\|; compact resolvent, unique Omega | T30-W2 | theory/YM-T031-block-gradient-model-structure-2026-12-03.md |
+| T31-P2 | theorem | BEWIESEN | abelian control: free centre of mass (continuous spectrum), phonons omega=2g sqrt(2kappa)\|sin(q/2)\| | T30-W2 | theory/YM-T031-block-gradient-model-structure-2026-12-03.md |
+| T31-P3 | theorem | BEWIESEN | block model conditional covariance Sigma <= g/(4 sqrt kappa) deterministically (no rare-large-covariance problem) | T31-P1, T27-P4 | theory/YM-T031-block-gradient-model-structure-2026-12-03.md |
+| T31-P4 | theorem | BEWIESEN | bounded conditional covariance does not imply a gap (abelian control); photon-channel mean map norm <= 4kappa g^2/(4kappa g^2+lambda) if lambda_min(A_i(t))>=lambda for all t, =1 on valley | T31-P2, T31-P3 | theory/YM-T031-block-gradient-model-structure-2026-12-03.md |
+| OBL-BLOCKGRAD-0 | obligation | OFFEN | small-ball bound P(lambda_min(A_i)<eta)<=C eta^beta uniform in n + windowed expected-product contraction of photon-channel factors | T31-P4 | theory/YM-T031-block-gradient-model-structure-2026-12-03.md |

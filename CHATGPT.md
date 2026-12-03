@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T030)
+## Current state of the chain model (2026-12-03, through T031)
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -71,6 +71,9 @@ The chain is NOT a proved reduction of 4D Yang-Mills and lacks the inter-block g
 carries the 4D obstruction (abelian valley / Cartan photons, T013 Sec.27.4/28.2). Priorities now:
 1. transfer theorem (gauge-invariant coarse map, Var F = E Var(F|Q) + Var E(F|Q) in physical units);
    first step **OBL-BLOCKGRAD**: Luscher blocks + gradient coupling, abelian control must be gapless;
+   T031 (Claude, refereed): linear confinement, deterministic conditional covariance g/(4 sqrt kappa),
+   photon-channel mean map = 1 exactly on the abelian valley; reduced to **OBL-BLOCKGRAD-0** (small-ball
+   bound for lambda_min(A_i) + windowed expected-product contraction);
 2. chain gap only via the queued FruitStack master mission, no new auxiliary obligations;
 3. continuum scaling of the stabilisation mechanism; 4. OBL-Omega.
 
