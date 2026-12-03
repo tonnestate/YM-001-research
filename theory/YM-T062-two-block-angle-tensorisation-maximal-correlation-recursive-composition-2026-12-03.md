@@ -52,4 +52,30 @@ A rigorous lattice version (canonical correlations of the transverse Gaussian ac
 | summable decay of c across overlap width, uniform in L, a | OFFEN (= spatial-mixing form of OBL-IR/OBL-ACYL-w) |
 | Maxwell: c_k constant on geometric splittings | heuristic (lattice proof OFFEN) |
 
-Verification: Claude re-derived §1 and added §2–§4. Referee: pending.
+Verification: Claude re-derived §1 and added §2–§4. Referee: §7.
+
+## 7. Referee corrections (2026-12-03; one WRONG = wrongful exclusion, rest OK/IMPRECISE)
+- **§1.** ‖P+Q‖ = 1 + ‖PQ‖: Duncan–Taylor, Proc. Roy. Soc. Edinburgh A 75 (1975) (re-proved Conde 2024). The bound is
+  sharp: two-block C_AT **=** 1/(1 − c). "Minimal angle" = Dixmier angle; equals the Friedrichs angle here because c < 1
+  forces trivial intersection. Consistent with T056 (AT) (r enters only in the composition).
+- **§2 restricted (G9).** "c = 1 unless A ∪ B covers" holds for the full link σ-algebra. In the physical sector L²₀(ν)^G
+  (P_A commutes with gauge transformations, c^G ≤ c) gauge-invariant functions of a link set are constant if it contains
+  no closed loop / winding line. Correct condition there: c^G = 1 if (A∪B)^c contains a closed loop or Wilson line;
+  non-cover partitions whose uncovered set is a forest are **not** excluded.
+- **§3 WRONG (wrongful exclusion), corrected.** The polynomial bound L^{const·log(1/δ)} belongs to the dyadic recursion
+  only. Global two-colour (checkerboard) splitting — A = all even collared blocks, B = all odd ones — gives C_AT = 1/(1−c)
+  directly if c_AB ≤ 1 − δ uniformly in L; this needs intra-colour (approximate) conditional independence, e.g. via
+  Witsenhausen tensorisation (cf. Cesi's quasi-factorisation, PTRF 2001). For non-Markov ν that is itself an open
+  Dobrushin-type input, but not a summability condition. So: "fixed δ for halves under dyadic recursion ⇒ only polynomial;
+  fixed δ for the global two-colour split + intra-colour tensorisation suffices." Summability Σc_k < ∞ is sufficient for
+  the dyadic scheme, not necessary for uniformity. Recursion form (Martinelli LNM 1717; Bertini–Cancrini–Cesi AIHP 38
+  (2002)): C(ℓ_{k+1}) ≤ C(ℓ_k)(1 − c_k)⁻¹(1 + O(ℓ_k^{−1/3})), scales ×3/2, alternating directions.
+- **§4.** Must be stated on L²^G / transverse modes (non-compact ν degenerate along gauge directions), torus zero modes
+  and holonomies removed; compact U(1) only asymptotically Gaussian. "Product diverges ⇒ Δ ~ 1/L" is not evidence (the
+  recursion is an upper bound on C only).
+- **§5.** Gap ⇒ weak equal-time clustering (proof route to be specified: KS is the a_t → 0 limit, no Euclidean rotation;
+  Lieb–Robinson faces unbounded electric terms). Strong (ρ-)mixing between volume-size regions, as needed in §3, is not
+  implied.
+- Citations: Amit, J. Multivariate Anal. 38 (1991) and Ann. Statist. 1996 (two-block rate = maximal correlation²).
+- **Updated target (OFFEN).** For a global two-colour split in the gauge-invariant sector: c^G_AB ≤ 1 − δ uniformly in L
+  and along β(a), plus intra-colour tensorisation. Maxwell must fail one of the two.

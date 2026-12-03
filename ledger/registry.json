@@ -4668,7 +4668,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "two-block AT: E Var_A f + E Var_B f >= (1-c_AB) Var f, c_AB=||P_A P_B|| on L2_0; nontrivial only for covers A u B = all links",
+   "statement": "two-block AT: C_AT = 1/(1-c_AB) exactly, c_AB=||P_A P_B|| on L2_0 (Duncan-Taylor); full sigma-algebra: nontrivial only for covers; gauge-invariant sector: only need (A u B)^c loop-free",
    "deps": [
     "T56-P3"
    ],
@@ -4679,7 +4679,7 @@
    "type": "counterwitness",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "recursion with c_k <= 1-delta gives only C_AT ~ L^{log2(1/delta)}; uniformity needs summable c_k (spatial mixing across overlap)",
+   "statement": "dyadic recursion with c_k<=1-delta gives only polynomial C_AT; summability sufficient for that scheme only. Global two-colour split with c<=1-delta + intra-colour tensorisation suffices (not excluded)",
    "deps": [
     "T62-P1"
    ],
