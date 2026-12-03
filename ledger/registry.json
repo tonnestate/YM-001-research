@@ -3440,6 +3440,49 @@
    "statement": "Shen pointwise-marking obstruction: q >= 1-exp(-2 osc V), so disagreement percolation fails at weak coupling in all orientations; bridge must be non-pointwise (averaged, as T031/T032)",
    "deps": [],
    "file": "theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md"
+  },
+  {
+   "id": "T34-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Matrix Green operator dominated by scalar kernel; windowed mass bound; lambda_min(A^a) comparable to |X^b x X^c|^2/M^2; mean-propagator mass <= (walk-averaged scalar product)^{1/2}",
+   "deps": [
+    "T31-P4"
+   ],
+   "file": "theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T34-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Photon sum rules: m_ph^2=(4/9)E|X|^2 >= g^{4/3}/(1+2kappa g^{2/3}); gap <= m_ph; positive moments give no lower bound; q=0 energy does not imply gap",
+   "deps": [],
+   "file": "theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T34-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Frozen photon propagator: E|(M^d x)_i(0)| <= C exp(-c d^{3/19}) for d <~ n^{19/8} (interior/ring), uniformly in n",
+   "deps": [
+    "T34-P1",
+    "T32-P4"
+   ],
+   "file": "theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md"
+  },
+  {
+   "id": "OBL-CM",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap",
+   "deps": [
+    "T34-P3"
+   ],
+   "file": "theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md"
   }
  ]
 }

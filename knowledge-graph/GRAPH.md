@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-313 nodes, 421 dependency edges. Status counts: BEWIESEN 190, OFFEN 37, EXTERN BEHAUPTET 22, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+317 nodes, 425 dependency edges. Status counts: BEWIESEN 193, OFFEN 38, EXTERN BEHAUPTET 22, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -41,6 +41,7 @@
 - **OBL-INFL** — path-window (radial+angular) influence block matrix with summable expected powers; angular part bounded only by 2theta sqrt(C_ij R_ij), R_ij (parallel Green component) not in energy identity  (deps: T28-P4)
 - **OBL-BLOCKGRAD** — volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step  (deps: OBL-BLOCKGRAD-0, OBL-BLOCKGRAD-1, T30-W2)
 - **OBL-BLOCKGRAD-1** — contraction of matrix-valued time-dependent composed photon mean map (repeated visits, path laws)  (deps: T32-P4)
+- **OBL-CM** — Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap  (deps: T34-P3)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -443,3 +444,7 @@ graph LR
 | T33-P3 | theorem | BEWIESEN | Mixture criterion: C_F = int C_{F,alpha} + Var_pi; clustering <=> unique vacuum; q<1 uniform in L => every weak limit has unique vacuum (not uniqueness across limit points) | T33-P1 | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
 | T33-P4 | theorem | EXTERN BEHAUPTET | External construction (YM@319ecd5): subsequential mixed limit S = int omega_i dmu, per-phase unique vacua, OS for one selected phase; MassLimit not spectral; no gap predicate; uniform lattice clustering would force Var_mu=0 |  | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
 | T33-P5 | theorem | BEWIESEN | Shen pointwise-marking obstruction: q >= 1-exp(-2 osc V), so disagreement percolation fails at weak coupling in all orientations; bridge must be non-pointwise (averaged, as T031/T032) |  | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
+| T34-P1 | theorem | BEWIESEN | Matrix Green operator dominated by scalar kernel; windowed mass bound; lambda_min(A^a) comparable to \|X^b x X^c\|^2/M^2; mean-propagator mass <= (walk-averaged scalar product)^{1/2} | T31-P4 | theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md |
+| T34-P2 | theorem | BEWIESEN | Photon sum rules: m_ph^2=(4/9)E\|X\|^2 >= g^{4/3}/(1+2kappa g^{2/3}); gap <= m_ph; positive moments give no lower bound; q=0 energy does not imply gap |  | theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md |
+| T34-P3 | theorem | BEWIESEN | Frozen photon propagator: E\|(M^d x)_i(0)\| <= C exp(-c d^{3/19}) for d <~ n^{19/8} (interior/ring), uniformly in n | T34-P1, T32-P4 | theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md |
+| OBL-CM | obligation | OFFEN | Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap | T34-P3 | theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md |

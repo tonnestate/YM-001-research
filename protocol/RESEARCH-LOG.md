@@ -90,3 +90,4 @@
 - 2026-12-03 T031 (Claude, own derivation; independent adversarial referee: no refutation, phonon constant corrected to 2g sqrt(2kappa)): block-gradient model confinement, deterministic covariance, photon channel; OBL-BLOCKGRAD-0.
 - 2026-12-03 T032 (owner routes A+B; Claude check + adversarial referee: nothing refuted, minor gaps fixed): block-model coercivity, linear small-ball bound, stretched-exp scalar photon products; OBL-BLOCKGRAD-0 closed (scalar), OBL-BLOCKGRAD-1 open.
 - 2026-12-03 T033: bridge foundations (transfer reduction exact, mixture criterion, external phase structure EXTERN BEHAUPTET, Shen pointwise-marking obstruction); wave 3 refereed.
+- 2026-12-03 T034: operator->scalar photon propagator, sum rules, contraction e^{-c d^{3/19}} up to d<~n^{19/8}; OBL-CM open; refereed.
