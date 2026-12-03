@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-459 nodes, 559 dependency edges. Status counts: BEWIESEN 281, OFFEN 69, WIDERLEGT 34, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
+461 nodes, 561 dependency edges. Status counts: BEWIESEN 283, OFFEN 69, WIDERLEGT 34, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
 
 ## Open obligations
 
@@ -621,3 +621,5 @@ graph LR
 | T71-P1 | theorem | BEWIESEN | T67-W1 holds for every C^2 class-function plaquette potential v>=0, v not identically 0, v<=C\|theta\|^2 (no quadratic minimum needed); h_e>=(1/(2 pi^2))log(c_v/(C_v g^2)), c_v=E_Haar v, c_{v_lambda}=1+5 lambda/4 (referee §5) | T67-W1 | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
 | T71-P2 | theorem | BEWIESEN | audit: geometric layer (T066 min formula, T069, T070) kinematic/action-independent; energetic statements enter only via F of the chosen H_v; gap depends via E1/universality |  | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
 | OBL-UNIV | obligation | OFFEN | continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5) |  | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
+| T72-P1 | theorem | BEWIESEN | division-free system P^2=P, P*=P, D*P=0, trP=3(\|E\|-\|V\|) determines P_hor on regular stratum; chi=tr(C_X P C_X*); at singular U require PX=X and arc limits (curve selection) | T70-P1 | theory/YM-T072-division-free-horizontal-projector-reachable-limit-projectors-at-u1-stabiliser-strata-2026-12-03.md |
+| T72-P2 | theorem | BEWIESEN | first-order reachable limit projectors at U(1)-stabiliser points: P_hor(U0)-ww*, w=[T3,xi] horizontal; every off-Cartan unit w occurs; chi_lim=chi_U0(X)-\|\|S*[X,w]\|\|^2 | T72-P1 | theory/YM-T072-division-free-horizontal-projector-reachable-limit-projectors-at-u1-stabiliser-strata-2026-12-03.md |

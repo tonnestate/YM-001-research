@@ -4997,6 +4997,28 @@
    "statement": "continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5)",
    "deps": [],
    "file": "theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md"
+  },
+  {
+   "id": "T72-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "division-free system P^2=P, P*=P, D*P=0, trP=3(|E|-|V|) determines P_hor on regular stratum; chi=tr(C_X P C_X*); at singular U require PX=X and arc limits (curve selection)",
+   "deps": [
+    "T70-P1"
+   ],
+   "file": "theory/YM-T072-division-free-horizontal-projector-reachable-limit-projectors-at-u1-stabiliser-strata-2026-12-03.md"
+  },
+  {
+   "id": "T72-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "first-order reachable limit projectors at U(1)-stabiliser points: P_hor(U0)-ww*, w=[T3,xi] horizontal; every off-Cartan unit w occurs; chi_lim=chi_U0(X)-||S*[X,w]||^2",
+   "deps": [
+    "T72-P1"
+   ],
+   "file": "theory/YM-T072-division-free-horizontal-projector-reachable-limit-projectors-at-u1-stabiliser-strata-2026-12-03.md"
   }
  ]
 }
