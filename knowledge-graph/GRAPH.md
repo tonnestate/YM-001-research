@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-474 nodes, 572 dependency edges. Status counts: BEWIESEN 293, OFFEN 70, WIDERLEGT 35, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1
+476 nodes, 574 dependency edges. Status counts: BEWIESEN 295, OFFEN 70, WIDERLEGT 35, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1
 
 ## Open obligations
 
@@ -637,3 +637,5 @@ graph LR
 | T75-W2 | counterexample | BEWIESEN | barrier potential with identical germ at +I: Delta_lambda <= 4 kappa E*/(lambda-E*) -> 0 at fixed lattice; germ at +I does not fix the finite-lattice gap | T71-P1 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
 | T75-P3 | theorem | BEWIESEN | mixed fundamental-adjoint v_alpha = T071 v_lambda, lambda=-(1-alpha)/2; positive character expansion (RP); T71-W1 applies with c>=3/8 | T71-P1, T71-P2 | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
 | T75-P4 | theorem | BEWIESEN | orientation witness: SU(2) triples agree on singles/pairs, differ on triple trace; rose-graph energy (g^2/8a) sum l_i(3/s_i-1) |  | theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md |
+| T76-W1 | counterexample | BEWIESEN | same vacuum nu, different generators L_A: Delta_eps <= kappa eps l/c0 -> 0; vacuum alone does not fix the gap; kinetic operator + Omega fix V |  | theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md |
+| T76-P1 | theorem | BEWIESEN | G10 audit: no YM-001 result derives a gap from nu alone; T033, T046, T060 pass G10 (reduction control) | T74-W1, T76-W1 | theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md |

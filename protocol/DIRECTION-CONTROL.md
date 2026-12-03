@@ -21,6 +21,7 @@ whose Hamiltonian satisfies σ(H_G) ⊆ {0} ∪ [m_G, ∞), with m_G > 0.
 | G7 proof check | Is the complete inference independently verified (Claude + adversarial referee)? |
 | G8 non-circular energy origin | Which independently derived estimate excludes the low-energy sequence ψ_ε ⊥ Ω, E(ψ_ε) → 0? (see §2a) |
 | G9 openness / non-exclusion | Is an exclusion itself rigorous? Label REFUTED / CONDITIONAL / UNRESOLVED / DORMANT / INCOMPLETE_METHOD (see §2b) |
+| G10 reduction control | Does a bound on a reduced, compressed or re-encoded description control the eliminated states, their back-reaction and the dynamics? (see §2c) |
 
 **§2a G8 — NON-CIRCULAR ENERGY ORIGIN (owner, 2026-12-03, binding).**
 
@@ -95,6 +96,24 @@ relevant obligations only.
 analytic proof of the physical contraction constant q_G < 1 (or of continuum clustering with mass m > 0 on a dense
 physical domain), including continuum passage; (2) a rigorous counter-witness that excludes a concrete route.
 New reformulations, analogies or general reductions are not accepted as results.
+
+**§2c G10 — REDUCTION CONTROL / NO ARTIFICIAL GAP (owner, 2026-12-03, binding; text T076 §3).**
+
+A spectral bound on a reduced, compressed, projected, conditioned or re-encoded description (QHQ, Qe^{−tH}Q, an
+effective Hamiltonian, a sub-algebra, a changed kinetic or potential term) proves a gap of H on Ω⊥ only if all of the
+following hold, with Q commuting with Π₀:
+1. **Eliminated states:** an explicit bound on Q⊥HQ⊥ (or on Q⊥ by an energy inequality).
+2. **Back-reaction:** the coupling QHQ⊥ is controlled. Admissible: Q reduces H (QH = HQ); an exact Schur/Feshbach
+   reduction with verified hypotheses; or ‖QHQ⊥‖² ≤ (m_Q − m)(m_{Q⊥} − m), with m_Q, m_{Q⊥} > m the two block bounds.
+   Two separate block bounds are not enough (K_ε = [[1, 1−ε], [1−ε, 1]] has spectrum {ε, 2−ε}).
+3. **Same dynamics:** the kinetic operator, the potential, the domain and the state space are those of H. Knowing the
+   vacuum is not enough: the same ν carries generators with different gaps (T076 §1). No family of states may be lost:
+   the kept family must be total or dense in the relevant sector.
+4. **Vacuum:** Ω, or a controlled approximation of it, lies in the reduced space. T074 shows ‖PΩ‖ → 0 for the adjoint
+   compression.
+Counter-witnesses on record: T74-W1 (adjoint compression), K_ε, T76-W1 (mobility), T75-W2 (barrier).
+Checked: T046 passes (its (UV) hypothesis is the complement bound; δ is defined on the full e^{−ℓH}). T033 passes
+(H_𝒜 is reducing; extension to all of Ω⊥ is explicitly conditioned on totality/GNS density).
 
 ## 3. AND/OR proof tree (state 2026-12-03)
 

@@ -5156,6 +5156,27 @@
    "statement": "orientation witness: SU(2) triples agree on singles/pairs, differ on triple trace; rose-graph energy (g^2/8a) sum l_i(3/s_i-1)",
    "deps": [],
    "file": "theory/YM-T075-state-audit-iii-iv-hidden-state-energy-centre-flip-xor-pencil-barrier-counterwitness-orientation-2026-12-03.md"
+  },
+  {
+   "id": "T76-W1",
+   "type": "counterexample",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "same vacuum nu, different generators L_A: Delta_eps <= kappa eps l/c0 -> 0; vacuum alone does not fix the gap; kinetic operator + Omega fix V",
+   "deps": [],
+   "file": "theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md"
+  },
+  {
+   "id": "T76-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "G10 audit: no YM-001 result derives a gap from nu alone; T033, T046, T060 pass G10 (reduction control)",
+   "deps": [
+    "T74-W1",
+    "T76-W1"
+   ],
+   "file": "theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md"
   }
  ],
  "edges": [
@@ -8017,6 +8038,16 @@
   {
    "from": "T71-P2",
    "to": "T75-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T74-W1",
+   "to": "T76-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T76-W1",
+   "to": "T76-P1",
    "type": "depends_on"
   }
  ],
