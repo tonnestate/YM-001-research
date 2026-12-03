@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-373 nodes, 475 dependency edges. Status counts: BEWIESEN 226, OFFEN 53, WIDERLEGT 24, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+375 nodes, 477 dependency edges. Status counts: BEWIESEN 227, OFFEN 54, WIDERLEGT 24, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -57,6 +57,7 @@
 - **OBL-ACYL-w** — Collared column factorisation (A+) for 4D SU(2) Wilson, uniform in a<=a0 and L at physical b,w; restated core of branch B4  (deps: —)
 - **OBL-IR** — Clustering of all gauge-invariant block observables at time distance 2l uniform in a<=a0 and L (carries the mass)  (deps: —)
 - **OBL-UV** — Mass-free UV reconstruction E Var(f|G_b) <= K'' E Var(f(X0)|Xs) uniform in a for 4D SU(2) Wilson  (deps: —)
+- **OBL-PJ** — (P_j) for 4D SU(2) Wilson, uniform in j<log2(b/a), a<=a0, L; mass-free; large-field functional inequality is the gap  (deps: T47-P1)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -519,3 +520,5 @@ graph LR
 | T46-P4 | theorem | BEWIESEN | Gaussian control: block-average Q gives UV with K<=c b uniformly in a for all m>=0 (d>=2, Fock extension); mass sits entirely in IR |  | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
 | OBL-IR | obligation | OFFEN | Clustering of all gauge-invariant block observables at time distance 2l uniform in a<=a0 and L (carries the mass) |  | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
 | OBL-UV | obligation | OFFEN | Mass-free UV reconstruction E Var(f\|G_b) <= K'' E Var(f(X0)\|Xs) uniform in a for 4D SU(2) Wilson |  | theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md |
+| T47-P1 | theorem | BEWIESEN | OBL-UV follows from the one-step blocking inequalities (P_j) \|\|(Q_j-Q_{j+1})f\|\|^2 <= kappa 2^j a <f,Hf> with K''=2.32(1+kappa b/s), no log loss; converse holds | OBL-UV | theory/YM-T047-obl-uv-multiscale-reduction-one-step-inequality-2026-12-03.md |
+| OBL-PJ | obligation | OFFEN | (P_j) for 4D SU(2) Wilson, uniform in j<log2(b/a), a<=a0, L; mass-free; large-field functional inequality is the gap | T47-P1 | theory/YM-T047-obl-uv-multiscale-reduction-one-step-inequality-2026-12-03.md |

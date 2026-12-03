@@ -4069,6 +4069,28 @@
    "statement": "Mass-free UV reconstruction E Var(f|G_b) <= K'' E Var(f(X0)|Xs) uniform in a for 4D SU(2) Wilson",
    "deps": [],
    "file": "theory/YM-T046-two-scale-spectral-splitting-uv-reconstruction-ir-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T47-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-UV follows from the one-step blocking inequalities (P_j) ||(Q_j-Q_{j+1})f||^2 <= kappa 2^j a <f,Hf> with K''=2.32(1+kappa b/s), no log loss; converse holds",
+   "deps": [
+    "OBL-UV"
+   ],
+   "file": "theory/YM-T047-obl-uv-multiscale-reduction-one-step-inequality-2026-12-03.md"
+  },
+  {
+   "id": "OBL-PJ",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "(P_j) for 4D SU(2) Wilson, uniform in j<log2(b/a), a<=a0, L; mass-free; large-field functional inequality is the gap",
+   "deps": [
+    "T47-P1"
+   ],
+   "file": "theory/YM-T047-obl-uv-multiscale-reduction-one-step-inequality-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6445,6 +6467,16 @@
   {
    "from": "T41-P2",
    "to": "T46-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-UV",
+   "to": "T47-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T47-P1",
+   "to": "OBL-PJ",
    "type": "depends_on"
   }
  ],
