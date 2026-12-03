@@ -111,3 +111,4 @@
 - 2026-12-03 FruitStack topxor01, infocon01 evaluated: UNVERIFIED, no new math. infocon01 claim 'delta(k)=1-exp(-2l|k|) -> 0 for |k|->inf' is WRONG (it -> 0 for k->0, -> 1 for |k|->inf; T041 sec.4). No new node.
 - 2026-12-03 FruitStack continuum03 evaluated: block-model (off-tree, T38-W1) only; Casimir identity standard, Prop 5.5 restated; weighted embedding conditional on (R)+(L/E). No tree node.
 - 2026-12-03 FruitStack gaugeq01, advers01 evaluated: UNVERIFIED/UNRESOLVED, no new math (gaugeq01 restates T040 P(p inactive) bound). Quality: advers01 answer contains template text about price comparisons (synthesis template leak). No new node.
+- 2026-12-03 FruitStack continuum01, blockgrad02 evaluated: UNVERIFIED; continuum01 restates OBL-BRIDGE + block-model inequalities (off-tree); blockgrad02 block model g^{2/3}n^{-1/3} scaling unchecked (off-tree). No new node.
