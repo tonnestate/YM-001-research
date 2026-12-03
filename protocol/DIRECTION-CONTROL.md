@@ -56,6 +56,7 @@ GOAL  continuum mass gap                                                    OFFE
   │     │     │     ├─ OBL-ACYL column factorisation of 4D Wilson mu,         OFFEN (carries the mass; fails for Maxwell)
   │     │     │     │    uniform in a, L (spatial strong mixing)
   │     │     │     └─ OBL-BCYL column information loss, fixed beta,b,l       OFFEN (plausible)
+  │     │     ├─ B5 Witten Laplacian (T043): OBL-WITTEN, strictly stronger than gap   OFFEN (gauge obstruction)
   │     │     └─ B3 local energetic blow-up                                 WIDERLEGT (T038)
   │     └─ F1 flux sectors (OBL-FLUX): zero-flux restriction OR flux bound  OFFEN (T040, refereed)
   │            E(e) ≥ m uniformly in L ≥ L₀

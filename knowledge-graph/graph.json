@@ -3884,6 +3884,37 @@
     "OBL-BRIDGE"
    ],
    "file": "theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md"
+  },
+  {
+   "id": "T43-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Helffer-Sjostrand on SU(2)^E (A invertible, H^1=0); weighted conjugation: A>=alpha on all 1-forms => |Cov| <= (2/alpha)e^{-theta d}||dF|| ||dG||, theta~sqrt(alpha/J)",
+   "deps": [
+    "T41-P2"
+   ],
+   "file": "theory/YM-T043-witten-laplacian-route-weighted-resolvent-scope-and-gauge-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "T43-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Variance form of the route-D bound; route D necessary for the gap (strictly stronger, Ising analogue)",
+   "deps": [],
+   "file": "theory/YM-T043-witten-laplacian-route-weighted-resolvent-scope-and-gauge-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "OBL-WITTEN",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Route D: coercivity alpha_a/J_a >= c a^2 on all (incl. vertical) 1-forms at weak coupling, uniform in L (gauge obstruction)",
+   "deps": [
+    "OBL-BRIDGE"
+   ],
+   "file": "theory/YM-T043-witten-laplacian-route-weighted-resolvent-scope-and-gauge-obstruction-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6195,6 +6226,16 @@
   {
    "from": "OBL-BRIDGE",
    "to": "OBL-DIS",
+   "type": "depends_on"
+  },
+  {
+   "from": "T41-P2",
+   "to": "T43-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-BRIDGE",
+   "to": "OBL-WITTEN",
    "type": "depends_on"
   }
  ],

@@ -101,3 +101,4 @@
 - 2026-12-03 T040 (owner: replica saturation, gauge quotient, mixture witness; Claude: flux sectors) refereed and published; OBL-FLUX, OBL-GQXOR registered.
 - 2026-12-03 T041 (owner: Tomboulis decomposition, slab-variance reduction; referee: local column form, T038 rate refuted; Claude: Maxwell fails (A)) published; branch B4 = OBL-ACYL + OBL-BCYL.
 - 2026-12-03 Wave 6 done. Bridge → T042 (kinematic disorder routes refuted by compact-U(1) and U(1)^3 controls; OBL-DIS necessary). Global (block model, off tree): Z2^3 flip sectors, odd-sector bound trivial; weighted Poincaré needs sup-bound (U) on rho, referee: (U) very likely false (rho ~ g sqrt(R) on valleys); no T-file per direction control.
+- 2026-12-03 T043 route D (Witten Laplacian) refereed: decay bound in Dirichlet norms, variance form refuted, gauge obstruction on vertical forms, strictly stronger than gap. FruitStack: multi-route A-D and YM-FINAL-01 submitted.
