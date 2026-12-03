@@ -59,10 +59,10 @@ GOAL  continuum mass gap                                                    OFFE
   │     │     ├─ B2 Cartan/centre disorder: kinematic version WIDERLEGT (T042); dynamic version OFFEN
   │     │     ├─ B4 slab-variance / column factorisation (T041)            OFFEN  <- main attack
   │     │     │  └─[AND]
-  │     │     │     ├─ OBL-WCYL weighted form (T044) — the open core      OFFEN
-  │     │     │     ├─ OBL-ACYL column factorisation of 4D Wilson mu,         OFFEN (carries the mass; fails for Maxwell)
-  │     │     │     │    uniform in a, L (spatial strong mixing)
-  │     │     │     └─ OBL-BCYL column information loss   BEWIESEN at fixed a (T044); OFFEN uniformly in a
+  │     │     │     ├─ OBL-ACYL-w collared column factorisation (T045), 4D Wilson,  OFFEN  <- open core (carries the mass)
+  │     │     │     │    uniform in a, L at physical b, w; Gaussian control BEWIESEN, Maxwell fails (G4 ok)
+  │     │     │     ├─ OBL-BCYL-w collared column information loss  BEWIESEN at fixed a (T044 argument); OFFEN uniformly in a
+  │     │     │     └─ retired (T045): sharp OBL-ACYL / OBL-WCYL — gap does not imply them (face-sheet C >= c log(b/a))
   │     │     ├─ B5 Witten Laplacian (T043): OBL-WITTEN, strictly stronger than gap   OFFEN (gauge obstruction)
   │     │     └─ B3 local energetic blow-up                                 WIDERLEGT (T038)
   │     └─ F1 flux sectors (OBL-FLUX): zero-flux restriction OR flux bound  OFFEN (T040, refereed)

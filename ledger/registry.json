@@ -3836,7 +3836,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing)",
+   "statement": "Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing) [RETIRED 2026-12-03 (T045): sharp form strictly stronger than the gap; replaced by OBL-ACYL-w]",
    "deps": [
     "OBL-BRIDGE"
    ],
@@ -3964,12 +3964,54 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "Open core of B4: C* < inf uniformly in a,L for renormalised block-scale column coefficients",
+   "statement": "Open core of B4: C* < inf uniformly in a,L for renormalised block-scale column coefficients [RETIRED 2026-12-03 (T045): sharp form strictly stronger than the gap; replaced by OBL-ACYL-w]",
    "deps": [
     "OBL-ACYL",
     "OBL-BCYL"
    ],
    "file": "theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md"
+  },
+  {
+   "id": "T45-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Gap does not imply sharp-cut column factorisation (A_cyl) uniformly in a: massive free field, face-sheet slice observable, C >= c log(min(b,1/m)/a)",
+   "deps": [
+    "OBL-ACYL",
+    "T41-P3"
+   ],
+   "file": "theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md"
+  },
+  {
+   "id": "T45-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Collared (A+)+(B+) with overlapping columns imply delta >= c/(rC); disjointness not needed",
+   "deps": [
+    "OBL-BRIDGE",
+    "T41-P3"
+   ],
+   "file": "theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md"
+  },
+  {
+   "id": "T45-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Massive Gaussian: collared column factorisation holds for all L2 slice observables with K <= 2+2c r'/(wm)^2, uniform in a and L",
+   "deps": [],
+   "file": "theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md"
+  },
+  {
+   "id": "OBL-ACYL-w",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Collared column factorisation (A+) for 4D SU(2) Wilson, uniform in a<=a0 and L at physical b,w; restated core of branch B4",
+   "deps": [],
+   "file": "theory/YM-T045-sharp-column-factorisation-excluded-collared-repair-2026-12-03.md"
   }
  ]
 }
