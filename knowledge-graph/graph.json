@@ -4266,7 +4266,8 @@
    "deps": [
     "OBL-NAUNC",
     "T52-P3",
-    "T54-P2"
+    "T54-P2",
+    "T55-P1"
    ],
    "file": "theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md"
   },
@@ -4364,6 +4365,39 @@
     "T54-P1"
    ],
    "file": "theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md"
+  },
+  {
+   "id": "T55-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "det K_e = [1-W(ABA^-1B^-1)]/32, lambda_min >= [1-W(comm)]/16; averaged two-channel Dirichlet bound via commutator loop",
+   "deps": [
+    "T54-P1"
+   ],
+   "file": "theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md"
+  },
+  {
+   "id": "T55-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "U(1) complete local cancellation for fixed-coefficient superpositions (pointwise null direction is configuration-dependent); exact averaged kernel trivial in both groups",
+   "deps": [
+    "T55-P1"
+   ],
+   "file": "theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md"
+  },
+  {
+   "id": "T55-W2",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "plaquette-span quotient bound as SU(2)/U(1) discriminator (would hold in Coulomb U(1); non-total family)",
+   "deps": [
+    "T54-P2"
+   ],
+   "file": "theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6828,6 +6862,11 @@
    "type": "depends_on"
   },
   {
+   "from": "T55-P1",
+   "to": "OBL-SUPERPOS",
+   "type": "depends_on"
+  },
+  {
    "from": "T52-P1",
    "to": "T52-P3",
    "type": "depends_on"
@@ -6865,6 +6904,21 @@
   {
    "from": "T54-P1",
    "to": "T54-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T54-P1",
+   "to": "T55-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T55-P1",
+   "to": "T55-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T54-P2",
+   "to": "T55-W2",
    "type": "depends_on"
   }
  ],
