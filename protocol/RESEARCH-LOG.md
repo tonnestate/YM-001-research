@@ -107,3 +107,4 @@
 - 2026-12-03 FruitStack bridge01 evaluated: UNRESOLVED; supported claims (K(0)=0, replica XOR bound) already in T038/T035; no new node.
 - 2026-12-03 FruitStack final01 evaluated: UNVERIFIED, no proof and no counter-witness; only restates T038/T042/T043 status (7 steps abandoned). No new node.
 - 2026-12-03 T046: owner two-scale theorem verified + referee; converse (lossless for l~1/m), probabilistic form, Gaussian UV K<=cb mass-free; T044 corrections accepted; tree B6 (OBL-UV, OBL-IR).
+- 2026-12-03 FruitStack multi-route A-D evaluated: all UNVERIFIED/UNRESOLVED; no proof, no counter-witness. A: character-expansion coefficient bound at high beta missing. B: no computed certificate. C: only 'effective block action route is sufficient' supported (already T043 sec.4). D: restates T043. No new node.
