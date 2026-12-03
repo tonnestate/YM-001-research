@@ -73,7 +73,7 @@ Observable map O_ℓ: X_ℓ → ℝ^k (gauge-invariant, e.g. normalised loops on
 | projected gap ≥ true gap (one-sided transfer) | BEWIESEN |
 | non-abelian energy difference in comparison space as mass source | OFFEN |
 
-Verification: Claude re-derived §3–§6 (added: one-sidedness §6, Lifshitz-tail scope, T054 identification). Referee: pending.
+Verification: Claude re-derived §3–§6 (added: one-sidedness §6, Lifshitz-tail scope, T054 identification). Referee: §9.
 
 ## 8. Maxwell calibration with one collective observable (owner, 2026-12-03; BEWIESEN, Claude re-checked)
 - Free non-compact lattice Maxwell, periodic side L. Transverse Fourier mode of B (real/imaginary part), canonically
@@ -90,3 +90,25 @@ Verification: Claude re-derived §3–§6 (added: one-sidedness §6, Lifshitz-ta
 **Correction (owner).** Claude's chat remark "near-flat regions are equally likely for SU(2) and U(1)" was WRONG: T057
 gives positive lower bounds for both, not equal distributions. The difference in these probabilities may matter for
 Lifshitz tails and centre effects (UNRESOLVED).
+
+## 9. Referee corrections (2026-12-03; one WRONG, rest OK/IMPRECISE; Claude re-checked)
+- **§1 sharpened.** Adjoint Δ_Ad is blind to every Cartan-valued configuration (σ₃ covariantly constant ⇒ λ_min = 0 with
+  arbitrary flux), not only the centre — G4-relevant. Fundamental rep, other direction: a flat torus configuration with
+  nontrivial Polyakov loop has V = 0 but λ_min(Δ_fund) ~ θ²/(aL)² > 0; λ_min(Δ_fund) = 0 iff all holonomies trivial.
+- **§3 precision.** p_{R,ε} ≥ ε_{a,g}(S)·Haar(B_ε)^{|S|} > 0, independent of L (event need not be gauge-invariant).
+  Sequential conditioning valid (disjoint link sets). Rayleigh: (α+β)² ≤ 2α² + 2β², coefficient min(φ(x),φ(y)), constant
+  C_ρ ε. Expectation: not dominated convergence (ν_L varies) but E λ_min ≤ δ + (4d/a²)P(λ_min > δ). T057 is sufficient,
+  not necessary (any uniform block minorisation).
+- **§3 scope upgraded (BEWIESEN).** Orthogonal test functions on disjoint good cubes + min-max give a Lifshitz-type
+  **lower** bound IDS(λ) ≥ c·exp(−Cλ^{−3/2}log(1/λ)); 0 is in the almost-sure spectrum. UNRESOLVED: IDS upper bound,
+  localisation. Greensite et al. (PRD 71, 2005, unchecked) use Euclidean Wilson ensembles: compatible, different measure.
+- **§5.** Gradient identity only in the corrected T054 form Σ_{e∈C_i∩C_j}[W(e cancelled) − W(e doubled)]/8 (multiplicities
+  for non-simple loops). ∫A dμ = K only for unrenormalised W. Citation verified: Legoll–Lelièvre, Nonlinearity 23 (2010)
+  2131–2163, arXiv:0906.4865 (scalar ξ). Spectral properties of this effective dynamics: Nüske–Koltai–Boninsegna–Clementi,
+  arXiv:1901.01557.
+- **§6 normalisation.** A already contains g²/2a: gap(H) ≤ inf_f ∫∇f*A∇f dμ / Var_μ f (Var_ν(f∘O) = Var_μ f exactly).
+- **§6 WRONG (G9 wrongful exclusion).** "A lower bound needs a total family = OBL-PHYS" is overstated. Second route:
+  two-scale triple — projected gap of (μ, A), fibre Poincaré for ν(·|O = y) uniform in y, coupling (mixed-derivative)
+  bound (Var = Var E[F|O] + E Var(F|O); Grunewald–Otto–Villani–Westdickenberg 2009, Lelièvre JFA 2009). New node
+  OBL-TWOSCALE-O (OFFEN). Overlap: the fibre Poincaré is T046's (UV) with G = σ(O); T046 replaces projected gap + coupling
+  by (IR) on the full semigroup. At fixed a the fibre gap may come from T057-type local bounds.

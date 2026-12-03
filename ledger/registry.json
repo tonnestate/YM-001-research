@@ -4623,7 +4623,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "observable tunnel: E(f o O)=int grad f* A grad f dmu, A=(g^2/2a)E[DO DO*|O]; projected gap is an upper bound on the true gap (one-sided transfer)",
+   "statement": "observable tunnel: E(f o O)=int grad f* A grad f dmu, A=(g^2/2a)E[DO DO*|O]; gap(H) <= inf_f int grad f*A grad f dmu/Var_mu f (one-sided); lower bound needs total family (OBL-PHYS) or two-scale triple (OBL-TWOSCALE-O)",
    "deps": [
     "T54-P1",
     "T58-P1"
@@ -4636,6 +4636,28 @@
    "status": "BEWIESEN",
    "label": "BEWIESEN",
    "statement": "free noncompact lattice Maxwell: single transverse B Fourier mode has projected Rayleigh quotient omega_k=(2/a)sin(pi a/L)->0; G4 calibration of observable tunnel passed with one collective observable (compact U(1): BEDINGT)",
+   "deps": [
+    "T61-P2"
+   ],
+   "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
+  },
+  {
+   "id": "T61-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Lifshitz-type lower bound IDS(lambda) >= c exp(-C lambda^{-3/2} log(1/lambda)) for covariant Laplacian under nu at fixed a; 0 in a.s. spectrum; adjoint blind to all Cartan configurations",
+   "deps": [
+    "T57-P1"
+   ],
+   "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
+  },
+  {
+   "id": "OBL-TWOSCALE-O",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "two-scale lower bound via observable O: projected gap of (mu,A) + fibre Poincare for nu(.|O=y) uniform in y + coupling bound, uniform in L and along beta(a); fibre part = T046 (UV) with G=sigma(O)",
    "deps": [
     "T61-P2"
    ],

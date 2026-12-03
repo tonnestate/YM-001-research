@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-426 nodes, 528 dependency edges. Status counts: BEWIESEN 261, OFFEN 62, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+428 nodes, 530 dependency edges. Status counts: BEWIESEN 262, OFFEN 63, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -66,6 +66,7 @@
 - **OBL-VALLEY** — quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning [T053 §8: formulation incomplete (W_eff undefined, valley only for constant modes); INCOMPLETE_METHOD]  (deps: T53-P3, OBL-SUPERPOS, OBL-NAUNC)
 - **OBL-ATENS** — approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8]  (deps: OBL-IR, T56-P3, T57-P3)
 - **OBL-BOOT** — (restated T058 §9) for every finite family a truncation such that all omega with positivity, Mandelstam, Hamiltonian stationarity and ground-state positivity (quadratic in omega via E0=omega(H)) satisfy K >= m Cov, m uniform in L,a; non-convex; SU(2)-specific input must be commutator/stationarity terms (Mandelstam holds for U(1) cos); INCOMPLETE_METHOD  (deps: T58-P2)
+- **OBL-TWOSCALE-O** — two-scale lower bound via observable O: projected gap of (mu,A) + fibre Poincare for nu(.|O=y) uniform in y + coupling bound, uniform in L and along beta(a); fibre part = T046 (UV) with G=sigma(O)  (deps: T61-P2)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -579,5 +580,7 @@ graph LR
 | T60-W1 | counterwitness | BEDINGT | Casimir-diagonal + nearest-label magnetic shift + 0<=V<=J cannot alone give a gap uniform in a,L (holds verbatim for U(1)); conditional on gapless KS U(1) Coulomb phase; restricted to g in the U(1) Coulomb range (along g->0); residuals: Z2 vs Z flux / 1-form symmetry, multiplicity, CG, intertwiners | T60-P1 | theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md |
 | T61-W1 | counterwitness | WIDERLEGT | route: lambda_min(covariant Laplacian Delta_U) >= c>0 w.p.->1 or in mean as L->infty, fixed a, as mass carrier (rare near-flat cubes via T057; SU(2) and U(1)) | T57-P1 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
 | T61-P1 | theorem | BEWIESEN | E_nu rho(U_e)=0 => E_nu Delta_U=(2d/a^2)I, group-blind |  | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
-| T61-P2 | theorem | BEWIESEN | observable tunnel: E(f o O)=int grad f* A grad f dmu, A=(g^2/2a)E[DO DO*\|O]; projected gap is an upper bound on the true gap (one-sided transfer) | T54-P1, T58-P1 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
+| T61-P2 | theorem | BEWIESEN | observable tunnel: E(f o O)=int grad f* A grad f dmu, A=(g^2/2a)E[DO DO*\|O]; gap(H) <= inf_f int grad f*A grad f dmu/Var_mu f (one-sided); lower bound needs total family (OBL-PHYS) or two-scale triple (OBL-TWOSCALE-O) | T54-P1, T58-P1 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
 | T61-P3 | theorem | BEWIESEN | free noncompact lattice Maxwell: single transverse B Fourier mode has projected Rayleigh quotient omega_k=(2/a)sin(pi a/L)->0; G4 calibration of observable tunnel passed with one collective observable (compact U(1): BEDINGT) | T61-P2 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
+| T61-P4 | theorem | BEWIESEN | Lifshitz-type lower bound IDS(lambda) >= c exp(-C lambda^{-3/2} log(1/lambda)) for covariant Laplacian under nu at fixed a; 0 in a.s. spectrum; adjoint blind to all Cartan configurations | T57-P1 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
+| OBL-TWOSCALE-O | obligation | OFFEN | two-scale lower bound via observable O: projected gap of (mu,A) + fibre Poincare for nu(.\|O=y) uniform in y + coupling bound, uniform in L and along beta(a); fibre part = T046 (UV) with G=sigma(O) | T61-P2 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
