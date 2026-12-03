@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-432 nodes, 534 dependency edges. Status counts: BEWIESEN 266, OFFEN 63, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+434 nodes, 536 dependency edges. Status counts: BEWIESEN 267, OFFEN 63, WIDERLEGT 31, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -588,3 +588,5 @@ graph LR
 | T62-W1 | counterwitness | BEWIESEN | dyadic recursion with c_k<=1-delta gives only polynomial C_AT; summability sufficient for that scheme only. Global two-colour split with c<=1-delta + intra-colour tensorisation suffices (not excluded) | T62-P1 | theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md |
 | T63-P1 | theorem | BEWIESEN | norm-controlled relaxed interface: S=A-B*D^-1B, N=I+B*D^-2B, D>=d; S>=mu N => gap >= mu d/(mu+d) | T58-P1 | theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md |
 | T63-P2 | theorem | BEWIESEN | necessity: gap m => S >= m N; gap ~ min(mu_opt,d) up to factor 2 (equivalent reformulation) | T63-P1 | theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md |
+| T64-P1 | theorem | BEWIESEN | maximal correlation bounds: c^2 <= chi^2; sup\|four-point log cross ratio\| <= eps => c <= (e^eps-1)/2 | T62-P1 | theory/YM-T064-recursive-overlap-product-bound-chi2-four-point-cross-ratio-calibration-2026-12-03.md |
+| T64-W1 | counterwitness | WIDERLEGT | route: gap => uniform sup-norm four-point cross-ratio bound (free massive Gaussian has sup\|D\|=infinity); calibrated target must be L2-type (top canonical correlation) | T64-P1 | theory/YM-T064-recursive-overlap-product-bound-chi2-four-point-cross-ratio-calibration-2026-12-03.md |
