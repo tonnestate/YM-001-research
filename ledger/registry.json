@@ -2923,6 +2923,75 @@
    "statement": "Shen, Anisotropic lattice Yang-Mills: mass gap at semi-strong couplings (2026-11-28) (named by owner, not read)",
    "deps": [],
    "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
+  },
+  {
+   "id": "T25-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "point variance s<=S on all centres => q_omega >= 3/(16S^2) (IMS triangle localisation)",
+   "deps": [
+    "T22-P2.2"
+   ],
+   "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
+  },
+  {
+   "id": "T25-P3",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "Dirichlet truncation 0<=Sigma-Sigma^L <= C poly e^{-cL/S} on {s<=S} (standard Agmon, constants untracked)",
+   "deps": [
+    "T25-P2"
+   ],
+   "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
+  },
+  {
+   "id": "T25-P4",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "(E||Sigma-Sigma^L||^2)^{1/2} <= C exp(-c L^{3/4}) (path DLR + T25-P3)",
+   "deps": [
+    "T25-P3",
+    "T22-P2.2"
+   ],
+   "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
+  },
+  {
+   "id": "T25-P5",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-SCALE reduces to OBL-SCALE-loc with L~(log n)^{4/3}",
+   "deps": [
+    "T25-P4",
+    "OBL-SCALE"
+   ],
+   "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
+  },
+  {
+   "id": "T25-P6",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-SCALE is necessary for uniform gap (Var <= E/delta)",
+   "deps": [
+    "OBL-SCALE"
+   ],
+   "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
+  },
+  {
+   "id": "OBL-SCALE-loc",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Var(sum_i tr Sigma_i^{(L)}) = O(n): spatial correlation decay of time-window-local path observables, uniform in L~(log n)^{4/3}",
+   "deps": [
+    "T25-P5",
+    "OBL-ANG"
+   ],
+   "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
   }
  ]
 }

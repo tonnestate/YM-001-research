@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-268 nodes, 348 dependency edges. Status counts: BEWIESEN 153, OFFEN 32, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 13, CITED 12, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+274 nodes, 357 dependency edges. Status counts: BEWIESEN 156, OFFEN 33, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 13, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -36,6 +36,7 @@
 - **OBL-TENS** — uniform approximate tensorisation Var F <= K sum_i E Var_i(F|omega_{!=i}) on path space => even-sector gap >= delta/K  (deps: T20-C3.2, OBL-ANG)
 - **OBL-SCALE** — necessary test case: Var(sum_i |X_i|^2) = O(n) (no global scale mode)  (deps: OBL-TENS-w, OBL-SCORE)
 - **OBL-MIX** — uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation)  (deps: T24-P2b, OBL-ANG)
+- **OBL-SCALE-loc** — Var(sum_i tr Sigma_i^{(L)}) = O(n): spatial correlation decay of time-window-local path observables, uniform in L~(log n)^{4/3}  (deps: T25-P5, OBL-ANG)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -393,3 +394,9 @@ graph LR
 | LIT-T24-f24949 | source | EXTERN BEHAUPTET | Caputo-Chen-Parisi factorizations via stochastic localization (2026) (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | LIT-T24-2a21f2 | source | EXTERN BEHAUPTET | Spectral gap bounds for reversible hybrid Gibbs chains (2025) (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | LIT-T24-6fbed2 | source | EXTERN BEHAUPTET | Shen, Anisotropic lattice Yang-Mills: mass gap at semi-strong couplings (2026-11-28) (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| T25-P2 | theorem | BEWIESEN | point variance s<=S on all centres => q_omega >= 3/(16S^2) (IMS triangle localisation) | T22-P2.2 | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
+| T25-P3 | theorem | BEDINGT | Dirichlet truncation 0<=Sigma-Sigma^L <= C poly e^{-cL/S} on {s<=S} (standard Agmon, constants untracked) | T25-P2 | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
+| T25-P4 | theorem | BEDINGT | (E\|\|Sigma-Sigma^L\|\|^2)^{1/2} <= C exp(-c L^{3/4}) (path DLR + T25-P3) | T25-P3, T22-P2.2 | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
+| T25-P5 | theorem | BEWIESEN | OBL-SCALE reduces to OBL-SCALE-loc with L~(log n)^{4/3} | T25-P4, OBL-SCALE | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
+| T25-P6 | theorem | BEWIESEN | OBL-SCALE is necessary for uniform gap (Var <= E/delta) | OBL-SCALE | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
+| OBL-SCALE-loc | obligation | OFFEN | Var(sum_i tr Sigma_i^{(L)}) = O(n): spatial correlation decay of time-window-local path observables, uniform in L~(log n)^{4/3} | T25-P5, OBL-ANG | theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md |
