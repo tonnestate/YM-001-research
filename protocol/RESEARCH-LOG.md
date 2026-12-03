@@ -114,3 +114,4 @@
 - 2026-12-03 FruitStack continuum01, blockgrad02 evaluated: UNVERIFIED; continuum01 restates OBL-BRIDGE + block-model inequalities (off-tree); blockgrad02 block model g^{2/3}n^{-1/3} scaling unchecked (off-tree). No new node.
 - 2026-12-03 T047: OBL-UV attack, outcome (c): orthogonal multiscale reduction to one-step inequality (P_j), no log loss, converse; Bałaban gap = large-field functional inequality. Referee pending.
 - 2026-12-03 owner: T046 split is equivalent to the gap (contrapositive delta<=...eps); B6 relabelled as equivalent reformulation; information content != energy content. Accepted.
+- 2026-12-03 FruitStack combine01, obsq01 evaluated: no new math. obsq01 marked the GOAL (spec H_G in {0}u[m_G,inf)) SUPPORTED via PROGRAM_CHECK = FALSE POSITIVE of the old CherryMe checker (inequality treated as quantity); fixed by CherryMe 5cb9873 (deployed 2026-12-03, inequality guard). No new node.
