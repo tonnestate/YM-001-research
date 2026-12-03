@@ -3209,6 +3209,73 @@
     "T27-P4"
    ],
    "file": "theory/YM-T029-energetic-control-of-large-covariance-events-2026-12-03.md"
+  },
+  {
+   "id": "T30-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "||d_i^-1||_p <= C p^2 (B_q with q=p, window h=(4(1+sB_q))^-a)",
+   "deps": [
+    "T28-P3",
+    "T22-P2.1",
+    "T22-P2.2"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "E sum_j (C^k)_ij <= C exp(-c k^{1/3}); radial resolvent tail <= C exp(-c r^{1/3}); window cost absorbed only if paid once per pair",
+   "deps": [
+    "T30-P1",
+    "T28-P4"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "angular influence deterministically dominated by radial deficit (constant paths, angle theta: d=1/2, dlog trSigma/dtheta ~ -1/theta)",
+   "deps": [
+    "T28-P2"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "joint-rotation identity D_W trSigma_i = 2 sum_a int u_a^T W'(t) u_a' dt; only relative angles uncontrolled",
+   "deps": [
+    "T28-P2"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-W2",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "chain model contains the 4D valley-photon obstruction (no gradient coupling; cf. T013 s27.4/28.2)",
+   "deps": [],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-BLOCKGRAD",
+   "type": [
+    "T30-W2"
+   ],
+   "status": "obligation",
+   "label": "obligation",
+   "statement": "OFFEN",
+   "deps": "volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step",
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
   }
  ]
 }

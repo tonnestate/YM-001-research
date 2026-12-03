@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T029)
+## Current state of the chain model (2026-12-03, through T030)
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -62,7 +62,19 @@ Open (current focus):
   window minorisation vs. localisation error is refuted as a contraction route (T029 Sec.4);
 - **OBL-ANG** — uniform block angle.
 
-The overall goal remains 4D Yang-Mills; the SU(2) chain is a sub-problem.
+T030: radial influence contraction is stretched-exponential (e^{-ck^{1/3}}); angular influence is not
+deterministically dominated (refuted); joint rotations couple only via W'(t) (relative angles remain).
+
+## Strategy correction (owner, 2026-12-03, accepted; see T030 Sec.6)
+
+The chain is NOT a proved reduction of 4D Yang-Mills and lacks the inter-block gradient coupling that
+carries the 4D obstruction (abelian valley / Cartan photons, T013 Sec.27.4/28.2). Priorities now:
+1. transfer theorem (gauge-invariant coarse map, Var F = E Var(F|Q) + Var E(F|Q) in physical units);
+   first step **OBL-BLOCKGRAD**: Luscher blocks + gradient coupling, abelian control must be gapless;
+2. chain gap only via the queued FruitStack master mission, no new auxiliary obligations;
+3. continuum scaling of the stabilisation mechanism; 4. OBL-Omega.
+
+The overall goal remains 4D Yang-Mills; the SU(2) chain is a sub-problem, not a reduction.
 
 ## Collaboration rules (agreed 2026-12-03)
 

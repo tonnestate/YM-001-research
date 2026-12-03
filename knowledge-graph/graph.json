@@ -3208,6 +3208,73 @@
     "T27-P4"
    ],
    "file": "theory/YM-T029-energetic-control-of-large-covariance-events-2026-12-03.md"
+  },
+  {
+   "id": "T30-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "||d_i^-1||_p <= C p^2 (B_q with q=p, window h=(4(1+sB_q))^-a)",
+   "deps": [
+    "T28-P3",
+    "T22-P2.1",
+    "T22-P2.2"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "E sum_j (C^k)_ij <= C exp(-c k^{1/3}); radial resolvent tail <= C exp(-c r^{1/3}); window cost absorbed only if paid once per pair",
+   "deps": [
+    "T30-P1",
+    "T28-P4"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "angular influence deterministically dominated by radial deficit (constant paths, angle theta: d=1/2, dlog trSigma/dtheta ~ -1/theta)",
+   "deps": [
+    "T28-P2"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "joint-rotation identity D_W trSigma_i = 2 sum_a int u_a^T W'(t) u_a' dt; only relative angles uncontrolled",
+   "deps": [
+    "T28-P2"
+   ],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "T30-W2",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "chain model contains the 4D valley-photon obstruction (no gradient coupling; cf. T013 s27.4/28.2)",
+   "deps": [],
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-BLOCKGRAD",
+   "type": [
+    "T30-W2"
+   ],
+   "status": "obligation",
+   "label": "obligation",
+   "statement": "OFFEN",
+   "deps": "volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step",
+   "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
   }
  ],
  "edges": [
@@ -5185,7 +5252,774 @@
    "from": "T27-P4",
    "to": "T29-W1",
    "type": "depends_on"
+  },
+  {
+   "from": "T28-P3",
+   "to": "T30-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T22-P2.1",
+   "to": "T30-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T22-P2.2",
+   "to": "T30-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T30-P1",
+   "to": "T30-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T28-P4",
+   "to": "T30-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T28-P2",
+   "to": "T30-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T28-P2",
+   "to": "T30-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "v",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "o",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "l",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "u",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "m",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "-",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "u",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "n",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "f",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "o",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "m",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "g",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "p",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "f",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "o",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "L",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "u",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "s",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "c",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "h",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "b",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "l",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "o",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "c",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "k",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "s",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "w",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "t",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "h",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "g",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "d",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "n",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "t",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "c",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "o",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "u",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "p",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "l",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "n",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "g",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "k",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "p",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "p",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "|",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "X",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "_",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "-",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "X",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "_",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "{",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "+",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "1",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "}",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "|",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "^",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "2",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "(",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "b",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "l",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "n",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "c",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "o",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "n",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "t",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "o",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "l",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "g",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "p",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "l",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "s",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "s",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": ")",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": ";",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "f",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "s",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "t",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "v",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "f",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "i",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "b",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "l",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "t",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "a",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "n",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "s",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "f",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "r",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": " ",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "s",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "t",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "e",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
+  },
+  {
+   "from": "p",
+   "to": "OBL-BLOCKGRAD",
+   "type": "depends_on"
   }
  ],
- "dangling_deps": []
+ "dangling_deps": [
+  " ",
+  "(",
+  ")",
+  "+",
+  "-",
+  "1",
+  "2",
+  ";",
+  "L",
+  "X",
+  "^",
+  "_",
+  "a",
+  "b",
+  "c",
+  "d",
+  "e",
+  "f",
+  "g",
+  "h",
+  "i",
+  "k",
+  "l",
+  "m",
+  "n",
+  "o",
+  "p",
+  "r",
+  "s",
+  "t",
+  "u",
+  "v",
+  "w",
+  "{",
+  "|",
+  "}"
+ ]
 }

@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-292 nodes, 395 dependency edges. Status counts: BEWIESEN 174, OFFEN 35, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 14, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+298 nodes, 541 dependency edges. Status counts: BEWIESEN 177, OFFEN 35, EXTERN BEHAUPTET 21, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, obligation 1
 
 ## Open obligations
 
@@ -420,3 +420,9 @@ graph LR
 | T29-P1 | theorem | BEWIESEN | E[1_{s_i>R^2}F^2] <= (4/R)(DN+E(F)) + 8R^2 E_i(F) for all F, uniform in n,i (energetic control of large-covariance events) | T18-T2.3, T27-P4 | theory/YM-T029-energetic-control-of-large-covariance-events-2026-12-03.md |
 | T29-P2 | theorem | BEWIESEN | one-site update defect E Var_{i,omega}F <= 9R^2 E_i + (4/R)(DN+E) <= C E(F)^{1/3}; counter-witnesses asymptotically invariant under every single-site Gaussian update | T29-P1, T22-P1 | theory/YM-T029-energetic-control-of-large-covariance-events-2026-12-03.md |
 | T29-W1 | theorem | WIDERLEGT | window minorisation e^{-aL} + localisation error e^{-cL^{3/4}} => contraction (ratio e^{aL-cL^{3/4}} -> inf) | T26-P4, T27-P4 | theory/YM-T029-energetic-control-of-large-covariance-events-2026-12-03.md |
+| T30-P1 | theorem | BEWIESEN | \|\|d_i^-1\|\|_p <= C p^2 (B_q with q=p, window h=(4(1+sB_q))^-a) | T28-P3, T22-P2.1, T22-P2.2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| T30-P2 | theorem | BEWIESEN | E sum_j (C^k)_ij <= C exp(-c k^{1/3}); radial resolvent tail <= C exp(-c r^{1/3}); window cost absorbed only if paid once per pair | T30-P1, T28-P4 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| T30-W1 | theorem | WIDERLEGT | angular influence deterministically dominated by radial deficit (constant paths, angle theta: d=1/2, dlog trSigma/dtheta ~ -1/theta) | T28-P2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| T30-P3 | theorem | BEWIESEN | joint-rotation identity D_W trSigma_i = 2 sum_a int u_a^T W'(t) u_a' dt; only relative angles uncontrolled | T28-P2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| T30-W2 | theorem | WIDERLEGT | chain model contains the 4D valley-photon obstruction (no gradient coupling; cf. T013 s27.4/28.2) |  | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| OBL-BLOCKGRAD | ['T30-W2'] | obligation | OFFEN | v, o, l, u, m, e, -, u, n, i, f, o, r, m,  , g, a, p,  , f, o, r,  , L, u, s, c, h, e, r,  , b, l, o, c, k, s,  , w, i, t, h,  , g, r, a, d, i, e, n, t,  , c, o, u, p, l, i, n, g,  , k, a, p, p, a, |, X, _, i, -, X, _, {, i, +, 1, }, |, ^, 2,  , (, a, b, e, l, i, a, n,  , c, o, n, t, r, o, l,  , g, a, p, l, e, s, s, ), ;,  , f, i, r, s, t,  , v, e, r, i, f, i, a, b, l, e,  , t, r, a, n, s, f, e, r,  , s, t, e, p | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
