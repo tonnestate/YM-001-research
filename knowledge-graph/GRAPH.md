@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-298 nodes, 541 dependency edges. Status counts: BEWIESEN 177, OFFEN 35, EXTERN BEHAUPTET 21, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, obligation 1
+298 nodes, 403 dependency edges. Status counts: BEWIESEN 177, OFFEN 36, EXTERN BEHAUPTET 21, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -39,6 +39,7 @@
 - **OBL-SCALE-loc** — Var(sum_i tr Sigma_i^{(L)}) = O(n): spatial correlation decay of time-window-local path observables, uniform in L~(log n)^{4/3}  (deps: T25-P5, OBL-ANG)
 - **OBL-SPACE** — |Cov(trSigma_i^L,trSigma_j^L)| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables  (deps: OBL-INFL, T26-P6)
 - **OBL-INFL** — path-window (radial+angular) influence block matrix with summable expected powers; angular part bounded only by 2theta sqrt(C_ij R_ij), R_ij (parallel Green component) not in energy identity  (deps: T28-P4)
+- **OBL-BLOCKGRAD** — volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step  (deps: T30-W2)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -425,4 +426,4 @@ graph LR
 | T30-W1 | theorem | WIDERLEGT | angular influence deterministically dominated by radial deficit (constant paths, angle theta: d=1/2, dlog trSigma/dtheta ~ -1/theta) | T28-P2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
 | T30-P3 | theorem | BEWIESEN | joint-rotation identity D_W trSigma_i = 2 sum_a int u_a^T W'(t) u_a' dt; only relative angles uncontrolled | T28-P2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
 | T30-W2 | theorem | WIDERLEGT | chain model contains the 4D valley-photon obstruction (no gradient coupling; cf. T013 s27.4/28.2) |  | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
-| OBL-BLOCKGRAD | ['T30-W2'] | obligation | OFFEN | v, o, l, u, m, e, -, u, n, i, f, o, r, m,  , g, a, p,  , f, o, r,  , L, u, s, c, h, e, r,  , b, l, o, c, k, s,  , w, i, t, h,  , g, r, a, d, i, e, n, t,  , c, o, u, p, l, i, n, g,  , k, a, p, p, a, |, X, _, i, -, X, _, {, i, +, 1, }, |, ^, 2,  , (, a, b, e, l, i, a, n,  , c, o, n, t, r, o, l,  , g, a, p, l, e, s, s, ), ;,  , f, i, r, s, t,  , v, e, r, i, f, i, a, b, l, e,  , t, r, a, n, s, f, e, r,  , s, t, e, p | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |
+| OBL-BLOCKGRAD | obligation | OFFEN | volume-uniform gap for Luscher blocks with gradient coupling kappa\|X_i-X_{i+1}\|^2 (abelian control gapless); first verifiable transfer step | T30-W2 | theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md |

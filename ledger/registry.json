@@ -3268,13 +3268,13 @@
   },
   {
    "id": "OBL-BLOCKGRAD",
-   "type": [
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step",
+   "deps": [
     "T30-W2"
    ],
-   "status": "obligation",
-   "label": "obligation",
-   "statement": "OFFEN",
-   "deps": "volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step",
    "file": "theory/YM-T030-stretched-exponential-radial-contraction-angular-obstruction-joint-rotation-2026-12-03.md"
   }
  ]
