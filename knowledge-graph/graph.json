@@ -2937,11 +2937,12 @@
   {
    "id": "T25-P3",
    "type": "theorem",
-   "status": "BEDINGT",
-   "label": "BEDINGT",
-   "statement": "Dirichlet truncation 0<=Sigma-Sigma^L <= C poly e^{-cL/S} on {s<=S} (standard Agmon, constants untracked)",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Dirichlet truncation 0<=Sigma-Sigma^L <= C poly e^{-cL/S} on {s<=S} (standard Agmon, constants untracked) [closed by T26-P2]",
    "deps": [
-    "T25-P2"
+    "T25-P2",
+    "T26-P2"
    ],
    "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
   },
@@ -2991,6 +2992,74 @@
     "OBL-ANG"
    ],
    "file": "theory/YM-T025-temporal-covariance-localization-and-scale-susceptibility-2026-12-03.md"
+  },
+  {
+   "id": "T26-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "|G(t,0)e|^2 convex and o(t) hence monotone decreasing away from 0",
+   "deps": [],
+   "file": "theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md"
+  },
+  {
+   "id": "T26-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Green contraction |u(t+16S)|^2 <= |u(t)|^2/6 in good region; Dirichlet truncation ||Sigma-Sigma^L|| <= C S^2 6^{-L/(16S)}",
+   "deps": [
+    "T26-P1",
+    "T25-P2"
+   ],
+   "file": "theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md"
+  },
+  {
+   "id": "T26-P4",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "Sigma^L >= I/(2+int|A|); E KL(N(Sigma)||N(Sigma^L)) <= C exp(-cL^{3/4}) (path DLR)",
+   "deps": [
+    "T26-P2",
+    "T25-P4",
+    "T18-C2.5"
+   ],
+   "file": "theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md"
+  },
+  {
+   "id": "T26-P5",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "I(X_I(0);W_ext|W_L) <= C|I|exp(-cL^{3/4}) (golden formula, product KL)",
+   "deps": [
+    "T26-P4"
+   ],
+   "file": "theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md"
+  },
+  {
+   "id": "T26-P6",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-SPACE => OBL-SCALE with pair-dependent window L=d^theta, theta<1/(1+p) (single log-window fails)",
+   "deps": [
+    "T26-P4",
+    "OBL-SCALE-loc"
+   ],
+   "file": "theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md"
+  },
+  {
+   "id": "OBL-SPACE",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "|Cov(trSigma_i^L,trSigma_j^L)| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables",
+   "deps": [
+    "T26-P6"
+   ],
+   "file": "theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md"
   }
  ],
  "edges": [
@@ -4745,6 +4814,11 @@
    "type": "depends_on"
   },
   {
+   "from": "T26-P2",
+   "to": "T25-P3",
+   "type": "depends_on"
+  },
+  {
    "from": "T25-P3",
    "to": "T25-P4",
    "type": "depends_on"
@@ -4777,6 +4851,51 @@
   {
    "from": "OBL-ANG",
    "to": "OBL-SCALE-loc",
+   "type": "depends_on"
+  },
+  {
+   "from": "T26-P1",
+   "to": "T26-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T25-P2",
+   "to": "T26-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T26-P2",
+   "to": "T26-P4",
+   "type": "depends_on"
+  },
+  {
+   "from": "T25-P4",
+   "to": "T26-P4",
+   "type": "depends_on"
+  },
+  {
+   "from": "T18-C2.5",
+   "to": "T26-P4",
+   "type": "depends_on"
+  },
+  {
+   "from": "T26-P4",
+   "to": "T26-P5",
+   "type": "depends_on"
+  },
+  {
+   "from": "T26-P4",
+   "to": "T26-P6",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-SCALE-loc",
+   "to": "T26-P6",
+   "type": "depends_on"
+  },
+  {
+   "from": "T26-P6",
+   "to": "OBL-SPACE",
    "type": "depends_on"
   }
  ],
