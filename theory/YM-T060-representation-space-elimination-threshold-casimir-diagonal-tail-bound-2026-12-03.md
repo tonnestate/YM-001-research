@@ -69,4 +69,25 @@ by one unit per link, (iii) 0 ≤ V ≤ J — hold verbatim for compact U(1) (la
 | elimination structure separates SU(2) from U(1) | WIDERLEGT for (i)–(iii) alone, BEDINGT on gapless U(1) |
 | Gauss-law intertwiner / CG-amplitude content as mass source | OFFEN / UNRESOLVED |
 
-Verification: Claude re-derived §2–§3 (sharpened the projectors: tail Q_s, sharp P_{s−½}) and §5. Referee: pending.
+Verification: Claude re-derived §2–§3 (sharpened the projectors: tail Q_s, sharp P_{s−½}) and §5. Referee: §7.
+
+## 7. Referee corrections (2026-12-03; nothing WRONG; Claude re-checked C3)
+- **C3 sharper constant (BEWIESEN, Claude re-checked).** In the trial state j = 0 on S, every plaquette touching S contains
+  a Haar-integrated link, so ⟨tr U_p⟩ = 0 and ⟨V_S⟩ = J_S/2. Hence E_0 ≤ E_{S^c} + J_S/2,
+  H − E_0 ⪰ H_{el,S} − J_S/2 and δ_s(z) = (g²/2a)s(s+1) − J_S/2 − z. §2–§3 remain valid with J_S (weaker).
+- **C2 additions.** Perron–Frobenius for the full H: the unrestricted ground state is unique and gauge-invariant, so
+  E_0(physical) = E_0(unrestricted). D(H) = D(Δ) (V bounded); Q_s commutes with Δ, so Feshbach is domain-safe.
+  C1 caveat: plaquettes must have four distinct links (not L = 1 periodic).
+- **C4 widget.** aJ_e = 4 at g² = 1 is one plaquette (n_p = 1). 3D cubic: n_p = 4, aJ_e = 16/g²; at g² = 1, az = ½:
+  s = 11/2 with J, s = 4 with J/2. Single-plaquette widget with J/2: s = 2.
+- **C5 scope.** 1 − Π ≤ Σ_e Q^e_s, so the global error is √N·ε_s; super-exponential decay makes s ~ log N/log log N
+  sufficient — mild growth, not uniformity (OFFEN stays). G5: the window ~1/g² is an artefact of the bound; the true
+  weak-coupling electric support is ~1/g (link angles ~ g).
+- **C6 exclusion restricted.** U(1) is gapped at strong coupling (Osterwalder–Seiler), Coulomb phase only for g < g_c
+  (Guth; Fröhlich–Spencer, Euclidean). T60-W1 holds for g in the U(1) Coulomb range, in particular along g → 0; fixed
+  large-g arguments are not excluded. Missing residuals added (OFFEN): Z₂ vs ℤ flux conservation (electric 1-form
+  symmetry; photon = its Goldstone, Gaiotto–Kapustin–Seiberg–Willett), multiplicity (2j+1)², [E^a,E^b] = iε E^c.
+- **C7 ZITAT reworded.** Tong–Albert–McClean–Preskill–Su (Quantum 6, 816 (2022), arXiv:2110.06942) bound dynamical
+  leakage under real-time evolution — related, not this eigenstate estimate. Technique prior art: Combes–Thomas/Agmon in
+  label space, Feshbach–Schur (Bach–Fröhlich–Sigal); KS truncation: Byrnes–Yamamoto 2006, Jordan–Lee–Preskill 2012,
+  Ciavarella–Klco–Savage 2021 (from referee memory, unchecked). No exact match for the eigenstate form found.

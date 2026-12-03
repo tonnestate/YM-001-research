@@ -4569,7 +4569,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "KS SU(2): H-E0 >= H_el,S - J_S volume-independent; Feshbach elimination of j_e>=s admissible for delta_s(z)>0",
+   "statement": "KS SU(2): H-E0 >= H_el,S - J_S volume-independent; Feshbach elimination of j_e>=s admissible for delta_s(z)>0 (sharp: J_S/2 via Haar-averaged trial state)",
    "deps": [
     "T57-P1"
    ],
@@ -4591,7 +4591,7 @@
    "type": "counterwitness",
    "status": "BEDINGT",
    "label": "BEDINGT",
-   "statement": "Casimir-diagonal + nearest-label magnetic shift + 0<=V<=J cannot alone give a gap uniform in a,L (holds verbatim for U(1)); conditional on gapless KS U(1) Coulomb phase",
+   "statement": "Casimir-diagonal + nearest-label magnetic shift + 0<=V<=J cannot alone give a gap uniform in a,L (holds verbatim for U(1)); conditional on gapless KS U(1) Coulomb phase; restricted to g in the U(1) Coulomb range (along g->0); residuals: Z2 vs Z flux / 1-form symmetry, multiplicity, CG, intertwiners",
    "deps": [
     "T60-P1"
    ],
