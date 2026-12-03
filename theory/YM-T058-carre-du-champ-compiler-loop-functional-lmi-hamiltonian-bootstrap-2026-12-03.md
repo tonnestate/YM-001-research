@@ -80,3 +80,23 @@ from H and the group algebra, not from the gap).
 | conditioning-type contraction | OFFEN (= T047 (P_j)) |
 | hypergraph needs electric nodes for non-trivial dynamical constraints | BEWIESEN |
 | OBL-BOOT (uniform dual certificate) | OFFEN / INCOMPLETE_METHOD |
+
+## 7. Joint spectral contraction: Schur complement of the pencil (BEWIESEN; owner, 2026-12-03)
+
+For a finite linearly independent family (G ≻ 0) split into retained R and eliminated S nodes, M(z) = K − zG.
+- If M_SS(z) is invertible, Haynsworth inertia additivity (ZITAT Haynsworth 1968) gives
+  n₋(M(z)) = n₋(M_SS(z)) + n₋(M_eff(z)), M_eff(z) = M_RR − M_RS M_SS⁻¹ M_SR.
+- By Sylvester, n₋(K − zG) = number of generalised eigenvalues (Ritz energies) below z = N_fam(z). So the contraction
+  preserves the count exactly, provided eliminated negative directions are counted.
+- Isospectrality: z is a Ritz energy iff M_eff(z) is singular (when M_SS(z) is invertible). M_eff is a **rational
+  function of z**, not of the form K_eff − zG_eff: the contracted hypergraph is z-dependent. This is the
+  Feshbach–Schur (Löwdin) map; iterated over scales it is the isospectral renormalisation group (ZITAT
+  Bach–Fröhlich–Sigal, Adv. Math. 137 (1998)).
+- **Two-scale form.** Take S = fine (UV) nodes, R = coarse nodes. If M_SS(z) ≻ 0 for all z ≤ m (eliminated nodes have
+  no Ritz energy below m relative to their own information), then N_fam(z) = n₋(M_eff(z)): every low-energy direction
+  is carried by the coarse nodes. This is T046 (UV/IR) in exact pencil form: the UV condition is M_SS(z) ≻ 0, the IR
+  condition is n₋(M_eff(z)) = 0. It creates no mass (owner); G8: equivalent reformulation.
+- This complements §4: "contracting" now has three exact meanings — restriction (Rayleigh–Ritz), Feshbach–Schur
+  elimination (count-preserving, z-dependent), and conditioning (OFFEN, T047).
+- Open: uniform control of M_SS(z)⁻¹ along the family limit (totality, L → ∞, a → 0); finite-family statements give
+  lower bounds on Δ only on a total family (T054 §3).

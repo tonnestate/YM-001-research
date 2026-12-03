@@ -84,3 +84,12 @@ products this is the multi-loop family required for totality (T054 §7). OFFEN.
 | det K_e = [W(ABC) − W(ACB)]²/256; λ_min ≥ [ΔW]²/36 | BEWIESEN |
 | global compatibility of null spaces; c(U) families | OFFEN |
 | OBL-ATENS uniform in a, L | OFFEN — the mass |
+
+## 8. Sharper constant (owner, 2026-12-03; accepted)
+
+The density ratio itself is bounded by sup ρ/inf ρ = sup_{x,x′}(Ω(x,ξ)/Ω(x′,ξ))² ≤ e^{2tJ_B}r(t)^{−2s_B}, and
+Holley–Stroock needs exactly this ratio. With the product-Haar Poincaré constant 1/λ_G (tensorisation, independent
+of the number of factors): C_loc ≤ (2a/g²)·e^{2tJ_B}/(λ_G r(t)^{2s_B}), uniformly in L and ξ, for SU(2) and compact
+U(1). This improves §2 (the square there was not needed). The owner independently flags the same caveat as §3:
+masslessness must be established for the KS Hamiltonian U(1) itself, not imported from the isotropic Euclidean theory
+without a transfer theorem.

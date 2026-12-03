@@ -4459,7 +4459,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "(LP) uniform in L for fixed finite blocks at fixed a (Holley-Stroock); degenerates exp(C(b/a)^3/g^2) for physical blocks",
+   "statement": "(LP) uniform in L for fixed finite blocks at fixed a (Holley-Stroock); degenerates exp(C(b/a)^3/g^2) for physical blocks [§8 sharper: C_loc <= (2a/g^2) e^{2tJ}/(lambda_G r^{2s})]",
    "deps": [
     "T57-P1",
     "T56-P3"
@@ -4517,6 +4517,17 @@
    "status": "OFFEN",
    "label": "OFFEN",
    "statement": "uniform dual (SOS) certificate: all omega with positivity, Mandelstam, Hamiltonian stationarity (incl. electric nodes) satisfy gap LMI; must use SU(2)-specific constraint (G4); INCOMPLETE_METHOD",
+   "deps": [
+    "T58-P2"
+   ],
+   "file": "theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md"
+  },
+  {
+   "id": "T58-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Feshbach-Schur contraction of pencil K-zG: Haynsworth inertia preserves Ritz count; M_eff rational in z (isospectral RG); UV condition M_SS(z)>0, IR condition n_-(M_eff)=0 (T046 in pencil form)",
    "deps": [
     "T58-P2"
    ],
@@ -7112,6 +7123,11 @@
   {
    "from": "T58-P2",
    "to": "OBL-BOOT",
+   "type": "depends_on"
+  },
+  {
+   "from": "T58-P2",
+   "to": "T58-P3",
    "type": "depends_on"
   }
  ],
