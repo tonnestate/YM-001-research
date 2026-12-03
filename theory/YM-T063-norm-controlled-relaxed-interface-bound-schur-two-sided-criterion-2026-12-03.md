@@ -54,4 +54,19 @@ of the extension.
 | v* linear for all groups (T058 §11 remark WRONG) | BEWIESEN |
 | uniform μ, d for YM; independent source | OFFEN |
 
-Verification: Claude re-derived §1 and §3, added §2 (necessity / equivalence). Referee: pending.
+Verification: Claude re-derived §1 and §3, added §2 (necessity / equivalence). Referee: §7.
+
+## 7. Referee corrections (2026-12-03; numeric check: 300 random SPD matrices, 0 violations; one WRONG in §5)
+- **§1.** Valid for **0 ≤ z < d** (for z < 0 the monotonicity reverses). Infinite dimensions: use the form identity
+  ⟨(u,v),(K−z)(u,v)⟩ = ⟨u,M_eff(z)u⟩ + ‖(D−z)^{1/2}(v + (D−z)⁻¹Bu)‖², assuming K closed on Q(A)⊕Q(D), B form-bounded,
+  D^{−1/2}B bounded on Q(A); "S_K ⪰ μN" in the form sense on Q(A). D may be unbounded.
+- **§2.** μ_opt := inf⟨u,S_K u⟩/⟨u,Nu⟩. The factor 2 needs **d := λ_min(D)**: then μd/(μ+d) ≤ Δ ≤ min(μ_opt, d) ≤
+  2μd/(μ+d), unconditionally. (Header: "by §2", not "§3"; "d ≳ μ" is only the condition for Δ ≍ μ_opt.)
+- **§3.** Δ = 1/T + 1/T³ + O(T⁻⁵), T = t² + 2: error t⁻⁶ + O(t⁻⁸); μ_opt = 1/(1+t²), so the upper bound is sharp too.
+- **§0 gap closed.** Keep the eliminated space S, set R′ = S^{⊥G} (the other way changes D and loses the T060 floor).
+  Vacuum: S′ := S ∩ Ω^⊥, R′ := Ω^⊥ ⊖_G S′; D′ ⪰ λ_min(K|_S) by restriction, so T060 floors survive.
+- **§5 WRONG, fixed.** "Maxwell must have μ → 0" does not follow (§2 gives μ_opt ≥ Δ). Δ → 0 forces min(μ_opt, d) → 0:
+  μ → 0 only if d ≥ d₀ > 0 uniformly (e.g. T060 high-charge blocks at fixed a); otherwise d → 0.
+- **G9 addition.** Δ ≤ λ_min(D) for every splitting: the criterion never certifies more than the eliminated block's own
+  floor. For spatial/exterior blocks the circularity is intrinsic, not a risk. Useful splittings eliminate blocks with
+  an independent floor (T060 representation blocks).

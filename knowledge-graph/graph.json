@@ -4689,7 +4689,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "norm-controlled relaxed interface: S=A-B*D^-1B, N=I+B*D^-2B, D>=d; S>=mu N => gap >= mu d/(mu+d)",
+   "statement": "norm-controlled relaxed interface: S=A-B*D^-1B, N=I+B*D^-2B, D>=d; S>=mu N => gap >= mu d/(mu+d) (0<=z<d; form-sense in infinite dimensions)",
    "deps": [
     "T58-P1"
    ],
@@ -4700,7 +4700,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "necessity: gap m => S >= m N; gap ~ min(mu_opt,d) up to factor 2 (equivalent reformulation)",
+   "statement": "necessity: gap m => S >= m N; with d=lambda_min(D): mu d/(mu+d) <= gap <= min(mu_opt,d) <= 2 mu d/(mu+d); gap <= lambda_min(D) always (intrinsic circularity for spatial blocks)",
    "deps": [
     "T63-P1"
    ],
