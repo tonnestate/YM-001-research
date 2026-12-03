@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-404 nodes, 504 dependency edges. Status counts: BEWIESEN 244, OFFEN 60, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+408 nodes, 509 dependency edges. Status counts: BEWIESEN 247, OFFEN 61, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -64,6 +64,7 @@
 - **OBL-NAUNC** — Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates)  (deps: —)
 - **OBL-SUPERPOS** — (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*  (deps: OBL-NAUNC, T52-P3, T54-P2, T55-P1)
 - **OBL-VALLEY** — quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning [T053 §8: formulation incomplete (W_eff undefined, valley only for constant modes); INCOMPLETE_METHOD]  (deps: T53-P3, OBL-SUPERPOS, OBL-NAUNC)
+- **OBL-ATENS** — approximate tensorisation of KS vacuum slice measure over collared physical blocks, uniform in a,L; must fail for Coulomb U(1); carries the mass  (deps: T56-P3, OBL-IR)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -557,3 +558,7 @@ graph LR
 | T55-P1 | theorem | BEWIESEN | det K_e = [1-W(ABA^-1B^-1)]/32, lambda_min >= [1-W(comm)]/16; averaged two-channel Dirichlet bound via commutator loop | T54-P1 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |
 | T55-W1 | theorem | WIDERLEGT | U(1) complete local cancellation for fixed-coefficient superpositions (pointwise null direction is configuration-dependent); exact averaged kernel trivial in both groups [§7: exact statement only; configuration-dependent c(U) -> multi-loop families OFFEN] | T55-P1 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |
 | T55-W2 | theorem | BEDINGT | plaquette-span quotient bound as SU(2)/U(1) discriminator (would hold in Coulomb U(1); non-total family) [§7: downgraded to heuristic/BEDINGT; no-Δ-bound already from non-totality] | T54-P2 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |
+| T56-P1 | theorem | BEWIESEN | DQIEH: capacity C = Poincare constant of nu; C = 1/Delta_phys on total family; counting form N(E) via min-max | T54-P2 | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
+| T56-P2 | theorem | BEWIESEN | replica path/congestion bound; simultaneous geodesic paths preserve product Haar but give only O(N) (non-local paths lose volume) | T56-P1 | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
+| T56-P3 | theorem | BEWIESEN | composition: approximate tensorisation (AT) + local block Poincare (LP) => m_G >= 1/(r C_AT C_loc); T046 shape | T56-P1 | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
+| OBL-ATENS | obligation | OFFEN | approximate tensorisation of KS vacuum slice measure over collared physical blocks, uniform in a,L; must fail for Coulomb U(1); carries the mass | T56-P3, OBL-IR | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |

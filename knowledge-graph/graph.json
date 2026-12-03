@@ -4398,6 +4398,51 @@
     "T54-P2"
    ],
    "file": "theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md"
+  },
+  {
+   "id": "T56-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "DQIEH: capacity C = Poincare constant of nu; C = 1/Delta_phys on total family; counting form N(E) via min-max",
+   "deps": [
+    "T54-P2"
+   ],
+   "file": "theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T56-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "replica path/congestion bound; simultaneous geodesic paths preserve product Haar but give only O(N) (non-local paths lose volume)",
+   "deps": [
+    "T56-P1"
+   ],
+   "file": "theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T56-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "composition: approximate tensorisation (AT) + local block Poincare (LP) => m_G >= 1/(r C_AT C_loc); T046 shape",
+   "deps": [
+    "T56-P1"
+   ],
+   "file": "theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-ATENS",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "approximate tensorisation of KS vacuum slice measure over collared physical blocks, uniform in a,L; must fail for Coulomb U(1); carries the mass",
+   "deps": [
+    "T56-P3",
+    "OBL-IR"
+   ],
+   "file": "theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6919,6 +6964,31 @@
   {
    "from": "T54-P2",
    "to": "T55-W2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T54-P2",
+   "to": "T56-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T56-P1",
+   "to": "T56-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T56-P1",
+   "to": "T56-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T56-P3",
+   "to": "OBL-ATENS",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-IR",
+   "to": "OBL-ATENS",
    "type": "depends_on"
   }
  ],
