@@ -92,3 +92,4 @@
 - 2026-12-03 T033: bridge foundations (transfer reduction exact, mixture criterion, external phase structure EXTERN BEHAUPTET, Shen pointwise-marking obstruction); wave 3 refereed.
 - 2026-12-03 T034: operator->scalar photon propagator, sum rules, contraction e^{-c d^{3/19}} up to d<~n^{19/8}; OBL-CM open; refereed.
 - 2026-12-03 T036: block model uniform gap for kappa g^{2/3} < lambda0 (cluster expansion); large-kappa degeneration; OBL-WINDOW; wave 2 refereed.
+- 2026-12-03 T035: replica XOR defect expansion (4D Wilson), moment certificate, energetic (L) fails on centraliser; one own claim refuted by referee and corrected; OBL-POSBLOCK.

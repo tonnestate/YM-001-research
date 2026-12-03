@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-320 nodes, 427 dependency edges. Status counts: BEWIESEN 195, OFFEN 39, EXTERN BEHAUPTET 22, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+325 nodes, 429 dependency edges. Status counts: BEWIESEN 198, OFFEN 40, EXTERN BEHAUPTET 22, WIDERLEGT 17, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -43,6 +43,7 @@
 - **OBL-BLOCKGRAD-1** — contraction of matrix-valued time-dependent composed photon mean map (repeated visits, path laws)  (deps: T32-P4)
 - **OBL-CM** — Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap  (deps: T34-P3)
 - **OBL-WINDOW** — Block-model gap for lambda = kappa g^{2/3} in [lambda0, O(1)]: realistic lambda0 or averaged mechanism (T032/T034) at lambda = O(1)  (deps: T36-P1, T36-P2)
+- **OBL-POSBLOCK** — Positive product representation of renormalised block weights at fixed physical scale with bounded defect probability (replica cancellation survives block integration); P(A<->B) <= C exp(-m d_phys)  (deps: T35-P1)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -452,3 +453,8 @@ graph LR
 | T36-P1 | theorem | BEWIESEN | Block model: exact scaling gap = g^{2/3} G_n(kappa g^{2/3}); uniform gap >= 0.1059 c* g^{2/3} for kappa g^{2/3} < lambda0 ~ 1.8e-52/c* (Mobius/Kotecky-Preiss) |  | theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md |
 | T36-P2 | theorem | BEWIESEN | Block model large kappa: n-uniform gap m(kappa) <= 4.30 g^{1/2} kappa^{-1/4} sqrt(1+ln(...)) -> 0; at kappa=kappa0/g^2, Delta_phys <= C g^{2/3} n^{-1/3} for n <~ 1/g (block gap not inherited) |  | theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md |
 | OBL-WINDOW | obligation | OFFEN | Block-model gap for lambda = kappa g^{2/3} in [lambda0, O(1)]: realistic lambda0 or averaged mechanism (T032/T034) at lambda = O(1) | T36-P1, T36-P2 | theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md |
+| T35-P1 | theorem | BEWIESEN | 4D Wilson replica XOR expansion: S_b S_c = S_{b xor c}; W_p = m_p + D_p positive expansion; swap cancellation gives \|Cov(F_A,F_B)\| <= 2\|\|F_A\|\| \|\|F_B\|\| P_D(A<->B); P(p in D\|fields) = 1-exp(-delta_p) |  | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |
+| T35-W1 | refutation | WIDERLEGT | Lower bound P(p in D) >= 1-exp(-2 osc) (it is an upper bound 1-exp(-osc)) |  | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |
+| T35-P2 | theorem | BEWIESEN | Moment certificate q c_{2k} >= c_{2k+1} for all k is equivalent to supp nu_psi in [0,q]; dense vacuum-orthogonal family with common q gives gap >= -log q / l; finitely many moments insufficient | T33-P2 | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |
+| T35-P3 | theorem | BEWIESEN | Energetic overlap \|\|[u,v]\|\|^2: trace identity sum_j \|\|[X,e_j]\|\|^2 = C_A \|\|X\|\|^2; zero set of one background = centraliser z(X), dim >= rank G; kernel of sum_b ad^T ad = joint centraliser |  | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |
+| OBL-POSBLOCK | obligation | OFFEN | Positive product representation of renormalised block weights at fixed physical scale with bounded defect probability (replica cancellation survives block integration); P(A<->B) <= C exp(-m d_phys) | T35-P1 | theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md |

@@ -3512,6 +3512,55 @@
     "T36-P2"
    ],
    "file": "theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md"
+  },
+  {
+   "id": "T35-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "4D Wilson replica XOR expansion: S_b S_c = S_{b xor c}; W_p = m_p + D_p positive expansion; swap cancellation gives |Cov(F_A,F_B)| <= 2||F_A|| ||F_B|| P_D(A<->B); P(p in D|fields) = 1-exp(-delta_p)",
+   "deps": [],
+   "file": "theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md"
+  },
+  {
+   "id": "T35-W1",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Lower bound P(p in D) >= 1-exp(-2 osc) (it is an upper bound 1-exp(-osc))",
+   "deps": [],
+   "file": "theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md"
+  },
+  {
+   "id": "T35-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Moment certificate q c_{2k} >= c_{2k+1} for all k is equivalent to supp nu_psi in [0,q]; dense vacuum-orthogonal family with common q gives gap >= -log q / l; finitely many moments insufficient",
+   "deps": [
+    "T33-P2"
+   ],
+   "file": "theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md"
+  },
+  {
+   "id": "T35-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Energetic overlap ||[u,v]||^2: trace identity sum_j ||[X,e_j]||^2 = C_A ||X||^2; zero set of one background = centraliser z(X), dim >= rank G; kernel of sum_b ad^T ad = joint centraliser",
+   "deps": [],
+   "file": "theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md"
+  },
+  {
+   "id": "OBL-POSBLOCK",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Positive product representation of renormalised block weights at fixed physical scale with bounded defect probability (replica cancellation survives block integration); P(A<->B) <= C exp(-m d_phys)",
+   "deps": [
+    "T35-P1"
+   ],
+   "file": "theory/YM-T035-replica-xor-defect-expansion-moment-certificate-energetic-blowup-2026-12-03.md"
   }
  ],
  "edges": [
@@ -5648,6 +5697,16 @@
   {
    "from": "T36-P2",
    "to": "OBL-WINDOW",
+   "type": "depends_on"
+  },
+  {
+   "from": "T33-P2",
+   "to": "T35-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T35-P1",
+   "to": "OBL-POSBLOCK",
    "type": "depends_on"
   }
  ],
