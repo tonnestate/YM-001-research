@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-404 nodes, 504 dependency edges. Status counts: BEWIESEN 244, OFFEN 60, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+404 nodes, 504 dependency edges. Status counts: BEWIESEN 244, OFFEN 60, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -555,5 +555,5 @@ graph LR
 | T54-P2 | theorem | BEWIESEN | K >= mG on all finite multi-loop families <=> gap (Stone-Weierstrass/Giles); Euclidean K^W = G(0)-G(a) [§7: form core incl. non-simple loops (Procesi); K^W m dimensionless] | T54-P1 | theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md |
 | T54-P3 | theorem | BEWIESEN | G4: identities identical on Cartan; linearised K/G identical for SU(2), U(1) (colour factor cancels) -> difference only beyond the quadratic approximation of (nu, W, grad) [T054 §7 corrected] | T54-P1 | theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md |
 | T55-P1 | theorem | BEWIESEN | det K_e = [1-W(ABA^-1B^-1)]/32, lambda_min >= [1-W(comm)]/16; averaged two-channel Dirichlet bound via commutator loop | T54-P1 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |
-| T55-W1 | theorem | WIDERLEGT | U(1) complete local cancellation for fixed-coefficient superpositions (pointwise null direction is configuration-dependent); exact averaged kernel trivial in both groups | T55-P1 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |
-| T55-W2 | theorem | WIDERLEGT | plaquette-span quotient bound as SU(2)/U(1) discriminator (would hold in Coulomb U(1); non-total family) | T54-P2 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |
+| T55-W1 | theorem | WIDERLEGT | U(1) complete local cancellation for fixed-coefficient superpositions (pointwise null direction is configuration-dependent); exact averaged kernel trivial in both groups [§7: exact statement only; configuration-dependent c(U) -> multi-loop families OFFEN] | T55-P1 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |
+| T55-W2 | theorem | BEDINGT | plaquette-span quotient bound as SU(2)/U(1) discriminator (would hold in Coulomb U(1); non-total family) [§7: downgraded to heuristic/BEDINGT; no-Δ-bound already from non-totality] | T54-P2 | theory/YM-T055-commutator-determinant-local-null-spaces-pointwise-vs-averaged-2026-12-03.md |

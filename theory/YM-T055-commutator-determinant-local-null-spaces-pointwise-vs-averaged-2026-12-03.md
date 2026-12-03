@@ -24,7 +24,7 @@ For a superposition F = Σ c_i W_i with **configuration-independent** c, the ene
 E_ν[Σ_e c†K_e(U)c]. Two consequences:
 - **Valid averaged bound (new, non-abelian):** for two channels sharing e,
   E_ν[c†K_e c] ≥ E_ν[λ_min K_e]|c|² ≥ (1/16)·⟨1 − W(ABA⁻¹B⁻¹)⟩_ν |c|².
-  The lower bound is the expectation of a single loop: the figure-eight commutator loop.
+  The lower bound is the expectation of a single (non-simple) loop: the commutator word, which runs over e four times.
 - **Correction to "U(1): complete local cancellation possible".** det K_e(U) = 0 gives a null direction c ⟂ v(U) that
   depends on U. For fixed c the averaged matrix E_ν[K_e] = E_ν[v vᵀ] is non-degenerate whenever the gradient vectors
   are not a.s. proportional. So U(1) does **not** allow complete cancellation for fixed-coefficient superpositions;
@@ -40,8 +40,7 @@ E_ν[Σ_e c†K_e(U)c]. Two consequences:
 
 In 3 spatial dimensions an edge lies in 4 plaquettes, and ∇_eW ∈ ℝ³, so rank K_e(U) ≤ 3 and a pointwise null
 direction always exists for 4 channels. By §2 this null direction is configuration-dependent and does not by itself
-produce a low-energy fixed-coefficient state. The two-channel bound of §1 extends to any ≤ 3 channels whose m-vectors
-span, but not to the full plaquette star.
+produce a low-energy fixed-coefficient state. Whether the bound of §1 extends to 3 spanning channels is OFFEN (§7); it does not extend to the full plaquette star.
 
 ## 4. Plaquette-span bound and its G4 status (BEDINGT; G4 FAILS)
 
@@ -79,5 +78,28 @@ a, L): status INCOMPLETE_METHOD. PNP colours, 0x16 and GF(3) are not identified 
 | rank K_e ≤ 3 at 4-plaquette edges; null direction configuration-dependent | BEWIESEN |
 | Haar values 3/16 and vanishing cross terms | BEWIESEN |
 | plaquette-span Dirichlet bound (3g²ε/8a)Σ\|c\|² | BEDINGT (minorisation ε_{a,g}) |
-| completed plaquette-span quotient bound distinguishes SU(2) from U(1) | WIDERLEGT as a G4 test (holds in Coulomb U(1), heuristic decay r⁻⁸) |
+| completed plaquette-span quotient bound distinguishes SU(2) from U(1) | heuristic/BEDINGT: fails as G4 test (corrected §7); "no Δ bound" BEWIESEN by non-totality |
 | quantitative near-kernel control of K relative to G, uniform in a, L | OFFEN (= OBL-SUPERPOS) |
+
+## 7. Referee corrections (adversarial referee, 2026-12-03; accepted)
+
+§1, the averaged bound, the Haar values (3/16, vanishing cross terms, 13 links, 3g²ε/8a) and the rank count hold.
+- **Naming.** MNM⁻¹N⁻¹ is a commutator word traversing e four times, not a figure-eight loop.
+- **§2 wording.** The correct condition is: the components of v(U) are linearly independent in L²(ν) (no fixed c ⟂ v(U)
+  ν-a.s.). No weak-coupling loophole: the only linear constraint (Bianchi) needs six cube faces, and a four-plaquette
+  star contains no closed surface. WIDERLEGT applies only to the exact statement "complete cancellation for fixed c".
+  The trivial exact kernel is close to a tautology (Dirichlet kernel = constants). U(1) convention: compact U(1) uses
+  W = cos θ_p with gradient sin θ_p; sin(θ_p/2) was the SU(2)-Cartan convention.
+- **§3 (GAP).** For three channels det = (m₁·m₂×m₃)²/64 is a triple product, not a commutator; the extension needs
+  λ_min ≥ 4det/tr² and a separate identity. Status OFFEN.
+- **§4 minorisation (GAP).** At finite volume it is trivial (ν comparable to Haar, T054 §7) but ε ~ min Ω² vanishes as
+  L grows. The hypothesis must be uniform in L; it reduces to a lower bound on the joint density of the four
+  plaquette angles of the star (cycle rank 4).
+- **§4 G4 label (over-labelled, corrected).** Heuristic decay plus an unchecked uniform U(1) minorisation do not give a
+  refutation: heuristic/BEDINGT. The conclusion "no lower bound on Δ" follows already from non-totality (T054 §3).
+- **§4 "U(1) softness in sin θ_p" (WRONG, corrected).** The same Haar-orthogonality argument bounds the sin-plaquette
+  span from below too. Photons are soft only through large-surface flux / large-loop C-odd families, not plaquette
+  families.
+- **G9 (wrongly excluded, reopened).** Configuration-dependent coefficients c(U)W_p expand into multi-loop products,
+  which totality requires anyway (T054 §7). Pointwise null directions may therefore matter for multi-loop families:
+  **OFFEN**, not dismissed.

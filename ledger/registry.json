@@ -4383,7 +4383,7 @@
    "type": "theorem",
    "status": "WIDERLEGT",
    "label": "WIDERLEGT",
-   "statement": "U(1) complete local cancellation for fixed-coefficient superpositions (pointwise null direction is configuration-dependent); exact averaged kernel trivial in both groups",
+   "statement": "U(1) complete local cancellation for fixed-coefficient superpositions (pointwise null direction is configuration-dependent); exact averaged kernel trivial in both groups [§7: exact statement only; configuration-dependent c(U) -> multi-loop families OFFEN]",
    "deps": [
     "T55-P1"
    ],
@@ -4392,9 +4392,9 @@
   {
    "id": "T55-W2",
    "type": "theorem",
-   "status": "WIDERLEGT",
-   "label": "WIDERLEGT",
-   "statement": "plaquette-span quotient bound as SU(2)/U(1) discriminator (would hold in Coulomb U(1); non-total family)",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "plaquette-span quotient bound as SU(2)/U(1) discriminator (would hold in Coulomb U(1); non-total family) [§7: downgraded to heuristic/BEDINGT; no-Δ-bound already from non-totality]",
    "deps": [
     "T54-P2"
    ],
