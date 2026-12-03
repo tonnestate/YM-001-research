@@ -170,3 +170,17 @@ converse) hold.
 - **Citations:** Bach–Chen–Fröhlich–Sigal, J. Funct. Anal. 203 (2003) 44–92 treats H − z (G = I); the pencil version
   is better credited to Löwdin partitioning.
 - **Cartan remark:** |∇W|² = [1 − W(A²)]/8 holds on all of SU(2) (normalisation X_a = iσ_a/2, W = ½tr).
+
+## 11. Relaxed boundary ("vacuuming the boundary") — z = 0 Schur complement (owner idea 2026-12-03; Claude, elementary)
+- Identity (BEWIESEN, standard): for K_SS ≻ 0, inf_v ⟨(u,v), K(u,v)⟩ = ⟨u, K_eff u⟩, K_eff = K_RR − K_RS K_SS⁻¹ K_SR,
+  attained at v* = −K_SS⁻¹K_SR u (energy-minimal extension; Dirichlet-to-Neumann map when R is an interface). Work on the
+  vacuum-orthogonal subspace, else the constant mode is free.
+- **One-sidedness (BEWIESEN).** For block-diagonal G: λ_min(K_eff, G_RR) ≥ λ_min(K, G), because the relaxed energy drops
+  ‖v*‖_G². Strict in general: G = I, K = [[1,1],[1,2]] gives K_eff = ½ > (3−√5)/2 ≈ 0.38. So a positive relaxed-boundary
+  gap does **not** imply a gap; it can only refute (if it → 0, the true gap → 0).
+- Exact version: keep the norm via the pencil, M_eff(z) = M_RR(z) − M_RS(z)M_SS(z)⁻¹M_SR(z) (§7): for M_SS(z) ≻ 0,
+  gap ≥ m ⇔ M_eff(z) ⪰ 0 for z < m (Haynsworth). Recursive elimination is isospectral (Bach–Fröhlich–Sigal), so the
+  "irreducible residual barrier" after removing all reducible ones **is** the gap: an equivalent reformulation (G8:
+  legitimate only if M_eff is estimated independently).
+- G4: free Maxwell on a block of side R: the lowest nonzero Steklov/DtN eigenvalue scales ~1/R — the relaxed boundary
+  dissolves, as required. For YM the analogous uniform DtN lower bound is an (AT)-type statement: OFFEN.
