@@ -5024,7 +5024,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "kinematic layer (D,S,P,chi,O Neill, orbit volume) invariant under {+-1}^E link flips (isometries commuting with gauge action); Wilson potential not; energetics only via F",
+   "statement": "kinematic layer (D,S,P,chi,O Neill, orbit volume) invariant under {+-1}^E link flips (isometries commuting with gauge action); Wilson potential not; energetics only via F; B^1 flips = gauge, Z^1/B^1 = exact flux symmetry of H, only C^1/Z^1 broken by V",
    "deps": [
     "T71-P2"
    ],
@@ -5035,7 +5035,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "hidden state psi=(W_p-E[W_p|Ad-sigma-algebra])Omega: gauge-invariant, vacuum-orthogonal, nonzero; hidden information = plaquette signs (Z2 centre-vortex content)",
+   "statement": "hidden state psi=(W_p-E[W_p|Ad-sigma-algebra])Omega: gauge-invariant, E f=0, nonzero; hidden data = dz in B^2 (Bianchi-constrained vortex content) + H^1(Lambda;Z2) flux bits on tori (referee §8)",
    "deps": [],
    "file": "theory/YM-T073-state-audit-centre-blind-adjoint-layer-hidden-z2-plaquette-sign-sector-phase-states-intertwiners-2026-12-03.md"
   },
@@ -5053,7 +5053,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "uniform gap on the Z2-odd (centre-vortex) sector; linked to B2 and F1/OBL-FLUX",
+   "statement": "uniform gap on Z2-odd sector: vortex content dz and H^1(Z2) flux sectors; linked to B2 and F1/OBL-FLUX",
    "deps": [
     "T73-P2"
    ],
