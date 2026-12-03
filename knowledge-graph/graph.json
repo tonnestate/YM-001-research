@@ -4923,6 +4923,50 @@
     "T69-W1"
    ],
    "file": "theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md"
+  },
+  {
+   "id": "T70-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "chi_U(X)>=||X||^2 on continuous SU(2) cube (owner exact rational witness 0.6698; Q8 bound 1.059 non-generic)",
+   "deps": [
+    "T69-P1"
+   ],
+   "file": "theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md"
+  },
+  {
+   "id": "T70-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "G simple 3-vertex-connected, U regular SU(2): X in ker D*, X!=0 => chi_U(X)>0 (rank-2 ad, r_v in {0,1,3}, horizontality, no adjacent flat pair)",
+   "deps": [
+    "T69-P1"
+   ],
+   "file": "theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md"
+  },
+  {
+   "id": "OBL-CHI-INF",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "inf over regular U of chi_min(U)>0 on a fixed graph (singular-strata limits)",
+   "deps": [
+    "T70-P1"
+   ],
+   "file": "theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md"
+  },
+  {
+   "id": "OBL-CHI-UNIF",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "lower bound on chi_min uniform in lattice size N, in particular near flat connections",
+   "deps": [
+    "OBL-CHI-INF"
+   ],
+   "file": "theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md"
   }
  ],
  "edges": [
@@ -7694,6 +7738,26 @@
   {
    "from": "T69-W1",
    "to": "OBL-VALLEY-UB",
+   "type": "depends_on"
+  },
+  {
+   "from": "T69-P1",
+   "to": "T70-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T69-P1",
+   "to": "T70-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T70-P1",
+   "to": "OBL-CHI-INF",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-CHI-INF",
+   "to": "OBL-CHI-UNIF",
    "type": "depends_on"
   }
  ],

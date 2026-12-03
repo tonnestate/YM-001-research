@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-452 nodes, 554 dependency edges. Status counts: BEWIESEN 278, OFFEN 66, WIDERLEGT 33, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
+456 nodes, 558 dependency edges. Status counts: BEWIESEN 279, OFFEN 68, WIDERLEGT 34, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1
 
 ## Open obligations
 
@@ -70,6 +70,8 @@
 - **OBL-BLOCKHESS** — Otto-Reznikoff-type criterion for nu: uniform conditional LSI/PI(rho_i) on blocks + |grad_i grad_j F|<=kappa_ij with (rho_i delta_ij - kappa_ij)>=rho>0, uniform in L and along beta(a); compact-block extension BEDINGT; Maxwell fails at every L (gauge zero modes)  (deps: T65-P1, T65-P3)
 - **OBL-CAPFLAT** — SU(2) gauge-invariant family O (continuum, L->inf first) with diverging capacity quantity of flat-direction type: counter-witness search target  (deps: T68-P2)
 - **OBL-VALLEY-UB** — Rayleigh bound kappa int|df|^2 dnu <= (C g/(aN)) Var f for centred gauge-invariant valley f (spatial Polyakov loops), 1<<N<<1/(a Lambda); makes T69-W1 REFUTED without AF  (deps: T69-W1)
+- **OBL-CHI-INF** — inf over regular U of chi_min(U)>0 on a fixed graph (singular-strata limits)  (deps: T70-P1)
+- **OBL-CHI-UNIF** — lower bound on chi_min uniform in lattice size N, in particular near flat connections  (deps: OBL-CHI-INF)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -611,3 +613,7 @@ graph LR
 | T69-W1 | theorem | CONDITIONAL | pointwise quotient Bakry-Emery bound R^B>=rho uniform along beta(a): excluded CONDITIONAL on AF scaling (method INCOMPLETE_METHOD; mechanism not excluded); unconditional via OBL-VALLEY-UB | T69-P2 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |
 | T69-P3 | theorem | BEWIESEN | O Neill tensor blows up at reducible (Cartan) stratum: \|A_XY\|^2>=1/4\|<phi_min,b>\|^2/lambda_min(L)->inf, orbit volume ->0; referee §7: Jacobian/codimension effect only, no dynamical conclusion, valleys UNRESOLVED as channel | T69-P1 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |
 | OBL-VALLEY-UB | obligation | OFFEN | Rayleigh bound kappa int\|df\|^2 dnu <= (C g/(aN)) Var f for centred gauge-invariant valley f (spatial Polyakov loops), 1<<N<<1/(a Lambda); makes T69-W1 REFUTED without AF | T69-W1 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |
+| T70-W1 | theorem | WIDERLEGT | chi_U(X)>=\|\|X\|\|^2 on continuous SU(2) cube (owner exact rational witness 0.6698; Q8 bound 1.059 non-generic) | T69-P1 | theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md |
+| T70-P1 | theorem | BEWIESEN | G simple 3-vertex-connected, U regular SU(2): X in ker D*, X!=0 => chi_U(X)>0 (rank-2 ad, r_v in {0,1,3}, horizontality, no adjacent flat pair) | T69-P1 | theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md |
+| OBL-CHI-INF | obligation | OFFEN | inf over regular U of chi_min(U)>0 on a fixed graph (singular-strata limits) | T70-P1 | theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md |
+| OBL-CHI-UNIF | obligation | OFFEN | lower bound on chi_min uniform in lattice size N, in particular near flat connections | OBL-CHI-INF | theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md |
