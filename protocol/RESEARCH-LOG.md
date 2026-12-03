@@ -120,3 +120,4 @@
 - 2026-12-03 obsq01 (old run) claim "spec(H_G) in {0}u[m_G,inf), m_G>0" SUPPORTED is marked INVALID_VERIFICATION (pre-fix CherryMe; computation cannot settle a main thesis). Regression rerun on CherryMe 76d29de started.
 - 2026-12-03 CherryMe 76d29de deployed: main-thesis guard (goal restatement or set/quantifier statements -> MAIN_THESIS, NOT_COMPUTATIONAL). G8 clarifications added.
 - 2026-12-03 T049 (owner): gauge-covariant cube-averaged transporter, alias weight <= 1, OBL-AVG closed for linearised Maxwell (K ~ b). Referee pending. SU(2) OBL-AVG open.
+- 2026-12-03 T050: owner's three energy routes analysed under G5/G8: KS gap = (g^2/2a) Poincare(nu) (frustration-free form); overlap criterion ok but bounded range impossible, reduces to block gaps of nu; transport strictly stronger, curvature fails; continuation: virial-sign lemma + scaling counter-witness. New OBL-SMALLBOX. Referee pending.

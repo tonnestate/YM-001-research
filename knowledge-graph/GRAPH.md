@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-381 nodes, 484 dependency edges. Status counts: BEWIESEN 229, OFFEN 56, WIDERLEGT 26, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+385 nodes, 485 dependency edges. Status counts: BEWIESEN 232, OFFEN 57, WIDERLEGT 26, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -60,6 +60,7 @@
 - **OBL-PJ** — (P_j) for 4D SU(2) Wilson, uniform in j<log2(b/a), a<=a0, L; mass-free; large-field functional inequality is the gap  (deps: T47-P1)
 - **OBL-AVG** — Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a [Maxwell control closed by T049; SU(2) open]  (deps: —)
 - **OBL-EXIT** — Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions  (deps: —)
+- **OBL-SMALLBOX** — Compare conditional block gaps of the vacuum measure nu with the perturbatively controlled small-box (b Lambda<<1) Yang-Mills spectrum; candidate non-circular energy source for route 1  (deps: —)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -530,3 +531,7 @@ graph LR
 | OBL-AVG | obligation | OFFEN | Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a [Maxwell control closed by T049; SU(2) open] |  | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
 | OBL-EXIT | obligation | OFFEN | Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions |  | theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md |
 | T49-P1 | theorem | BEWIESEN | Gauge-covariant cube-averaged transporter: alias weight <= 1 (character orthogonality); linearised Maxwell satisfies \|\|(I-Q_b)psi\|\|^2 <= C b <psi,H psi> uniformly in a, L, M (OBL-AVG in the Maxwell control) | OBL-AVG, T48-W2, T46-P4 | theory/YM-T049-gauge-covariant-low-pass-blocking-maxwell-obl-avg-2026-12-03.md |
+| T50-P1 | theorem | BEWIESEN | KS gap identity: Delta_KS=(g^2/2a) x Poincare constant of the vacuum measure nu; H-E0 is a frustration-free sum of local nu-Laplacians | OBL-PHYS | theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md |
+| T50-P2 | theorem | BEWIESEN | Weighted overlap criterion: anticommutator bounds with r<1 give sigma(M) in {0}u[1-r,inf); bounded-range realisation impossible uniformly in a (G5) |  | theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md |
+| T50-P3 | theorem | BEWIESEN | Virial-sign lemma: if electric and magnetic excitation energies are both >=0 then \|Delta'\|<=Delta, giving a power-law lattice gap; incompatible with asymptotic scaling (BEDINGT) |  | theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md |
+| OBL-SMALLBOX | obligation | OFFEN | Compare conditional block gaps of the vacuum measure nu with the perturbatively controlled small-box (b Lambda<<1) Yang-Mills spectrum; candidate non-circular energy source for route 1 |  | theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md |

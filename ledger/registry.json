@@ -4157,6 +4157,44 @@
     "T46-P4"
    ],
    "file": "theory/YM-T049-gauge-covariant-low-pass-blocking-maxwell-obl-avg-2026-12-03.md"
+  },
+  {
+   "id": "T50-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "KS gap identity: Delta_KS=(g^2/2a) x Poincare constant of the vacuum measure nu; H-E0 is a frustration-free sum of local nu-Laplacians",
+   "deps": [
+    "OBL-PHYS"
+   ],
+   "file": "theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md"
+  },
+  {
+   "id": "T50-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Weighted overlap criterion: anticommutator bounds with r<1 give sigma(M) in {0}u[1-r,inf); bounded-range realisation impossible uniformly in a (G5)",
+   "deps": [],
+   "file": "theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md"
+  },
+  {
+   "id": "T50-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Virial-sign lemma: if electric and magnetic excitation energies are both >=0 then |Delta'|<=Delta, giving a power-law lattice gap; incompatible with asymptotic scaling (BEDINGT)",
+   "deps": [],
+   "file": "theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md"
+  },
+  {
+   "id": "OBL-SMALLBOX",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Compare conditional block gaps of the vacuum measure nu with the perturbatively controlled small-box (b Lambda<<1) Yang-Mills spectrum; candidate non-circular energy source for route 1",
+   "deps": [],
+   "file": "theory/YM-T050-three-energy-routes-overlap-transport-continuation-g8-analysis-2026-12-03.md"
   }
  ]
 }
