@@ -2669,8 +2669,8 @@
   {
    "id": "OBL-SCORE",
    "type": "obligation",
-   "status": "OFFEN",
-   "label": "OFFEN",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
    "statement": "sup_n,w Var(sum w_i s_i)/|w|^2 < inf for the true ground state (excludes global scale mode)",
    "deps": [
     "T21-P2",
@@ -2756,6 +2756,52 @@
     "OBL-SCORE"
    ],
    "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T23-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "score = posterior expectation of conditional Gaussian scores on independent sets (chi^2_3: mean 0, var 3/2)",
+   "deps": [
+    "T20-P1"
+   ],
+   "file": "theory/YM-T023-score-bound-closes-obl-score-2026-12-03.md"
+  },
+  {
+   "id": "T23-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Var(sum w_i s_i) <= (3/2)k|w|^2 (k colour classes): chi_s<=3 open/even periodic, 9/2 odd periodic; limit via duality",
+   "deps": [
+    "T23-P1"
+   ],
+   "file": "theory/YM-T023-score-bound-closes-obl-score-2026-12-03.md"
+  },
+  {
+   "id": "T23-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "dilation test vectors: Rayleigh quotient >= 3/(4 sup E|X_i|^2) >= 7.8e-4; not counter-witnesses",
+   "deps": [
+    "T23-P2",
+    "T21-P1",
+    "T18-C2.5"
+   ],
+   "file": "theory/YM-T023-score-bound-closes-obl-score-2026-12-03.md"
+  },
+  {
+   "id": "T21-W5",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "T021 claim: mixture example has Var(sum s_i)~n^2 / score detects scale mode",
+   "deps": [
+    "T21-P3"
+   ],
+   "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
   }
  ]
 }

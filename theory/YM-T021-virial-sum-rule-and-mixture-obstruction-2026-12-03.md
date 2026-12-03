@@ -74,3 +74,14 @@ In this example χ_s(1) ~ n, i.e. Var(Σs_i) ~ n². The criterion of 2 detects e
 | mixture obstruction | BEWIESEN |
 | χ_s(w) bounded for the true Ω | OFFEN — next sharp question |
 | even-sector gap (OBL-TENS) | OFFEN |
+
+## 5. Correction (owner, 2026-12-03; see T023)
+
+The claim in §3, "in this example χ_s(1) ~ n, i.e. Var(Σs_i) ~ n²; the criterion of §2 detects exactly
+this mode", is **WIDERLEGT**.
+- Condition on the mixture component.
+- The score is the posterior expectation of the component scores ½(3 − |X_i|²/σ²). These are independent,
+  each with variance 3/2.
+- Jensen then gives Var(Σw_is_i) ≤ (3/2)‖w‖².
+- So the mixture has a bounded score but no gap. The dilation criterion does **not** see this scale mode.
+- The mixture obstruction itself (§3: local properties do not imply a gap) remains BEWIESEN.
