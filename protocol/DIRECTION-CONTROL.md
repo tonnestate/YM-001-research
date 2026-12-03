@@ -40,6 +40,13 @@ Tests:
 - The mechanism must survive gauge quotienting, vacuum subtraction, infinite volume and the continuum limit.
 - Assumed coercivity, contraction or confinement bounds are not explanations of the gap.
 
+**G8 clarifications (owner, 2026-12-03).**
+- Equivalence is not circularity: an equivalent reformulation is a legitimate route if its premises are derived
+  independently.
+- SUPPORTED is not a mathematical proof status. The main theorem counts as proved only after its complete derivation,
+  including every premise and limit, has been checked. CherryMe enforces this: since 76d29de a stated goal, final
+  theorem or set/quantifier statement is never settled by a computation.
+
 Scaling check (Claude, heuristic, added to G5/G8): along β(a) the physical gap in lattice units is a·m ~ e^{−1/(2b₀g²)}
 (asymptotic freedom). A bound of order g² in lattice units, for example a Casimir cost 3g²/2, cannot hold uniformly
 along the trajectory. A valid mechanism must produce a threshold with this dimensional-transmutation scaling.
