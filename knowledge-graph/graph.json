@@ -2847,8 +2847,9 @@
    "label": "OFFEN",
    "statement": "uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation)",
    "deps": [
-    "T24-P2b",
-    "OBL-ANG"
+    "OBL-ANG",
+    "OBL-INFL",
+    "T24-P2b"
    ],
    "file": "theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md"
   },
@@ -3061,6 +3062,7 @@
    "label": "OFFEN",
    "statement": "|Cov(trSigma_i^L,trSigma_j^L)| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables",
    "deps": [
+    "OBL-INFL",
     "T26-P6"
    ],
    "file": "theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md"
@@ -3110,6 +3112,65 @@
     "T27-P5"
    ],
    "file": "theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md"
+  },
+  {
+   "id": "T28-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Gaussian-fluctuation sum rule: <J_w Omega,K^-1 J_w Omega> <= 2M|w|^2, M=sup E trSigma^3; low-energy weight <= 2M eps|w|^2",
+   "deps": [
+    "T27-P4",
+    "T22-P2.2"
+   ],
+   "file": "theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md"
+  },
+  {
+   "id": "T28-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "energy identity trSigma_i = sum_a int(|u_a'|^2+u_a^T A_i u_a); radial influence C_ij=-dlog trSigma_i/dlog lambda_ij substochastic",
+   "deps": [
+    "T27-P4",
+    "T26-P1"
+   ],
+   "file": "theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md"
+  },
+  {
+   "id": "T28-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "deficit sum_j C_ij <= 1-delta_i, delta_i=1/(256(1+s)(1+sB)^2); sup E delta^-p < inf for all p",
+   "deps": [
+    "T28-P2",
+    "T22-P2.2",
+    "T18-C2.5"
+   ],
+   "file": "theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md"
+  },
+  {
+   "id": "T28-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "E sum_j (C^k)_ij <= e^{-sqrt k}+(2k+1)M_p k^{-p/2}; sup E sum (I-C)^-1 < inf without independence",
+   "deps": [
+    "T28-P3"
+   ],
+   "file": "theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md"
+  },
+  {
+   "id": "OBL-INFL",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "path-window (radial+angular) influence block matrix with summable expected powers; angular part bounded only by 2theta sqrt(C_ij R_ij), R_ij (parallel Green component) not in energy identity",
+   "deps": [
+    "T28-P4"
+   ],
+   "file": "theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md"
   }
  ],
  "edges": [
@@ -4849,12 +4910,17 @@
    "type": "depends_on"
   },
   {
-   "from": "T24-P2b",
+   "from": "OBL-ANG",
    "to": "OBL-MIX",
    "type": "depends_on"
   },
   {
-   "from": "OBL-ANG",
+   "from": "OBL-INFL",
+   "to": "OBL-MIX",
+   "type": "depends_on"
+  },
+  {
+   "from": "T24-P2b",
    "to": "OBL-MIX",
    "type": "depends_on"
   },
@@ -4964,6 +5030,11 @@
    "type": "depends_on"
   },
   {
+   "from": "OBL-INFL",
+   "to": "OBL-SPACE",
+   "type": "depends_on"
+  },
+  {
    "from": "T26-P6",
    "to": "OBL-SPACE",
    "type": "depends_on"
@@ -4996,6 +5067,51 @@
   {
    "from": "T27-P5",
    "to": "T27-P6",
+   "type": "depends_on"
+  },
+  {
+   "from": "T27-P4",
+   "to": "T28-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T22-P2.2",
+   "to": "T28-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T27-P4",
+   "to": "T28-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T26-P1",
+   "to": "T28-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T28-P2",
+   "to": "T28-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T22-P2.2",
+   "to": "T28-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T18-C2.5",
+   "to": "T28-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T28-P3",
+   "to": "T28-P4",
+   "type": "depends_on"
+  },
+  {
+   "from": "T28-P4",
+   "to": "OBL-INFL",
    "type": "depends_on"
   }
  ],

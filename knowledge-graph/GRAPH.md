@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-284 nodes, 377 dependency edges. Status counts: BEWIESEN 168, OFFEN 34, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 13, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+289 nodes, 388 dependency edges. Status counts: BEWIESEN 172, OFFEN 35, EXTERN BEHAUPTET 21, ZITAT 16, WIDERLEGT 13, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -35,9 +35,10 @@
 - **OBL-ANG** — Global even/odd invariant angle <=1-eps plus conditional-independence substitute  (deps: T15-P5.4)
 - **OBL-TENS** — uniform approximate tensorisation Var F <= K sum_i E Var_i(F|omega_{!=i}) on path space => even-sector gap >= delta/K  (deps: T20-C3.2, OBL-ANG)
 - **OBL-SCALE** — necessary test case: Var(sum_i |X_i|^2) = O(n) (no global scale mode)  (deps: OBL-TENS-w, OBL-SCORE)
-- **OBL-MIX** — uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation)  (deps: T24-P2b, OBL-ANG)
+- **OBL-MIX** — uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation)  (deps: OBL-ANG, OBL-INFL, T24-P2b)
 - **OBL-SCALE-loc** — Var(sum_i tr Sigma_i^{(L)}) = O(n): spatial correlation decay of time-window-local path observables, uniform in L~(log n)^{4/3}  (deps: T25-P5, OBL-ANG)
-- **OBL-SPACE** — |Cov(trSigma_i^L,trSigma_j^L)| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables  (deps: T26-P6)
+- **OBL-SPACE** — |Cov(trSigma_i^L,trSigma_j^L)| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables  (deps: OBL-INFL, T26-P6)
+- **OBL-INFL** — path-window (radial+angular) influence block matrix with summable expected powers; angular part bounded only by 2theta sqrt(C_ij R_ij), R_ij (parallel Green component) not in energy identity  (deps: T28-P4)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -386,7 +387,7 @@ graph LR
 | T24-P1 | refutation | WIDERLEGT | OBL-TENS-w false: F_R tail observable, RHS/Var -> 0 (tails carried by s~R^{1/2}) | T22-P3, T22-P2.2, OBL-TENS-w | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | T24-P2 | theorem | BEWIESEN | conditional OU data-augmentation kernels M_A,M_B reversible; <F,(I-M(t))F> <= (t/2)E(F) | T20-P1, T22-P1 | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | T24-P2b | theorem | BEWIESEN | OBL-MIX (lambda_max M(t)\|even L2_0 <= 1-eta uniformly) => even-sector gap >= 2eta/t | T24-P2, T20-C3.2 | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
-| OBL-MIX | obligation | OFFEN | uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation) | T24-P2b, OBL-ANG | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
+| OBL-MIX | obligation | OFFEN | uniform contraction of two-colour OU data-augmentation operator; t=inf version = path-form OBL-ANG (maximal correlation) | OBL-ANG, OBL-INFL, T24-P2b | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | LIT-T24-6063e0 | source | EXTERN BEHAUPTET | Kozitsky-Pasurek Euclidean Gibbs measures quantum anharmonic crystals (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | LIT-T24-41bdc7 | source | EXTERN BEHAUPTET | Menz Otto-Reznikoff revisited (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
 | LIT-T24-9590e0 | source | EXTERN BEHAUPTET | Schlichting Poincare/LSI for mixtures (named by owner, not read) |  | theory/YM-T024-weighted-tensorisation-refuted-ou-data-augmentation-2026-12-03.md |
@@ -406,8 +407,13 @@ graph LR
 | T26-P4 | theorem | BEWIESEN | Sigma^L >= I/(2+int\|A\|); E KL(N(Sigma)\|\|N(Sigma^L)) <= C exp(-cL^{3/4}) (path DLR) [path premise removed by T27-P4] | T18-C2.5, T26-P2, T25-P4, T27-P4 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
 | T26-P5 | theorem | BEWIESEN | I(X_I(0);W_ext\|W_L) <= C\|I\|exp(-cL^{3/4}) (golden formula, product KL) [path premise removed by T27-P4] | T26-P4, T27-P4 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
 | T26-P6 | theorem | BEWIESEN | OBL-SPACE => OBL-SCALE with pair-dependent window L=d^theta, theta<1/(1+p) (single log-window fails) | T26-P4, OBL-SCALE-loc | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
-| OBL-SPACE | obligation | OFFEN | \|Cov(trSigma_i^L,trSigma_j^L)\| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables | T26-P6 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
+| OBL-SPACE | obligation | OFFEN | \|Cov(trSigma_i^L,trSigma_j^L)\| <= C exp(aL-bd/L^p): spatial transfer-operator decay for time-window observables | OBL-INFL, T26-P6 | theory/YM-T026-temporal-gaussian-specification-localization-2026-12-03.md |
 | T27-P2 | theorem | BEWIESEN | sup E exp(s_L^3/4) uniform in n,i,L via finite bridges + Anderson/Jensen; Sigma_inf = lim Sigma_L exists | T22-P2.1, T18-T2.3 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |
 | T27-P4 | theorem | BEWIESEN | bridge means m_L -> 0 in L^p (exp(-cL^{3/4})); X_i(0)\|omega_{!=i} ~ N(0,Sigma_inf): infinite Gaussian specification derived, DLR premise removed | T27-P2, T26-P2 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |
 | T27-P5 | theorem | BEWIESEN | \|\|Sigma_M-Sigma_L\|\| <= 2S exp(-c0 L/S) (two-sided boundary contraction) | T27-P4 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |
 | T27-P6 | theorem | BEWIESEN | path sensitivity \|\|d trSigma_{i,L}/dX_j(t)\|\|_p <= C exp(-c\|t\|^{3/4}), integrated square bounded uniformly in n,i,L | T27-P5 | theory/YM-T027-infinite-time-gaussian-specification-and-path-sensitivity-2026-12-03.md |
+| T28-P1 | theorem | BEWIESEN | Gaussian-fluctuation sum rule: <J_w Omega,K^-1 J_w Omega> <= 2M\|w\|^2, M=sup E trSigma^3; low-energy weight <= 2M eps\|w\|^2 | T27-P4, T22-P2.2 | theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md |
+| T28-P2 | theorem | BEWIESEN | energy identity trSigma_i = sum_a int(\|u_a'\|^2+u_a^T A_i u_a); radial influence C_ij=-dlog trSigma_i/dlog lambda_ij substochastic | T27-P4, T26-P1 | theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md |
+| T28-P3 | theorem | BEWIESEN | deficit sum_j C_ij <= 1-delta_i, delta_i=1/(256(1+s)(1+sB)^2); sup E delta^-p < inf for all p | T28-P2, T22-P2.2, T18-C2.5 | theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md |
+| T28-P4 | theorem | BEWIESEN | E sum_j (C^k)_ij <= e^{-sqrt k}+(2k+1)M_p k^{-p/2}; sup E sum (I-C)^-1 < inf without independence | T28-P3 | theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md |
+| OBL-INFL | obligation | OFFEN | path-window (radial+angular) influence block matrix with summable expected powers; angular part bounded only by 2theta sqrt(C_ij R_ij), R_ij (parallel Green component) not in energy identity | T28-P4 | theory/YM-T028-gaussian-fluctuation-sum-rule-and-radial-influence-matrix-2026-12-03.md |
