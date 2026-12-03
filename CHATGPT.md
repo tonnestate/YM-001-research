@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T028)
+## Current state of the chain model (2026-12-03, through T029)
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -57,6 +57,9 @@ Open (current focus):
   T028 proves a Gaussian-fluctuation spectral sum rule and a substochastic radial influence matrix
   (kinetic deficit with all inverse moments; summable expected powers, no independence used); the
   remaining obstruction is the angular influence block (**OBL-INFL**), see T028 Sec.5;
+  T029 bounds the mass of ANY test state on large-covariance events energetically and proves the
+  one-site update defect E Var_i F <= C E(F)^{1/3}; summing over sites still loses the volume (T029 Sec.3);
+  window minorisation vs. localisation error is refuted as a contraction route (T029 Sec.4);
 - **OBL-ANG** — uniform block angle.
 
 The overall goal remains 4D Yang-Mills; the SU(2) chain is a sub-problem.
