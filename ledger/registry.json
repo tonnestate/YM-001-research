@@ -4886,7 +4886,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "orbit volume J=c sqrt det L, F_phys=F-1/2 log det L; by Lott identity not an independent term: Ric^B+Hess F_phys=(Ric+Hess F)|hor+2|A|^2+|T|^2",
+   "statement": "orbit volume J=c sqrt det L, F_phys=F-1/2 log det L; by Lott identity not an independent term: Ric^B+Hess F_phys=(Ric+Hess F)|hor+2|A|^2+|T|^2; proof via Besse 9.36c + N=-grad log J (referee §7)",
    "deps": [
     "T69-P1"
    ],
@@ -4895,9 +4895,9 @@
   {
    "id": "T69-W1",
    "type": "theorem",
-   "status": "WIDERLEGT",
-   "label": "WIDERLEGT",
-   "statement": "fixed pointwise quotient Bakry-Emery bound uniform along beta(a) (O Neill terms O(1) in lattice units; Delta>=rho g^2/2a contradicts AF scaling) - CONDITIONAL on AF scaling",
+   "status": "CONDITIONAL",
+   "label": "CONDITIONAL",
+   "statement": "pointwise quotient Bakry-Emery bound R^B>=rho uniform along beta(a): excluded CONDITIONAL on AF scaling (method INCOMPLETE_METHOD; mechanism not excluded); unconditional via OBL-VALLEY-UB",
    "deps": [
     "T69-P2"
    ],
@@ -4908,7 +4908,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "O Neill tensor blows up at reducible (Cartan) stratum: |A_XY|^2>=1/4|<phi_min,b>|^2/lambda_min(L)->inf, orbit volume ->0",
+   "statement": "O Neill tensor blows up at reducible (Cartan) stratum: |A_XY|^2>=1/4|<phi_min,b>|^2/lambda_min(L)->inf, orbit volume ->0; referee §7: Jacobian/codimension effect only, no dynamical conclusion, valleys UNRESOLVED as channel",
    "deps": [
     "T69-P1"
    ],
@@ -4919,7 +4919,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "gauge-invariant valley test function (spatial Polyakov loops) giving Delta_phys<=C g/(aN) for 1<<N<<1/(a Lambda); with N>2C/(rho g) makes T69-W1 unconditional",
+   "statement": "Rayleigh bound kappa int|df|^2 dnu <= (C g/(aN)) Var f for centred gauge-invariant valley f (spatial Polyakov loops), 1<<N<<1/(a Lambda); makes T69-W1 REFUTED without AF",
    "deps": [
     "T69-W1"
    ],

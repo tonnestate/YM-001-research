@@ -73,9 +73,31 @@ where reducible connections have infinite codimension.
 | L ⪯ 12I, ‖A‖² ≥ ‖b‖²/48, 2Σ‖A_XY_i‖² ≥ χ/24; A = 0 for U(1) | BEWIESEN |
 | χ_U(X) > 0 for all horizontal X | OFFEN |
 | J = c√det L, F_phys = F − ½log det L, (log J)″ formula | BEWIESEN (regular stratum) |
-| log J is not a separate contribution (Lott identity) | ZITAT / BEWIESEN (to check, referee) |
-| fixed pointwise quotient BE bound uniform along β(a) | WIDERLEGT, BEDINGT on AF scaling; rigorous via OBL-VALLEY-UB |
+| log J is not a separate contribution (Besse 9.36c + orbit mean curvature) | BEWIESEN (§7) |
+| fixed pointwise quotient BE bound uniform along β(a) | CONDITIONAL (AF) / INCOMPLETE_METHOD; REFUTED via OBL-VALLEY-UB (§7) |
 | ‖A‖² ≥ ¼\|⟨φ_min,b⟩\|²/λ_min → ∞ at the reducible stratum | BEWIESEN |
-| valleys repelling | heuristic |
+| valleys repelling | WRONG (§7); valleys UNRESOLVED as channel |
 
-Verification: Claude re-derived §1–§5 (connection-form computation, Lott correction, reducible blow-up). Referee: pending.
+Verification: Claude re-derived §1–§5. Referee: §7.
+
+## 7. Referee corrections (adversarial referee, 2026-12-03)
+
+§1–§3 confirmed (independent re-derivation of dω = L^†S*[X,Y], factor ½, ‖A‖² = ¼⟨b,L^†b⟩, 1/48, 1/24). §2 holds on the
+regular stratum only (L^† smooth there). Corrections:
+- **§4 identity: BEWIESEN** (not only ZITAT). Besse 9.36c: Ric^M(X,X) = Ric^B − 2|A_X|² − Σ_j|T_{V_j}X|² + ⟨∇_XN,X⟩;
+  for orbits of an isometric action N = −∇^hor log J, so the last term is −Hess log J and log J cancels exactly.
+  Requires F gauge-invariant and X horizontal. Lott 2003 cited only for the weighted-quotient statement.
+- **§4 exclusion.** "Extra terms O(1)" is false near the reducible stratum (§5); the argument does not need it: the gap
+  scaling excludes any pointwise R^B ≥ ρ whatever the O'Neill terms are. Labels: pointwise route CONDITIONAL (AF),
+  method INCOMPLETE_METHOD; the quotient-curvature mechanism itself is not excluded. Volume requirement L ≳ 1/(a m_phys)
+  or the valley window. The valley version excludes any ρ(g) ≫ 1/(gN), and is robust if levels are g^{2/3}/L.
+- **OBL-VALLEY-UB criterion.** Needed is a Rayleigh-quotient bound κ∫|df|²dν ≤ (Cg/(aN))·Var_ν f for centred f, not
+  just liminf Var f > 0. Once proven: REFUTED for the pointwise route without AF.
+- **§5 continuity gap.** At U₀ the horizontal space is one dimension larger; X, Y must also be orthogonal to the limit
+  of D_Uφ_min/|D_Uφ_min| (approach-dependent; generically possible). λ_min must be simple (stabiliser exactly U(1));
+  at central/trivial U₀ the kernel is 3-dimensional. Existence at U₀: ad_{T₃} preserves ker D*_{U₀}, so Y = [T₃,X] is
+  horizontal. Rate ‖A‖² ~ 1/λ_min ~ dist⁻².
+- **§5 "valleys repelling": WRONG (wrongful exclusion, G9).** The divergence of R^B and J → 0 are a codimension /
+  Jacobian effect of polar coordinates with no dynamical content (harmonic oscillator on su(2)²/SU(2): same blow-up,
+  ground state concentrated there). It also contradicts §4 and T068 §8, where valley states are the low-energy channel.
+  Replaced by: R^B → +∞ near the reducible stratum; no dynamical conclusion; valleys UNRESOLVED as a channel.
