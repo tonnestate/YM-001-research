@@ -5218,7 +5218,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "single-link-flip family: 8g(1-u^2-6u) <= K <= 8g(1+6u) uniformly in L (gamma units), two-sided floor of Delta_flip via lambda_max(G); G = 4 Cov_pi(b)",
+   "statement": "single-link-flip family: 8g(1-u^2-6u) <= K <= 8g(1+6u) uniformly in L (gamma units), two-sided floor of Delta_flip via lambda_max(G); G = 4 Cov_pi(b) (needs C'g^2 < (sqrt10-3)^2)",
    "deps": [
     "T75-P2",
     "T67-W1"
@@ -5241,7 +5241,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "gap implies lambda_max(G) <= 8 gamma(1+6u)/(a m_phys) (necessary condition); T067 alone does not bound lambda_max(G) (mixture witness, = T033 mixture criterion)",
+   "statement": "gap implies lambda_max(G) <= 16(1+6u)/(g^2 a m_phys) (necessary condition); T067 alone does not bound lambda_max(G) (mixture witness); link to T033 mixture criterion heuristic",
    "deps": [
     "T78-P1"
    ],

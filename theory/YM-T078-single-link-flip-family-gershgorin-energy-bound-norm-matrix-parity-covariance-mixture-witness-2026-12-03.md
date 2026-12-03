@@ -2,7 +2,7 @@
 
 Date: 2026-12-03. Labels: BEWIESEN, BEDINGT, OFFEN, ZITAT, heuristic.
 Source: owner derivation "energetische Rückwirkung" (2026-12-03), re-derived by Claude. Enumeration re-run for
-L = 3, 4, 5 (scratch t78.py): 6|E| coupled pairs, ≤ 1 shared plaquette, 12 partners per edge. Referee: pending.
+L = 3, 4, 5 (scratch t78.py): 6|E| coupled pairs, ≤ 1 shared plaquette, 12 partners per edge. Referee: §6.
 Direction control:
 - Every bound here concerns the Rayleigh–Ritz floor Δ_flip of the family span{T_eΩ}, never Δ itself (G10).
 - The lower bound on Δ_flip rigorously excludes small superpositions as counter-witnesses (type 2, narrow).
@@ -74,3 +74,23 @@ decay from a gap would be circular (G8; owner §9 notes this).
 | gap ⇒ λ_max(G) ≲ 1/(g²a·m_phys) | BEWIESEN (necessary condition) |
 | T067 alone does not bound λ_max(G) (mixture witness) | BEWIESEN |
 | OBL-XOR-NORM: λ_max(G) vs 1/(g²a) along β(a), non-circularly | OFFEN (heuristic, T077 §7: π near-uniform ⇒ G ≈ I, so the family floor ~ 1/(g²a)) |
+
+## 6. Referee corrections (adversarial referee, 2026-12-03)
+
+The core mathematics (§1, §2, the §4 computation) is OK. Corrections:
+
+- **Hypothesis made explicit.** All bounds need g small enough that C′g² < (√10−3)² ≈ 0.026. Also |s_e| ≤ 2u, by the
+  same split. Translation invariance of G uses the unique vacuum at finite L (Perron–Frobenius).
+- **Free consequence.** For u < √10−3, K ≻ 0 forces G ≻ 0, since Gc = 0 implies ψ_c = 0. So G cannot be singular.
+- **§3 units: WRONG as written.** Correct form: λ_max(G) ≤ 8γ(1+6u)/m_phys = 16(1+6u)/(g²a·m_phys). The extra factor 1/a
+  was wrong; the "equivalently" sentence was right.
+- **§2 wording.** "a·g³·m → ∞" is the condition for Δ_flip/m_phys → 0. For Δ_flip = O(m_phys) the condition is only
+  a·g³·m ≳ 1/m_phys.
+- **§4 interpretation relabelled heuristic.** The link to T033 is not exact:
+  - T033 concerns temporal clustering of an infinite-volume limit state.
+  - Ω̃ is a finite-volume superposition, a mixture in the σ-variables only up to a cross term ~√η⟨φ,1⟩.
+  - The KS vacuum is unique at every L.
+  - "Equal-time long-range order of σ ⇔ non-unique limit vacuum" is plausible but unproven.
+  - What the bound needs is sup_k Ŝ(k) < ∞; summable decay is sufficient, not necessary.
+- **§4 computation.** Matching T067 needs η ≲ C′g². Then λ_max ~ m·g², which is still unbounded, so the conclusion
+  stands.
