@@ -4629,6 +4629,17 @@
     "T58-P1"
    ],
    "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
+  },
+  {
+   "id": "T61-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "free noncompact lattice Maxwell: single transverse B Fourier mode has projected Rayleigh quotient omega_k=(2/a)sin(pi a/L)->0; G4 calibration of observable tunnel passed with one collective observable (compact U(1): BEDINGT)",
+   "deps": [
+    "T61-P2"
+   ],
+   "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
   }
  ]
 }

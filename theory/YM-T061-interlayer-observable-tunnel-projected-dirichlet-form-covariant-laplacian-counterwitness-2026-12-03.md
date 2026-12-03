@@ -74,3 +74,19 @@ Observable map O_ℓ: X_ℓ → ℝ^k (gauge-invariant, e.g. normalised loops on
 | non-abelian energy difference in comparison space as mass source | OFFEN |
 
 Verification: Claude re-derived §3–§6 (added: one-sidedness §6, Lifshitz-tail scope, T054 identification). Referee: pending.
+
+## 8. Maxwell calibration with one collective observable (owner, 2026-12-03; BEWIESEN, Claude re-checked)
+- Free non-compact lattice Maxwell, periodic side L. Transverse Fourier mode of B (real/imaginary part), canonically
+  normalised: H_k = ½(p_k² + ω_k²q_k²), ω_k² = Σ_i (2/a)² sin²(k_i a/2), k_min = 2π/L ⇒ ω_min = (2/a) sin(πa/L).
+- Vacuum: Var_ν(q_k) = 1/(2ω_k); Dirichlet form (coefficient ½ in canonical units) 𝓔(q_k) = ½. Rayleigh quotient
+  𝓔(q_k)/Var(q_k) = ω_k (q_kΩ is the exact one-photon eigenvector). Hence Δ_proj ≤ ω_min → 0 as L → ∞.
+- So **one** gauge-invariant collective observable suffices for the G4 calibration (§6 direction: projected → 0 ⇒ true
+  gap → 0). No large family needed for counter-witnesses.
+- Compact U(1) lattice theory: needs a separate transfer (spin-wave / Coulomb phase; Guth, Fröhlich–Spencer are
+  Euclidean) — BEDINGT.
+- YM analogue (OFFEN): the collective non-abelian observable (e.g. Fourier sum of gauge-invariant plaquette/loop
+  functionals) whose projected quotient would have to stay ≥ m — a necessary condition only.
+
+**Correction (owner).** Claude's chat remark "near-flat regions are equally likely for SU(2) and U(1)" was WRONG: T057
+gives positive lower bounds for both, not equal distributions. The difference in these probabilities may matter for
+Lifshitz tails and centre effects (UNRESOLVED).
