@@ -3572,7 +3572,8 @@
     "OBL-CM",
     "T34-P3",
     "T36-P1",
-    "OBL-WINDOW"
+    "OBL-WINDOW",
+    "T39-P2"
    ],
    "file": "CHATGPT.md"
   },
@@ -3638,6 +3639,38 @@
    "statement": "4D gap requires non-summable effective Cartan kernel, i.e. non-perturbative Cartan/centre disorder; surviving pointer: damp abelian-projected F^H by non-abelian magnetic field (OFFEN)",
    "deps": [],
    "file": "theory/YM-T038-ward-no-go-pure-gauge-valley-what-the-bridge-must-use-2026-12-03.md"
+  },
+  {
+   "id": "T39-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Block model: multi-site matrix-to-scalar Green domination; Feynman-Kac walk representation incl. revisits; space-time small ball without non-adjacency; annealed killing e^{-c tau^{1/5}}; walk sums e^{-c d^{3/19}} uniformly in n",
+   "deps": [
+    "T34-P1",
+    "T32-P4"
+   ],
+   "file": "theory/YM-T039-block-model-feynman-kac-walk-killing-photon-correlation-decay-2026-12-03.md"
+  },
+  {
+   "id": "T39-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Block model: full-measure photon correlation time decay e^{-c D^{1/3}}; spectral weight of linear observables in (0,eps] <= C eps e^{-c eps^{-1/3}}, uniformly in n",
+   "deps": [],
+   "file": "theory/YM-T039-block-model-feynman-kac-walk-killing-photon-correlation-decay-2026-12-03.md"
+  },
+  {
+   "id": "T39-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Block model kappa scaling k=kappa g^{2/3}; inf_n gap <= 4 k^{-1/4}(1+ln k)^{1/2} for k >~ 70: no gap uniform in n and kappa",
+   "deps": [
+    "T36-P2"
+   ],
+   "file": "theory/YM-T039-block-model-feynman-kac-walk-killing-photon-correlation-decay-2026-12-03.md"
   }
  ],
  "edges": [
@@ -5807,6 +5840,11 @@
    "type": "depends_on"
   },
   {
+   "from": "T39-P2",
+   "to": "OBL-GLOBAL",
+   "type": "depends_on"
+  },
+  {
    "from": "T33-P1",
    "to": "OBL-BRIDGE",
    "type": "depends_on"
@@ -5839,6 +5877,21 @@
   {
    "from": "T35-P3",
    "to": "T38-W2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T34-P1",
+   "to": "T39-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T32-P4",
+   "to": "T39-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T36-P2",
+   "to": "T39-P3",
    "type": "depends_on"
   }
  ],
