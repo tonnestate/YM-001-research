@@ -2,7 +2,7 @@
 
 Date: 2026-12-03. Labels: BEWIESEN, BEDINGT, OFFEN, ZITAT. Numerics: Claude's cube check (scratch, discovery only).
 Source: owner correction (2026-12-03, polynomial system with P as unknown), checked and extended by Claude.
-Adversarial referee: pending.
+Adversarial referee: §5.
 Direction control: tool for OBL-CHI-INF (T070 §4) and mission YM-QUANTUM-BLOWUP-001 WP2/WP3. Not a result under the
 acceptance rule.
 
@@ -51,4 +51,25 @@ U_e(t) = exp(tξ_e)U_e with ξ ∈ ker D*_{U₀}.
 | χ′ = χ_{U₀} − ‖S*[X,ŵ]‖², positive in cube samples | numerics only |
 | higher-order arcs, k = 3 points, OBL-CHI-INF | OFFEN |
 
-Verification: Claude derived §2–§3 and checked §3 numerically. Referee: pending.
+Verification: Claude derived §2–§3 and checked §3 numerically. Referee: §5.
+
+## 5. Referee corrections (adversarial referee, 2026-12-03)
+
+Nothing WRONG. Fixes:
+- **§1.** X ∈ Ran P is part of the system. "Regular" (det L_U ≠ 0) is an open semialgebraic condition, not an equation.
+  rank D_U = 3|V| on the regular stratum; the centre acts trivially under Ad, so there is no stabiliser issue.
+- **§2.** Citation: the set {(U,P): …, det L_U > 0} is semialgebraic; curve selection by Bochnak–Coste–Roy Thm 2.5.5
+  (continuous Nash arc, analytic after t = s^q) or Milnor Lemma 3.1. For OBL-CHI-INF arcs are not needed: compactness
+  of (U,P,X) and continuity of tr(C_X P C_X*) give inf over regular U of χ_min ≥ min over closure points.
+- **§3 hypothesis.** Delete "generic": the condition used is k = dim ker L = 1 (holonomy in a torus, not central;
+  includes O(2) Ad-stabiliser cases such as all rotations by π).
+- **§3 proof (written out).** Degenerate perturbation: λ₁ = 0, λ₂ = ‖P_hor(U₀)[T₃,ξ]‖², φ₁ = −L₀^†D₀*[T₃,ξ], so
+  D(t)φ(t)/t → P_hor[T₃,ξ]; the other 3|V|−1 directions converge to Ran D₀ by the spectral gap of L₀ there; U(t) is
+  regular for small t ≠ 0 since λ_min ≈ t²|w|². For arbitrary ξ, ŵ ∝ [T₃, P_hor ξ], so ξ ∈ ker D* is w.l.o.g.
+- **§3 reachable set.** ker D*_{U₀} = H^C ⊕ H^⊥ (edgewise Cartan projector Π_C); ad_{T₃} kills H^C and is orthogonal
+  with J² = −I on H^⊥. First-order reachable set = **unit sphere of H^⊥ = ker D*_{U₀} ∩ (T₃^⊥)^E**; vectors with a
+  Cartan component are never reached. χ_{U₀} in χ′ is the trace over the full (3(|E|−|V|)+1)-dimensional H₀.
+- **§4.** "Leading term of P_hor(U₀)[T₃,·] applied to the gauge-fixed arc"; a purely vertical off-Cartan first order is
+  pure gauge and the effective ŵ comes from second order. Referee numerics (cube) support the conjecture **every arc
+  limit at a k = 1 point is P₀ − nn* with n ∈ S(H^⊥)** (OFFEN; hint: Π_C and ad_{T₃} commute with every operator at U₀).
+  If proved, OBL-CHI-INF at k = 1 points is exactly: min over n ∈ S(H^⊥), unit X ∈ H₀ ∩ n^⊥ of χ′ > 0.

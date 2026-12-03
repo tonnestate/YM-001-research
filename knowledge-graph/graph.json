@@ -5013,7 +5013,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "first-order reachable limit projectors at U(1)-stabiliser points: P_hor(U0)-ww*, w=[T3,xi] horizontal; every off-Cartan unit w occurs; chi_lim=chi_U0(X)-||S*[X,w]||^2",
+   "statement": "first-order reachable limit projectors at k=dim ker L=1 points: P_hor(U0)-ww*, w in unit sphere of H_perp = ker D*_U0 cap (T3^perp)^E (all of it); chi_lim=chi_U0(X)-||S*[X,w]||^2; conjecture: all arc limits of this form (referee §5)",
    "deps": [
     "T72-P1"
    ],
