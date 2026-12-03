@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-479 nodes, 578 dependency edges. Status counts: BEWIESEN 296, OFFEN 71, WIDERLEGT 35, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+483 nodes, 583 dependency edges. Status counts: BEWIESEN 299, OFFEN 72, WIDERLEGT 35, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -74,7 +74,8 @@
 - **OBL-CHI-UNIF** — lower bound on chi_min uniform in lattice size N, in particular near flat connections  (deps: OBL-CHI-INF)
 - **OBL-UNIV** — continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5)  (deps: —)
 - **OBL-XOR** — pencil floor on span{T_z Omega} cap Omega-perp bounded below uniformly in a, L (else counter-witness)  (deps: T75-P2)
-- **OBL-XOR-ENERGY** — sign of tau_{b,p} = <Omega,P_b W_p Omega> (positive-definiteness of s -> <Omega,T_s W_p Omega>)  (deps: T77-P1)
+- **OBL-XOR-ENERGY** — sign of tau_{b,p} = <Omega,P_b W_p Omega> (positive-definiteness of s -> <Omega,T_s W_p Omega>); row sums >0 and single-loop tau>0 BEWIESEN; general sign open (test: d=3 single cube)  (deps: T77-P1)
+- **OBL-XOR-NORM** — non-circular bound on lambda_max of the parity covariance G along beta(a)  (deps: T78-P1)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -641,5 +642,9 @@ graph LR
 | T76-W1 | counterexample | BEWIESEN | same vacuum nu, different generators L_A: Delta_eps <= kappa eps l/c0 -> 0; vacuum alone does not fix the gap; kinetic operator + Omega fix V; excludes only A-invariant inferences (inf A->0); A>=cI gives Delta_A>=c Delta_I |  | theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md |
 | T76-P1 | theorem | CHECKED | G10 audit (not a theorem): no YM-001 result infers a gap invariantly under changes of the kinetic metric; T033 (2a), T046 (2d), T060 (2b) pass revised G10 | T74-W1, T76-W1 | theory/YM-T076-mobility-counterwitness-same-vacuum-different-gap-g10-reduction-control-cause-audit-2026-12-03.md |
 | T77-P1 | theorem | BEWIESEN | parity Dirichlet form: <psi_c,(H-E0)psi_c> = 1/2 sum t_{b,p}(c_b-c_{b+dp})^2, cut bound Delta <= crossing/(pi(S)(1-pi(S))); span{Omega_b} = span{T_z Omega} (Fourier dual of T075 pencil) | T75-P2, T74-P1 | theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md |
-| T77-P2 | theorem | BEWIESEN | centre/parity mechanism cannot be universal: trivial for G2 and SO(3) (single parity class); lower bounds on parity graph are G10 compressions, OBL-COMPLEMENT = full in-sector gap | T77-P1 | theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md |
-| OBL-XOR-ENERGY | obligation | OFFEN | sign of tau_{b,p} = <Omega,P_b W_p Omega> (positive-definiteness of s -> <Omega,T_s W_p Omega>) | T77-P1 | theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md |
+| T77-P2 | theorem | BEWIESEN | centre/parity mechanism trivial for G2 (clean control); not universal, but SU(2)-specific route admissible (G9); lower bounds on parity graph are G10 compressions; complement sum_b(H_b - C Omega_b) carries full problem | T77-P1 | theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md |
+| OBL-XOR-ENERGY | obligation | OFFEN | sign of tau_{b,p} = <Omega,P_b W_p Omega> (positive-definiteness of s -> <Omega,T_s W_p Omega>); row sums >0 and single-loop tau>0 BEWIESEN; general sign open (test: d=3 single cube) | T77-P1 | theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md |
+| T78-P1 | theorem | BEWIESEN | single-link-flip family: 8g(1-u^2-6u) <= K <= 8g(1+6u) uniformly in L (gamma units), two-sided floor of Delta_flip via lambda_max(G); G = 4 Cov_pi(b) | T75-P2, T67-W1 | theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md |
+| T78-W1 | counterexample | BEWIESEN | superpositions of m single-link flips have Delta_flip >= 16(1-u^2-6u)/(g^2a[1+(m-1)(2u+4u^2)]): excluded unless a g^3 m -> inf (sub-physical scales only) | T78-P1 | theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md |
+| T78-P2 | theorem | BEWIESEN | gap implies lambda_max(G) <= 8 gamma(1+6u)/(a m_phys) (necessary condition); T067 alone does not bound lambda_max(G) (mixture witness, = T033 mixture criterion) | T78-P1 | theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md |
+| OBL-XOR-NORM | obligation | OFFEN | non-circular bound on lambda_max of the parity covariance G along beta(a) | T78-P1 | theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md |

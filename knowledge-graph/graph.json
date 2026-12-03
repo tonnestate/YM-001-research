@@ -5195,7 +5195,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "centre/parity mechanism cannot be universal: trivial for G2 and SO(3) (single parity class); lower bounds on parity graph are G10 compressions, OBL-COMPLEMENT = full in-sector gap",
+   "statement": "centre/parity mechanism trivial for G2 (clean control); not universal, but SU(2)-specific route admissible (G9); lower bounds on parity graph are G10 compressions; complement sum_b(H_b - C Omega_b) carries full problem",
    "deps": [
     "T77-P1"
    ],
@@ -5206,11 +5206,56 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "sign of tau_{b,p} = <Omega,P_b W_p Omega> (positive-definiteness of s -> <Omega,T_s W_p Omega>)",
+   "statement": "sign of tau_{b,p} = <Omega,P_b W_p Omega> (positive-definiteness of s -> <Omega,T_s W_p Omega>); row sums >0 and single-loop tau>0 BEWIESEN; general sign open (test: d=3 single cube)",
    "deps": [
     "T77-P1"
    ],
    "file": "theory/YM-T077-parity-dirichlet-form-xor-energy-identity-equals-centre-flip-pencil-cut-bound-g2-control-2026-12-03.md"
+  },
+  {
+   "id": "T78-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "single-link-flip family: 8g(1-u^2-6u) <= K <= 8g(1+6u) uniformly in L (gamma units), two-sided floor of Delta_flip via lambda_max(G); G = 4 Cov_pi(b)",
+   "deps": [
+    "T75-P2",
+    "T67-W1"
+   ],
+   "file": "theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "T78-W1",
+   "type": "counterexample",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "superpositions of m single-link flips have Delta_flip >= 16(1-u^2-6u)/(g^2a[1+(m-1)(2u+4u^2)]): excluded unless a g^3 m -> inf (sub-physical scales only)",
+   "deps": [
+    "T78-P1"
+   ],
+   "file": "theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "T78-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "gap implies lambda_max(G) <= 8 gamma(1+6u)/(a m_phys) (necessary condition); T067 alone does not bound lambda_max(G) (mixture witness, = T033 mixture criterion)",
+   "deps": [
+    "T78-P1"
+   ],
+   "file": "theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md"
+  },
+  {
+   "id": "OBL-XOR-NORM",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "non-circular bound on lambda_max of the parity covariance G along beta(a)",
+   "deps": [
+    "T78-P1"
+   ],
+   "file": "theory/YM-T078-single-link-flip-family-gershgorin-energy-bound-norm-matrix-parity-covariance-mixture-witness-2026-12-03.md"
   }
  ],
  "edges": [
@@ -8102,6 +8147,31 @@
   {
    "from": "T77-P1",
    "to": "OBL-XOR-ENERGY",
+   "type": "depends_on"
+  },
+  {
+   "from": "T75-P2",
+   "to": "T78-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T67-W1",
+   "to": "T78-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T78-P1",
+   "to": "T78-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T78-P1",
+   "to": "T78-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T78-P1",
+   "to": "OBL-XOR-NORM",
    "type": "depends_on"
   }
  ],

@@ -89,3 +89,28 @@ identified with any PNP object (standing constraint).
 | lower bounds on the parity graph are compressions; OBL-COMPLEMENT = full in-sector gap | BEWIESEN (G10 logic) |
 | centre/parity mechanism cannot be universal (G₂, SO(3)) | BEWIESEN |
 | OBL-XOR-ENERGY sign of τ | OFFEN |
+
+## 7. Referee corrections (adversarial referee, 2026-12-03)
+
+- **§1 OK.** The identity also holds for complex c, as ½Σt|c_b − c_b′|². The cut bound does not need t ≥ 0.
+- **§2 OK, but one sub-claim and its reason are wrong.** The non-invariance of span{Ω_b} was asserted, not proved, and
+  its stated reason is wrong: the electric term *preserves* each H_b. Non-invariance comes from W_pΩ_b leaving the
+  span. Status: OFFEN; to be shown in the one-plaquette model or at second order in strong coupling.
+- **§3 reworded.** H_b is not H-invariant, since W_p leaves it, so "gap problem inside each sector" is wrong. Correct
+  form: the complement ⊕_b(H_b ⊖ ℂΩ_b) carries the full problem, coupling included. "Non-constant f" means
+  ⟨Ω_b,fΩ_b⟩ = 0; Ω_b has zeros.
+- **§3 added (heuristic).** span{T_zΩ} contains only thin, lattice-scale centre flips. At weak coupling, π is close to
+  uniform and every cut gives Δ ≲ O(γ) ~ 1/(g²a). That diverges in physical units, so the counter-witness route via
+  OBL-XOR is very likely empty as a → 0. This is flagged, not proved.
+- **§4.** G₂ is a clean control (trivial centre, simply connected). SO(3) is dropped from the BEWIESEN line: it has the
+  same Lie algebra, so it is no independent universality test, and it keeps Z₂ structure (π₁ = Z₂, Mack–Petkova
+  monopoles). "Not universal" describes the mechanism; it is no reason to drop it (G9). A centre-specific SU(2) proof
+  remains admissible.
+- **§5, OBL-XOR-ENERGY, new BEWIESEN facts:**
+  - row sums Σ_pτ_{b,p} = γ⁻¹⟨Ω_b,(K′−E₀)Ω_b⟩ > 0, using E₀ < γ|P|;
+  - τ > 0 exactly for a single loop.
+  - Leading strong- and weak-coupling orders are positive (heuristic).
+  - There is no Perron–Frobenius/Bochner argument: s ↦ ⟨Ω,T_sW_pΩ⟩ is not of the form ⟨φ,T_sφ⟩, and SU(2) Weingarten
+    signs can be negative.
+  - "Not implied by Ω > 0" becomes "not known to follow".
+  - The likeliest place for a negative τ is the d = 3 single cube, where a link lies in four plaquettes.
