@@ -152,3 +152,21 @@ isospectrality and BFS hold.
 - **§7.** Only the count lives on R; eigenvectors keep S-components −M_SS⁻¹M_SR c_R. The T046 identification is
   unchecked (heuristic). Haynsworth: LAA 1 (1968) 73–81; counts are strict.
 - **Note on §8:** R(z) depends on K and G, hence on ω; G_eff, K_eff are therefore **not** linear in ω.
+
+## 10. Referee corrections to §8 (adversarial referee, 2026-12-03; accepted)
+
+Nothing in §8 is WRONG; the identities M_eff = R*MR, M_eff′ = −R*GR, G_eff = R*GR, K_eff = R*KR, G_eff ≻ 0, the
+ΔG/ΔK formulas (ΔG = −G_RS X − X*G_SR + X*G_SS X, X = M_SS⁻¹M_SR, indefinite) and the exact-eigenvector claim (and its
+converse) hold.
+- The derivative identity needs M_SS(z) invertible on an open interval. Strict decrease of branches holds also at
+  degenerate crossings (Rellich: analytic eigenpairs; ordered eigenvalues are Lipschitz and strictly decreasing).
+- **"Zero crossings are exactly the Ritz energies" (GAP, qualified):** true away from the S-spectrum. Pencil
+  eigenvalues where M_SS is singular are missed; at a singular point of M_SS whose null vector v is annihilated by
+  M_RS, M_eff stays finite but (0, v) is a true eigenvector the contraction never sees. The S-pencil spectrum must be
+  tracked separately.
+- **Order-independence (GAP, qualified):** the Crabtree–Haynsworth quotient formula (Proc. AMS 22 (1969) 364–366)
+  needs every intermediate pivot invertible; intermediate steps can create spurious poles that cancel later. The
+  total inertia In(M_SS) is order-independent, its split across steps is not.
+- **Citations:** Bach–Chen–Fröhlich–Sigal, J. Funct. Anal. 203 (2003) 44–92 treats H − z (G = I); the pencil version
+  is better credited to Löwdin partitioning.
+- **Cartan remark:** |∇W|² = [1 − W(A²)]/8 holds on all of SU(2) (normalisation X_a = iσ_a/2, W = ½tr).
