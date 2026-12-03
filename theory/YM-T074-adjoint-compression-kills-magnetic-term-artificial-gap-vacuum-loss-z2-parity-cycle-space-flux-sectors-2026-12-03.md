@@ -1,7 +1,7 @@
 # YM-T074 — Haar adjoint compression kills the magnetic term (artificial gap, vacuum loss); Z₂ representation parity = cycle space, flux sectors
 
 Date: 2026-12-03. Labels: BEWIESEN, BEDINGT, OFFEN, ZITAT. No numerics.
-Source: owner audit continuation (2026-12-03), checked by Claude. Adversarial referee: pending.
+Source: owner audit continuation (2026-12-03), checked by Claude. Adversarial referee: §6.
 Direction control: type-(2) statements about a concrete (faulty) reduction route: "compress SU(2) to its adjoint layer,
 then bound the gap". No YM-001 result uses this compression (checked: T060 is a Feshbach-type j-elimination keeping
 the magnetic back-reaction; T066–T073 work on L²(SU(2)^E, ν)).
@@ -64,5 +64,21 @@ the check.
 | low-energy states in odd parity / non-trivial flux sectors | OFFEN (OBL-Z2GAP, F1) |
 | YM-001 results affected | none (no file uses PHP) |
 
-Verification: Claude re-derived §1–§3, added the SO(3)-action caveat, the side-3 exception and the duality. Referee:
-pending.
+Verification: Claude re-derived §1–§3, added the SO(3)-action caveat, the side-3 exception and the duality. Referee: §6.
+
+## 6. Referee corrections (adversarial referee, 2026-12-03)
+
+Nothing WRONG; wording fixes:
+- **§1.** The gap is that of PHP on Ran P ∩ gauge-invariant (a single j = 1 link costs 2κ off the gauge-invariant part).
+  Minimality: a single non-zero spin at a vertex admits no invariant, so the support has minimum degree ≥ 2 and
+  |supp| ≥ girth; j ≥ 2 costs 6κ > 2κ. ℓ_min = 4 for side ≥ 4 and open boxes, 3 for side 3; side ≤ 2 excluded (double
+  edges/self-loops). χ₁(U_p) = 4W_p² − 1 is flip-invariant (SO(3) caveat OK).
+- **§2.** C is T067 §4 step 3's C′, volume-independent (T067 §7). M explicit: e.g. xy-plaquettes at even (x,y) are
+  edge-disjoint, M = N³/4 for even N. Uniform signs: one private edge per plaquette maps s ↦ τ·s for every τ.
+  Ω(σU) = Ω(U) for σ ∈ Z¹ by uniqueness and positivity of the ground state.
+- **§3.** Write ∂₂p. Duality as Pontryagin duality of filtrations: Z₁ = (C¹/B¹)^, B₁ = im ∂₂ = (C¹/Z¹)^ ≅ (B²)^,
+  H₁ = Z₁/B₁ = (Z¹/B¹)^; T073's "dz ⊕ H¹" is an extension 0 → H¹ → C¹/B¹ → B² → 0, split only non-canonically.
+  Sharper: Ω is supported on b ∈ B₁, with vanishing weight on b = 0 itself (restatement of ‖PΩ‖ → 0).
+- **§4 rule, reworded:** a spectral bound on QHQ or Qe^{−tH}Q proves a gap of H only together with a bound on the
+  complement (exact Feshbach/Schur, or an explicit Q^⊥ estimate). Check (Claude): T046 §1 passes — its (UV) hypothesis
+  ‖(I−Q)ψ‖² ≤ K·E is exactly the complement bound. T033's compressed slab-word algebra to be checked before adoption.
