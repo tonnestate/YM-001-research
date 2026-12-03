@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-408 nodes, 509 dependency edges. Status counts: BEWIESEN 247, OFFEN 61, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+412 nodes, 514 dependency edges. Status counts: BEWIESEN 250, OFFEN 61, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 10, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -64,7 +64,7 @@
 - **OBL-NAUNC** — Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates)  (deps: —)
 - **OBL-SUPERPOS** — (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*  (deps: OBL-NAUNC, T52-P3, T54-P2, T55-P1)
 - **OBL-VALLEY** — quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning [T053 §8: formulation incomplete (W_eff undefined, valley only for constant modes); INCOMPLETE_METHOD]  (deps: T53-P3, OBL-SUPERPOS, OBL-NAUNC)
-- **OBL-ATENS** — approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8]  (deps: T56-P3, OBL-IR)
+- **OBL-ATENS** — approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8]  (deps: OBL-IR, T56-P3, T57-P3)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -561,4 +561,8 @@ graph LR
 | T56-P1 | theorem | BEWIESEN | DQIEH: capacity C = Poincare constant of nu; C = 1/Delta_phys on total family; counting form N(E) via min-max | T54-P2 | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
 | T56-P2 | theorem | BEWIESEN | replica path/congestion bound; simultaneous geodesic paths preserve product Haar but give only O(N) (non-local paths lose volume) | T56-P1 | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
 | T56-P3 | theorem | BEWIESEN | composition: approximate tensorisation (AT) + local block Poincare (LP) => m_G >= 1/(r C_AT C_loc); T046 shape [§8: C_loc not OBL-UV-type (T050 G6); (LP) uniform in L is its own premise] | T56-P1 | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
-| OBL-ATENS | obligation | OFFEN | approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8] | T56-P3, OBL-IR | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
+| OBL-ATENS | obligation | OFFEN | approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8] | OBL-IR, T56-P3, T57-P3 | theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md |
+| T57-P1 | theorem | BEWIESEN | volume-uniform two-sided minorisation of KS conditional block law (Feynman-Kac + heat kernels), fixed a, SU(2) and U(1) |  | theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md |
+| T57-P2 | theorem | BEWIESEN | (LP) uniform in L for fixed finite blocks at fixed a (Holley-Stroock); degenerates exp(C(b/a)^3/g^2) for physical blocks | T57-P1, T56-P3 | theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md |
+| T57-P3 | theorem | BEDINGT | G4 at fixed a: (AT) uniformly in L fails for Coulomb U(1); mass content of T056 decomposition sits in (AT) | T57-P2 | theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md |
+| T57-P4 | theorem | BEWIESEN | three-channel determinant det K_e = [W(ABC)-W(ACB)]^2/256, lambda_min >= [dW]^2/36; one/two/three-channel hierarchy | T55-P1 | theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md |

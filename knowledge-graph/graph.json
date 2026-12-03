@@ -4439,10 +4439,54 @@
    "label": "OFFEN",
    "statement": "approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8]",
    "deps": [
+    "OBL-IR",
     "T56-P3",
-    "OBL-IR"
+    "T57-P3"
    ],
    "file": "theory/YM-T056-dual-information-energy-hypergraph-capacity-replica-paths-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T57-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "volume-uniform two-sided minorisation of KS conditional block law (Feynman-Kac + heat kernels), fixed a, SU(2) and U(1)",
+   "deps": [],
+   "file": "theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md"
+  },
+  {
+   "id": "T57-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "(LP) uniform in L for fixed finite blocks at fixed a (Holley-Stroock); degenerates exp(C(b/a)^3/g^2) for physical blocks",
+   "deps": [
+    "T57-P1",
+    "T56-P3"
+   ],
+   "file": "theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md"
+  },
+  {
+   "id": "T57-P3",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "G4 at fixed a: (AT) uniformly in L fails for Coulomb U(1); mass content of T056 decomposition sits in (AT)",
+   "deps": [
+    "T57-P2"
+   ],
+   "file": "theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md"
+  },
+  {
+   "id": "T57-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "three-channel determinant det K_e = [W(ABC)-W(ACB)]^2/256, lambda_min >= [dW]^2/36; one/two/three-channel hierarchy",
+   "deps": [
+    "T55-P1"
+   ],
+   "file": "theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6982,13 +7026,38 @@
    "type": "depends_on"
   },
   {
+   "from": "OBL-IR",
+   "to": "OBL-ATENS",
+   "type": "depends_on"
+  },
+  {
    "from": "T56-P3",
    "to": "OBL-ATENS",
    "type": "depends_on"
   },
   {
-   "from": "OBL-IR",
+   "from": "T57-P3",
    "to": "OBL-ATENS",
+   "type": "depends_on"
+  },
+  {
+   "from": "T57-P1",
+   "to": "T57-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T56-P3",
+   "to": "T57-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T57-P2",
+   "to": "T57-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T55-P1",
+   "to": "T57-P4",
    "type": "depends_on"
   }
  ],
