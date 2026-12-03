@@ -71,3 +71,34 @@ physical gap.
 | §3 abelian-blind (U(1) twin), local uncertainty fails G4 | BEWIESEN (twin) / heuristic (G4) |
 | vacuum-relative electric–magnetic uncertainty relation | OFFEN — must be non-abelian (su(2) commutators) to pass G4 |
 | OBL-AVG SU(2) = small-field perturbation + OBL-EXIT | OFFEN (heuristic reduction) |
+
+## 7. Referee corrections (2026-12-03)
+
+**§1.**
+- Take j₀ ≥ 0; the recursion breaks at χ_{1/2}χ_0 = χ_{1/2}.
+- ψ_N is one example of a general fact: any class function peaked at U = 1 spans many representations at low magnetic
+  energy.
+
+**§2.** Ω must be real and positive (Perron–Frobenius). The energy sits entirely in the vacuum-orthogonal part. The
+small-θ denominator is 1 − |∫e^{iθF}dν|² ≈ θ²Var_ν F.
+
+**§3.**
+- The singular-set relation is an equality.
+- "Relative curvature" means loop holonomy. Relating it to plaquette curvature needs a non-abelian Stokes or area bound,
+  which is not given here.
+
+**§4.**
+- The U(1) twin holds; "massless" refers to d = 4 at weak coupling (3D compact U(1) is gapped: Polyakov,
+  Göpfert–Mack).
+- The per-plaquette G4 statement is **heuristic**, not proved.
+- **WRONG (Claude's candidates withdrawn).** The proposed su(2) inputs say nothing about the vacuum sector:
+  - the zero-point Casimir vanishes on j = 0, exactly like U(1) n = 0;
+  - gauge covariance forces ⟨E^a⟩ = 0 in gauge-invariant states, so ΔE_xΔE_y ≥ ½|⟨E_z⟩| reduces to 0 ≥ 0.
+  - A valid non-abelian input must be vacuum-relative and collective (multi-link).
+
+**§5.**
+- **WRONG formula.** In the average, Σw_iw_j[A_i, A_j] = 0, and A_i² is scalar and is removed by the normalisation. So
+  Q(M) = exp(iaĀ + O(a³)). Commutators enter only through BCH inside each path product.
+- **GAP.** |M| ≥ ½ allows relative holonomy of order one. That is not Bałaban's small-field region, so an
+  intermediate field band is covered by neither perturbation nor the singular set.
+- The reduction "OBL-AVG(SU(2)) = T049 + OBL-EXIT" is **incomplete**. It must also cover the intermediate band.

@@ -4231,7 +4231,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "Vacuum-relative electric-magnetic uncertainty relation using su(2) commutators (no U(1) analogue), collective",
+   "statement": "Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates)",
    "deps": [],
    "file": "theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md"
   }

@@ -61,7 +61,7 @@
 - **OBL-AVG** — Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a [Maxwell control closed by T049; SU(2) open]  (deps: —)
 - **OBL-EXIT** — Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions  (deps: —)
 - **OBL-SMALLBOX** — Compare conditional block gaps of the vacuum measure nu with the perturbatively controlled small-box (b Lambda<<1) Yang-Mills spectrum; candidate non-circular energy source for route 1  (deps: —)
-- **OBL-NAUNC** — Vacuum-relative electric-magnetic uncertainty relation using su(2) commutators (no U(1) analogue), collective  (deps: —)
+- **OBL-NAUNC** — Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates)  (deps: —)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -539,4 +539,4 @@ graph LR
 | T51-W1 | theorem | WIDERLEGT | Growing representation diameter forces linear magnetic plaquette energy: coherent character state has energy 1-cos(pi/(N+1)) |  | theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md |
 | T51-P1 | theorem | BEWIESEN | Phase excitations e^{i theta F} Omega leave H_B unchanged; excess energy purely electric (g^2 theta^2/2a) int \|grad F\|^2 dnu | T50-P1 | theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md |
 | T51-P2 | theorem | BEWIESEN | Quaternion averaging identity 1-\|M\|^2 = sum w_i w_j (1-Re tr U_i^dag U_j /2); abelian twin for U(1) (G4-blind) | OBL-AVG | theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md |
-| OBL-NAUNC | obligation | OFFEN | Vacuum-relative electric-magnetic uncertainty relation using su(2) commutators (no U(1) analogue), collective |  | theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md |
+| OBL-NAUNC | obligation | OFFEN | Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates) |  | theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md |
