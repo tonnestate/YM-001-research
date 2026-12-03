@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-434 nodes, 536 dependency edges. Status counts: BEWIESEN 267, OFFEN 63, WIDERLEGT 31, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+438 nodes, 540 dependency edges. Status counts: BEWIESEN 270, OFFEN 64, WIDERLEGT 31, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -67,6 +67,7 @@
 - **OBL-ATENS** — approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8]  (deps: OBL-IR, T56-P3, T57-P3)
 - **OBL-BOOT** — (restated T058 §9) for every finite family a truncation such that all omega with positivity, Mandelstam, Hamiltonian stationarity and ground-state positivity (quadratic in omega via E0=omega(H)) satisfy K >= m Cov, m uniform in L,a; non-convex; SU(2)-specific input must be commutator/stationarity terms (Mandelstam holds for U(1) cos); INCOMPLETE_METHOD  (deps: T58-P2)
 - **OBL-TWOSCALE-O** — two-scale lower bound via observable O: projected gap of (mu,A) + fibre Poincare for nu(.|O=y) uniform in y + coupling bound, uniform in L and along beta(a); fibre part = T046 (UV) with G=sigma(O)  (deps: T61-P2)
+- **OBL-BLOCKHESS** — block-Hessian (Otto-Reznikoff-type) criterion for nu: (kappa_i delta_ij - kappa_ij) >= rho > 0 uniformly in L and along beta(a); Maxwell must fail  (deps: T65-P1, T65-P3)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -590,3 +591,7 @@ graph LR
 | T63-P2 | theorem | BEWIESEN | necessity: gap m => S >= m N; with d=lambda_min(D): mu d/(mu+d) <= gap <= min(mu_opt,d) <= 2 mu d/(mu+d); gap <= lambda_min(D) always (intrinsic circularity for spatial blocks) | T63-P1 | theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md |
 | T64-P1 | theorem | BEWIESEN | maximal correlation bounds: c^2 <= chi^2; sup\|four-point log cross ratio\| <= eps => c <= (e^eps-1)/2 | T62-P1 | theory/YM-T064-recursive-overlap-product-bound-chi2-four-point-cross-ratio-calibration-2026-12-03.md |
 | T64-W1 | counterwitness | WIDERLEGT | route: gap => uniform sup-norm four-point cross-ratio bound (free massive Gaussian has sup\|D\|=infinity); calibrated target must be L2-type (top canonical correlation) | T64-P1 | theory/YM-T064-recursive-overlap-product-bound-chi2-four-point-cross-ratio-calibration-2026-12-03.md |
+| T65-P1 | theorem | BEWIESEN | effective coupling after eliminating W: J_eff = E[J\|x,y] - Cov(grad_X F, grad_Y F\|x,y); Gaussian: Schur on precision, c = \|\|A^-1/2 C B^-1/2\|\| | T62-P1 | theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md |
+| T65-P2 | counterwitness | BEWIESEN | free noncompact Maxwell: proportional slab split has liminf c_XY >= \|rho_inf\| > 0 (kernel -1/(2 sin^2)); dyadic summable-c_k route fails for Maxwell | T64-P1 | theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md |
+| T65-P3 | theorem | BEWIESEN | Riccati: V - E0 = (g^2/2a)(\|grad F\|^2/4 - Delta F/2), F=-log Omega^2 |  | theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md |
+| OBL-BLOCKHESS | obligation | OFFEN | block-Hessian (Otto-Reznikoff-type) criterion for nu: (kappa_i delta_ij - kappa_ij) >= rho > 0 uniformly in L and along beta(a); Maxwell must fail | T65-P1, T65-P3 | theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md |
