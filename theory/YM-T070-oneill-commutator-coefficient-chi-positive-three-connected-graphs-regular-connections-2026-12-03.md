@@ -3,7 +3,7 @@
 Date: 2026-12-03. Labels: BEWIESEN, BEDINGT, WIDERLEGT, OFFEN, ZITAT, EXTERN BEHAUPTET. Numerics: owner's runs and
 Claude's checks (scratch scripts, not part of the proof).
 Source: owner (2026-12-03: Q₈ enumeration, continuous runs, exact rational counter-witness, theorem with proof sketch),
-checked by Claude. Adversarial referee: pending.
+checked by Claude. Adversarial referee: §6.
 Direction control: lemma for the quotient-curvature branch (T066 §7, T069). Under the acceptance rule not a result:
 a pointwise O(1) O'Neill term cannot carry the gap (T069 §4/§7, CONDITIONAL). It matters only inside integrated or
 relative bounds, and only with constants uniform in the lattice size.
@@ -75,4 +75,21 @@ side-2 torus, which has double edges). Uses only the group algebra and regularit
 | PNP blow-up / quantum function | not used; the argument is the SU(2) rank-2 fact and graph connectivity |
 
 Verification: Claude re-derived §2–§3 (completed step 3 with D*X = 0, checked step 4 via 3-connectivity) and ran
-independent cube checks (§1). Referee: pending.
+independent cube checks (§1). Referee: §6.
+
+## 6. Referee corrections (adversarial referee, 2026-12-03)
+
+Theorem BEWIESEN confirmed; nothing WRONG. Fixes:
+- **Step 1.** On the regular stratum D_U is injective, so φ is the unique solution of D_Uφ = [S_Uw, X]; hence φ, φ_v
+  and t are linear in w₀ (φ_v is not free). Connectedness of G − v needs only 2-connectivity; 3-connectivity is used in
+  step 4 (G − {u,v} connected; minimum degree ≥ 3 gives a neighbour a ≠ u).
+- **Step 2.** c_e is the transported ψ₀ without sign flip: c_e = Ad(U_e)ψ₀_y (out), Ad(U_e⁻¹)ψ₀_x (in).
+- **Step 3** reads "Case r_v ≤ 1 ⇒ X|_{star(v)} = 0". Step 4 needs "simple": parallel (u,v) edges with different axes
+  would defeat it.
+- **§2.** Correct factorisation: ad_X^T S_U = D_U T (equivalently S_U* ad_X = T*D_U*). The determinant criterion is
+  a rational equation in U (polynomial after clearing powers of det L_U), not a polynomial one.
+- **§1.** The threshold "χ ≥ ‖X‖²" is normalisation-dependent (owner's convention; Claude's numbers use the
+  cross-product su(2)). Claude's near-I values are single-path values, not minima. Referee, 200 samples each
+  (cross-product normalisation): cube random 1.11, ε = 0.3: 0.739, ε = 0.03: 0.729; K₄: 0.458 / 0.338 / 0.291;
+  K_{2,4} (only 2-connected): 0.453 / 0.277 / 0.281. No zero found.
+- **G9.** K_{2,4} suggests 3-connectivity is sufficient, not necessary. No exclusion of other graphs is implied.

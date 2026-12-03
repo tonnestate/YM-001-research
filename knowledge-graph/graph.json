@@ -4929,7 +4929,7 @@
    "type": "theorem",
    "status": "WIDERLEGT",
    "label": "WIDERLEGT",
-   "statement": "chi_U(X)>=||X||^2 on continuous SU(2) cube (owner exact rational witness 0.6698; Q8 bound 1.059 non-generic)",
+   "statement": "chi_U(X)>=||X||^2 on continuous SU(2) cube (owner exact rational witness 0.6698; Q8 bound 1.059 non-generic); threshold normalisation-dependent (owner convention)",
    "deps": [
     "T69-P1"
    ],
@@ -4940,7 +4940,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "G simple 3-vertex-connected, U regular SU(2): X in ker D*, X!=0 => chi_U(X)>0 (rank-2 ad, r_v in {0,1,3}, horizontality, no adjacent flat pair)",
+   "statement": "G simple 3-vertex-connected, U regular SU(2): X in ker D*, X!=0 => chi_U(X)>0 (rank-2 ad, r_v in {0,1,3}, horizontality, no adjacent flat pair); referee §6: confirmed; 3-connectivity sufficient, not necessary (K_{2,4} numerics)",
    "deps": [
     "T69-P1"
    ],
