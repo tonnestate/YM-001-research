@@ -30,6 +30,11 @@ whose Hamiltonian satisfies σ(H_G) ⊆ {0} ∪ [m_G, ∞), with m_G > 0.
 New T-files, graph nodes, passing checks and agent runs are **not** progress metrics. Progress means closed
 relevant obligations only.
 
+**Acceptance rule (owner, 2026-12-03, binding).** From now on only two kinds of result are accepted: (1) a complete
+analytic proof of the physical contraction constant q_G < 1 (or of continuum clustering with mass m > 0 on a dense
+physical domain), including continuum passage; (2) a rigorous counter-witness that excludes a concrete route.
+New reformulations, analogies or general reductions are not accepted as results.
+
 ## 3. AND/OR proof tree (state 2026-12-03)
 
 Notation: [AND] all children are needed. [OR] one complete child suffices. Labels as in the registry.
