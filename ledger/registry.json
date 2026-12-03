@@ -4974,7 +4974,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "T67-W1 (ambient pointwise BE fails at weak coupling) holds for every SU(2) class-function plaquette potential v>=0, v(I)=0, quadratic at I; c_v=E_Haar v (c_{v_lambda}=1+5 lambda/4)",
+   "statement": "T67-W1 holds for every C^2 class-function plaquette potential v>=0, v not identically 0, v<=C|theta|^2 (no quadratic minimum needed); h_e>=(1/(2 pi^2))log(c_v/(C_v g^2)), c_v=E_Haar v, c_{v_lambda}=1+5 lambda/4 (referee §5)",
    "deps": [
     "T67-W1"
    ],
@@ -4994,7 +4994,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "continuum limits of KS/Wilson and gauge-invariant extensions with the same quadratic minimum (e.g. v+lambda v^2) coincide; sub-node of E1",
+   "statement": "continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5)",
    "deps": [],
    "file": "theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md"
   }

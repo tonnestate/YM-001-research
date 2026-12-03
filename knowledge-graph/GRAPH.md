@@ -72,7 +72,7 @@
 - **OBL-VALLEY-UB** — Rayleigh bound kappa int|df|^2 dnu <= (C g/(aN)) Var f for centred gauge-invariant valley f (spatial Polyakov loops), 1<<N<<1/(a Lambda); makes T69-W1 REFUTED without AF  (deps: T69-W1)
 - **OBL-CHI-INF** — inf over regular U of chi_min(U)>0 on a fixed graph (singular-strata limits)  (deps: T70-P1)
 - **OBL-CHI-UNIF** — lower bound on chi_min uniform in lattice size N, in particular near flat connections  (deps: OBL-CHI-INF)
-- **OBL-UNIV** — continuum limits of KS/Wilson and gauge-invariant extensions with the same quadratic minimum (e.g. v+lambda v^2) coincide; sub-node of E1  (deps: —)
+- **OBL-UNIV** — continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5)  (deps: —)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -618,6 +618,6 @@ graph LR
 | T70-P1 | theorem | BEWIESEN | G simple 3-vertex-connected, U regular SU(2): X in ker D*, X!=0 => chi_U(X)>0 (rank-2 ad, r_v in {0,1,3}, horizontality, no adjacent flat pair); referee §6: confirmed; 3-connectivity sufficient, not necessary (K_{2,4} numerics) | T69-P1 | theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md |
 | OBL-CHI-INF | obligation | OFFEN | inf over regular U of chi_min(U)>0 on a fixed graph (singular-strata limits) | T70-P1 | theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md |
 | OBL-CHI-UNIF | obligation | OFFEN | lower bound on chi_min uniform in lattice size N, in particular near flat connections | OBL-CHI-INF | theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md |
-| T71-P1 | theorem | BEWIESEN | T67-W1 (ambient pointwise BE fails at weak coupling) holds for every SU(2) class-function plaquette potential v>=0, v(I)=0, quadratic at I; c_v=E_Haar v (c_{v_lambda}=1+5 lambda/4) | T67-W1 | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
+| T71-P1 | theorem | BEWIESEN | T67-W1 holds for every C^2 class-function plaquette potential v>=0, v not identically 0, v<=C\|theta\|^2 (no quadratic minimum needed); h_e>=(1/(2 pi^2))log(c_v/(C_v g^2)), c_v=E_Haar v, c_{v_lambda}=1+5 lambda/4 (referee §5) | T67-W1 | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
 | T71-P2 | theorem | BEWIESEN | audit: geometric layer (T066 min formula, T069, T070) kinematic/action-independent; energetic statements enter only via F of the chosen H_v; gap depends via E1/universality |  | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
-| OBL-UNIV | obligation | OFFEN | continuum limits of KS/Wilson and gauge-invariant extensions with the same quadratic minimum (e.g. v+lambda v^2) coincide; sub-node of E1 |  | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |
+| OBL-UNIV | obligation | OFFEN | continuum limits coincide for the Hamiltonian family H_v (or Euclidean actions of positive type) with matched Hessian at I; Euclidean v+lambda v^2 has negative character coefficients, RP OFFEN (referee §5) |  | theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md |

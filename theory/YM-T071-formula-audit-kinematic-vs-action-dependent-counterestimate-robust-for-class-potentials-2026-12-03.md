@@ -2,7 +2,7 @@
 
 Date: 2026-12-03. Labels: BEWIESEN, BEDINGT, WIDERLEGT, OFFEN, ZITAT, EXTERN BEHAUPTET. No numerics.
 Source: owner message (2026-12-03: Yang–Mills 1954, Clay formulation, extended potential v_λ = v + λv²), checked by
-Claude. Adversarial referee: pending.
+Claude. Adversarial referee: §5.
 Direction control: the owner's audit question "same classical dynamics ⇒ same quantum spectrum?" is node E1 plus
 universality (R1/R2 of the tree). §2 is a type-(2) robustness statement for an existing counter-witness; §3 sorts the
 existing results. No progress on the gap is claimed.
@@ -57,4 +57,31 @@ continuum/universality node.
 - A gap proof for any one admissible regularisation suffices for the Clay problem; a gapless continuum limit of a
   modified action would refute nothing unless it is shown to be the same theory.
 
-Verification: Claude derived §2 (Haar moments, trial-state order) and §3 from the existing files. Referee: pending.
+Verification: Claude derived §2 (Haar moments, trial-state order) and §3 from the existing files. Referee: §5.
+
+## 5. Referee corrections (adversarial referee, 2026-12-03)
+
+Nothing refuted; §2 holds for a wider class. Fixes:
+- **§1.** The Clay problem is for every compact simple G. "Admissible regularisation" means only that the continuum
+  limit has the listed properties: existence, OS/Wightman axioms, non-triviality, local operators ↔ gauge-invariant
+  local polynomials in F and covariant derivatives, short-distance agreement with asymptotic freedom/perturbative
+  renormalisation, Δ > 0. Jaffe–Witten prescribe no construction and no uniqueness.
+- **§2 notation.** c_v = E_Haar v is general; c_{v_W} = 1 holds for the Wilson v_W = 1 − ½tr U, and c_{v_λ} = 1 + 5λ/4.
+- **§2 hypotheses (weaker than stated).** Needed: v ≥ 0, v ≢ 0 (so c_v > 0; v may vanish at −I), v ∈ C² (pointwise
+  ∇²F), and v(U) ≤ C_v|θ|² (from smoothness near I plus boundedness, with |θ(U₁⋯U₄)| ≤ Σ|θ(U_i)|). No quadratic
+  minimum is needed. Even v = O(|θ|^p), p < 2, gives h_e → ∞; only the rate log(1/g²) needs the θ² bound.
+- **§2 constants.** Only ν = Ω² = e^{−F} and the metric enter; with T066's S³ of radius 2, D_G = 2π and
+  h_e ≥ (1/(2π²))·log(c_v/(C_v′g²)). "Same classical continuum limit" needs the Hessian at I matched to the Wilson one
+  (otherwise a rescaling of g); v_λ is fine since λv² = O(θ⁴).
+- **§3 table.** T066: no dependence on v, but depends on the KS kinetic term (bi-invariant Laplacian). T067 §1–§3:
+  identities for any V; the sparsity pattern needs single-plaquette V (true for v_λ, not for rectangle-improved
+  actions). T069: the identities are kinematic, but the §4 conditional exclusion and OBL-VALLEY-UB use ν (action-
+  dependent via E1). T070: the theorem is kinematic, OBL-CHI-UNIF depends on ν. T067 §4 row: "v ≥ 0, v ≢ 0, v ∈ C²,
+  v ≤ C|θ|²".
+- **§4 reflection positivity (real issue).** Osterwalder–Seiler (Ann. Phys. 110 (1978) 440) prove RP for Wilson; the
+  standard sufficient condition for single-plaquette class-function actions is that e^{−βv} has non-negative character
+  coefficients. For v_λ the adjoint coefficient of −v_λ is −λ/4 < 0, and the referee's numerical check finds negative
+  character coefficients of e^{−βv_λ} (λ = 1: about −2 to −3 % at β = 0.5–2; λ = 5: −13 %). So the Euclidean v_λ action is
+  not covered and its RP is OFFEN, likely false for moderate λ. The Hamiltonian H_v of §2 is defined directly, so §2
+  is unaffected. **OBL-UNIV is posed for the Hamiltonian family or for actions of positive type.** "O(a⁴) at fixed
+  volume" is heuristic; leading lattice artefacts are usually O(a²).
