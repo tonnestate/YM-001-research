@@ -110,3 +110,4 @@
 - 2026-12-03 FruitStack multi-route A-D evaluated: all UNVERIFIED/UNRESOLVED; no proof, no counter-witness. A: character-expansion coefficient bound at high beta missing. B: no computed certificate. C: only 'effective block action route is sufficient' supported (already T043 sec.4). D: restates T043. No new node.
 - 2026-12-03 FruitStack topxor01, infocon01 evaluated: UNVERIFIED, no new math. infocon01 claim 'delta(k)=1-exp(-2l|k|) -> 0 for |k|->inf' is WRONG (it -> 0 for k->0, -> 1 for |k|->inf; T041 sec.4). No new node.
 - 2026-12-03 FruitStack continuum03 evaluated: block-model (off-tree, T38-W1) only; Casimir identity standard, Prop 5.5 restated; weighted embedding conditional on (R)+(L/E). No tree node.
+- 2026-12-03 FruitStack gaugeq01, advers01 evaluated: UNVERIFIED/UNRESOLVED, no new math (gaugeq01 restates T040 P(p inactive) bound). Quality: advers01 answer contains template text about price comparisons (synthesis template leak). No new node.
