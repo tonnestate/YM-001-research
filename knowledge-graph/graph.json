@@ -2676,6 +2676,85 @@
     "OBL-TENS"
    ],
    "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "T22-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "even Gaussian Poincare Var F <= (lambda_max/2) E|grad F|^2 (chaos degree >=2)",
+   "deps": [],
+   "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T22-P2.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "sup E exp(c|X_i|^{3/2})<inf for c<1.885 from local coercivity",
+   "deps": [
+    "T18-T2.3"
+   ],
+   "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T22-P2.2",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "sup E exp(s_{i,omega}^3/4)<inf for conditional covariance top eigenvalue (path DLR technical)",
+   "deps": [
+    "T22-P2.1",
+    "T20-P1"
+   ],
+   "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T22-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "ess sup s_{i,omega}=inf (s>=3L/10 when neighbours <=1/L on |tau|<=L)",
+   "deps": [
+    "T20-P1"
+   ],
+   "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "T22-P4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-TENS-w (weighted tensorisation) => even-sector gap >=1/K => uniform chain gap",
+   "deps": [
+    "T22-P1",
+    "T20-C3.2"
+   ],
+   "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-TENS-w",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector)",
+   "deps": [
+    "T22-P4",
+    "OBL-TENS"
+   ],
+   "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
+  },
+  {
+   "id": "OBL-SCALE",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "necessary test case: Var(sum_i |X_i|^2) = O(n) (no global scale mode)",
+   "deps": [
+    "OBL-TENS-w",
+    "OBL-SCORE"
+   ],
+   "file": "theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md"
   }
  ],
  "edges": [
@@ -4292,6 +4371,56 @@
   {
    "from": "OBL-TENS",
    "to": "OBL-SCORE",
+   "type": "depends_on"
+  },
+  {
+   "from": "T18-T2.3",
+   "to": "T22-P2.1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T22-P2.1",
+   "to": "T22-P2.2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T20-P1",
+   "to": "T22-P2.2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T20-P1",
+   "to": "T22-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T22-P1",
+   "to": "T22-P4",
+   "type": "depends_on"
+  },
+  {
+   "from": "T20-C3.2",
+   "to": "T22-P4",
+   "type": "depends_on"
+  },
+  {
+   "from": "T22-P4",
+   "to": "OBL-TENS-w",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-TENS",
+   "to": "OBL-TENS-w",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-TENS-w",
+   "to": "OBL-SCALE",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-SCORE",
+   "to": "OBL-SCALE",
    "type": "depends_on"
   }
  ],

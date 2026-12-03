@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-245 nodes, 323 dependency edges. Status counts: BEWIESEN 143, OFFEN 31, ZITAT 16, EXTERN BEHAUPTET 13, CITED 12, WIDERLEGT 10, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+252 nodes, 333 dependency edges. Status counts: BEWIESEN 147, OFFEN 33, ZITAT 16, EXTERN BEHAUPTET 13, CITED 12, WIDERLEGT 10, BEDINGT 9, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -35,6 +35,8 @@
 - **OBL-ANG** — Global even/odd invariant angle <=1-eps plus conditional-independence substitute  (deps: T15-P5.4)
 - **OBL-TENS** — uniform approximate tensorisation Var F <= K sum_i E Var_i(F|omega_{!=i}) on path space => even-sector gap >= delta/K  (deps: T20-C3.2, OBL-ANG)
 - **OBL-SCORE** — sup_n,w Var(sum w_i s_i)/|w|^2 < inf for the true ground state (excludes global scale mode)  (deps: T21-P2, OBL-TENS)
+- **OBL-TENS-w** — Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector)  (deps: T22-P4, OBL-TENS)
+- **OBL-SCALE** — necessary test case: Var(sum_i |X_i|^2) = O(n) (no global scale mode)  (deps: OBL-TENS-w, OBL-SCORE)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -69,6 +71,7 @@ graph LR
   T21_P2["T21-P2<br/>BEWIESEN"]
   T21_P3["T21-P3<br/>BEWIESEN"]
   OBL_SCORE["OBL-SCORE<br/>OFFEN"]
+  OBL_TENS_w["OBL-TENS-w<br/>OFFEN"]
   T15_P5_4 --> OBL_ANG
   T16_P2_3 --> OBL_K4
   T15_P2_3 --> T17_P1_1
@@ -113,6 +116,8 @@ graph LR
   T20_C3_2 --> T21_P3
   T21_P2 --> OBL_SCORE
   OBL_TENS --> OBL_SCORE
+  T22_P4 --> OBL_TENS_w
+  OBL_TENS --> OBL_TENS_w
 ```
 
 ## All nodes
@@ -364,3 +369,10 @@ graph LR
 | T21-P2 | theorem | BEWIESEN | dilation counter-witness: gap <= 12V_*\|w\|^2/Var(sum w_i s_i), s_i = X_i.grad_i log Omega+3/2 | T21-P1 | theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md |
 | T21-P3 | refutation | BEWIESEN | mixture of two Gaussian product widths: all local properties hold, gap ~4/n; local properties insufficient | T20-C3.2 | theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md |
 | OBL-SCORE | obligation | OFFEN | sup_n,w Var(sum w_i s_i)/\|w\|^2 < inf for the true ground state (excludes global scale mode) | T21-P2, OBL-TENS | theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md |
+| T22-P1 | theorem | BEWIESEN | even Gaussian Poincare Var F <= (lambda_max/2) E\|grad F\|^2 (chaos degree >=2) |  | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| T22-P2.1 | theorem | BEWIESEN | sup E exp(c\|X_i\|^{3/2})<inf for c<1.885 from local coercivity | T18-T2.3 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| T22-P2.2 | theorem | BEDINGT | sup E exp(s_{i,omega}^3/4)<inf for conditional covariance top eigenvalue (path DLR technical) | T22-P2.1, T20-P1 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| T22-P3 | theorem | BEWIESEN | ess sup s_{i,omega}=inf (s>=3L/10 when neighbours <=1/L on \|tau\|<=L) | T20-P1 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| T22-P4 | theorem | BEWIESEN | OBL-TENS-w (weighted tensorisation) => even-sector gap >=1/K => uniform chain gap | T22-P1, T20-C3.2 | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| OBL-TENS-w | obligation | OFFEN | Var F <= K sum_i E[Var_{i,omega}F / s_{i,omega}] uniformly in n (even sector) | T22-P4, OBL-TENS | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
+| OBL-SCALE | obligation | OFFEN | necessary test case: Var(sum_i \|X_i\|^2) = O(n) (no global scale mode) | OBL-TENS-w, OBL-SCORE | theory/YM-T022-even-sector-weighted-tensorisation-2026-12-03.md |
