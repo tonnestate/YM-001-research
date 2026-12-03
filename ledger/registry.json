@@ -4528,7 +4528,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "Feshbach-Schur contraction of pencil K-zG: Haynsworth inertia preserves Ritz count; M_eff rational in z (isospectral RG); UV condition M_SS(z)>0, IR condition n_-(M_eff)=0 (T046 in pencil form)",
+   "statement": "Feshbach-Schur contraction of pencil K-zG: Haynsworth inertia preserves Ritz count; M_eff rational in z (isospectral RG); UV condition M_SS(z)>0, IR condition n_-(M_eff)=0 (T046 in pencil form); §8 reconstruction R(z): G_eff=-M_eff'=R*GR, K_eff=M_eff-zM_eff'=R*KR exact; eigen-branches of M_eff strictly decreasing",
    "deps": [
     "T58-P2"
    ],

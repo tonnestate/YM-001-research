@@ -100,3 +100,25 @@ For a finite linearly independent family (G ≻ 0) split into retained R and eli
   elimination (count-preserving, z-dependent), and conditioning (OFFEN, T047).
 - Open: uniform control of M_SS(z)⁻¹ along the family limit (totality, L → ∞, a → 0); finite-family statements give
   lower bounds on Δ only on a total family (T054 §3).
+
+## 8. Reconstruction operator and automatic recovery of both forms after contraction (BEWIESEN; owner, 2026-12-03)
+
+Finite pencil M(z) = K − zG (G ≻ 0), z real, M_SS(z) invertible, R(z) = (I; −M_SS⁻¹M_SR).
+- M_eff = R*MR, and MR = (M_eff; 0) (the eliminated block equation holds).
+- R′(z) has zero top block, so R′*MR = 0 and R*MR′ = (MR)*R′ = 0. Hence M_eff′ = R*M′R = −R*GR.
+- Therefore **G_eff(z) := −M_eff′(z) = R*GR** and **K_eff(z) := M_eff − zM_eff′ = R*KR**: exactly the information and
+  energy forms of the reconstructed states Rφ. (Standard Löwdin/Feshbach normalisation identity; ZITAT e.g.
+  Bach–Chen–Fröhlich–Sigal, "smooth Feshbach map", J. Funct. Anal. 203 (2003).)
+- Consequences (BEWIESEN):
+  - G_eff(z) ≻ 0 (R injective), so every eigenvalue branch μ_k(z) of M_eff(z) is strictly decreasing between poles,
+    dμ_k/dz = −φ_k*G_eff φ_k < 0; zero crossings are exactly the Ritz energies carried by R.
+  - Information and energy held by the eliminated components: ΔG(z) = R*GR − G_RR, ΔK(z) = R*KR − K_RR (explicit;
+    not sign-definite in general).
+  - If M_eff(z)φ = 0 then Rφ is an exact Ritz eigenvector of the full pencil with energy z.
+  - Recursive elimination is order-independent (Crabtree–Haynsworth quotient formula, ZITAT), with Haynsworth counting
+    of eliminated negative directions at each step (§7); singular blocks (poles of M_eff) must be treated separately.
+- Owner's correction to T057 §5 accepted: on the Cartan subgroup the two- and three-channel **determinants** vanish;
+  the single-channel energy |∇W|² = [1 − W(A²)]/8 does not.
+- Status: a finite-dimensional spectral compiler (contraction + reconstruction preserving both quadratic forms). It
+  creates no mass; the open parts are infinitely many channels, the dense G, uniform control of M_SS(z)⁻¹ and the
+  continuum limit. Verification: Claude re-derived the identities; the §1–§7 referee does not cover §8.
