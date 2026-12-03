@@ -3851,6 +3851,39 @@
     "OBL-BRIDGE"
    ],
    "file": "theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md"
+  },
+  {
+   "id": "T42-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Non-commutativity forces misalignment of any covariant projection field n (all Gribov copies); projected flux gauge-invariant; monopole dichotomy",
+   "deps": [
+    "T38-P1"
+   ],
+   "file": "theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md"
+  },
+  {
+   "id": "T42-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Kinematic disorder routes: uniform monopole density => decay (compact U(1) massless); config-level non-commutativity => projected Cartan decay (U(1)^3 Gaussian)",
+   "deps": [
+    "T38-P1"
+   ],
+   "file": "theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md"
+  },
+  {
+   "id": "OBL-DIS",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Projected-flux channel contraction sup_k <Psi_k,T^{2N}Psi_k> <= q_H^2||Psi_k||^2 uniform in a,L; implied by OBL-BRIDGE (necessary test)",
+   "deps": [
+    "OBL-BRIDGE"
+   ],
+   "file": "theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6147,6 +6180,21 @@
   {
    "from": "OBL-BRIDGE",
    "to": "OBL-BCYL",
+   "type": "depends_on"
+  },
+  {
+   "from": "T38-P1",
+   "to": "T42-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T38-P1",
+   "to": "T42-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-BRIDGE",
+   "to": "OBL-DIS",
    "type": "depends_on"
   }
  ],

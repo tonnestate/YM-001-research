@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-352 nodes, 459 dependency edges. Status counts: BEWIESEN 215, OFFEN 46, EXTERN BEHAUPTET 22, WIDERLEGT 21, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+355 nodes, 462 dependency edges. Status counts: BEWIESEN 216, OFFEN 47, WIDERLEGT 22, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -50,6 +50,7 @@
 - **OBL-GQXOR** — Gauge-compatible replica XOR (relative gauge fixing; Peierls-level saturation; G4 must fail for compact U(1) Coulomb phase)  (deps: OBL-POSBLOCK)
 - **OBL-ACYL** — Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing)  (deps: OBL-BRIDGE)
 - **OBL-BCYL** — Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l  (deps: OBL-BRIDGE)
+- **OBL-DIS** — Projected-flux channel contraction sup_k <Psi_k,T^{2N}Psi_k> <= q_H^2||Psi_k||^2 uniform in a,L; implied by OBL-BRIDGE (necessary test)  (deps: OBL-BRIDGE)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -491,3 +492,6 @@ graph LR
 | T41-W1 | theorem | WIDERLEGT | T038 rate \|\|K_hat(q)\|\| <= C\|q\| from l1 alone (counterexample \|n\|^{1/2}P_perp); needs first moment | T38-P1 | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
 | OBL-ACYL | obligation | OFFEN | Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing) | OBL-BRIDGE | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
 | OBL-BCYL | obligation | OFFEN | Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l | OBL-BRIDGE | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| T42-P1 | theorem | BEWIESEN | Non-commutativity forces misalignment of any covariant projection field n (all Gribov copies); projected flux gauge-invariant; monopole dichotomy | T38-P1 | theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md |
+| T42-W1 | theorem | WIDERLEGT | Kinematic disorder routes: uniform monopole density => decay (compact U(1) massless); config-level non-commutativity => projected Cartan decay (U(1)^3 Gaussian) | T38-P1 | theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md |
+| OBL-DIS | obligation | OFFEN | Projected-flux channel contraction sup_k <Psi_k,T^{2N}Psi_k> <= q_H^2\|\|Psi_k\|\|^2 uniform in a,L; implied by OBL-BRIDGE (necessary test) | OBL-BRIDGE | theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md |

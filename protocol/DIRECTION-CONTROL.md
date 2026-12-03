@@ -50,7 +50,7 @@ GOAL  continuum mass gap                                                    OFFE
   │     │     │     │    joint bound P(B1..Bk active) ≤ Cρ^k, Dρ < 1,
   │     │     │     │    constants uniform in a
   │     │     │     └─ G4: mechanism fails for compact U(1) Coulomb phase    OFFEN
-  │     │     ├─ B2 Cartan/centre disorder (hypothesis; centre-only not universal, T041) OFFEN
+  │     │     ├─ B2 Cartan/centre disorder: kinematic version WIDERLEGT (T042); dynamic version OFFEN
   │     │     ├─ B4 slab-variance / column factorisation (T041)            OFFEN  <- main attack
   │     │     │  └─[AND]
   │     │     │     ├─ OBL-ACYL column factorisation of 4D Wilson mu,         OFFEN (carries the mass; fails for Maxwell)
@@ -63,6 +63,7 @@ GOAL  continuum mass gap                                                    OFFE
 
 NECESSARY conditions (exclusion only, never sufficient):
   N1 no vacuum-orthogonal sequence with energy → 0 (T033 mixture criterion);
+     N2 OBL-DIS projected-flux channel (T042, implied by OBL-BRIDGE)   OFFEN
      counter-witness families: flux sectors, Cartan/nematic modes, phase mixtures, scale modes   OFFEN (YM-ADVERS-01)
 
 OFF THE TREE (G6 fails, T38-W1): SU(2) block-gradient model — independent mathematical subproblem
