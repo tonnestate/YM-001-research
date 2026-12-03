@@ -1,0 +1,80 @@
+# YM-001 research log
+
+## 2026-12-02 — initialisation and YM-T001
+- Programme created; PNP-001 untouched. PNP-001 V23–V26 are not on the server; the four graph operations were read from T187, T191, T262, V17, V22.
+- YM-T001 written: representation theorem, operation table with proofs and counterexamples, non-closure of edge contraction in d ≥ 3 (SU(2)), solved d = 2 case, reduction theorem, group-agnostic barrier, obligation register.
+- Checks: `checks/ym_t001_checks.py` all pass (S₃, ℤ₂, exact).
+- Graph, proof book and register built from `ledger/registry.json` (40 nodes, 52 edges, 27 hyperedges).
+- First barrier: OBL-1 (L-uniform gap at fixed β, d = 4, SU(2)).
+- Not done: no FruitStack desk/longrunner missions were started (the longrunner is stopped); full-text reading of the primary sources is open (OBL-8).
+
+## 2026-12-02 (later) — reorientation, YM-T002
+- Owner deep-research note checked by web search: OpenAI existence proof (Lean, committee Gross/Jaffe, 4th statement 25 Nov 2026) confirmed as reported, mass gap open; Shen arXiv:2611.39042 theorem statements read (proofs not readable); SZZ23 condition confirmed.
+- YM-001 no longer rebuilds existence; OBL-3/4 reclassified EXTERN BEHAUPTET; new OBL-9, OBL-10, OBL-11.
+- YM-T002: matching criterion (Prop 3.1), exact solution of the large sector (Thm 3.2), certificate proposition (4.1).
+- Import list YM-REF-007..010 and Douglas 2026 not yet read.
+- Same day: Shen TeX source read (sections 2–3). YM-T002 corrected: the "maximal sector" claim was wrong (Grid × Path collapses); replaced by Theorem 3.4 (unperturbed transfer gap = girth · min log(1/r_λ), infinite iff forest) and Corollary 3.5. Shen's proof is group-agnostic. OBL-9 split into 9a (next target) and 9b (hard).
+- Same day: YM-T003. Yarotsky (math-ph/0412040) read: gives the Kogut–Susskind strong-coupling gap (Thm 2.1, BEDINGT), not the Wilson transfer operator (OBL-9a stays open); unequal couplings need OBL-9c. Commutator indicator proved; Z_2 shows channel coupling is not necessary for a gap.
+- Same day: YM-T003 §4 extended (Prop 4.4 quadratic approximation gapless) and §4a added (XOR rule, P1WP1=0, evenness of the gap in β). OBL-9a reduced to the uniform second-order bound.
+
+## 2026-12-02 — YM-T004
+- Proved volume-uniform gap of the discrete-time transfer operator T = e^{bW/2} K e^{bW/2} (Thm 2.2 single step, Thm 3.2 time blocks, Cor 3.3 regime |beta| <= eps min{gamma,1}/l, l = 1+log+(4(k(1)-1))). Method: replica exchange + Doeblin cut + path count; no KP expansion. Group-agnostic.
+- Obstacle A of YM-T003 resolved. Not obtained: rate m0 (OBL-9c), beta^2 form of OBL-9a, removal of the logarithm. Obstacle recorded in YM-T004 §4.
+- Check: checks/ym_t004_checks.py (Z2, exact) passes; it covers the single-step statements only.
+- YM-T004 §5: block contraction (Cor 5.1); boundary remark (free vs periodic, winding loops); Prop 5.3: second-order shift ~ beta^2 a^2/gamma_1 -> anisotropy-uniform beta^2 bound WIDERLEGT; obstacle for OBL-9c = near-degenerate width-1 loop band.
+- YM-T005: Z2 width-1 strip = Ising row transfer matrix (Prop 1.1 BEWIESEN); at gamma_1=0 m = 2 gamma_3 - 4|beta| (BEDINGT on Onsager; check L<=10); OBL-9c true there; SU(2)/width>=2 OFFEN; Shen covers corner gamma_3 large.
+- YM-T005 §5: axial gauge (Prop 5.1), extreme anisotropic limit T_lim = product of principal-chiral chains, uniform gap via YM-T004 (Thm 5.2 BEWIESEN). New OBL-9d: gamma_1>0 uniformly (K_1^{1/2} T_lim K_1^{1/2}).
+- YM-T006: commutator bounds verified/sharpened (2sqrt2 sqrt g1, 8 g1); band statements verified; K_1 = averaged half-chain twists (disorder operators); positive cuts cannot cover 0<g1<~|b|l1; Z2 width-1 flux correlations uniform in g1 via GHS (gap needs visibility); new OBL-9e.
+- YM-T007: theorem-level literature register. Shen Remark 4 confirmed verbatim (our regime open). Replica cut = van den Berg-Maes / replica switching (method known). One-cube = not peer-reviewed, conditional on open bound (A). Orland/Cortes Cubero = form-factor physics. wedge^2 form = replica cut. No obligation closed.
+- YM-T007 §5: centre-flux sector decomposition (exact); TMRG numerics, deflation, QTM finite-T lengths not transferable.
+- YM-T007 §6: Z_exc criterion elementary (6.1); single fixed box cannot carry infinite-volume gap (Maxwell counterexample, 6.2); one-scale preprint = One-cube programme; stochastic quantisation subcritical only.
+- YM-T008: owner's twist estimates verified (operator order, vacuum excitation (e^d-1)/(1-e^{-m}) via eigenvector equation, averaged ~beta^2 gamma_1, sharper constant 8). Precision: single twist leaves physical space -> full-space gap. Localisation/summation OFFEN.
+- YM-T009: RvH 1308.4117 read (Thm 2.4, Cor 2.6, Thm 2.9). Maxwell fails every block condition (3.1). UV obstruction BEWIESEN for massive GFF: full-block l_inf face influence -> 1, l^p -> inf (4.1-4.3); gauge quotient alone insufficient (5.1). OBL-1a opened (coarse gauge-invariant variables). SU(N) transfer OFFEN.
+- YM-T010: owner's order-by-order localisation of twist response checked (linked-cluster: local, connected, vanishes off cut). Uniform A B^n bound OFFEN (OBL-9e-a). Group-agnostic.
+- YM-T011: owner's averaged-twist bound verified (Schur cancellation, constants match), ||P_perp K_e Omega0|| = O(gamma1); screening counterexample + trace anomaly != gap. OBL-9e/9d/1 OFFEN.
+- Literature focus on quantum energy floor: Singer orbit curvature / Mondal Bakry-Emery / Karabali-Nair registered (EXTERN). OpenAI YM existence (Lean, Gross WG) registered EXTERN, mass gap not covered. OBL-1b opened.
+- OBL-9e-a classified as convergent strong-coupling-type expansion (template Osterwalder-Seiler 1978); Dyson/renormalon arguments not applicable.
+- Vacuum-transport reformulation assessed: equivalent to clustering (Fredenhagen 85); structural Maxwell/YM difference = continuous 1-form symmetry protecting photon (GKSW 14), absent in YM (necessary, not sufficient).
+- YM-T013: D7 passes Maxwell test (no gap info); Hamiltonian = Bakry-Emery operator via ground-state transform; lattice-scale BE constant must vanish (coarse OBL-1b forced).
+- PNP blow-up (basis_blowup-v4.0, read-only) assessed for YM: tw identity = known lexicographic-product tw; paper itself shows q>=4 analogue false and width alone does not force hardness. Graph invariants of interaction graph fail Maxwell test (same graph for U(1), SU(N); G[K_d] sees only dim g). Basis-invariant nonabelian content = structure constants -> O'Neill/Ric_G -> OBL-1b; no separate transfer theorem.
+- T013 §5: Casimir identity = Ric_G (same object as c_N); per-link compactness gap also for U(1) -> discriminating effect only at weak coupling via BE (OBL-1b). Bulk transitions w/o SSB close 'no transition' route.
+- T013 §6: Poincare passes only down to marginals; BE with Ric_G at weak coupling contradicts perturbative IR variance -> vacuum non-log-concave, multi-well mechanism (BEDINGT). Templates Otto-Reznikoff/GOVW/Bauerschmidt-Bodineau. OBL-1ab programme: RG to strong block coupling (beyond Balaban) + Otto-Reznikoff on coarse holonomies.
+- T013 Prop 6.3: owner's covariance identity confirmed; Brascamp-Lieb (convex fibres) gives expected Schur complement, Poincare fibres give c_G + E[U_xx] - rho^-1 E[U_xy U_yx] >= kappa (GOVW).
+- T013 §7: Zhong-Yang diameter bound dilutes with volume; tensorization vs curvature; integrated Bochner gains nothing on flat unbounded directions (Maxwell IR); owner's zero-curvature-region hypothesis made precise as bad-block percolation (OBL-1b-perc).
+- T013 §8: P6.2 corrected (no multi-well inference). Gaussian contraction harmonic mean (owner) checked. Perturbatively the group curvature (Haar Jacobian, +C_A/12) is cancelled order by order (lattice measure term, Ward identity); running coupling softens IR -> lifting only non-perturbative.
+- T013 §9: Ricci vs Riemann: in orbit space (sectional >=0) Ric=0 forces Riemann=0 in that direction; scalar gap sees only Ric_BE; light-by-light nonlinearity keeps photon massless.
+- T013 §10: graph-to-energy bridge = (a) Bochner-Kato Schroedinger bound in config space, (b) Otto-Reznikoff weighted-graph diagonal dominance on blocks (rho_i includes compactness). Open: uniform dominance for coarse gauge-invariant blocks = OBL-1ab.
+- T013 §11: owner's relatively-dense lemma verified; combined with Otto-Reznikoff: weak dominance everywhere + strict on R-dense set => uniform gap; quenched (Lifshitz, no gap) vs dynamical (Lyapunov) defects distinguished.
+- T013 §12: waveguide = covering radius in Prop 11.1; OBL-1b-perc corrected (bounded transverse width, percolation allowed); periodic compact directions give no cutoff; Goepfert-Mack 3D U(1) as rigorous defect-gap precedent.
+- T013 §13: PNP interface composition = transfer semigroup; permeability = Dobrushin/Birkhoff contraction (submultiplicative); extensive interface gives tau=1 for all theories -> local contraction needed (OBL-1a, time direction). PNP-001 untouched.
+- 2026-12-02 T013 §14: GM kink bound checked (8√(2Kζ), topological); gap input = on-site curvature 2ζ; Debye needs point defects + Coulomb charge, absent in 4D YM. Registry +T13-P13.2, +T13-P14.3.
+- 2026-12-02 T013 §15: amplitude self-blocking irrelevant for gap (quadratic form under Ω²); Savvidy/NO sign as group-agnostic Maxwell discriminant, H15.3 OFFEN.
+- 2026-12-02 T013 §16: loop network = Hom(F_b,G)/G, abelian factors through H_1; holonomy algebra insufficient (Georgi-Glashow, Banks-Zaks); negative-example set extended.
+- 2026-12-02 T013 §17: connection-Laplacian frustration: adjoint discriminates Maxwell/Georgi-Glashow; Weitzenböck spin term dominates for 1-forms (NO); eta needs scale-l loops.
+- 2026-12-02 T013 §18: edge energy flux: pure YM conserves energy, real-time attenuation ≠ gap (both directions); redirect to Euclidean transfer contraction.
+- 2026-12-02 T013 §19: owner triangle = Z2 centre frustration (adjoint-blind); adjoint pi-rotation pair eta=4(1-|cos phi|), checked.
+- 2026-12-02 T013 §20 + §17 FP fix: divergence bound verified; scale-invariant condition Φ²<η(Φ)/2; Pauli factor-2 gap; OBL-1ab sharpened.
+- 2026-12-02 T013 §21: owner loop-telescoping bound proved+checked; not uniform in a (loses (l/a)^(d-1)); route block Poincaré (OFFEN).
+- 2026-12-02 T013 §22: eta(theta,phi) verified; divergence window WIDERLEGT (Young-optimal); reversal paradox (phi=pi gives 0; commutator theta^2 sin phi).
+- 2026-12-02 T013 §23: dynamics vs spectrum: Omega^2-diffusion carries gap; Shen-Zhu-Zhu 2023 (Langevin+BE, strong coupling) found; lattice-scale dynamics degenerates; coarse dynamics = OBL-1a/1ab.
+- 2026-12-02 T013 §24: binding-structure gap exact at strong coupling (closed flux loop, Gauss+Peter-Weyl); YM content = no-transition continuation (OFFEN).
+- 2026-12-02 T013 §25: owner homogeneous collapse verified; Simon valley lifting + Luscher small volume = quantized non-abelian version; open L*Delta(L) through g=O(1).
+- 2026-12-02 T013 §26: owner Wilson-loop Rayleigh quotient verified + loop generalization; upper bound only; bare loops UV-divergent.
+- 2026-12-02 T013 §27: owner Casimir-oscillator bound verified; §25 criterion corrected (L·Δ→∞); constant valley pure gauge in R^d, lift finite-volume only; coupling danger = Cartan valley modes.
+- 2026-12-02 T013 §28: owner reduced SU(2) gap 0.1096 g^(2/3) verified (0.300 sharper); Yarotsky inapplicable to Luscher blocks (g^(-4/3), not relatively bounded).
+- 2026-12-02 T013 §29: network decomposition = KS exactly; emergence examples (Simon, toric code); Knabe/Gosset-Mozgunov need frustration-free; diagnosis of local-bound failure.
+- 2026-12-02 YM-T014 (owner assignment GQNS): Lemma 2.1 Friedrichs block factorization; controls reproduced (Yarotsky strong coupling, free massless rho check); obstruction: mixing input gap-strength, sup-form expected false for SU(N) (rough strings); OBL-14a/b/c.
+- 2026-12-02 T013 §30: owner graph Casimir bound + boundary gap closing verified (H_eff projection recomputed); §28 0.300 relabelled NUMERISCH; Agmon only global, Lyapunov needed (OBL-14c). ML/SHAP pipeline NOT executed (no-simulation rule).
+- 2026-12-02 T014 §6: Lemma 6.1 extensive-discrepancy barrier: operator lower bounds give no n-uniform gap; T013 §25-30 demoted to local inputs only.
+- 2026-12-02 T014 §7: owner supplement (spectral independence). CCP25/BB19/BCCPSV21/CP21 read; transfer = strong coupling only; Prop 7.1 (Gaussian factorization constant = 1/λ_min of the additive Schwarz operator), Prop 7.2 (sharp interfaces lose ℓ/a or log(ℓ/a); m→0 gives C→∞); RF/SHAP not run (simulation rule).
+- 2026-12-02 T014 §8: SU(2) chain. Owner steps 1-3 checked (scaling, E|X|<=2.0045 g^-1/3, T_i, Hardy OK; commutator constant 5.67 not reproduced -> 5.78/7.28). Lipschitz susceptibility test Δ<=1/(2χ_h); accessibility over μ<=1/2 sets ≍ gap; local accessibility reduces to OBL-C2 (uniform end-site 2nd moment).
+- 2026-12-02 T014 §9: Prop 9.1 exact Gaussian Schwarz identity (chaos; = variance half of Caputo-Salez rem:sigma); CS read; CP register corrected (continuous spins included). Bounded diagnostics run (~15 min): SU(2) chain n=4,8,16 PIMC N_eff≈4.4k; invariant block correlations resolved only at w=0 (~0.13), none above noise at w>=1; no nonlinear excess; E|X|^2≈1.30 (NUMERISCH).
+- 2026-12-02 T014 §10: owner's extension-energy argument verified (H_n>=H_{n-2}+|X_end|, E r^2<=max(d,d^2)+1/8, liminf<=8.162, density version); OBL-C2 <= bounded boundary energy B; local variational extension cannot close (product: factor 3/2; aligned: marginal 1); orientation witness Δ<=2/χ_A verified; double commutator = Rayleigh; certificates not executed.
+- 2026-12-03 T015: frozen-bulk class exact (d>=m_{n-2}); aligned test d_n<=m_{n-2}+9/4, step bound, M_n=O(n^2); owner target alpha<1 within class <=> anti-concentration (OBL-AC); OBL-C2 <=> sup d<inf, B<inf not necessary; rho_inv operator form, overlap=I_C; two-block 1-eps insufficient (OBL-ANG); Gaussian 1-rho_eo in [m/(1+m),m]; witness iff chi_h/chi_st->inf.
+- 2026-12-03 T016: local Z2^n sign-flip symmetry; WM matrix = 0 (type A); nematic LRO excluded under OBL-K4 (BEDINGT); owner's Gram witness refuted for all weights (ratio <= 3/c1); flip-even quotient P_i=X_iX_i^T, nematic witness criterion OFFEN; Casimir bound for all compact simple g.
+- 2026-12-03 T016 §7: owner correction accepted; strengthened: actual Rayleigh quotient of Gram family >= 2c/3 uniformly (flip symmetry + Du eigenvalues + Markov/Hardy).
+- 2026-12-03 T017: owner ramp counterexample verified (general a_j); (d-2e_inf)_+^2<=(9/2)B_n, o(sqrt n) sharp abstractly; reweighted bulk with f=exp(-lambda|Z|) gives d<=9/4+inf[l^2/2+Lambda(2l)/(2l)]; OBL-C2 <=> OBL-SB (end small-ball), log-sensitive; OBL-SB OFFEN.
+- 2026-12-03 T018: owner's interior insertion verified (sympy-exact Gaussian identities): d_n<=10.4309, OBL-C2 (M_n<=108.93), B<=26.59, local coercivity D<=30.85, all moments, OBL-K4 open+periodic closed; T016 2.3 now BEWIESEN. OBL-ANG, gap OFFEN.
+- 2026-12-03 T019: XOR/Z2^n sector decomposition exact (s_i = parity of l_i), gap = min(sector-0 gap, odd-sector gaps); odd-sector upper bound 3/(2E|X_i|^2); coercivity of H_0 OFFEN.
+- 2026-12-03 T020: owner's odd-sector coercivity verified (Feynman-Kac conditional Gaussians + Payne-Weinberger instead of Brascamp-Lieb); delta >= 1.92e-4 open / 2.11e-4 periodic uniform; full gap <=> even-sector gap; exact quotient Dirichlet form 2 tr(P (dF)^2); remaining: OBL-TENS (approximate tensorisation in path space).
+- 2026-12-03 T021: owner correction [H,L_i^2]!=0 accepted (radial reduction WIDERLEGT); virial sum rule verified via W_w Omega = K A_w Omega, bound 12V_*|w|^2, E_0/9; dilation witness criterion via score susceptibility (OBL-SCORE); mixture obstruction verified.

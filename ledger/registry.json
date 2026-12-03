@@ -1,0 +1,2682 @@
+{
+ "problem": "yang_mills_mass_gap",
+ "theory_file": "theory/YM-T001-gauge-invariant-graph-representation-2026-12-02.md",
+ "nodes": [
+  {
+   "id": "TARGET",
+   "type": "TARGET",
+   "status": "OFFEN",
+   "label": "Clay target",
+   "statement": "For every compact simple G a non-trivial quantum Yang-Mills theory exists on R^4 with mass gap Delta > 0.",
+   "deps": [
+    "T5.2",
+    "OBL-Omega",
+    "OBL-3",
+    "OBL-4",
+    "OBL-5",
+    "OBL-11"
+   ]
+  },
+  {
+   "id": "SRC-JW",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Jaffe-Witten, Quantum Yang-Mills Theory (Clay)",
+   "statement": "Official problem description.",
+   "deps": []
+  },
+  {
+   "id": "SRC-W",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Wilson, Phys. Rev. D 10 (1974) 2445",
+   "statement": "Lattice gauge theory, Wilson action.",
+   "deps": []
+  },
+  {
+   "id": "SRC-OS",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Osterwalder-Schrader, CMP 31 (1973) 83; CMP 42 (1975) 281",
+   "statement": "Reconstruction theorem from Euclidean axioms incl. reflection positivity and regularity.",
+   "deps": []
+  },
+  {
+   "id": "SRC-OSe",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Osterwalder-Seiler, Ann. Phys. 110 (1978) 440",
+   "statement": "Lattice gauge theory: reflection positivity, transfer matrix, convergent strong-coupling expansion (gap, area law) for small beta.",
+   "deps": []
+  },
+  {
+   "id": "SRC-Lu",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Luescher, CMP 54 (1977) 283",
+   "statement": "Self-adjoint strictly positive transfer matrix.",
+   "deps": []
+  },
+  {
+   "id": "SRC-B",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Balaban, CMP 109 (1987) 249; 116 (1988) 1; 122 (1989) 175, 355",
+   "statement": "Block-averaging RG for lattice gauge theories, ultraviolet stability in d=3,4 at fixed physical volume.",
+   "deps": []
+  },
+  {
+   "id": "SRC-FS",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Froehlich-Spencer, CMP 83 (1982) 411; Guth, PRD 21 (1980) 2291",
+   "statement": "Massless (non-confining) phase of 4D U(1) lattice gauge theory at large beta.",
+   "deps": []
+  },
+  {
+   "id": "SRC-M",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Migdal, JETP 42 (1975) 413",
+   "statement": "Recursion equations; exact in d=2.",
+   "deps": []
+  },
+  {
+   "id": "D1.1",
+   "type": "DEFINITION",
+   "status": "DEFINED",
+   "label": "Oriented 2-complex",
+   "statement": "K=(V,E,P;s,t,iota,boundary).",
+   "deps": []
+  },
+  {
+   "id": "D1.2",
+   "type": "DEFINITION",
+   "status": "DEFINED",
+   "label": "Lattice complex Lambda_{a,L}",
+   "statement": "a(Z/LZ)^4, |V|=L^4, |E+|=4L^4, |P+|=6L^4.",
+   "deps": [
+    "D1.1"
+   ]
+  },
+  {
+   "id": "D1.4",
+   "type": "DEFINITION",
+   "status": "DEFINED",
+   "label": "Yang-Mills graph Y=(K,G,w) and factor hypergraph H(Y)",
+   "statement": "Measure prod_p w(U_dp) prod_e dU_e / Z; hypergraph with variables E+ and hyperedges P+.",
+   "deps": [
+    "D1.1"
+   ]
+  },
+  {
+   "id": "T1.5",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Well-definedness, exact equivalence with Wilson theory, losslessness",
+   "statement": "mu_Y independent of choices, gauge invariant, equals Wilson's measure on Lambda; H(Y) determines K.",
+   "deps": [
+    "D1.2",
+    "D1.4",
+    "SRC-W"
+   ]
+  },
+  {
+   "id": "T1.6",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Spin-network density and tree reduction",
+   "statement": "C(A)^G is the closed span of spin networks; A/G = G^{b1}/Ad G; integrals of invariant f unchanged by tree gauge.",
+   "deps": [
+    "D1.4"
+   ]
+  },
+  {
+   "id": "T2.2",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Finite-lattice gap",
+   "statement": "T is self-adjoint, compact, >= 0 with simple top eigenvalue; m_lat(beta,L) > 0 for all finite L. Correlation identity cited from OSe/Lu.",
+   "deps": [
+    "T1.6",
+    "SRC-OSe",
+    "SRC-Lu"
+   ]
+  },
+  {
+   "id": "P3.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "O1 reorder: cell relabelling exact",
+   "statement": "Automorphisms, choices of representatives and integration order preserve everything.",
+   "deps": [
+    "T1.5"
+   ]
+  },
+  {
+   "id": "C3.2",
+   "type": "COUNTEREXAMPLE",
+   "status": "WIDERLEGT",
+   "label": "O1: permuting edges inside a path",
+   "statement": "Does not preserve holonomy classes for non-abelian G.",
+   "deps": []
+  },
+  {
+   "id": "P3.3",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "O2 relink: gauge and slide moves exact",
+   "statement": "Measure-preserving; holonomies re-routed; RP as functional preserved.",
+   "deps": [
+    "T1.5"
+   ]
+  },
+  {
+   "id": "C3.4",
+   "type": "COUNTEREXAMPLE",
+   "status": "WIDERLEGT",
+   "label": "O2: re-attaching 2-cells",
+   "statement": "Torus vs sphere attachment with equal cell counts: Z differs.",
+   "deps": []
+  },
+  {
+   "id": "P3.5",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "O3 extend: edge subdivision and flat extension exact",
+   "statement": "Blow-up is exact iff new cycles carry flat (delta) cells.",
+   "deps": [
+    "T1.6"
+   ]
+  },
+  {
+   "id": "C3.6",
+   "type": "COUNTEREXAMPLE",
+   "status": "WIDERLEGT",
+   "label": "O3: blow-up without flat cells",
+   "statement": "Twin edges decorrelate; not gauge twins.",
+   "deps": []
+  },
+  {
+   "id": "P3.7",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "O3: face subdivision in d=2",
+   "statement": "Exact iff w1*w2=w; heat-kernel class closed; Wilson class not closed (SU(2), small beta).",
+   "deps": []
+  },
+  {
+   "id": "T3.8",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "O4-A: tree-edge contraction = gauge fixing",
+   "statement": "Preserves all gauge-invariant expectations, RP, spectrum, gap.",
+   "deps": [
+    "T1.6"
+   ]
+  },
+  {
+   "id": "T3.9",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "O4-B: edge integration; closure iff d=2",
+   "statement": "Marginal factor Phi; Migdal closure for d=2; for SU(2), d>=3 a genuine >=4-staple interaction appears for all beta outside a discrete set.",
+   "deps": [
+    "SRC-M"
+   ]
+  },
+  {
+   "id": "C3.10",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "Conservation: exact contraction relocates the difficulty",
+   "statement": "Recursive contraction is an exact RG; in d>=3 it leaves every nearest-cell class after one step.",
+   "deps": [
+    "T3.9",
+    "P3.3"
+   ]
+  },
+  {
+   "id": "P3.11",
+   "type": "PROPOSITION",
+   "status": "BEDINGT BEWIESEN",
+   "label": "Gap covariance under contraction",
+   "statement": "Rate in coarse units is b*m_lat; OBL-Omega equivalent to uniform unit-scale gap of effective theories.",
+   "deps": [
+    "T2.2",
+    "T3.9"
+   ]
+  },
+  {
+   "id": "T4.1",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "d=2: spectrum of T",
+   "statement": "Eigenvalues (c_l/d_l)^L; m_lat = L min log(c_0 d_l/|c_l|) > 0, all compact G, all weights.",
+   "deps": [
+    "T3.9"
+   ]
+  },
+  {
+   "id": "C4.2",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "d=2 analogue of OBL-Omega (heat kernel)",
+   "statement": "m_lat/a = g^2 C2min l / 2 for all a.",
+   "deps": [
+    "T4.1"
+   ]
+  },
+  {
+   "id": "P5.1",
+   "type": "PROPOSITION",
+   "status": "BEDINGT BEWIESEN",
+   "label": "OBL-Omega alone admits a trivial limit",
+   "statement": "Fixed beta < beta_0: m_lat/a -> infinity and all correlations at positive distance vanish.",
+   "deps": [
+    "SRC-OSe",
+    "T2.2"
+   ]
+  },
+  {
+   "id": "T5.2",
+   "type": "THEOREM",
+   "status": "BEDINGT BEWIESEN",
+   "label": "Reduction: H1+H2+H4+OBL-Omega imply a Wightman theory with gap",
+   "statement": "RP passes to the limit for free; OS reconstruction; uniform clustering gives spec(H) in {0} u [c,inf).",
+   "deps": [
+    "T2.2",
+    "SRC-OS",
+    "SRC-JW"
+   ]
+  },
+  {
+   "id": "T5.3",
+   "type": "THEOREM",
+   "status": "BEDINGT BEWIESEN",
+   "label": "Group-agnostic barrier",
+   "statement": "All of sections 1-3 hold for U(1), where the 4D gap fails at large beta; such arguments cannot prove OBL-1.",
+   "deps": [
+    "SRC-FS",
+    "T3.9",
+    "P3.1",
+    "P3.3",
+    "P3.5",
+    "T3.8"
+   ]
+  },
+  {
+   "id": "OBL-Omega",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Uniform physical gap",
+   "statement": "liminf m_lat(beta_n,L_n)/a_n >= c_G > 0 on a trajectory with beta_n -> inf, L_n a_n -> inf.",
+   "deps": [
+    "OBL-1",
+    "OBL-6",
+    "P3.11"
+   ]
+  },
+  {
+   "id": "OBL-1",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "FIRST BARRIER: L-uniform gap at fixed beta",
+   "statement": "d=4, SU(2): inf_L m_lat(beta,L) > 0 for every beta. [2026-12-02 T009: full-block Dobrushin/RvH contraction UV-obstructed (GFF); route continues as OBL-1a.]",
+   "deps": [
+    "OBL-14a",
+    "OBL-14b",
+    "OBL-14c",
+    "OBL-1a",
+    "OBL-1ab",
+    "OBL-1b",
+    "OBL-9b",
+    "T2.2",
+    "T5.3"
+   ]
+  },
+  {
+   "id": "OBL-2",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Scaling upper bound",
+   "statement": "limsup m_lat/a_n < inf on the same trajectory.",
+   "deps": [
+    "OBL-6"
+   ]
+  },
+  {
+   "id": "OBL-3",
+   "type": "OBLIGATION",
+   "status": "EXTERN BEHAUPTET",
+   "label": "H1: continuum Schwinger functions",
+   "statement": "Existence and OS regularity of limits of gauge-invariant correlation functions in infinite volume.",
+   "deps": [
+    "OBL-6",
+    "SRC-B",
+    "SRC-OAI"
+   ]
+  },
+  {
+   "id": "OBL-4",
+   "type": "OBLIGATION",
+   "status": "EXTERN BEHAUPTET",
+   "label": "H2: SO(4) invariance",
+   "statement": "Rotation invariance of the limit.",
+   "deps": [
+    "OBL-3"
+   ]
+  },
+  {
+   "id": "OBL-5",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "H4: non-triviality and identification",
+   "statement": "Limit is not generalised free and is Yang-Mills in the sense of JW, for every compact simple G. Existence part externally claimed (OpenAI 2026, unverified here).",
+   "deps": [
+    "OBL-3",
+    "P5.1"
+   ]
+  },
+  {
+   "id": "OBL-6",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Uniform control of contraction-generated effective actions",
+   "statement": "Bounds on all generated multi-staple terms, uniform in the number of steps, observables included.",
+   "deps": [
+    "C3.10",
+    "SRC-B"
+   ]
+  },
+  {
+   "id": "OBL-7",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Non-closure for all simple G and all beta",
+   "statement": "Extend T3.9(3) beyond SU(N), N<=6.",
+   "deps": [
+    "T3.9"
+   ]
+  },
+  {
+   "id": "OBL-8",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Internalise cited theorems",
+   "statement": "Re-derive the correlation identity of T2.2 and the reconstruction step of T5.2 inside the programme. YM-T007: still unread at theorem level: vdBM94, Orland 2006/07, Cortes Cubero 2014, One-cube text, Balog et al. 1992.",
+   "deps": [
+    "T2.2",
+    "T5.2"
+   ]
+  },
+  {
+   "id": "SRC-OAI",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "YM-REF-002 OpenAI / Yang-Mills Group existence proof (Lean, Oct 2026); committee 4th statement 25 Nov 2026",
+   "statement": "Existence of 4D quantum Yang-Mills claimed and Lean-checked; mass gap and uniqueness of infinite-volume limit open. Not verified by us.",
+   "deps": []
+  },
+  {
+   "id": "SRC-Sh26",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "YM-REF-003 Shen, arXiv:2611.39042",
+   "statement": "Anisotropic lattice YM: volume-uniform exponential decay when large orientations form a matching and the others are small.",
+   "deps": []
+  },
+  {
+   "id": "SRC-SZZ",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "YM-REF-004 Shen-Zhu-Zhu, CMP 400 (2023) 805",
+   "statement": "Log-Sobolev, Poincare, uniqueness, exponential decay for |beta| < 1/(16(d-1)).",
+   "deps": []
+  },
+  {
+   "id": "SRC-PEND",
+   "type": "SOURCE",
+   "status": "NOT READ",
+   "label": "YM-REF-007..010 Oeckl-Pfeiffer 2001; Liu-Meurice et al. 2013; Anderson-Kruczenski 2017; Adhikari-Cao 2025; Douglas 2026",
+   "statement": "On the import list; not yet read or verified.",
+   "deps": []
+  },
+  {
+   "id": "T2-P3.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Matching = edge degree <= 2 = union of 2D lattices",
+   "statement": "The large-orientation set R has every edge in <= 2 large plaquettes iff R is a matching; these are the hypotheses of Sh26.",
+   "deps": [
+    "D1.2"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "T2-T3.2",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Exact solution of the large sector",
+   "statement": "With small couplings 0 and R a matching, mu is a product of 2D YM measures; plaquette holonomies independent; all plaquette covariances vanish for every large coupling.",
+   "deps": [
+    "T2-P3.1",
+    "T1.6",
+    "T3.9"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "T2-C3.3",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "Sh26 step 2 = elementary collapses; proof is group-agnostic",
+   "statement": "From the proof as read (sections 2-3): integration along dual trees is contraction B on degree-1 edges; only Haar invariance and bounded Re chi are used, so it holds for all compact G incl. U(1).",
+   "deps": [
+    "T2-T3.2",
+    "T3.9",
+    "SRC-Sh26"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "T2-P4.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Sum-of-squares certificate exists iff Delta <= gap",
+   "statement": "Existence of H - Delta(I-P) = sum B*B is equivalent to the gap bound; content lies in uniformity.",
+   "deps": [
+    "T2.2",
+    "SRC-SZZ"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-9b",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Uniform non-matching case (hard)",
+   "statement": "n=3, R={12,23}: gap with smallness of beta_13 independent of the large couplings; equals the weak-coupling end of the (2+1)D Hamiltonian theory.",
+   "deps": [
+    "T2-T3.4"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-10",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Extract the external existence theorem",
+   "statement": "Record the exact Lean target statement, limits and axioms of the OpenAI construction.",
+   "deps": [
+    "SRC-OAI"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-11",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Gap for the constructed theory",
+   "statement": "OBL-Omega must hold for every infinite-volume limit point of the external construction.",
+   "deps": [
+    "SRC-OAI",
+    "OBL-Omega",
+    "T5.2"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "T2-X1",
+   "type": "COUNTEREXAMPLE",
+   "status": "WIDERLEGT",
+   "label": "Withdrawn claim: non-matching sector is a 3D-type problem",
+   "statement": "For R={12,23} the complex Grid x Path collapses completely; degree-4 edges need not be integrated.",
+   "deps": [
+    "T2-T3.2"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "T2-T3.4",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Unperturbed transfer gap on Gamma x Path",
+   "statement": "Gap infinite iff Gamma is a forest; otherwise m0 = girth(Gamma) min_l log(1/r_l), tending to 0 at large coupling.",
+   "deps": [
+    "T1.6",
+    "T2.2"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "T2-C3.5",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "Exact boundary of Sh26",
+   "statement": "Matching: unperturbed gap infinite, uniform perturbation possible. Non-matching: m0 = 4 min log(1/r_l) -> 0.",
+   "deps": [
+    "T2-T3.4",
+    "T2-P3.1",
+    "SRC-Sh26"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-9a",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "NEXT TARGET: gap stability in the smallest non-matching case",
+   "statement": "Wilson transfer operator, n=3, R={12,23}, equal large couplings: volume-uniform gap for beta_13 <= eps*m0. Route: adapt the polymer expansion of Yarotsky to T^N. Reduced form: volume-uniform |m(beta)-m0| <= C beta^2/m0. Partial (T4-C3.3): volume-uniform gap >= c min{gamma,1}/l proved for |beta|<=eps min{gamma,1}/l; rate is the edge gap, not m0; beta^2 form OFFEN.",
+   "deps": [
+    "T2-T3.4",
+    "T2-C3.5",
+    "T3-T2.1",
+    "T3-T4a.3",
+    "T3-P4a.2"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "T2-P4.2",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Spectral illumination is equivalent to the gap",
+   "statement": "For a dense probe family, sum 2^-n <psi_n, e^{-tH} psi_n> <= C e^{-Delta t} iff spec(H) on the vacuum complement lies in [Delta, inf). Explicit for spin networks in the unperturbed model.",
+   "deps": [
+    "T5.2",
+    "T2-T3.4",
+    "T1.6"
+   ],
+   "file": "theory/YM-T002-reorientation-spectral-gap-and-anisotropic-contraction-2026-12-02.md"
+  },
+  {
+   "id": "SRC-Y",
+   "type": "SOURCE",
+   "status": "CITED",
+   "label": "Yarotsky, CMP 261 (2006) 799, arXiv:math-ph/0412040",
+   "statement": "Gap stability and exponential clustering for relatively bounded perturbations of classical (product) lattice systems; continuous time only.",
+   "deps": [],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-T2.1",
+   "type": "THEOREM",
+   "status": "BEDINGT BEWIESEN",
+   "label": "Kogut-Susskind Hamiltonian: volume-uniform gap for lambda <= delta*min gamma_e",
+   "statement": "Hypotheses of Yarotsky Thm 1 verified (alpha=0, beta=2 lambda/gamma); gap also on the gauge-invariant space. All compact Lie G incl. U(1).",
+   "deps": [
+    "SRC-Y",
+    "T1.6"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-P3.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Unperturbed gap with edge-dependent weights",
+   "statement": "m0 = min over admissible labellings of sum_e log(1/r^e); planar grid, heat kernel: 2 gamma_1 + 2 gamma_3.",
+   "deps": [
+    "T2-T3.4"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-C3.2",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "Full-space gap vs physical loop gap",
+   "statement": "min(gamma_1,gamma_3) vs 2 gamma_1 + 2 gamma_3; Yarotsky needs smallness relative to the former.",
+   "deps": [
+    "T3-P3.1",
+    "T3-T2.1"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-P4.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Commutator indicator",
+   "statement": "Haar mean of D_rho = 1 - 1/d^2; zero for abelian groups.",
+   "deps": [
+    "C3.4"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-X4.2",
+   "type": "COUNTEREXAMPLE",
+   "status": "WIDERLEGT",
+   "label": "One-dimensional irreducibles do not exclude a weak-coupling gap",
+   "statement": "4D Z_2 gauge theory decays exponentially at weak coupling (cited, unread); channel coupling is not necessary for a gap.",
+   "deps": [
+    "T3-P4.1"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "OBL-9c",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Stability relative to the physical loop gap",
+   "statement": "Unequal edge gaps: gap for lambda <= eps*m0 on the spin-network space, where the product structure is lost. Obstacle (YM-T004 §4): needs a signed polymer expansion on the spin-network basis; positive marking cannot see the loop gap. T4-P5.3: no beta-expansion converges uniformly in gamma_1/gamma_3 (width-1 loop band); needs non-perturbative treatment of that band. Free boundary only; periodic m0=min(2g1+2g3,L1 g1,L3 g3). YM-T005: true with sharp constant for Z2 width-1 strip at gamma_1=0 (two-kink reduction); SU(2) and width>=2 OFFEN. T5-T5.2: holds at the limit point gamma_1=0 for all widths and groups (up to log, cap min{.,1}); remaining part = OBL-9d.",
+   "deps": [
+    "T3-C3.2"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-P4.4",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Quadratic approximation is gapless and group-independent",
+   "statement": "Hessian of the Wilson action at the trivial configuration = (beta/N) d*d; smallest non-zero eigenvalue (beta/N) 4 sin^2(pi/L) -> 0, multiplicity (n-1) dim G.",
+   "deps": [
+    "D1.2",
+    "T5.3"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-P4a.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "XOR rule = centre grading",
+   "statement": "Multiplication by tr U_p shifts the spin parity q by the boundary of p (mod 2).",
+   "deps": [
+    "T1.6"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-P4a.2",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Lowest excited space and P1 W P1 = 0",
+   "statement": "E_1 is spanned by the elementary plaquette loops; the magnetic term has no matrix elements inside E_1 and zero vacuum expectation.",
+   "deps": [
+    "T2-T3.4",
+    "T3-P4a.1"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T3-T4a.3",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Gap is even in the magnetic coupling",
+   "statement": "A centre flip sigma conjugates T_beta to T_-beta; m(beta)=m(-beta), m'(0)=0, all odd orders vanish (finite volume).",
+   "deps": [
+    "T3-P4a.1",
+    "T2-T3.4"
+   ],
+   "file": "theory/YM-T003-gap-stability-yarotsky-and-nonabelian-indicator-2026-12-02.md"
+  },
+  {
+   "id": "T4-L1.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Spectrum from end-to-end covariances",
+   "statement": "If Cov_n(f,f)<=C_f rho^n for all continuous f and even n (C_f may depend on volume) then lambda_1/lambda_0<=rho.",
+   "deps": [],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T4-L2.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Replica cut (Doeblin + FK marking + exchange)",
+   "statement": "|Cov_n(f,g)|<=2|f||g| P(slice 0 connected to slice n) in the two-copy marking graph.",
+   "deps": [
+    "T4-L1.1"
+   ],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T4-T2.2",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Volume-uniform transfer gap, single step",
+   "statement": "If 2*Delta*(1-e^{-4|beta|})<1-sqrt(p_t), p_t=1-(min k/max k)^2, then lambda_1/lambda_0<=sqrt(p_t) for every finite complex.",
+   "deps": [
+    "T4-L2.1"
+   ],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T4-T3.2",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Volume-uniform transfer gap, time blocks",
+   "statement": "Block length b: if 4D(1-e^{-4|beta|(b+1)})<x(1-x)/2, x=sqrt(p_L(b)), then m(beta)>=log(1/p_L)/(2b).",
+   "deps": [
+    "T4-L2.1"
+   ],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T4-C3.3",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "m(beta)>=c min{gamma,1}/l for |beta|<=eps min{gamma,1}/l",
+   "statement": "l=1+log+(4(k(1)-1)); every compact group; also on the gauge-invariant subspace. Resolves Obstacle A of YM-T003 (discrete time, infinite-dimensional local spaces).",
+   "deps": [
+    "T4-T3.2",
+    "T3-T2.1"
+   ],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T4-C5.1",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "Uniform block contraction relative to the edge gap",
+   "statement": "||That^b P_perp||<=4/5 for b~l/gamma, |beta|<=1/(400D(b+1)); relative to m0 OFFEN.",
+   "deps": [
+    "T4-C3.3"
+   ],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T4-P5.3",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Second-order gap shift scales with 1/gamma_1",
+   "statement": "Two-plaquette strip: m=m0-beta^2 a^2/gamma_1 (1+o(1)); Z2 a=1 verified exactly, SU(2) a=1/4 derived.",
+   "deps": [
+    "T3-P4a.2",
+    "T3-P3.1"
+   ],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T4-X5.3",
+   "type": "COUNTEREXAMPLE",
+   "status": "WIDERLEGT",
+   "label": "Anisotropy-uniform beta^2 bound",
+   "statement": "|m-m0|<=C beta^2/m0 with C independent of gamma_1/gamma_3 is false; correct scale beta^2/gamma_min.",
+   "deps": [
+    "T4-P5.3"
+   ],
+   "file": "theory/YM-T004-volume-uniform-transfer-gap-replica-cut-2026-12-02.md"
+  },
+  {
+   "id": "T5-P1.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Z2 strip = Ising row transfer matrix",
+   "statement": "Width-1 strip, Z2: T_beta is the 2D Ising strip transfer matrix, J=gamma_3/2, K*=beta, field gamma_1, + boundaries.",
+   "deps": [
+    "T2-T3.4"
+   ],
+   "file": "theory/YM-T005-width-one-loop-band-exact-ising-reduction-2026-12-02.md"
+  },
+  {
+   "id": "T5-T1.2",
+   "type": "THEOREM",
+   "status": "BEDINGT BEWIESEN",
+   "label": "Exact loop-band gap at gamma_1=0",
+   "statement": "m(beta)>=2 gamma_3-4|beta| for all L, equality as L->inf (Onsager/Kaufman from memory; boundary bound states excluded only numerically, L<=10).",
+   "deps": [
+    "T5-P1.1"
+   ],
+   "file": "theory/YM-T005-width-one-loop-band-exact-ising-reduction-2026-12-02.md"
+  },
+  {
+   "id": "T5-C1.3",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "m>=m0-4|beta| for gamma_1>0 (Z2 strip)",
+   "statement": "Monotonicity of the gap in the confining field; holds in the check L<=10.",
+   "deps": [
+    "T5-T1.2"
+   ],
+   "file": "theory/YM-T005-width-one-loop-band-exact-ising-reduction-2026-12-02.md"
+  },
+  {
+   "id": "T5-P5.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Axial gauge: local magnetic term, K_h as partial rotations",
+   "statement": "U_h=1 on the horizontal forest; W_p two-site in V; K_h=int k_1(g)R_h(g); ||[W,R_h(g)]||<=4; K_3 commutes with K_1.",
+   "deps": [],
+   "file": "theory/YM-T005-width-one-loop-band-exact-ising-reduction-2026-12-02.md"
+  },
+  {
+   "id": "T5-T5.2",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Extreme anisotropic limit: uniform gap relative to gamma_3",
+   "statement": "T_lim=K_3^{1/2}e^{beta W}K_3^{1/2} factorises over rows into principal-chiral chains; m_lim>=c min{gamma_3,1}/l_3 for |beta|<=eps min{gamma_3,1}/l_3, all sizes, all compact G.",
+   "deps": [
+    "T5-P5.1",
+    "T4-C3.3"
+   ],
+   "file": "theory/YM-T005-width-one-loop-band-exact-ising-reduction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-9d",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Uniform gap of K_1^{1/2} T_lim K_1^{1/2} as k_1->delta",
+   "statement": "Volume-uniform bound on lambda_1/lambda_0, uniform in gamma_1->0; ground state of T_lim not invariant under partial rotations. YM-T006: positive replica cuts reach only |beta|<=eps gamma_1/l_1 and gamma_1=0; window 0<gamma_1<~|beta| l_1 open; proposed route OBL-9e.",
+   "deps": [
+    "T5-T5.2"
+   ],
+   "file": "theory/YM-T005-width-one-loop-band-exact-ising-reduction-2026-12-02.md"
+  },
+  {
+   "id": "T6-P1.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Local commutator bounds for K_h",
+   "statement": "||[W,K_h]||<=2sqrt2 sqrt(1-e^{-g1}), ||[W,[W,K_h]]||<=8(1-e^{-g1}) (SU(2) fund.); owner's 4sqrt(1-r), 16(1-r) correct; extensive when summed.",
+   "deps": [
+    "T5-P5.1"
+   ],
+   "file": "theory/YM-T006-commutator-bounds-half-chain-twists-2026-12-02.md"
+  },
+  {
+   "id": "T6-P2.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Fundamental loop band on the strip",
+   "statement": "P_B W P_B = A_B/4, norm (cos(pi/(L+2))+cos(2pi/(L+2)))/2; P_B(H0-bW)P_B>=m0-|b|; ||Q_B W P_B||>=sqrt(L-3)/2.",
+   "deps": [
+    "T4-P5.3"
+   ],
+   "file": "theory/YM-T006-commutator-bounds-half-chain-twists-2026-12-02.md"
+  },
+  {
+   "id": "T6-P3.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "K_1 as averaged half-chain symmetry twists",
+   "statement": "T_lim chains have global left/right symmetry; R_h(g)=half-chain right action on row y times half-chain left action on row y-1; twist differs from symmetry at one bond.",
+   "deps": [
+    "T5-T5.2",
+    "T5-P5.1"
+   ],
+   "file": "theory/YM-T006-commutator-bounds-half-chain-twists-2026-12-02.md"
+  },
+  {
+   "id": "T6-P5.1",
+   "type": "PROPOSITION",
+   "status": "BEDINGT BEWIESEN",
+   "label": "Z2 width-1 flux correlations uniform in gamma_1 (GHS)",
+   "statement": "Truncated flux correlations non-increasing in gamma_1; decay rate >= 2gamma_3-4|beta| for all gamma_1, L. Gap needs visibility of the first excited state (OFFEN).",
+   "deps": [
+    "T5-P1.1",
+    "T5-T1.2"
+   ],
+   "file": "theory/YM-T006-commutator-bounds-half-chain-twists-2026-12-02.md"
+  },
+  {
+   "id": "OBL-9e",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Quasi-locality of disorder operators of the row chains",
+   "statement": "R_{>x}(g)Omega_y approximated by operators localised near bond x, error C e^{-kappa r}||rho(g)-I||, uniform in chain length; proposed ingredient for OBL-9d. Precision (YM-T008): state form only (operator form false); norm of the excitation controlled by T8-C3, localisation and extensive summation OFFEN; template: Ogata index (finite groups, finite dim).",
+   "deps": [
+    "T6-P3.1",
+    "OBL-9e-a"
+   ],
+   "file": "theory/YM-T006-commutator-bounds-half-chain-twists-2026-12-02.md"
+  },
+  {
+   "id": "S-SHEN-R4",
+   "type": "SOURCE",
+   "status": "BEWIESEN",
+   "label": "Shen Remark 4: beta12, beta23 arbitrary, beta13 small is open",
+   "statement": "Verified verbatim in the TeX source; same regime as OBL-9c/9d.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-VDBM94",
+   "type": "SOURCE",
+   "status": "ZITAT",
+   "label": "van den Berg-Maes 1994, disagreement percolation",
+   "statement": "Method source of the replica cut (YM-T004 Lemma 2.1); not read in full.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-ONECUBE",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "One-cube reduction (Bhattacharjee et al., Zenodo/GitHub 2026)",
+   "statement": "Strong-coupling lattice gap claimed; continuum conditional on their bound (A), stated open; not peer reviewed; README only.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-ORLAND",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "Orland 2006/2007, Cortes Cubero 2014: axial gauge, coupled PCMs",
+   "statement": "Form-factor perturbation theory; not rigorous; abstracts only.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "T7-P3",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Wedge-square form = replica cut",
+   "statement": "||T⊗T on wedge^2|| = lambda0*lambda1; replica covariance is a matrix element on the antisymmetric part; no new estimate.",
+   "deps": [
+    "T4-L2.1"
+   ],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "T7-P5.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Centre-flux sectors H_1(K;Z2) are conserved by T",
+   "statement": "Half-integer support of a spin network is a Z2-cycle; T splits over H_1(K_sp;Z2); free boundary one sector, torus = torelon sectors.",
+   "deps": [
+    "T3-P4a.1"
+   ],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "T7-P6.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Z_exc(t0)<=q implies gap >= -log q/t0",
+   "statement": "Elementary spectral bound for one Hamiltonian with discrete spectrum.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "T7-X6.2",
+   "type": "COUNTEREXAMPLE",
+   "status": "WIDERLEGT",
+   "label": "A single fixed-box partition bound implies the infinite-volume gap",
+   "statement": "Maxwell on a small box satisfies Z_exc<=q uniformly in the cutoff; in large boxes Z_exc->inf for every theory. Transfer box->infinite volume is the content.",
+   "deps": [
+    "T7-P6.1"
+   ],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-ONESCALE",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "preprints.org 202611.1282, mass gap from one bound at one scale",
+   "statement": "Same programme as One-cube (log(63/32)); bound open at weak coupling; abstract only.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "T8-P1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Relative operator order under one half-chain twist",
+   "statement": "e^{-delta}T0<=R T0 R*<=e^{delta}T0, delta<=2|beta|||rho(g)-I||, independent of length.",
+   "deps": [
+    "T6-P1.1",
+    "T5-T5.2"
+   ],
+   "file": "theory/YM-T008-half-chain-twist-vacuum-excitation-2026-12-02.md"
+  },
+  {
+   "id": "T8-P2",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Vacuum excitation by one twist",
+   "statement": "||P_perp R Omega0||<=(e^delta-1)/(1-e^{-m}), m = full-space (single-chain) gap since R does not preserve the physical space.",
+   "deps": [
+    "T8-P1"
+   ],
+   "file": "theory/YM-T008-half-chain-twist-vacuum-excitation-2026-12-02.md"
+  },
+  {
+   "id": "T8-C3",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "Averaged excitation ~ beta^2 gamma_1",
+   "statement": "int k1 ||P_perp R Omega0||^2 <= 8e^{8|beta|}beta^2(1-e^{-gamma_1})/(1-e^{-m})^2; ||P_perp K_e Omega0|| = O(|beta| sqrt(gamma_1)).",
+   "deps": [
+    "T8-P2"
+   ],
+   "file": "theory/YM-T008-half-chain-twist-vacuum-excitation-2026-12-02.md"
+  },
+  {
+   "id": "S-RVH14",
+   "type": "SOURCE",
+   "status": "ZITAT",
+   "label": "Rebeschini-van Handel comparison theorem",
+   "statement": "arXiv:1308.4117 Thm 2.4 (arbitrary metrics eta_i, covers, weights), Cor 2.6 (1)-(6), one-sided Thm 2.9; uniqueness necessary.",
+   "deps": [],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T9-P2.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Block condition => covariance decay",
+   "statement": "RvH (3) with q<1, range r => |Cov(f,g)| <= const q^{d/r}/(1-q); rate >= -log q/(r ell). Sufficient criterion only.",
+   "deps": [
+    "S-RVH14"
+   ],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T9-P3.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Maxwell fails every block condition",
+   "statement": "Non-compact 4D Maxwell: F-F ~ r^-4, so no blocks/metrics satisfy RvH hypotheses; compact U(1) via Froehlich-Spencer. YM proof must use input false for U(1); centre alone insufficient (G2,F4,E8).",
+   "deps": [
+    "T9-P2.1"
+   ],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T9-P4.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "UV obstruction: GFF face influence -> 1",
+   "statement": "Massive lattice GFF, blocks side L=ell/a, l_inf block metric: R_ij = sup_u P_u(exit via face) >= 1-eps(L), eps->0 at fixed m ell.",
+   "deps": [
+    "S-RVH14"
+   ],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T9-C4.2",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "RvH hypotheses fail for gapped free field",
+   "statement": "sum_j R_ij >= 2d(1-eps)>1, ||R^n|| grows; all RvH conditions fail although clustering at rate m holds. l^p metrics: R_ij >= (cL)^{1/p}/2 -> inf.",
+   "deps": [
+    "T9-P4.1"
+   ],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T9-P4.4",
+   "type": "PROPOSITION",
+   "status": "OFFEN",
+   "label": "Same obstruction for SU(N) along beta(a)->inf",
+   "statement": "Expected via interface coupling beta(a) and Gaussian harmonic response; needs uniform concentration near interface.",
+   "deps": [
+    "T9-C4.2"
+   ],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T9-P5.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Gauge quotient alone does not remove it",
+   "statement": "GFF has no gauge redundancy and shows the obstruction; only coarse variables can; for YM that is Balaban-type quasilocality (OBL-1a).",
+   "deps": [
+    "T9-C4.2"
+   ],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-1a",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Coarse gauge-invariant block contraction",
+   "statement": "Find coarse gauge-invariant variables + metrics: quasilocal specification uniform in a, RvH (3)/(4) with q<1 uniform in a, input false for U(1).",
+   "deps": [
+    "T9-P5.1",
+    "T9-P3.1"
+   ],
+   "file": "theory/YM-T009-block-to-infinite-volume-dobrushin-rvh-uv-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T10-P1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "First-order twist response is local",
+   "statement": "Omega0'(0)=r3/(1-r3^2) W; (R-I)Omega0'(0) supported on <=2 cut plaquettes.",
+   "deps": [
+    "T8-P2"
+   ],
+   "file": "theory/YM-T010-order-by-order-localisation-twist-response-2026-12-02.md"
+  },
+  {
+   "id": "T10-P2",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Linked-cluster localisation of F_R",
+   "statement": "Taylor coefficients of log Omega0: local, vanish on disconnected supports, (R-I)c_alpha=0 off the cut; order n within distance n.",
+   "deps": [
+    "T10-P1"
+   ],
+   "file": "theory/YM-T010-order-by-order-localisation-twist-response-2026-12-02.md"
+  },
+  {
+   "id": "OBL-9e-a",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Uniform coefficient bound A B^n",
+   "statement": "Volume-uniform sum_{|alpha|=n}||(R-I)c_alpha|| <= A B^n; route: space-time polymer expansion with K3 exact (Kotecky-Preiss). Gives state quasilocality in reference model only; group-agnostic. [Classification 2026-12-02: strong-coupling-type convergent expansion (small magnetic beta, K3 exact); NOT a weak-coupling series, Dyson/renormalon divergence arguments do not apply.]",
+   "deps": [
+    "T10-P2",
+    "S-OS78"
+   ],
+   "file": "theory/YM-T010-order-by-order-localisation-twist-response-2026-12-02.md"
+  },
+  {
+   "id": "T11-P1.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Averaged plaquette change (r1-1)W_cut",
+   "statement": "Central k1 + Schur: int k1 DeltaW_g = (r1-1)W_cut; int k1||rho-I||^2 <= 2N(1-r1).",
+   "deps": [
+    "T8-P1"
+   ],
+   "file": "theory/YM-T011-averaged-twist-linear-gamma1-and-screening-vs-gap-2026-12-02.md"
+  },
+  {
+   "id": "T11-P2.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "[K_e,T0]Omega0 = O(1-r1)",
+   "statement": "||[K_e,T0]Omega0||/lambda0 <= C(beta,m_full)(1-r1), C=2|b|+4b^2e^{4|b|}+8sqrt2 b^2e^{8|b|}/(1-e^{-m}) (SU(2)).",
+   "deps": [
+    "T11-P1.1",
+    "T8-P2"
+   ],
+   "file": "theory/YM-T011-averaged-twist-linear-gamma1-and-screening-vs-gap-2026-12-02.md"
+  },
+  {
+   "id": "T11-C3.1",
+   "type": "COROLLARY",
+   "status": "BEWIESEN",
+   "label": "Physical excitation of K_e linear in gamma1",
+   "statement": "||P_perp K_e Omega0|| <= C gamma1/(1-e^{-m_phys}); volume uniform; group-agnostic.",
+   "deps": [
+    "T11-P2.1"
+   ],
+   "file": "theory/YM-T011-averaged-twist-linear-gamma1-and-screening-vs-gap-2026-12-02.md"
+  },
+  {
+   "id": "T11-P4.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Finite static response without gap",
+   "statement": "rho=2E on (0,1): chi(0)=2, C(t)~2/t^2; plus: trace anomaly != gap (QED, massless QCD).",
+   "deps": [],
+   "file": "theory/YM-T011-averaged-twist-linear-gamma1-and-screening-vs-gap-2026-12-02.md"
+  },
+  {
+   "id": "S-SINGER-ORBIT",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "Singer: orbit space A/G non-negative curvature",
+   "statement": "O'Neill term 3/4|[X,Y]_vert|^2 >0 only nonabelian; Ricci not trace class, zeta-regularisation proposed; Lichnerowicz gap heuristic.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-MONDAL23",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "Mondal JHEP12(2023)191: regularised Bakry-Emery Ricci => gap",
+   "statement": "Conditional on existence of quantised YM and positivity of regularised BE curvature; not consensus.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-KARABALI-NAIR",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "Karabali-Nair 2+1D: WZW Jacobian gives kinetic-term mass",
+   "statement": "Gauge-invariant H=M^dagger M; gap from measure on orbit space; 2+1D only, non-rigorous.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-OPENAI-YM-EXIST",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "OpenAI Lean existence proof (2026-10), Gross working group review",
+   "statement": "Existence of pure YM claimed and committee-validated for existence criterion; mass gap not covered; public target omits some lattice links. To read on theorem level (OS axioms? volume? group?).",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "OBL-1b",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Orbit-space Bakry-Emery bound at block scale",
+   "statement": "Quantum energy floor from curvature of gauge-orbit space (nonabelian only; flat for U(1); holds for G2): prove regularised Bakry-Emery Ric >= kappa>0 for coarse block variables uniformly in a, combine with OBL-1a. Lattice analogue: SZZ23 (strong coupling only). [T013: weight must be marginal of Hamiltonian vacuum Omega^2 (ground-state transform), coarse scale forced by T13-P3.]",
+   "deps": [
+    "S-SINGER-ORBIT",
+    "S-MONDAL23",
+    "OBL-1a",
+    "T13-P2",
+    "T13-P3"
+   ],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-OS78",
+   "type": "SOURCE",
+   "status": "ZITAT",
+   "label": "Osterwalder-Seiler 1978: convergent strong-coupling expansion, gap at small beta",
+   "statement": "Ann. Phys. 110 (1978): lattice gauge theories, analyticity in infinite volume and mass gap / confinement for sufficiently strong coupling (small beta). Template for OBL-9e-a (polymer expansion in small magnetic coupling).",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-FREDENHAGEN85",
+   "type": "SOURCE",
+   "status": "ZITAT",
+   "label": "Fredenhagen 1985: gap => exponential clustering",
+   "statement": "CMP 97 (1985): in relativistic QFT a mass gap implies exponential decay of spacelike vacuum correlations. Transport/response formulations are equivalent criteria, not new inputs.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-GKSW14",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "Gaiotto-Kapustin-Seiberg-Willett 2014: generalized symmetries",
+   "statement": "Photon = Goldstone of spontaneously broken continuous U(1) 1-form symmetry (protected massless mode). Pure SU(N): only discrete Z_N 1-form; G2: none. Absence of protection is necessary, not sufficient, for a gap.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "S-OPENAI-D7",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "OpenAI construction D7: mu((0,u]) <= M u^2",
+   "statement": "Low-energy spectral weight bound uniform over phases; Euclidean decay <= 2M/t^2.",
+   "deps": [
+    "S-OPENAI-YM-EXIST"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P1.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "D7 passes for massless free fields",
+   "statement": "Free scalar mu~u^2, Maxwell F mu~u^4: D7 carries no gap information.",
+   "deps": [
+    "S-OPENAI-D7"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P2",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Hamiltonian = Bakry-Emery operator via ground-state transform",
+   "statement": "H-E0 = Omega (g^2/2a)(-L) Omega^{-1}, U=-2logOmega; CD(kappa) => gap >= g^2 kappa/(2a). Physical H, not artificial Langevin.",
+   "deps": [],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P3",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Lattice-scale Bakry-Emery constant must vanish",
+   "statement": "Finite continuum gap => kappa_a <= 2a Delta/g^2 -> 0; vacuum far from log-concave; Maxwell kappa=0. Forces coarse-scale OBL-1b.",
+   "deps": [
+    "T13-P2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P5",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Casimir identity = Ric_G; per-link gap does not discriminate",
+   "statement": "sum_a||[T_a,X]||^2=C_A||X||^2 equals 4 Ric_G; Gauss law kills vertex Casimirs; link gap lambda_1>0 also for U(1); compact U(1) gapped at strong coupling; discrimination only at weak coupling via Ric jointly with Hess U = OBL-1b. Bulk transitions w/o symmetry breaking exist: OBL-1 continuation along one trajectory.",
+   "deps": [
+    "T13-P2",
+    "T13-P3",
+    "S-OS78"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P6.2",
+   "type": "PROPOSITION",
+   "status": "BEDINGT",
+   "label": "Weak-coupling vacuum not log-concave to C_A/4",
+   "statement": "BE with kappa~C_A/4 => Var(IR mode)<=1/kappa, contradicts perturbative g^2/(2|k|a): vacuum non-log-concave at level C_A/4. [Corrected: does not imply multi-well; mechanism OPEN.]",
+   "deps": [
+    "T13-P3",
+    "T13-P5"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "S-OTTO-REZNIKOFF07",
+   "type": "SOURCE",
+   "status": "ZITAT",
+   "label": "Otto-Reznikoff 2007 two-scale LSI criterion",
+   "statement": "Uniform conditional LSI + small mixed Hessians => LSI: Dobrushin x Bakry-Emery in one theorem; R^n setting.",
+   "deps": [],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "S-BB-POLCHINSKI",
+   "type": "SOURCE",
+   "status": "EXTERN BEHAUPTET",
+   "label": "Bauerschmidt-Bodineau(-Dagallier) multiscale Bakry-Emery via Polchinski flow",
+   "statement": "Linear fields with Gaussian decomposition; no compact-group gauge version known.",
+   "deps": [],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "OBL-1ab",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "RG to strong block coupling + Otto-Reznikoff on coarse holonomies",
+   "statement": "(A) RG flow to g(ell*)=g* large (beyond Balaban); (B) coarse vacuum marginal quasilocal, |Hess U|<=delta C_A/4, small mixed Hessians; (C) gap >~ g*^2 C_A/(8 ell*) ~ Lambda. Maxwell fails (Ric=0, no AF).",
+   "deps": [
+    "OBL-1a",
+    "OBL-1b",
+    "S-OTTO-REZNIKOFF07",
+    "T13-P6.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P7.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Diameter bounds dilute; curvature does not",
+   "statement": "Zhong-Yang pi^2/D^2 with D~sqrt|E| -> 0; uniform gaps without curvature come from tensorization; Ric of normalised collective direction stays C_A/4 (U(1): 0).",
+   "deps": [
+    "T13-P5"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P7.2",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Integrated Bochner: Hessian term empty on flat unbounded directions",
+   "statement": "lambda int|grad f|^2 >= int Ric_BE + int|Hess f|^2; affine test functions (Maxwell IR modes) gain nothing; helps only where flat directions close up.",
+   "deps": [
+    "T13-P2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "OBL-1b-perc",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Bad-block percolation + local compactness",
+   "statement": "Good blocks Ric_BE/excess>=kappa on a set of bounded covering radius R (bounded transverse width of neutral set; percolation of neutral set allowed, T13-P12.1), weak dominance elsewhere => uniform gap (T13-P11.2). Walls must come from vacuum weight, not gauge compactness. Maxwell: weak dominance fails.",
+   "deps": [
+    "T13-P7.1",
+    "T13-P7.2",
+    "OBL-1ab"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P8.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Gaussian contraction: harmonic-mean Schur complement",
+   "statement": "Fourier split lossless (U_xy=0); mixed soft/hard gives 2sh/(s+h)->0 as s->0: linear coarse-graining cannot stiffen soft directions.",
+   "deps": [
+    "T13-P5"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P8.2",
+   "type": "PROPOSITION",
+   "status": "BEDINGT",
+   "label": "Curvature cancelled at every perturbative order",
+   "statement": "Haar Jacobian gives +C_A/12 Hessian per link (curvature in flat coords); cancelled order by order by fluctuations (measure term/Ward identity, Pi_T(0)=0); running coupling softens IR. Lifting can only be non-perturbative.",
+   "deps": [
+    "T13-P8.1",
+    "T13-P5"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P9",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Ricci-flat-but-curved impossible in orbit-space soft directions; Riemann gives no extra scalar gap",
+   "statement": "Sectional curvatures >=0 (O'Neill) => Ric(v,v)=0 implies R(v,.,.,v)=0. Scalar Bochner involves only Ric(_BE); Weyl-type curvature only diameter bounds. Nonlinearity (light-by-light) keeps photon massless.",
+   "deps": [
+    "T13-P7.1",
+    "T13-P8.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P10.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Gap >= ground state of Schroedinger operator with curvature potential",
+   "statement": "Bochner + refined Kato: lambda >= inf spec(-Delta_mu + rho), rho = lowest eigenvalue of Ric_BE; neutral bounded regions cost min(kappa,c/D^2), negative regions Kato-small.",
+   "deps": [
+    "T13-P2",
+    "T13-P7.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P10.2",
+   "type": "PROPOSITION",
+   "status": "BEDINGT",
+   "label": "Otto-Reznikoff as weighted-graph diagonal dominance",
+   "statement": "Blocks with rho_i = conditional LSI constant (curvature + compactness), edges kappa_ij = mixed Hessian bound; M=diag(rho)-kappa >= kappa I uniformly => gap. Maxwell fails (rho_i~1/(g^2L^2) vs kappa_ij~1/g^2). Manifold version OPEN.",
+   "deps": [
+    "S-OTTO-REZNIKOFF07",
+    "OBL-1ab"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P11.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Relatively dense stabilisation lemma (owner)",
+   "statement": "Q=L_w+V, w>=w0, V>=v0 on R-dense V+, balls <=N_R: Q >= min(v0,w0/R)/(2N_R), size-independent; negative part subtracts ||V_-||.",
+   "deps": [],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P11.2",
+   "type": "PROPOSITION",
+   "status": "BEDINGT",
+   "label": "Otto-Reznikoff: weak dominance everywhere + strict on R-dense set suffices",
+   "statement": "M = L_kappa + diag(rho_i - sum kappa_ij); weak dominance with edges >= w0 everywhere and excess >= v0 on R-dense blocks => uniform gap. Conditional on Otto-Reznikoff manifold version.",
+   "deps": [
+    "T13-P11.1",
+    "T13-P10.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-R11.3",
+   "type": "REMARK",
+   "status": "BEWIESEN",
+   "label": "Quenched vs dynamical defects",
+   "statement": "Fixed random potentials: R=inf a.s., Lifshitz tails, no gap. Dynamical: deterministic worst-case (Otto-Reznikoff) or mu-weighted via Lyapunov criterion (BBCG08).",
+   "deps": [
+    "T13-P11.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P12.1",
+   "type": "PROPOSITION",
+   "status": "BEWIESEN",
+   "label": "Waveguide: covering radius = transverse width",
+   "statement": "Infinite neutral channel of width D bordered by stabilising vertices: R<=D/2, size-independent gap; periodic compact transverse directions give no cutoff.",
+   "deps": [
+    "T13-P11.1"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "S-GOEPFERT-MACK",
+   "type": "SOURCE",
+   "status": "ZITAT",
+   "label": "Goepfert-Mack: 3D compact U(1) mass gap at all couplings",
+   "statement": "Debye screening of dilute monopole gas; gap ~e^{-c/g^2}; non-perturbative defect-generated gap. Fails in 4D U(1) (monopole loops). Template for defect-induced gap.",
+   "deps": [],
+   "file": "theory/YM-T007-theorem-level-literature-register-2026-12-02.md"
+  },
+  {
+   "id": "T13-P13.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Interface contraction: Dobrushin submultiplicative, Birkhoff-Hopf; extensive interface gives tau=1 for all theories",
+   "statement": "Composition K_{A∪B}=∫K_A K_B is the transfer semigroup; uniform per-slab contraction q<1 gives gap>=-log q/l; extensive interface forces tau=1 (Maxwell and YM), so a local contraction (OBL-1a time direction) is needed.",
+   "deps": [
+    "OBL-1a"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P14.3",
+   "type": "proposition",
+   "status": "BEDINGT",
+   "label": "Goepfert-Mack Debye mechanism needs point defects with Coulomb charge; no 4D YM defect ensemble has both",
+   "statement": "GM sine-Gordon term gives on-site curvature 2zeta (strict dominance); kink bound 8sqrt(2K zeta) is topological, not the gap. 4D: U(1) monopole loops, instantons (no Coulomb charge), vortices (centre) fail (i)+(ii).",
+   "deps": [
+    "OBL-1ab",
+    "S-GOEPFERT-MACK"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P15.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Amplitude-dependent self-blocking cannot affect the gap; dynamical funnel must live in Omega^2",
+   "statement": "Gap is quadratic form in excitation under Omega^2; quartic self-interaction dilutes (lambda/N); dynamical hypothesis reduces to vacuum structure (OBL-1ab).",
+   "deps": [
+    "OBL-1ab"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-H15.3",
+   "type": "hypothesis",
+   "status": "OFFEN",
+   "label": "Savvidy/Nielsen-Olesen instability -> domains -> R-dense strict dominance",
+   "statement": "Anti-screening sign b0=11C_A/3>0 (group-agnostic, Maxwell wrong sign) gives one-loop minimum at B!=0; NO tachyon forces domains O(1/Lambda) with positive typical Hessian = Prop 11.1 input. One-loop heuristic only.",
+   "deps": [
+    "T13-P15.1",
+    "OBL-1b-perc"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P16.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Abelian holonomy factors through H_1 (cycle space); non-abelian detects commutator subgroup of free fundamental group",
+   "statement": "Hom(F_b,G)/G; abelian G factors through F_b/[F_b,F_b]=H_1; non-abelian sees [F_b,F_b]; infinitesimal form = Casimir/Ric_G.",
+   "deps": [],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P16.3",
+   "type": "proposition",
+   "status": "EXTERN BEHAUPTET",
+   "label": "Non-commuting holonomies insufficient: Georgi-Glashow 4D and Banks-Zaks are non-abelian and gapless",
+   "statement": "Negative-example set extended to {Maxwell, compact U(1) 4D, Georgi-Glashow 4D, Banks-Zaks}; mechanism must use pure-gauge dynamics.",
+   "deps": [
+    "T13-P16.1",
+    "T13-H15.3"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P17.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Adjoint connection-Laplacian frustration: trivial for U(1), eta>0 for dense pairs, eta=0 in Georgi-Glashow",
+   "statement": "Frustration in fundamental is abelian too; adjoint discriminates Maxwell and Georgi-Glashow; common fixed vectors = centralizer Lie algebra.",
+   "deps": [
+    "T13-P16.1",
+    "T13-P16.3"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P17.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Weitzenboeck obstruction: frustration bounds nabla*nabla only; spin-1 term 2adF gives -|gB| (Nielsen-Olesen)",
+   "statement": "Hess S_YM = nabla*nabla + 2 ad F; constant B: |gB|(2n+1) - 2|gB| -> -|gB|; plaquette eta -> 0 as a->0, needs scale-l loops (OBL-1a).",
+   "deps": [
+    "T13-P17.1",
+    "T13-H15.3",
+    "OBL-1a"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P18.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Real-time energy attenuation is neither necessary nor sufficient for a gap; gap = Euclidean clustering",
+   "statement": "Pure YM conserves gauge-invariant energy (no J.E sink); massless field attenuates without gap, massive packet transports without attenuation; correct permeability = Euclidean transfer contraction (T13 §13).",
+   "deps": [
+    "T13-P13.2",
+    "T13-P15.1"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P19.3",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Sign frustration = Z2 centre flux (invisible in adjoint); adjoint pi-rotation pair gives eta=4(1-|cos phi|)",
+   "statement": "Owner triangle Q>=|x|^2 is Z2 connection Laplacian = centre-vortex mechanism, Ad(-I)=I; adjoint two-loop frustration eta(phi)=4(1-|cos phi|), centre-free, zero for Georgi-Glashow; §17.2/17.3 obstructions remain.",
+   "deps": [
+    "T13-P17.1",
+    "T13-P17.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P20.3",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Divergence-form spin bound Q>=lambda/2-b is scale-invariant (Phi^2<eta(Phi)/2); scale must come from Omega^2",
+   "statement": "Owner bound verified; constant field gives b=inf; Pauli constant 1 vs spin-1 factor 2; condition dimensionless, window at intermediate flux g(l)=O(1); OBL-1ab sharpened to (i) axis dispersion (ii) divergence-form spin with b<=eta0/(2l^2).",
+   "deps": [
+    "T13-P19.3",
+    "T13-P17.2",
+    "OBL-1ab"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P21.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Loop telescoping: L_U >= eta0 w0/(L M)",
+   "statement": "Proof checked; numerical check checks/ym_t013_s21_loop_telescoping.py (holds, far from sharp).",
+   "deps": [
+    "T13-P19.3"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P21.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Telescoping bound not uniform in a: plaquettes eta0->0, scale-l loops lose (l/a)^(d-1)",
+   "statement": "Scale-l loops: L~l/a, M~(l/a)^d, physical bound eta0 a^(d-1)/l^(d+1)->0; route: block Poincare + frustration of block means (OFFEN, Rem 21.3).",
+   "deps": [
+    "T13-P21.1",
+    "OBL-1a"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P22.2",
+   "type": "proposition",
+   "status": "WIDERLEGT",
+   "label": "Divergence/Cauchy-Schwarz compensation window impossible in normalization b=Phi^2/l^2 (eta<=Phi^2); Young-optimal",
+   "statement": "eta(theta,phi)=4sin^2(theta/2)(1-|cos phi|)<=theta^2; optimal Q>=lambda-sqrt(2b lambda) needs b<lambda/2, impossible.",
+   "deps": [
+    "T13-P20.3",
+    "T13-P19.3"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P22.3",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Reversal paradox: antiparallel axes give eta=0; alternating polarity leaves commutator angle theta^2 sin phi, frustration O(theta^4) vs spin O(theta)",
+   "statement": "Axis rotation (phi~pi/2), not reversal, is the only candidate; next: direct lambda_min of nabla*nabla+2adF on explicit cell.",
+   "deps": [
+    "T13-P22.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "S-SZZ23",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "Shen-Zhu-Zhu CMP 400 (2023) 805-851, arXiv:2204.12737",
+   "statement": "Langevin + Bakry-Emery via Ric of G: LSI and mass gap for lattice YM at strong coupling |beta|<1/(16(d-1)) SU(N).",
+   "deps": [],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P23.3",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Dynamics on lattice variables (SZZ Langevin/BE) is beta-small; degenerates as beta->inf (T013 §3); empty for U(1)",
+   "statement": "Gap-carrying dynamics is the Omega^2 diffusion; Euclidean Langevin links via Stroock-Zegarlinski at fixed a; uniformity needs coarse-variable dynamics (OBL-1a/1ab).",
+   "deps": [
+    "S-SZZ23",
+    "OBL-1a",
+    "OBL-1ab"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P24.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Strong coupling: gap = minimum cost of a closed electric flux loop (Gauss law + compactness); Maxwell fails, compact U(1) loses it at Coulomb transition",
+   "statement": "Owner binding-structure hypothesis exact at strong coupling; content for YM = no phase transition / analytic connection to beta->inf with Delta/Lambda bounded below (OFFEN); SU(N>=5) Wilson bulk transition caveat.",
+   "deps": [
+    "OBL-1",
+    "S-OS78"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P25.2",
+   "type": "proposition",
+   "status": "ZITAT",
+   "label": "Homogeneous-mode quantization: Simon valley lifting gives discrete spectrum, Luscher small volume E~g^(2/3)/L; U(1) zero modes free",
+   "statement": "Owner magnetic collapse/rebuild: classical no gap; quantum lifting of abelian valleys is non-abelian (Simon 1983, Luscher 1983); gap reduces to L*Delta(L) bounded through g(L)=O(1) (OFFEN).",
+   "deps": [
+    "T13-H15.3",
+    "T13-P20.3"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P26.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Exact Rayleigh quotient of Wilson-loop excitation: (g^2/2a)(|C|/4)(1-<W^2>)/Var(W); upper bound on gap",
+   "statement": "Owner formula confirmed (|grad_e W|^2=(1-W^2)/4); strong coupling reproduces 3g^2/2a; bare loops give quotient ->inf (UV), need smeared loops (OBL-1a); exact gap = Poincare constant of Omega^2.",
+   "deps": [
+    "T13-P24.1",
+    "OBL-1a"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P27.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Casimir-oscillator bound: H_g >= -1/4 Delta + (g sqrt(C_A)/4)(|X|+|Y|), discrete spectrum, gap ~ g^(2/3)",
+   "statement": "Owner reduced matrix model; Tr|ad_X| >= sqrt(C_A)|X|; positivity improving -> simple ground state; centre-free.",
+   "deps": [
+    "T13-P25.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P27.3",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Constant commuting fields are pure gauge in R^d: Simon/Luscher lift is finite-volume only; L*Delta bounded is insufficient",
+   "statement": "Valley physical only via torus holonomies; infinite-volume analogue is Savvidy/CW on field strength (no mass term); coupling: gap not monotone, valley Cartan modes = open danger (H15.3).",
+   "deps": [
+    "T13-P27.1",
+    "T13-H15.3"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "S-YAROTSKY06",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "Yarotsky CMP 2006, arXiv:math-ph/0412040",
+   "statement": "Gap stability for relatively bounded small quantum perturbations of independent gapped site Hamiltonians.",
+   "deps": [],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P28.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Reduced SU(2) two-matrix model: Delta_inv >= 0.1096 g^(2/3) rigorous (owner); 0.300 NUMERISCH, uncertified",
+   "statement": "Checked by checks/ym_t013_s28_reduced_su2_gap.py; Airy zeros, Gaussian E0<=9/4 g^(2/3).",
+   "deps": [
+    "T13-P27.1"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P28.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Yarotsky stability not applicable to Luscher blocks: coupling/gap ~ g^(-4/3), and |X|^2 not form-bounded by -Delta+|X| (valley)",
+   "statement": "Obstruction located on abelian valley (Cartan photons); usable block needs valley potential growing >= quadratically (=T13-P27.3/H15.3).",
+   "deps": [
+    "T13-P28.1",
+    "S-YAROTSKY06",
+    "T13-P27.3"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "S-CMT15",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "Caputo-Menz-Tetali, Approximate tensorization of entropy at high temperature, arXiv:1405.0608",
+   "statement": "AT(C) with C=(1-gamma-kappa)^-1 from sup conditional density ratios; high temperature.",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "S-MARTINELLI99",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "Martinelli Saint-Flour 1997 (LNM 1717); Martinelli-Olivieri 1994 (from memory)",
+   "statement": "Bisection: SM for all boundary conditions => uniform gap/LSI of Glauber.",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-L2.1",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "Friedrichs-angle block factorization Var <= (1-rho)^-1 (E Var|G1 + E Var|G2)",
+   "statement": "rho = maximal correlation of G1,G2; recursion C_{k+1}<=(1-rho_k)^-1(1+delta_k)C_k for Omega^2 conditional measures on gauge-invariant functions.",
+   "deps": [
+    "S-MARTINELLI99"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P3",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Controls: uncoupled rho=0; free massless rho_k>=rho_* (checked); strong coupling via Yarotsky Thm 1 for all compact G; U(1) Coulomb gives nothing",
+   "statement": "checks/ym_t014_maxcorr_free_vacuum.py; Yarotsky with H0=electric part, beta=4N/(g^4 C2min).",
+   "deps": [
+    "T14-L2.1",
+    "S-YAROTSKY06"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P4.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Mixing input of the recursion is gap-strength (circular); no cited theorem gives it at g(l)=O(1)",
+   "statement": "Sum rho(L_k^1/2)<inf needs uniform exponential maximal-correlation decay; asymptotically free scales give rho_k>=rho_*.",
+   "deps": [
+    "T14-L2.1",
+    "T14-P3",
+    "S-CMT15"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P4.2",
+   "type": "proposition",
+   "status": "BEDINGT",
+   "label": "Sup-form mixing expected false for SU(N) at weak coupling: flux-forcing exteriors carry rough strings; absent for trivial centre",
+   "statement": "Omega>0 so ess-sup = sup over exteriors; roughening (EXTERN) gives rho^tau->1; G2/F4/E8 string breaking.",
+   "deps": [
+    "T14-P4.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-14a",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "Uniform local Poincare constant of Omega^2(.|tau) on blocks of physical size l*, good exteriors",
+   "statement": "Physical units, uniform in a.",
+   "deps": [
+    "T14-P4.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-14b",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "Exponential maximal-correlation decay of Omega^2(.|tau) beyond l*, uniform in a, good exteriors",
+   "statement": "Needs one-scale=>all-scales lemma in averaged/bad-set L2 form (exists only in sup form).",
+   "deps": [
+    "T14-P4.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-14c",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "Defective block factorization tolerating rare flux-forcing exteriors (Lyapunov/Griffiths)",
+   "statement": "Required by T14-P4.2.",
+   "deps": [
+    "T14-P4.2"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T13-P30.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Collective Casimir-oscillator bound on any finite graph: H_G >= -1/4 sum Delta + (g sqrt(C_A)/4) sum_i sqrt(sum_{j~i}|X_j|^2)",
+   "statement": "Discrete spectrum, simple ground state; no uniformity in |V|.",
+   "deps": [
+    "T13-P27.1"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P30.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "Boundary-induced gap closing: parallel external fields R give 0<Delta(H_R)<=2 sqrt(g/R)+1/(4R^2)->0",
+   "statement": "Valley: transverse heavy gR, longitudinal light sqrt(g/R); boundary-uniform block gap false in matrix network.",
+   "deps": [
+    "T13-P30.1",
+    "T13-P28.2",
+    "T14-P4.2"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T13-P30.4",
+   "type": "proposition",
+   "status": "OFFEN",
+   "label": "Local suppression of valley boundaries: Agmon only global (E0 extensive); need |V|-uniform Lyapunov drift (instance of OBL-14c)",
+   "statement": "Small probability insufficient; BBCG08-type Lyapunov W with uniform theta,b required.",
+   "deps": [
+    "T13-P30.2",
+    "OBL-14c"
+   ],
+   "file": "theory/YM-T013-ground-state-transform-bakry-emery-and-d7-maxwell-test-2026-12-02.md"
+  },
+  {
+   "id": "T14-L6.1",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "Operator lower bounds H>=K give gap>=gamma_K-(E0(H)-E0(K)); extensive discrepancy makes them void for large n",
+   "statement": "n-uniform gap only via Omega^2-Poincare or local-gap theorems; T013 §25-30 are local inputs only.",
+   "deps": [
+    "T14-L2.1",
+    "T13-P30.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "S-CCP25",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "ZITAT",
+   "statement": "Caputo-Chen-Parisi 2503.19419: block/Shearer factorization if R*lambda(Gamma)<1 (finite q, pairwise)",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "S-BB19",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "ZITAT",
+   "statement": "Bauerschmidt-Bodineau 1907.12308: multiscale Bakry-Emery via Polchinski; 1/gamma=int e^{-lambda t-2mu_t}",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "S-BCCPSV21",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "ZITAT",
+   "statement": "Blanca et al. 2103.07459: contractive coupling => spectral independence => block entropy factorization",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "S-CP21",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "ZITAT",
+   "statement": "Caputo-Parisi 2004.10574: SSM => weighted block entropy factorization; setup includes compact and unbounded continuous spins (bounded U)",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P7.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Gaussian block factorization constant >= C_lin = 1/lambda_min(MQ), M additive Schwarz",
+   "deps": [
+    "T14-L2.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P7.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN (a,b,d); NUMERISCH (c)",
+   "statement": "Free field: sharp interfaces lose l/a (Eucl) or log(l/a) (Omega^2); C>=c/(kappa (m l)^k), infinite for m=0",
+   "deps": [
+    "T14-P7.1",
+    "T14-P4.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P8.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Chain: H>=-1/4 Lap+(g/sqrt2)Sum|X_i|; E|X_i|<=2.0045 g^-1/3 uniform in n",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P8.4",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "P(|X_i x X_i+1|<=s)<=min(1,5.78 (g^{2/3}s)^{2/3})",
+   "deps": [
+    "T14-P8.2"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P8.5",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Delta_inv<=1/(2 chi_h) for Lipschitz local sums; f-sum rule E|X|^2<=3/(2 Delta_adj)",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P8.6",
+   "type": "proposition",
+   "status": "BEDINGT",
+   "label": "BEWIESEN (a); BEDINGT (b)",
+   "statement": "Accessibility over mu<=1/2 sets ~ gap; local A(S_is)>=kappa/s-2pi g sqrt(M) given OBL-C2",
+   "deps": [
+    "T14-P8.2"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "OBL-C2",
+   "type": "obligation",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "sup_n E|X_end|^2 < infinity for open SU(2) chain",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P9.1",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Gaussian: optimal variance block-factorization constant = 1/lambda_min(Q^1/2 M Q^1/2) (Wiener chaos); invariant-sector rho = rho_lin^2",
+   "deps": [
+    "T14-P7.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "S-CS24",
+   "type": "source",
+   "status": "ZITAT",
+   "label": "ZITAT",
+   "statement": "Caputo-Salez 2407.13457: entropy factorization via W_inf/W_1 curvature; Gaussian kappa<=lambda<=sigma",
+   "deps": [],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-N9.4",
+   "type": "numeric",
+   "status": "NUMERISCH",
+   "label": "NUMERISCH",
+   "statement": "SU(2) chain n<=16: invariant block correlation ~0.13 at w=0, unresolved (<~0.08) at w>=1; no nonlinear excess",
+   "deps": [
+    "T14-P9.1"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P10.2",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Open chain: H_n>=H_{n-2}+|X_end|; E|X_end|^2<=max(d_n,d_n^2)+1/8, d_n=E0(n)-E0(n-2)",
+   "deps": [
+    "OBL-C2"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P10.3",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Superadditivity; d_n<=K on density>=1-2e/K; liminf E|X_end|^2<=8.162",
+   "deps": [
+    "T14-P10.2"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P10.4",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Bounded boundary energy B => sup d_n<inf => OBL-C2",
+   "deps": [
+    "T14-P10.2"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P10.5",
+   "type": "obstruction",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN (product); OFFEN (aligned)",
+   "statement": "Local variational extension: recursion factor 3/2 (product) / 1 (aligned) - does not close",
+   "deps": [
+    "T14-P10.4"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T14-P10.6",
+   "type": "proposition",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Orientation witness Delta_inv<=2/chi_A; double commutator = Rayleigh quotient",
+   "deps": [
+    "T14-P8.5"
+   ],
+   "file": "theory/YM-T014-global-quantum-network-stability-recursion-and-obstruction-2026-12-02.md"
+  },
+  {
+   "id": "T15-P2.1",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Frozen-bulk energy identity",
+   "deps": [
+    "T14-P10.2"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-P2.2",
+   "type": "obstruction",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Frozen-bulk class: d_n >= E|X_{n-2}|",
+   "deps": [
+    "T15-P2.1"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-P2.3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Aligned test: d_n <= m_{n-2}+9/4; step bound; M_n=O(n^2)",
+   "deps": [
+    "T15-P2.1"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-P3.1",
+   "type": "reduction",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "In frozen-bulk class: owner target alpha<1 iff anti-concentration OBL-AC",
+   "deps": [
+    "T15-P2.2",
+    "T15-P2.3"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "OBL-AC",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Anti-concentration of end radius: E|X_end| <= alpha sqrt(M)+beta, alpha<1",
+   "deps": [
+    "T15-P3.1"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-T4.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-C2 iff sup d_n<inf; sup d <= 2e_inf+O(sqrt B); B<inf not necessary",
+   "deps": [
+    "T15-P2.3",
+    "T14-P10.4",
+    "OBL-C2"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-P5.1",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "rho_inv = ||P_A P_B - P_{A^B}|| on spin-0 sector; overlap info = I_C; invariant conditioning = full",
+   "deps": [
+    "T14-P9.1"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-P5.4",
+   "type": "obstruction",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Uniform two-block 1-eps insufficient (multiscale product; Omega^2 non-Markov)",
+   "deps": [
+    "T15-P5.1"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "OBL-ANG",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Global even/odd invariant angle <=1-eps plus conditional-independence substitute",
+   "deps": [
+    "T15-P5.4"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-P5.5",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Gaussian quantum chain: 1-rho_eo in [m/(1+m), m], n-independent",
+   "deps": [
+    "T14-P9.1"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T15-P5.6",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "1-Corr(f_E,f_O)=2chi_st/(chi_h+chi_st): witness iff chi_h/chi_st->inf",
+   "deps": [
+    "T15-P5.1"
+   ],
+   "file": "theory/YM-T015-aligned-extension-and-invariant-angles-2026-12-03.md"
+  },
+  {
+   "id": "T16-P1.1",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Local sign flips Z2^n are symmetries; mu invariant; flip-odd expectations vanish",
+   "deps": [
+    "T14-P8.2"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "T16-P2.1",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Watanabe-Murayama matrix vanishes (singlet ground state); type-A only",
+   "deps": [
+    "T16-P1.1"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "T16-P2.3",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "BEDINGT",
+   "statement": "Nematic LRO excluded via Pitaevskii-Stringari if OBL-K4",
+   "deps": [
+    "T16-P2.1"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "OBL-K4",
+   "type": "obligation",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "sup_n E|X_j|^2|X_{j+1}|^2 < inf",
+   "deps": [
+    "T16-P2.3"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "T16-T3.1",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Gram witness |sum w_i u_i|^2: Var/(|w|^2 E) <= 3/c1 for all w; cannot detect gap closure",
+   "deps": [
+    "T16-P1.1",
+    "T14-P8.4"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "T16-P4.2",
+   "type": "lemma",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Flip-even quotient P_i=X_i X_i^T; nematic Gram witness bound; criterion chi_Q->inf OFFEN",
+   "deps": [
+    "T16-T3.1"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "T16-P5.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Casimir bound for all compact simple g: H >= -1/4 sum Lap + (g/sqrt2) sum sigma_g(X_i), c_g>0",
+   "deps": [
+    "T14-P8.2"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "T16-T7.1",
+   "type": "refutation",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Gram family Rayleigh quotient >= 2c/3 (c>=4.7e-7) uniformly in n,w: family itself cannot witness gap closure",
+   "deps": [
+    "T16-T3.1",
+    "T14-P8.2"
+   ],
+   "file": "theory/YM-T016-goldstone-gram-witness-and-sign-flip-symmetry-2026-12-03.md"
+  },
+  {
+   "id": "T17-P1.1",
+   "type": "refutation",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Owner ramp family: superadditive, b=o(n), step<=9/4, sup d=inf; abstract route cannot close OBL-C2",
+   "deps": [
+    "T15-P2.3"
+   ],
+   "file": "theory/YM-T017-ramp-sharpness-and-reweighted-bulk-2026-12-03.md"
+  },
+  {
+   "id": "T17-T2.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "(d_n-2e_inf)_+^2 <= (9/2)B_n, B_n=o(n) => d=o(sqrt n), M=o(n)",
+   "deps": [
+    "T15-P2.3",
+    "T14-P10.2"
+   ],
+   "file": "theory/YM-T017-ramp-sharpness-and-reweighted-bulk-2026-12-03.md"
+  },
+  {
+   "id": "T17-P2.2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "o(sqrt n) sharp in abstract class up to summable factors",
+   "deps": [
+    "T17-P1.1"
+   ],
+   "file": "theory/YM-T017-ramp-sharpness-and-reweighted-bulk-2026-12-03.md"
+  },
+  {
+   "id": "T17-P3.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Reweighted bulk quotient d<=[1/2 E|grad f|^2+E f^2 e_ext]/E f^2, cross term vanishes",
+   "deps": [
+    "T15-P2.1"
+   ],
+   "file": "theory/YM-T017-ramp-sharpness-and-reweighted-bulk-2026-12-03.md"
+  },
+  {
+   "id": "T17-T3.2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "f=exp(-lambda|Z|): d_n<=9/4+inf_l[l^2/2+Lambda_{n-2}(2l)/(2l)], Lambda=-log E exp(-s|X_end|)",
+   "deps": [
+    "T17-P3.1",
+    "T15-P2.3"
+   ],
+   "file": "theory/YM-T017-ramp-sharpness-and-reweighted-bulk-2026-12-03.md"
+  },
+  {
+   "id": "T17-T3.4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-C2 <=> OBL-SB (uniform end small-ball lower bound); d<=9/4+R+1.5(log(1/p)/2)^{2/3}",
+   "deps": [
+    "T17-T3.2",
+    "T14-P10.2",
+    "OBL-C2"
+   ],
+   "file": "theory/YM-T017-ramp-sharpness-and-reweighted-bulk-2026-12-03.md"
+  },
+  {
+   "id": "OBL-SB",
+   "type": "obligation",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "exists R: inf_n P(|X_end|<=R)>0; quantitative: p_n>=exp(-o(n^{3/4})) already new",
+   "deps": [
+    "T17-T3.4"
+   ],
+   "file": "theory/YM-T017-ramp-sharpness-and-reweighted-bulk-2026-12-03.md"
+  },
+  {
+   "id": "T18-T1.3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Interior two-site Gaussian insertion: d_n <= 5e_inf+107/32 <= 10.4309 for n>=4",
+   "deps": [
+    "T14-P8.2",
+    "T14-P10.3"
+   ],
+   "file": "theory/YM-T018-interior-insertion-closes-C2-K4-2026-12-03.md"
+  },
+  {
+   "id": "T18-C2.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-C2 closed: M_n <= 108.93 (n>=4); OBL-SB holds",
+   "deps": [
+    "T18-T1.3",
+    "T14-P10.2",
+    "OBL-C2",
+    "OBL-SB"
+   ],
+   "file": "theory/YM-T018-interior-insertion-closes-C2-K4-2026-12-03.md"
+  },
+  {
+   "id": "T18-T2.2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Boundary energy B <= K-2e_inf <= 26.59 via insertion gluing + Fekete",
+   "deps": [
+    "T18-T1.3"
+   ],
+   "file": "theory/YM-T018-interior-insertion-closes-C2-K4-2026-12-03.md"
+  },
+  {
+   "id": "T18-T2.3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Local coercivity E(|X_i|-D)f^2 <= 1/2 E|grad f|^2, D<=30.85 open, <=29.43 periodic",
+   "deps": [
+    "T18-T2.2"
+   ],
+   "file": "theory/YM-T018-interior-insertion-closes-C2-K4-2026-12-03.md"
+  },
+  {
+   "id": "T18-C2.5",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "OBL-K4 closed (open+periodic): sup E|X_j|^2|X_{j+1}|^2 <= 9.1e5; T016 2.3 nematic LRO excluded",
+   "deps": [
+    "T18-T2.3",
+    "OBL-K4",
+    "T16-P2.3"
+   ],
+   "file": "theory/YM-T018-interior-insertion-closes-C2-K4-2026-12-03.md"
+  },
+  {
+   "id": "T19-P1.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "H=sum_s H_s over F_2^n flip characters; Pi_0 H = H Pi_0 (owner CH=H_red C)",
+   "deps": [
+    "T16-P1.1"
+   ],
+   "file": "theory/YM-T019-flip-sector-decomposition-2026-12-03.md"
+  },
+  {
+   "id": "T19-P1.2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "flip sector s_i <=> parity of partial wave l_i; H_0 kinetic = cone over RP^2",
+   "deps": [
+    "T19-P1.1"
+   ],
+   "file": "theory/YM-T019-flip-sector-decomposition-2026-12-03.md"
+  },
+  {
+   "id": "T19-P1.3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "gap = min(gap in sector 0, min_{s!=0} E_s-E_0)",
+   "deps": [
+    "T19-P1.1"
+   ],
+   "file": "theory/YM-T019-flip-sector-decomposition-2026-12-03.md"
+  },
+  {
+   "id": "T19-P1.4",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "E_{e_i}-E_0 <= 3/(2E|X_i|^2); lower bound OFFEN",
+   "deps": [
+    "T19-P1.1",
+    "T18-C2.5"
+   ],
+   "file": "theory/YM-T019-flip-sector-decomposition-2026-12-03.md"
+  },
+  {
+   "id": "T20-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Feynman-Kac: mu is mixture of centred Gaussians in each X_i (conditioning on other paths)",
+   "deps": [
+    "T14-P8.2"
+   ],
+   "file": "theory/YM-T020-uniform-odd-sector-coercivity-2026-12-03.md"
+  },
+  {
+   "id": "T20-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "odd ball Poincare: int_B f^2 dgamma <= (4/pi^2)R^2 int_B |grad_i f|^2 for odd f, any centred Gaussian (Payne-Weinberger log-concave)",
+   "deps": [
+    "T20-P1"
+   ],
+   "file": "theory/YM-T020-uniform-odd-sector-coercivity-2026-12-03.md"
+  },
+  {
+   "id": "T20-T3.1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "all nontrivial Z2^n sectors: E_s-E_0 >= 1/(13.5 c D^2+2/D) >= 1.92e-4 open, 2.11e-4 periodic, uniform in n",
+   "deps": [
+    "T20-P2",
+    "T18-T2.3",
+    "T19-P1.1"
+   ],
+   "file": "theory/YM-T020-uniform-odd-sector-coercivity-2026-12-03.md"
+  },
+  {
+   "id": "T20-C3.2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "uniform chain gap <=> uniform gap of even (quotient) sector",
+   "deps": [
+    "T20-T3.1",
+    "T19-P1.3"
+   ],
+   "file": "theory/YM-T020-uniform-odd-sector-coercivity-2026-12-03.md"
+  },
+  {
+   "id": "OBL-TENS",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "uniform approximate tensorisation Var F <= K sum_i E Var_i(F|omega_{!=i}) on path space => even-sector gap >= delta/K",
+   "deps": [
+    "T20-C3.2",
+    "OBL-ANG"
+   ],
+   "file": "theory/YM-T020-uniform-odd-sector-coercivity-2026-12-03.md"
+  },
+  {
+   "id": "T21-W0",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "radial subspace invariant / centrifugal reduction ([H,L_i^2]!=0)",
+   "deps": [
+    "T19-P1.2"
+   ],
+   "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "T21-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "virial sum rule <W_w,K^-1 W_w> = <A_w Omega,K A_w Omega> = 2sum w^2<T>+2sum(w_i+w_j)^2<V> <= 12 V_* |w|^2; V_c susceptibility = E_0/9 (A_w Omega in Q(H))",
+   "deps": [
+    "T18-C2.5"
+   ],
+   "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "T21-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "dilation counter-witness: gap <= 12V_*|w|^2/Var(sum w_i s_i), s_i = X_i.grad_i log Omega+3/2",
+   "deps": [
+    "T21-P1"
+   ],
+   "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "T21-P3",
+   "type": "refutation",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "mixture of two Gaussian product widths: all local properties hold, gap ~4/n; local properties insufficient",
+   "deps": [
+    "T20-C3.2"
+   ],
+   "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "OBL-SCORE",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "sup_n,w Var(sum w_i s_i)/|w|^2 < inf for the true ground state (excludes global scale mode)",
+   "deps": [
+    "T21-P2",
+    "OBL-TENS"
+   ],
+   "file": "theory/YM-T021-virial-sum-rule-and-mixture-obstruction-2026-12-03.md"
+  }
+ ]
+}
