@@ -116,3 +116,13 @@ gaps (OFFEN, G6).
     finite L, small-box gaps are themselves power-law, so there is no contradiction there.
   - Conclusion: the signs fail **for some** g² ∈ (0, g₀²], not "along the trajectory". BEDINGT.
 - The G8 table (§5) stands with these corrections.
+
+## 7. G9 status (owner, 2026-12-03)
+
+None of the three routes is excluded:
+- **Overlap:** only *fixed microscopic range* is CONDITIONAL-excluded. Scale-dependent or recursive overlap structures
+  are UNRESOLVED.
+- **Transport:** INCOMPLETE_METHOD. Known constructions need convexity. Other transport maps are not excluded.
+- **Continuation:** only the *both-signs-non-negative* sub-route is CONDITIONAL-excluded. Non-monotone but strictly
+  positive evolutions are UNRESOLVED.
+- **OBL-SMALLBOX:** UNRESOLVED and pursued, not the only admissible route.

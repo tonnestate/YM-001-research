@@ -20,6 +20,7 @@ whose Hamiltonian satisfies σ(H_G) ⊆ {0} ∪ [m_G, ∞), with m_G > 0.
 | G6 transfer | Does it hold for real 4D YM, or only for a surrogate model? |
 | G7 proof check | Is the complete inference independently verified (Claude + adversarial referee)? |
 | G8 non-circular energy origin | Which independently derived estimate excludes the low-energy sequence ψ_ε ⊥ Ω, E(ψ_ε) → 0? (see §2a) |
+| G9 openness / non-exclusion | Is an exclusion itself rigorous? Label REFUTED / CONDITIONAL / UNRESOLVED / DORMANT / INCOMPLETE_METHOD (see §2b) |
 
 **§2a G8 — NON-CIRCULAR ENERGY ORIGIN (owner, 2026-12-03, binding).**
 
@@ -50,6 +51,35 @@ Tests:
 Scaling check (Claude, heuristic, added to G5/G8): along β(a) the physical gap in lattice units is a·m ~ e^{−1/(2b₀g²)}
 (asymptotic freedom). A bound of order g² in lattice units, for example a Casimir cost 3g²/2, cannot hold uniformly
 along the trajectory. A valid mechanism must produce a threshold with this dimensional-transmutation scaling.
+
+**§2b G9 — SCIENTIFIC OPENNESS AND NON-EXCLUSION (owner, 2026-12-03, binding).**
+
+- Never reject a research mechanism solely because it is unconventional, counterintuitive, non-obvious or inaccessible
+  to established methods.
+- Status labels for mechanisms and routes:
+  - REFUTED: an explicit mathematical contradiction.
+  - CONDITIONAL: dependent on unproved assumptions.
+  - UNRESOLVED: neither proved nor refuted.
+  - DORMANT: currently no productive attack.
+  - INCOMPLETE_METHOD: existing tools or estimates are insufficient.
+- A failed inequality does not refute its underlying mechanism. A failed representation does not refute the
+  represented structure.
+- Investigate combinations of independent or dormant approaches whenever their hypotheses are compatible. Preserve all
+  valid partial results.
+- Apply adversarial verification to proposed proofs *and* to proposed exclusions. Refuters must also check whether a
+  possibly successful route was wrongly excluded.
+- Openness does not lower proof standards.
+
+| finding | consequence |
+|---|---|
+| rigorous counter-proof | discard exactly the refuted statement |
+| degenerating estimate | improve the estimate; do not automatically discard the mechanism |
+| missing transfer theorem | investigate the connection specifically |
+| unusual hypothesis | operationalise mathematically and test |
+| equivalent reformulation | keep it if it opens new proof tools |
+| heuristic contradiction | treat as a warning, not a refutation |
+
+The abort criteria below apply to a *branch's current estimate or formulation*, never to the mechanism as such (G9).
 
 **Abort / redirect** a branch when:
 - its central premise is refuted;
