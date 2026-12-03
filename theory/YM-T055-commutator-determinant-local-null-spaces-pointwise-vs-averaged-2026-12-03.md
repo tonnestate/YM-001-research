@@ -103,3 +103,6 @@ a, L): status INCOMPLETE_METHOD. PNP colours, 0x16 and GF(3) are not identified 
 - **G9 (wrongly excluded, reopened).** Configuration-dependent coefficients c(U)W_p expand into multi-loop products,
   which totality requires anyway (T054 §7). Pointwise null directions may therefore matter for multi-loop families:
   **OFFEN**, not dismissed.
+
+**Pointer (2026-12-03).** The §7 remark "ε ~ min Ω² vanishes as L grows" concerns the joint density on G^E. The
+conditional/marginal star law is minorised uniformly in L (T057 §1); the minorisation gap of §4 is closed at fixed a.

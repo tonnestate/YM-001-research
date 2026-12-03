@@ -4471,7 +4471,7 @@
    "type": "theorem",
    "status": "BEDINGT",
    "label": "BEDINGT",
-   "statement": "G4 at fixed a: (AT) uniformly in L fails for Coulomb U(1); mass content of T056 decomposition sits in (AT)",
+   "statement": "G4 at fixed a: (AT) uniformly in L fails for Coulomb U(1); mass content of T056 decomposition sits in (AT) [§9: fixed a only; uniformly in a (LP) also open; condition gap_L(KS U(1))->0]",
    "deps": [
     "T57-P2"
    ],

@@ -78,12 +78,12 @@ products this is the multi-loop family required for totality (T054 §7). OFFEN.
 | volume-uniform two-sided minorisation of ν_S(·\|ξ), fixed a (SU(2) and U(1)) | BEWIESEN |
 | (LP) uniform in L for fixed finite blocks, fixed a (Holley–Stroock) | BEWIESEN |
 | (LP) bound at physical block size degenerates like exp(C(b/a)³/g²) | BEWIESEN (bound) |
-| ε_{a,g} ≥ c e^{−C\|S\|/g²}; resemblance to dimensional transmutation | BEWIESEN (bound) / heuristic warning |
+| ε_{a,g} ≥ c e^{−C\|S\|/g²}; resemblance to dimensional transmutation | BEWIESEN modulo ZITAT (Varadhan) / heuristic warning |
 | (AT) uniformly in L fails for Coulomb U(1) at fixed a; mass sits in (AT) | BEDINGT (Coulomb gaplessness of KS U(1), ZITAT) |
 | plaquette-span Dirichlet bound unconditional at fixed a | BEWIESEN (no Δ bound) |
 | det K_e = [W(ABC) − W(ACB)]²/256; λ_min ≥ [ΔW]²/36 | BEWIESEN |
 | global compatibility of null spaces; c(U) families | OFFEN |
-| OBL-ATENS uniform in a, L | OFFEN — the mass |
+| OBL-ATENS uniform in a, L | OFFEN; mass sits in (AT) only at fixed a — uniformly in a, (LP) is open too (§9) |
 
 ## 8. Sharper constant (owner, 2026-12-03; accepted)
 
@@ -93,3 +93,21 @@ of the number of factors): C_loc ≤ (2a/g²)·e^{2tJ_B}/(λ_G r(t)^{2s_B}), uni
 U(1). This improves §2 (the square there was not needed). The owner independently flags the same caveat as §3:
 masslessness must be established for the KS Hamiltonian U(1) itself, not imported from the isotropic Euclidean theory
 without a transfer theorem.
+
+## 9. Referee corrections (adversarial referee, 2026-12-03; accepted)
+
+Nothing WRONG; §1 split, kernel sandwich, uniqueness/gauge invariance of Ω, the ratio and density bounds, §3 logic,
+§4 and all of §5 verified step by step.
+- **J_S (SU(2)).** With the convention (1/(g²a))(N − Re tr U_p), N − Re tr U_p ∈ [0, 4] for SU(2): each plaquette
+  contributes up to 4/(g²a) (2/(g²a) is the U(1) value). Structure unchanged.
+- **§2.** Holley–Stroock needs only sup ρ/inf ρ (as in §8, owner). Typo: J_S ~ (b/a)³/(g²a). At the optimum the
+  Laplacian time is τ = O(g²), so the short-time regime applies; Varadhan's limit is uniform including the cut point
+  −1 (polynomial prefactor absorbed). Label: BEWIESEN modulo ZITAT.
+- **Infinite volume.** The bounds pass to every weak-* limit point of finite-dimensional marginals; existence or
+  uniqueness of the infinite-volume vacuum and a DLR structure are not shown. §3 needs only finite-volume uniformity.
+- **§3 condition, stated sharply:** gap_L(KS compact U(1), g small) → 0 as L → ∞ (BEDINGT; the cited results are
+  Euclidean with lattice time).
+- **Scope of "mass sits in (AT)".** Only at fixed a. With fixed lattice-size blocks C_loc ~ e^{C|S|/g²} blows up as
+  g → 0 against a·m ~ e^{−1/(2b₀g²)}; uniformly in a, (LP) is open as well.
+- **T055 §7** remark "ε ~ min Ω² vanishes as L grows" concerned the joint density on G^E, not the conditional law; it
+  is superseded by §1 (pointer added in T055).
