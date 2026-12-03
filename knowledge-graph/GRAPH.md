@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-422 nodes, 524 dependency edges. Status counts: BEWIESEN 258, OFFEN 62, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+425 nodes, 527 dependency edges. Status counts: BEWIESEN 260, OFFEN 62, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -577,3 +577,6 @@ graph LR
 | T60-P1 | theorem | BEWIESEN | KS SU(2): H-E0 >= H_el,S - J_S volume-independent; Feshbach elimination of j_e>=s admissible for delta_s(z)>0 (sharp: J_S/2 via Haar-averaged trial state) | T57-P1 | theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md |
 | T60-P2 | theorem | BEWIESEN | eigenstate tail bound \|\|Q_s psi\|\| <= (J_e/2delta_s)\|\|P_{s-1/2} psi\|\|, super-exponential decay in s, fixed a, per link | T60-P1 | theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md |
 | T60-W1 | counterwitness | BEDINGT | Casimir-diagonal + nearest-label magnetic shift + 0<=V<=J cannot alone give a gap uniform in a,L (holds verbatim for U(1)); conditional on gapless KS U(1) Coulomb phase; restricted to g in the U(1) Coulomb range (along g->0); residuals: Z2 vs Z flux / 1-form symmetry, multiplicity, CG, intertwiners | T60-P1 | theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md |
+| T61-W1 | counterwitness | WIDERLEGT | route: lambda_min(covariant Laplacian Delta_U) >= c>0 w.p.->1 or in mean as L->infty, fixed a, as mass carrier (rare near-flat cubes via T057; SU(2) and U(1)) | T57-P1 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
+| T61-P1 | theorem | BEWIESEN | E_nu rho(U_e)=0 => E_nu Delta_U=(2d/a^2)I, group-blind |  | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
+| T61-P2 | theorem | BEWIESEN | observable tunnel: E(f o O)=int grad f* A grad f dmu, A=(g^2/2a)E[DO DO*\|O]; projected gap is an upper bound on the true gap (one-sided transfer) | T54-P1, T58-P1 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |

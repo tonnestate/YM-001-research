@@ -4597,6 +4597,38 @@
     "T60-P1"
    ],
    "file": "theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md"
+  },
+  {
+   "id": "T61-W1",
+   "type": "counterwitness",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "route: lambda_min(covariant Laplacian Delta_U) >= c>0 w.p.->1 or in mean as L->infty, fixed a, as mass carrier (rare near-flat cubes via T057; SU(2) and U(1))",
+   "deps": [
+    "T57-P1"
+   ],
+   "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
+  },
+  {
+   "id": "T61-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "E_nu rho(U_e)=0 => E_nu Delta_U=(2d/a^2)I, group-blind",
+   "deps": [],
+   "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
+  },
+  {
+   "id": "T61-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "observable tunnel: E(f o O)=int grad f* A grad f dmu, A=(g^2/2a)E[DO DO*|O]; projected gap is an upper bound on the true gap (one-sided transfer)",
+   "deps": [
+    "T54-P1",
+    "T58-P1"
+   ],
+   "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
   }
  ]
 }
