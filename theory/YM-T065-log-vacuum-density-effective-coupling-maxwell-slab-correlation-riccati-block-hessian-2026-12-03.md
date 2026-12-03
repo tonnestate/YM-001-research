@@ -67,4 +67,32 @@ Non-abelian interactions weaken the propagation of collective correlations under
 | block-Hessian (Otto–Reznikoff-type) criterion for YM, uniform in L and a | OFFEN |
 | non-abelian screening | conjecture |
 
-Verification: Claude re-derived §2–§5 and §7 (geodesic bound), added the G5/G9 assessment and the Hessian criterion. Referee: pending.
+Verification: Claude re-derived §2–§5 and §7 (geodesic bound), added the G5/G9 assessment and the Hessian criterion. Referee: §9.
+
+## 9. Referee corrections (2026-12-03; numerics checked; nothing WRONG in the core, several IMPRECISE)
+- **§2.** F ∈ C² (Ω > 0 smooth, finite volume) justifies differentiation under the integral; on the product manifold the
+  mixed Hessian is the plain mixed partial.
+- **§3.** Stronger: the **whole** canonical-correlation spectrum of Σ = Q_eff⁻¹ equals the singular values of
+  M = A^{−1/2}CB^{−1/2} (Σ′ blocks give −M). Gaussian maximal correlation = top canonical correlation (Gebelein/Lancaster).
+- **§4 fixes (core OK).** (a) Var B_k = ω_k/2 holds exactly on the lattice. (b) Smearing over x₂, x₃ keeps k_⊥ = 0,
+  where B₁ ≡ 0: use a transverse component B₂ or B₃. (c) Kernel identity in the Abel/distributional sense; pointwise use
+  needs dist(supp f, supp h) > 0 (slab geometry provides it). (d) **Essential:** f, h ∈ H^{1/2} (Σ|n||f̂_n|² < ∞); sharp
+  slab indicators give ρ ~ 1/log L → 0. Convergence ρ_L → ρ_∞ for H^{1/2} data: dominate by 2|sin(πn/L)| ≤ 2π|n|/L plus
+  an aliasing bound for sampled f(x/L) (to be written out). (e) Compute on the quotient: k = 0 modes / holonomies removed
+  (ν otherwise not normalisable; B does not see them). (f) B is gauge-invariant and measurable inside A^c, so the bound
+  holds for c^G (the T062 §7 target). (g) The bound is for the unconditional top-level split; T064's c_k are conditional
+  sup_ξ quantities — still no uniform summable sequence exists (top level has c ≥ |ρ_∞| for every L). (h) "|ρ_∞| < 1 so
+  c ≤ 1 − δ is not refuted" is IMPRECISE: |ρ_∞| < 1 for one pair is no upper bound on c; whether c^G → 1 is OFFEN.
+- **§5.** State the normalisation E² = −Δ (Casimir) for the chosen metric; Ω > 0, C².
+- **§7 diameter requirement too strong (G9).** Moving each link along its own geodesic: |D| ≤ diam(SU(2))²·Σ_{i∈X,j∈Y}
+  sup‖J_ij‖ — interface-local J scales with area (ℓ/a)², not (ℓ/a)³. G5 verdict stands with the ℓ¹ block-coupling norm.
+- **§7 Otto–Reznikoff corrected.** JFA 243 (2007) 121–157 Thm 1 (Menz arXiv:1309.0862; GOVW AIHP 2009 Thm 3): product
+  of **Euclidean** spaces; (i) conditionals μ(dx_i|x̄_i) satisfy LSI(ϱ_i) uniformly; (ii) |∇_i∇_jH| ≤ κ_ij uniformly;
+  (iii) (ϱ_iδ_ij − κ_ij) ⪰ ϱ ⇒ LSI(ϱ); PI analogue (Otto–Menz). **No convexity required**: replace "Ric_i + Hess_i F ≥
+  κ_i" by "uniform conditional LSI/PI(ϱ_i)". Compact Riemannian blocks (SU(2)): extension plausible, **BEDINGT**.
+  (ii) is still a sup over configurations (no diameter factor).
+- **§7 G4 reason corrected.** Non-compact Maxwell link blocks: ϱ_i = 4 (3D), κ_ij = 1 for links sharing a plaquette;
+  Q = 4I + K has gauge zero modes, so (4I − |K|) is not positive at **every** finite L (not "→ 0 as L → ∞"; that belongs
+  to a gauge-fixed transverse sector). Massive scalar, single sites: matrix = m² + 2d − adjacency ⪰ m²: passes.
+- OBL-BLOCKHESS restated: single-link (or block) conditional LSI/PI uniform along β(a) + uniform κ_ij matrix condition,
+  on compact blocks (BEDINGT extension); G5 risk from Hess F ~ 1/g².

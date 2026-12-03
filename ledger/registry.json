@@ -4745,7 +4745,7 @@
    "type": "counterwitness",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "free noncompact Maxwell: proportional slab split has liminf c_XY >= |rho_inf| > 0 (kernel -1/(2 sin^2)); dyadic summable-c_k route fails for Maxwell",
+   "statement": "free noncompact Maxwell: proportional slab split has liminf c_XY >= |rho_inf| > 0 (kernel -1/(2 sin^2)); dyadic summable-c_k route fails for Maxwell (transverse B2/B3, H^{1/2} test functions, quotient by zero modes; holds for c^G; unconditional top-level split)",
    "deps": [
     "T64-P1"
    ],
@@ -4765,7 +4765,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "block-Hessian (Otto-Reznikoff-type) criterion for nu: (kappa_i delta_ij - kappa_ij) >= rho > 0 uniformly in L and along beta(a); Maxwell must fail",
+   "statement": "Otto-Reznikoff-type criterion for nu: uniform conditional LSI/PI(rho_i) on blocks + |grad_i grad_j F|<=kappa_ij with (rho_i delta_ij - kappa_ij)>=rho>0, uniform in L and along beta(a); compact-block extension BEDINGT; Maxwell fails at every L (gauge zero modes)",
    "deps": [
     "T65-P1",
     "T65-P3"
