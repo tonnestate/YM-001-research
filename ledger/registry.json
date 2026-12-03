@@ -4968,6 +4968,35 @@
     "OBL-CHI-INF"
    ],
    "file": "theory/YM-T070-oneill-commutator-coefficient-chi-positive-three-connected-graphs-regular-connections-2026-12-03.md"
+  },
+  {
+   "id": "T71-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "T67-W1 (ambient pointwise BE fails at weak coupling) holds for every SU(2) class-function plaquette potential v>=0, v(I)=0, quadratic at I; c_v=E_Haar v (c_{v_lambda}=1+5 lambda/4)",
+   "deps": [
+    "T67-W1"
+   ],
+   "file": "theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md"
+  },
+  {
+   "id": "T71-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "audit: geometric layer (T066 min formula, T069, T070) kinematic/action-independent; energetic statements enter only via F of the chosen H_v; gap depends via E1/universality",
+   "deps": [],
+   "file": "theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md"
+  },
+  {
+   "id": "OBL-UNIV",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "continuum limits of KS/Wilson and gauge-invariant extensions with the same quadratic minimum (e.g. v+lambda v^2) coincide; sub-node of E1",
+   "deps": [],
+   "file": "theory/YM-T071-formula-audit-kinematic-vs-action-dependent-counterestimate-robust-for-class-potentials-2026-12-03.md"
   }
  ]
 }
