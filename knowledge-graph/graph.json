@@ -4798,7 +4798,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "differentiated Riccati: L0(XF)=2XV, L0(YXF)=2YXV-kappa<grad XF,grad YF>; f-sum-rule sparsity int<grad X_iF,grad X_jF>dnu=0 off plaquette neighbours; family E_i Omega lies in adjoint-charged sectors",
+   "statement": "differentiated Riccati: L0(XF)=2XV, L0(YXF)=2YXV-kappa<grad XF,grad YF>; f-sum-rule sparsity int<grad X_iF,grad X_jF>dnu=0 off plaquette neighbours; family E_i Omega lies in adjoint-charged sectors; referee §7: E_{e,L}Omega adjoint-charged at y(e), E_{e,R}Omega at x(e); Gram = 2x double commutator",
    "deps": [
     "T65-P3"
    ],
@@ -4809,7 +4809,7 @@
    "type": "counterwitness",
    "status": "WIDERLEGT",
    "label": "WIDERLEGT",
-   "statement": "ambient pointwise Bakry-Emery Ric+Hess F>=rho>0 on full link configuration space at weak coupling: single-link Hess lower bound h_e>=(2/D_G^2)log(1/(C g^2)) (osc + Haar minorisation + variational E0<=C|E|/a); horizontal/conditional routes not excluded",
+   "statement": "ambient pointwise Bakry-Emery Ric+Hess F>=rho>0 on full link configuration space at weak coupling: single-link Hess lower bound h_e>=(2/D_G^2)log(1/(C g^2)) (osc + Haar minorisation + variational E0<=C|E|/a); horizontal/conditional routes not excluded; referee §7: inf single-link R_F -> -infinity; ambient only, horizontal T66-W1 stays heuristic",
    "deps": [
     "T66-P1",
     "T67-P1"
@@ -4821,11 +4821,53 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "relative form bound: int<v,R_- v> <= theta int(|grad v|^2+<v,R_+ v>), positive part >= b ||v||^2 => gap >= kappa(1-theta)b (inputs OFFEN)",
+   "statement": "relative form bound: int<v,R_- v> <= theta int(|grad v|^2+<v,R_+ v>), positive part >= b ||v||^2 => gap >= kappa(1-theta)b (inputs OFFEN); theta,b uniform over gauge-invariant H^2, horizontal R_+-; horizontal R_- unconstrained by T67-W1",
    "deps": [
     "T66-P1"
    ],
    "file": "theory/YM-T067-differentiated-riccati-f-sum-rule-sparsity-ambient-bakry-emery-excluded-weak-coupling-2026-12-03.md"
+  },
+  {
+   "id": "T68-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Maxwell: scaled coherent states W(A_R)Omega, photon number scale-invariant, Rayleigh quotient E_mag(A)/(R(1-e^-N)) -> 0 (G4 calibration of superinstanton scaling)",
+   "deps": [],
+   "file": "theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md"
+  },
+  {
+   "id": "T68-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "naive transfer superinstanton scaling + coherent shift to SU(2): shift A->A+B gauge-equivariant iff B central; no nonzero shift descends to orbit space for SU(2)",
+   "deps": [
+    "T68-P1"
+   ],
+   "file": "theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md"
+  },
+  {
+   "id": "T68-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "capacity witness: Delta_phys <= (p-+p+)/(p-p+ int dy/(A p)); sharp for projected 1D gap up to factor 4 (Muckenhoupt); bottleneck in infinite volume needs phase coexistence",
+   "deps": [
+    "T61-P1"
+   ],
+   "file": "theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md"
+  },
+  {
+   "id": "OBL-CAPFLAT",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "SU(2) gauge-invariant family O (continuum, L->inf first) with diverging capacity quantity of flat-direction type: counter-witness search target",
+   "deps": [
+    "T68-P2"
+   ],
+   "file": "theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md"
   }
  ],
  "edges": [
@@ -7557,6 +7599,21 @@
   {
    "from": "T66-P1",
    "to": "T67-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T68-P1",
+   "to": "T68-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T61-P1",
+   "to": "T68-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T68-P2",
+   "to": "OBL-CAPFLAT",
    "type": "depends_on"
   }
  ],
