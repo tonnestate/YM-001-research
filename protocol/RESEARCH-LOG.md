@@ -113,3 +113,4 @@
 - 2026-12-03 FruitStack gaugeq01, advers01 evaluated: UNVERIFIED/UNRESOLVED, no new math (gaugeq01 restates T040 P(p inactive) bound). Quality: advers01 answer contains template text about price comparisons (synthesis template leak). No new node.
 - 2026-12-03 FruitStack continuum01, blockgrad02 evaluated: UNVERIFIED; continuum01 restates OBL-BRIDGE + block-model inequalities (off-tree); blockgrad02 block model g^{2/3}n^{-1/3} scaling unchecked (off-tree). No new node.
 - 2026-12-03 T047: OBL-UV attack, outcome (c): orthogonal multiscale reduction to one-step inequality (P_j), no log loss, converse; Bałaban gap = large-field functional inequality. Referee pending.
+- 2026-12-03 owner: T046 split is equivalent to the gap (contrapositive delta<=...eps); B6 relabelled as equivalent reformulation; information content != energy content. Accepted.

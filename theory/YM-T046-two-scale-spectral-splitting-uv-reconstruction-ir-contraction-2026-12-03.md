@@ -121,3 +121,17 @@ Verification:
 - The adversarial referee (2026-12-03) checked C1–C6. C1, C3 and C6 are OK. C2 is OK with the ℓ ≍ 1/m caveat.
   C4 is OK for spatial flow; the 4D-flow case is not slice-measurable. C5 is rigorous, including the Fock extension,
   for d ≥ 2.
+
+## 7. Owner assessment (2026-12-03, accepted)
+
+**Contrapositive (BEWIESEN).** Without a gap there are normalised ψ_ε ⊥ Ω with ⟨ψ_ε, Hψ_ε⟩ ≤ ε. Then:
+- (UV) gives ‖Qψ_ε‖² ≥ 1 − Kε;
+- §1 gives ‖D_ℓ^{1/2}Qψ_ε‖² ≤ (√ℓ + √K)²ε;
+- so δ ≤ (√ℓ + √K)²ε/(1 − Kε) → 0.
+
+**Consequences.**
+- With §2 this makes the split equivalent to the gap. It is a useful decomposition but not an independent route.
+- The algebraic decomposition gives no energetic advantage. Unitary re-encodings preserve σ(H), and information content
+  (what must be kept to reconstruct) is not energy content (what the kept channels cost).
+- No theorem connects the two. In particular the PNP quantum graph gives no lower bound on energy.
+- B6 is re-labelled in the tree as an equivalent reformulation. T047 inherits this status.

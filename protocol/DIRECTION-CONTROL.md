@@ -63,7 +63,7 @@ GOAL  continuum mass gap                                                    OFFE
   │     │     │     │    uniform in a, L at physical b, w; Gaussian control BEWIESEN, Maxwell fails (G4 ok)
   │     │     │     ├─ OBL-BCYL-w collared column information loss  BEWIESEN at fixed a (T044 argument); OFFEN uniformly in a
   │     │     │     └─ retired (T045): sharp OBL-ACYL / OBL-WCYL — gap does not imply them (face-sheet C >= c log(b/a))
-  │     │     ├─ B6 two-scale spectral splitting (T046), lossless for l ~ 1/m   OFFEN  <- preferred attack
+  │     │     ├─ B6 two-scale splitting (T046): EQUIVALENT to the gap (owner contrapositive), not an attack by itself  OFFEN
   │     │     │  └─[AND]
   │     │     │     ├─ OBL-UV block-variable UV reconstruction, mass-free (Bałaban-type)  OFFEN (Gaussian BEWIESEN)
   │     │     │     └─ OBL-IR clustering of block observables, uniform in a, L        OFFEN (carries the mass)
