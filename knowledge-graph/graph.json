@@ -4532,6 +4532,37 @@
     "T58-P2"
    ],
    "file": "theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md"
+  },
+  {
+   "id": "T59-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "one operator two evolutions exact for YM: ground-state transform gives diffusion L_nu and unitary e^{-itH} with same spectrum; vacuum coherence = sqrt(nu); phases add no soft directions (H real)",
+   "deps": [
+    "T50-P1"
+   ],
+   "file": "theory/YM-T059-dual-position-hyperedge-ground-state-diffusion-rgb-kernel-gap-g4-2026-12-03.md"
+  },
+  {
+   "id": "T59-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "RGB kernel Laplacian on Z_3^2: spectrum {0,3/2,3}, gap 3/2, uniform for products; abelian, interaction-free, G4-blind (PNP-side)",
+   "deps": [],
+   "file": "theory/YM-T059-dual-position-hyperedge-ground-state-diffusion-rgb-kernel-gap-g4-2026-12-03.md"
+  },
+  {
+   "id": "T59-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "dual-position hyperedge: U_e <-> (j,m,m') via Peter-Weyl; electric diagonal in reps, magnetic in U; spatial expander Poincare not a YM mechanism (Z^3 not expander)",
+   "deps": [
+    "T59-P1"
+   ],
+   "file": "theory/YM-T059-dual-position-hyperedge-ground-state-diffusion-rgb-kernel-gap-g4-2026-12-03.md"
   }
  ],
  "edges": [
@@ -7128,6 +7159,16 @@
   {
    "from": "T58-P2",
    "to": "T58-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T50-P1",
+   "to": "T59-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T59-P1",
+   "to": "T59-P3",
    "type": "depends_on"
   }
  ],

@@ -143,3 +143,4 @@
 - 2026-12-03 T058 §8 (owner): reconstruction operator R(z); G_eff=−M_eff′=R*GR, K_eff=R*KR exact; monotone eigen-branches; recursive order-independence; Cartan clarification for T057 §5.
 - 2026-12-03 T058 referee: 3 WRONG fixed — Schur-bordering LMI (sign; set non-convex), Mandelstam not SU(2)-specific (U(1) cos), 'gap LMI needs E₀'; OBL-BOOT restated; citations fixed; §8 forms not linear in ω.
 - 2026-12-03 T058 §8 referee: nothing WRONG; qualifiers added (zeros = Ritz energies only away from S-spectrum; order-independence needs invertible pivots; Crabtree–Haynsworth, BCFS pages).
+- 2026-12-03 T059 (owner: PNP Poincaré/RGB/dual-position hyperedge): RGB gap 3/2 verified (abelian product, G4-blind); 'one operator two evolutions' exact for YM via ground-state transform; vacuum coherence = √ν, phases add no soft modes; spatial expander Poincaré is not the mechanism (ℤ³); dual-position hyperedge = Peter–Weyl. PNP read-only. No node closed.

@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-416 nodes, 519 dependency edges. Status counts: BEWIESEN 253, OFFEN 62, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 10, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+419 nodes, 521 dependency edges. Status counts: BEWIESEN 256, OFFEN 62, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 10, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -571,3 +571,6 @@ graph LR
 | T58-P2 | theorem | BEWIESEN | compiler closes on multi-loop functional omega: K, M linear, Cov quadratic; [§9: "gap on family <=> LMI linear in omega" WIDERLEGT (sign, non-convex); per-c refutation is SDP]; graph operations exact (interlacing) | T58-P1, T54-P2 | theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md |
 | OBL-BOOT | obligation | OFFEN | (restated T058 §9) for every finite family a truncation such that all omega with positivity, Mandelstam, Hamiltonian stationarity and ground-state positivity (quadratic in omega via E0=omega(H)) satisfy K >= m Cov, m uniform in L,a; non-convex; SU(2)-specific input must be commutator/stationarity terms (Mandelstam holds for U(1) cos); INCOMPLETE_METHOD | T58-P2 | theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md |
 | T58-P3 | theorem | BEWIESEN | Feshbach-Schur contraction of pencil K-zG: Haynsworth inertia preserves Ritz count; M_eff rational in z (isospectral RG); UV condition M_SS(z)>0, IR condition n_-(M_eff)=0 (T046 in pencil form); §8 reconstruction R(z): G_eff=-M_eff'=R*GR, K_eff=M_eff-zM_eff'=R*KR exact; eigen-branches of M_eff strictly decreasing | T58-P2 | theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md |
+| T59-P1 | theorem | BEWIESEN | one operator two evolutions exact for YM: ground-state transform gives diffusion L_nu and unitary e^{-itH} with same spectrum; vacuum coherence = sqrt(nu); phases add no soft directions (H real) | T50-P1 | theory/YM-T059-dual-position-hyperedge-ground-state-diffusion-rgb-kernel-gap-g4-2026-12-03.md |
+| T59-P2 | theorem | BEWIESEN | RGB kernel Laplacian on Z_3^2: spectrum {0,3/2,3}, gap 3/2, uniform for products; abelian, interaction-free, G4-blind (PNP-side) |  | theory/YM-T059-dual-position-hyperedge-ground-state-diffusion-rgb-kernel-gap-g4-2026-12-03.md |
+| T59-P3 | theorem | BEWIESEN | dual-position hyperedge: U_e <-> (j,m,m') via Peter-Weyl; electric diagonal in reps, magnetic in U; spatial expander Poincare not a YM mechanism (Z^3 not expander) | T59-P1 | theory/YM-T059-dual-position-hyperedge-ground-state-diffusion-rgb-kernel-gap-g4-2026-12-03.md |
