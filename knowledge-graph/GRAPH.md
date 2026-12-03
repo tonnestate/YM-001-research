@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-438 nodes, 540 dependency edges. Status counts: BEWIESEN 270, OFFEN 64, WIDERLEGT 31, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+440 nodes, 542 dependency edges. Status counts: BEWIESEN 271, OFFEN 64, WIDERLEGT 31, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1
 
 ## Open obligations
 
@@ -595,3 +595,5 @@ graph LR
 | T65-P2 | counterwitness | BEWIESEN | free noncompact Maxwell: proportional slab split has liminf c_XY >= \|rho_inf\| > 0 (kernel -1/(2 sin^2)); dyadic summable-c_k route fails for Maxwell | T64-P1 | theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md |
 | T65-P3 | theorem | BEWIESEN | Riccati: V - E0 = (g^2/2a)(\|grad F\|^2/4 - Delta F/2), F=-log Omega^2 |  | theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md |
 | OBL-BLOCKHESS | obligation | OFFEN | block-Hessian (Otto-Reznikoff-type) criterion for nu: (kappa_i delta_ij - kappa_ij) >= rho > 0 uniformly in L and along beta(a); Maxwell must fail | T65-P1, T65-P3 | theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md |
+| T66-P1 | theorem | BEWIESEN | KS vacuum: dL0=L1d, L1=kappa(nabla*nabla+Ric+Hess F); exact Delta_phys = kappa inf int(\|Hess f\|^2+R_F(df,df))dnu/int\|df\|^2dnu over gauge-invariant f (equivalent reformulation); only horizontal R_F enters | T59-P1 | theory/YM-T066-change-space-witten-bochner-on-ks-vacuum-ricci-plus-hessian-2026-12-03.md |
+| T66-W1 | assessment | INCOMPLETE_METHOD | pointwise Bakry-Emery R_F>=rho on KS vacuum at weak coupling: kappa*Ric ~ g^2/a lattice scale contradicts asymptotic-freedom scaling, so Hess F <~ -Ric somewhere (heuristic G5); strong coupling works (Shen-Zhu-Zhu, Euclidean) | T66-P1 | theory/YM-T066-change-space-witten-bochner-on-ks-vacuum-ricci-plus-hessian-2026-12-03.md |

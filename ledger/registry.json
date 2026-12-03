@@ -4771,6 +4771,28 @@
     "T65-P3"
    ],
    "file": "theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md"
+  },
+  {
+   "id": "T66-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "KS vacuum: dL0=L1d, L1=kappa(nabla*nabla+Ric+Hess F); exact Delta_phys = kappa inf int(|Hess f|^2+R_F(df,df))dnu/int|df|^2dnu over gauge-invariant f (equivalent reformulation); only horizontal R_F enters",
+   "deps": [
+    "T59-P1"
+   ],
+   "file": "theory/YM-T066-change-space-witten-bochner-on-ks-vacuum-ricci-plus-hessian-2026-12-03.md"
+  },
+  {
+   "id": "T66-W1",
+   "type": "assessment",
+   "status": "INCOMPLETE_METHOD",
+   "label": "INCOMPLETE_METHOD",
+   "statement": "pointwise Bakry-Emery R_F>=rho on KS vacuum at weak coupling: kappa*Ric ~ g^2/a lattice scale contradicts asymptotic-freedom scaling, so Hess F <~ -Ric somewhere (heuristic G5); strong coupling works (Shen-Zhu-Zhu, Euclidean)",
+   "deps": [
+    "T66-P1"
+   ],
+   "file": "theory/YM-T066-change-space-witten-bochner-on-ks-vacuum-ricci-plus-hessian-2026-12-03.md"
   }
  ]
 }
