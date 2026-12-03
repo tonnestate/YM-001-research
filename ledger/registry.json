@@ -4788,7 +4788,7 @@
    "type": "assessment",
    "status": "INCOMPLETE_METHOD",
    "label": "INCOMPLETE_METHOD",
-   "statement": "pointwise Bakry-Emery R_F>=rho on KS vacuum at weak coupling: kappa*Ric ~ g^2/a lattice scale contradicts asymptotic-freedom scaling, so Hess F <~ -Ric somewhere (heuristic G5); strong coupling works (Shen-Zhu-Zhu, Euclidean); ambient (full-space) form upgraded to WIDERLEGT by T67-W1",
+   "statement": "pointwise Bakry-Emery R_F>=rho on KS vacuum at weak coupling: kappa*Ric ~ g^2/a lattice scale contradicts asymptotic-freedom scaling, so Hess F <~ -Ric somewhere (heuristic G5); strong coupling works (Shen-Zhu-Zhu, Euclidean); ambient (full-space) form upgraded to WIDERLEGT by T67-W1; quotient R^B = R_F|hor + 2|A|^2+|T|^2 >= R_F|hor (O Neill) - pointwise route belongs on B; same G5 status; Hess F <~ -Ric horizontal = non-perturbative prediction",
    "deps": [
     "T66-P1"
    ],

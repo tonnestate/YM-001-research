@@ -56,4 +56,29 @@ reproduces the photon; the pointwise form (§4) gives inf R_F = 2ω_min → 0 �
 | pointwise route at weak coupling | heuristic failure (G5) — INCOMPLETE_METHOD |
 | integrated/Kato-type R_F bound uniform in L, a | OFFEN |
 
-Verification: Claude re-derived §2–§3, added horizontality, G5 assessment and the T043 relation. Referee: pending.
+Verification: Claude re-derived §2–§3, added horizontality, G5 assessment and the T043 relation. Referee: §7.
+
+## 7. Referee corrections (2026-12-03; one wrongful weakening, rest OK/IMPRECISE)
+- **§2.** Finite volume: Ω smooth positive, L_0 compact resolvent ⇒ the infimum is a **minimum**, attained at the first
+  non-zero eigenfunction (f ∈ H², f ∉ ker). In limits: equality with inf σ(L|ker⊥). "Equivalently": L_1 on the closure of
+  d(D(L_0)^G). F gauge-invariant since Ω unique and positive.
+- **§2 horizontality — wrongful weakening (G9), corrected.** df is horizontal, but |∇²f|² has vertical and mixed parts
+  (∇²f(X,X) = ½⟨∇|X|²,∇f⟩; mixed part = O'Neill A-tensor). On the quotient B (free action), L²(ν)^G ≅
+  L²(B, e^{−F}vol(orbit)dvol_B) with Bakry–Émery tensor **R^B = R_F|_hor + 2|A|² + |T|² ≥ R_F|_hor** (Besse 9.36; −log
+  vol(orbit) absorbs mean curvature). The exact formula is the same on M and B, but the pointwise route must be stated
+  on B with R^B — the product-manifold version discards exactly the positive orbit-space curvature (Moncrief–Marini–
+  Maitra, Mondal). Orbifold singularities at reducible configurations: OFFEN.
+- **§3.** Non-compact ℝ^E, transverse modes; the pointwise bound κ·2ω is sharp (Gaussian saturates); "fails" = gives
+  ω_min → 0 correctly. Compact U(1) has no Gaussian vacuum.
+- **§4 normalisation.** −Δ = ΣE² (eigenvalues j(j+1)) ⇔ SU(2) = S³ of radius 2 ⇒ Ric = ½ g per link ⇒ κ·Ric = g²/(4a)
+  (strong-coupling gap 3κ ≥ κ/2: consistent).
+- **§4 caveats.** The G5 inference is conditional on asymptotic-freedom scaling (unproven) and needs L ≳ 1/g²; F smooth ⇒
+  the failure set is open, hence of positive ν-measure. The T043 §3 cross-reference is not the relevant check (vertical,
+  Euclidean S). Sharper: perturbative (Gaussian) F has Hess F ≥ 0 on transverse modes (Christoffel corrections O(g²)),
+  which would give Δ ≥ g²/(4a), contradicting perturbative gluons ~2π/(La) once L > 8π/g². So **Hess F ≲ −Ric on
+  horizontal directions is a non-perturbative prediction** (testable). The same scaling argument rules out a uniform
+  pointwise bound on R^B: both pointwise routes INCOMPLETE_METHOD (not WIDERLEGT).
+- **References (ZITAT, verified; heuristic papers marked).** Shen–Zhu–Zhu, CMP 400 (2023) 805–851, arXiv:2204.12737
+  (strong coupling, LSI/PI and mass gap for small β, 't Hooft scaling; uniqueness via Kendall–Cranston coupling).
+  Moncrief–Marini–Maitra, arXiv:1809.06318, Ann. Math. Sci. Appl. (2019) — heuristic; abelian factor of orbit space
+  flat. Mondal, JHEP 12 (2023) 191, arXiv:2301.06996 — heuristic (assumes quantised theory; scale from glueball input).
