@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-317 nodes, 425 dependency edges. Status counts: BEWIESEN 193, OFFEN 38, EXTERN BEHAUPTET 22, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+320 nodes, 427 dependency edges. Status counts: BEWIESEN 195, OFFEN 39, EXTERN BEHAUPTET 22, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -42,6 +42,7 @@
 - **OBL-BLOCKGRAD** — volume-uniform gap for Luscher blocks with gradient coupling kappa|X_i-X_{i+1}|^2 (abelian control gapless); first verifiable transfer step  (deps: OBL-BLOCKGRAD-0, OBL-BLOCKGRAD-1, T30-W2)
 - **OBL-BLOCKGRAD-1** — contraction of matrix-valued time-dependent composed photon mean map (repeated visits, path laws)  (deps: T32-P4)
 - **OBL-CM** — Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap  (deps: T34-P3)
+- **OBL-WINDOW** — Block-model gap for lambda = kappa g^{2/3} in [lambda0, O(1)]: realistic lambda0 or averaged mechanism (T032/T034) at lambda = O(1)  (deps: T36-P1, T36-P2)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -448,3 +449,6 @@ graph LR
 | T34-P2 | theorem | BEWIESEN | Photon sum rules: m_ph^2=(4/9)E\|X\|^2 >= g^{4/3}/(1+2kappa g^{2/3}); gap <= m_ph; positive moments give no lower bound; q=0 energy does not imply gap |  | theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md |
 | T34-P3 | theorem | BEWIESEN | Frozen photon propagator: E\|(M^d x)_i(0)\| <= C exp(-c d^{3/19}) for d <~ n^{19/8} (interior/ring), uniformly in n | T34-P1, T32-P4 | theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md |
 | OBL-CM | obligation | OFFEN | Uniform-in-n Poincare inequality for Z_n = sqrt(n) Xbar / tail d > n^{19/8} of the Neumann series; environment mixing; mean map -> laws -> gap | T34-P3 | theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md |
+| T36-P1 | theorem | BEWIESEN | Block model: exact scaling gap = g^{2/3} G_n(kappa g^{2/3}); uniform gap >= 0.1059 c* g^{2/3} for kappa g^{2/3} < lambda0 ~ 1.8e-52/c* (Mobius/Kotecky-Preiss) |  | theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md |
+| T36-P2 | theorem | BEWIESEN | Block model large kappa: n-uniform gap m(kappa) <= 4.30 g^{1/2} kappa^{-1/4} sqrt(1+ln(...)) -> 0; at kappa=kappa0/g^2, Delta_phys <= C g^{2/3} n^{-1/3} for n <~ 1/g (block gap not inherited) |  | theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md |
+| OBL-WINDOW | obligation | OFFEN | Block-model gap for lambda = kappa g^{2/3} in [lambda0, O(1)]: realistic lambda0 or averaged mechanism (T032/T034) at lambda = O(1) | T36-P1, T36-P2 | theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md |

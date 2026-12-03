@@ -3482,6 +3482,36 @@
     "T34-P3"
    ],
    "file": "theory/YM-T034-operator-to-scalar-photon-propagator-diffusive-scale-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T36-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Block model: exact scaling gap = g^{2/3} G_n(kappa g^{2/3}); uniform gap >= 0.1059 c* g^{2/3} for kappa g^{2/3} < lambda0 ~ 1.8e-52/c* (Mobius/Kotecky-Preiss)",
+   "deps": [],
+   "file": "theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md"
+  },
+  {
+   "id": "T36-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Block model large kappa: n-uniform gap m(kappa) <= 4.30 g^{1/2} kappa^{-1/4} sqrt(1+ln(...)) -> 0; at kappa=kappa0/g^2, Delta_phys <= C g^{2/3} n^{-1/3} for n <~ 1/g (block gap not inherited)",
+   "deps": [],
+   "file": "theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md"
+  },
+  {
+   "id": "OBL-WINDOW",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Block-model gap for lambda = kappa g^{2/3} in [lambda0, O(1)]: realistic lambda0 or averaged mechanism (T032/T034) at lambda = O(1)",
+   "deps": [
+    "T36-P1",
+    "T36-P2"
+   ],
+   "file": "theory/YM-T036-block-model-small-kappa-gap-large-kappa-degeneration-2026-12-03.md"
   }
  ],
  "edges": [
@@ -5608,6 +5638,16 @@
   {
    "from": "T34-P3",
    "to": "OBL-CM",
+   "type": "depends_on"
+  },
+  {
+   "from": "T36-P1",
+   "to": "OBL-WINDOW",
+   "type": "depends_on"
+  },
+  {
+   "from": "T36-P2",
+   "to": "OBL-WINDOW",
    "type": "depends_on"
   }
  ],
