@@ -25,7 +25,7 @@ the 4D Clay problem.
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
 
-## Current state of the chain model (2026-12-03, through T036)
+## Current state of the chain model (2026-12-03, through T038 (T037 pending referee))
 
 Proved:
 - T018: uniform extension energy d_n <= 10.4309; OBL-C2, OBL-SB, OBL-K4; B <= 26.59; local coercivity;
@@ -112,3 +112,11 @@ proof.
 No further auxiliary theories without a direct contribution to one of these two inequalities.
 Numbering note: the owner's "T035 temporal small-ball amplification" is registered as **T037** (under referee review);
 T035 is the replica/blow-up file.
+
+## T038 (wave 5, refereed) — consequences for the two priorities
+- OBL-GLOBAL remains well-posed model mathematics, but by the lattice Ward identity the block model has no Cartan gauge
+  symmetry. Its photon mass is an on-site diamagnetic artefact, so a block-model gap does **not** transfer to 4D.
+- OBL-BRIDGE: local commutator-energy lower bounds (energetic blow-up, per-block Casimir lift) cannot see the
+  long-wavelength Cartan sector. Flat modes are pure gauge on contractible blocks; for non-flat modes, quadratic F^H
+  lifts only renormalise the coupling. A 4D mechanism must produce a non-summable effective kernel, i.e. Cartan/centre
+  disorder. Surviving pointer: damp abelian-projected F^H by the non-abelian magnetic field.

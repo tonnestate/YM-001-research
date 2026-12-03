@@ -3567,7 +3567,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "PRIORITY 1 (owner 2026-12-03): block model Var_mu_n(F) <= C_{g,kappa} E_n(F) for ALL vacuum-orthogonal F, uniform in n, incl. nonlinear coupling of the three component fields",
+   "statement": "PRIORITY 1 (owner 2026-12-03): block model Var_mu_n(F) <= C_{g,kappa} E_n(F) for ALL vacuum-orthogonal F, uniform in n, incl. nonlinear coupling of the three component fields | T038: block-model gap would NOT transfer to 4D (no Cartan gauge symmetry)",
    "deps": [
     "OBL-CM",
     "T34-P3",
@@ -3581,15 +3581,63 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "PRIORITY 2 (owner 2026-12-03): 4D Wilson theory ||T_hat_{a,L}^{ceil(l/a)}(1-Pi_0)|| <= q_G < 1 uniformly along the continuum trajectory and in L, via energetic blow-up after gauge quotient, Gauss law and renormalisation; plus totality and limit transfer (T033)",
+   "statement": "PRIORITY 2 (owner 2026-12-03): 4D Wilson theory ||T_hat_{a,L}^{ceil(l/a)}(1-Pi_0)|| <= q_G < 1 uniformly along the continuum trajectory and in L, via energetic blow-up after gauge quotient, Gauss law and renormalisation; plus totality and limit transfer (T033) | T038: local energetic blow-up refuted as mechanism (Ward, pure gauge); must use non-summable kernel / Cartan-centre disorder",
    "deps": [
     "T33-P1",
     "T33-P3",
     "T35-P1",
     "T35-P3",
-    "OBL-POSBLOCK"
+    "OBL-POSBLOCK",
+    "T38-P3"
    ],
    "file": "CHATGPT.md"
+  },
+  {
+   "id": "T38-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Lattice Ward identity: summable translation-invariant gauge-invariant Cartan kernel has K(0)=0 (no local Cartan mass); block model T031 has no Cartan gauge symmetry, its photon factor is an on-site diamagnetic artefact",
+   "deps": [],
+   "file": "theory/YM-T038-ward-no-go-pure-gauge-valley-what-the-bridge-must-use-2026-12-03.md"
+  },
+  {
+   "id": "T38-W1",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Block-gradient model as bridge model for 4D YM (T030 Sec.6 proposal); block-model gap does not imply 4D gap",
+   "deps": [],
+   "file": "theory/YM-T038-ward-no-go-pure-gauge-valley-what-the-bridge-must-use-2026-12-03.md"
+  },
+  {
+   "id": "T38-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Flat Cartan configurations on contractible lattice blocks are pure gauge (lattice de Rham); no gauge-invariant valley lift for embedded blocks; only torons on tori",
+   "deps": [],
+   "file": "theory/YM-T038-ward-no-go-pure-gauge-valley-what-the-bridge-must-use-2026-12-03.md"
+  },
+  {
+   "id": "T38-W2",
+   "type": "refutation",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Local commutator-energy (energetic blow-up) lower bound for long-wavelength Cartan modes as 4D bridge (flat modes; quadratic level)",
+   "deps": [
+    "T35-P3"
+   ],
+   "file": "theory/YM-T038-ward-no-go-pure-gauge-valley-what-the-bridge-must-use-2026-12-03.md"
+  },
+  {
+   "id": "T38-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "4D gap requires non-summable effective Cartan kernel, i.e. non-perturbative Cartan/centre disorder; surviving pointer: damp abelian-projected F^H by non-abelian magnetic field (OFFEN)",
+   "deps": [],
+   "file": "theory/YM-T038-ward-no-go-pure-gauge-valley-what-the-bridge-must-use-2026-12-03.md"
   }
  ],
  "edges": [
@@ -5781,6 +5829,16 @@
   {
    "from": "OBL-POSBLOCK",
    "to": "OBL-BRIDGE",
+   "type": "depends_on"
+  },
+  {
+   "from": "T38-P3",
+   "to": "OBL-BRIDGE",
+   "type": "depends_on"
+  },
+  {
+   "from": "T35-P3",
+   "to": "T38-W2",
    "type": "depends_on"
   }
  ],

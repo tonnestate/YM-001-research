@@ -94,3 +94,4 @@
 - 2026-12-03 T036: block model uniform gap for kappa g^{2/3} < lambda0 (cluster expansion); large-kappa degeneration; OBL-WINDOW; wave 2 refereed.
 - 2026-12-03 T035: replica XOR defect expansion (4D Wilson), moment certificate, energetic (L) fails on centraliser; one own claim refuted by referee and corrected; OBL-POSBLOCK.
 - 2026-12-03 Owner priorities: only OBL-GLOBAL and OBL-BRIDGE; registered.
+- 2026-12-03 T038: Ward no-go, pure-gauge valley, block model refuted as bridge model, energetic blow-up refuted as 4D mechanism; wave 5 refereed.
