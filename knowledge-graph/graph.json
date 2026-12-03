@@ -4349,7 +4349,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "K >= mG on all finite multi-loop families <=> gap (Stone-Weierstrass/Giles); Euclidean K^W = G(0)-G(a)",
+   "statement": "K >= mG on all finite multi-loop families <=> gap (Stone-Weierstrass/Giles); Euclidean K^W = G(0)-G(a) [§7: form core incl. non-simple loops (Procesi); K^W m dimensionless]",
    "deps": [
     "T54-P1"
    ],
@@ -4360,7 +4360,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "G4: identities identical on Cartan; linearised K/G identical for SU(2), U(1) (colour factor cancels) -> difference only in non-Gaussian part of nu",
+   "statement": "G4: identities identical on Cartan; linearised K/G identical for SU(2), U(1) (colour factor cancels) -> difference only beyond the quadratic approximation of (nu, W, grad) [T054 §7 corrected]",
    "deps": [
     "T54-P1"
    ],

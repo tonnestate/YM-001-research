@@ -25,7 +25,8 @@ KS Hamiltonian and ground-state transform as in T050 §1.
 For F = Σ_i c_i(W_i − ⟨W_i⟩_ν), W_i = W(C_i), C_i simple, ν = Ω²dU the KS vacuum slice measure:
   ⟨FΩ, (H − E₀)FΩ⟩ / ‖FΩ‖² = c†Kc / c†Gc,
 with G_ij = Cov_ν(W_i, W_j) and
-  K_ij = (g²/2a) Σ_{e ∈ C_i ∩ C_j} σ_ij(e) ⟨W(C_iC_j^{−σ}) − W(C_iC_j^{σ})⟩_ν / 8   (σ_ij(e) = ±1 relative orientation).
+  K_ij = (g²/2a) Σ_{e ∈ C_i ∩ C_j} ⟨W(C_i ⊖_e C_j) − W(C_i ⊕_e C_j)⟩_ν / 8, where ⊖_e is the recombined loop with e
+  cancelled and ⊕_e the one with e doubled (same orientation: C_iC_j⁻¹ resp. C_iC_j; opposite: swapped). [corrected, §7]
 - Proof: ground-state transform (T050 §1) gives ⟨FΩ,(H−E₀)FΩ⟩ = (g²/2a)∫Σ_e|∇_eF|²dν for gauge-invariant F;
   expand and insert §1. ∎
 - **Structure:** K is a *contact* matrix (K_ij = 0 unless C_i, C_j share an edge) and linear in single-loop
@@ -74,9 +75,30 @@ with G_ij = Cov_ν(W_i, W_j) and
 | Mandelstam 2W(A)W(B) = W(AB) + W(AB⁻¹) | BEWIESEN |
 | ∇_eW(A)·∇_eW(B) = [W(AB⁻¹) − W(AB)]/8 | BEWIESEN |
 | E(F) = c†Kc/c†Gc; K contact, G long-range | BEWIESEN |
-| K ⪰ mG on all finite multi-loop families ⇔ Δ_phys ≥ m (finite volume) | BEWIESEN (equivalence) |
+| K ⪰ mG on all finite multi-loop families (incl. non-simple loops) ⇔ Δ_phys ≥ m (finite volume) | BEWIESEN after §7 repair (form core) |
 | Euclidean form K^W = G(0) − G(a) | BEWIESEN |
 | identities identical on the Cartan subgroup (opposite sign also in U(1)) | BEWIESEN |
 | linearised K/G identical for SU(2) and U(1) (colour factor cancels) | BEWIESEN |
-| difference must come from the non-Gaussian part of ν | BEWIESEN (consequence of the above) |
+| difference must come from beyond the quadratic approximation of (ν, W, ∇) | BEWIESEN (corrected, §7; "non-Gaussian ν only" WRONG) |
 | K ⪰ mG uniformly in a, L for SU(2) | OFFEN (= OBL-SUPERPOS / gap) |
+
+## 7. Referee corrections (adversarial referee, 2026-12-03; accepted)
+
+- **K_ij sign (WRONG, fixed in §2).** The orientation sign was applied twice. Correct: per shared edge,
+  ⟨W(e cancelled) − W(e doubled)⟩/8, independent of orientation bookkeeping.
+- **Totality (GAP, repaired).** The ⇒ direction needs density in the form domain, not only in L². Repair: Ω is
+  continuous and strictly positive on a compact space, so ν is comparable to Haar; gauge-invariant Peter–Weyl
+  polynomials form a form core, and by invariant theory (Procesi) they are spanned by products of traces of closed
+  loops, **including non-simple loops**. The gradient formula of §1 must then be applied with multiplicities (an edge
+  traversed twice contributes coherent terms). Giles 1981 is a continuum result; the lattice statement is standard
+  invariant theory.
+- **Euclidean form.** m in K^W ⪰ mG is dimensionless, m = 1 − e^{−aΔ_W} ≈ aΔ_W, and the measure is the Wilson vacuum,
+  not ν_KS.
+- **§4 consequence (WRONG as stated, corrected).** The SU(2)/U(1) difference can come from beyond the quadratic
+  approximation of the whole triple (ν, W, ∇): non-quadratic terms of W, the non-commuting group vector fields
+  (m × n is a property of observables and gradients, not of ν), and Haar Jacobian/compactness. Compact U(1) also has
+  non-Gaussian ν. The colour-factor cancellation holds for the singlet-quadratic family with covariance δ^{ab}.
+- **Labels.** "G long-range" is descriptive; "gapless at every finite order" is heuristic.
+- **Citations.** Chatterjee CMP 366 (2019) 203–268 treats SO(N) at large N; Jafarov extends to SU(N). Master loop
+  equations hold at every β; only their solution is controlled at strong coupling. Osterwalder–Seiler (Ann. Phys. 110,
+  1978) covers every compact group, U(1) included.
