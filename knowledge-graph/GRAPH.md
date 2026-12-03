@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-412 nodes, 514 dependency edges. Status counts: BEWIESEN 250, OFFEN 61, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 10, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+415 nodes, 518 dependency edges. Status counts: BEWIESEN 252, OFFEN 62, WIDERLEGT 29, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 10, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -65,6 +65,7 @@
 - **OBL-SUPERPOS** — (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*  (deps: OBL-NAUNC, T52-P3, T54-P2, T55-P1)
 - **OBL-VALLEY** — quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning [T053 §8: formulation incomplete (W_eff undefined, valley only for constant modes); INCOMPLETE_METHOD]  (deps: T53-P3, OBL-SUPERPOS, OBL-NAUNC)
 - **OBL-ATENS** — approximate tensorisation (block heat-bath Poincare, T041 (A) for nu) of KS vacuum slice measure over collared physical blocks, uniform in a,L; with (LP) uniform: Coulomb U(1) must violate one of them; relation to OBL-IR unproved [T056 §8]  (deps: OBL-IR, T56-P3, T57-P3)
+- **OBL-BOOT** — uniform dual (SOS) certificate: all omega with positivity, Mandelstam, Hamiltonian stationarity (incl. electric nodes) satisfy gap LMI; must use SU(2)-specific constraint (G4); INCOMPLETE_METHOD  (deps: T58-P2)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -566,3 +567,6 @@ graph LR
 | T57-P2 | theorem | BEWIESEN | (LP) uniform in L for fixed finite blocks at fixed a (Holley-Stroock); degenerates exp(C(b/a)^3/g^2) for physical blocks | T57-P1, T56-P3 | theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md |
 | T57-P3 | theorem | BEDINGT | G4 at fixed a: (AT) uniformly in L fails for Coulomb U(1); mass content of T056 decomposition sits in (AT) | T57-P2 | theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md |
 | T57-P4 | theorem | BEWIESEN | three-channel determinant det K_e = [W(ABC)-W(ACB)]^2/256, lambda_min >= [dW]^2/36; one/two/three-channel hierarchy | T55-P1 | theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md |
+| T58-P1 | theorem | BEWIESEN | carre du champ Gamma(F,G)=1/2[F*,[H,G]]=(g^2/2a)sum grad F.grad G; sum rule <Gamma>_nu=<F Omega,(H-E0)G Omega>; Leibniz on Hamiltonian side only | T54-P1 | theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md |
+| T58-P2 | theorem | BEWIESEN | compiler closes on multi-loop functional omega: K, M linear, gap on family <=> LMI linear in omega (Schur bordering); graph operations exact (interlacing), conditioning = T047 (P_j) | T58-P1, T54-P2 | theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md |
+| OBL-BOOT | obligation | OFFEN | uniform dual (SOS) certificate: all omega with positivity, Mandelstam, Hamiltonian stationarity (incl. electric nodes) satisfy gap LMI; must use SU(2)-specific constraint (G4); INCOMPLETE_METHOD | T58-P2 | theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md |

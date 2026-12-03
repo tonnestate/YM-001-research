@@ -1,0 +1,82 @@
+# YM-T058 — Carré-du-champ compiler: exact translation information → energy; closure on loop functionals; LMI form; Hamiltonian bootstrap
+
+Date: 2026-12-03. Labels: BEWIESEN, OFFEN, ZITAT, heuristic, INCOMPLETE_METHOD. No numerics.
+Source: owner proposal (2026-12-03, "information–energy compiler" with Γ(F,G) = ½[F*,[H,G]]), checked by Claude.
+Adversarial referee: pending.
+Direction control: §1–§4 make the owner's compiler exact and identify its limits. §5 turns the gap on any finite
+family into a linear matrix inequality in one unknown functional ω and connects it to the bootstrap literature
+(OBL-BOOT). No progress on the gap is claimed.
+
+## 1. The translation function (BEWIESEN; owner)
+
+For multiplication observables F, G on L²(G^E) and the KS Hamiltonian H = (g²/2a)Σ_e(−Δ_e) + V(U):
+- [V, G] = 0, and [−Δ, G]ψ = −(ΔG)ψ − 2∇G·∇ψ, so ½[F*, [H, G]] = (g²/2a)Σ_e ∇_eF̄·∇_eG =: Γ(F, G)
+  (a multiplication operator; the magnetic term enters only through Ω).
+- **Sum rule (double commutator, "f-sum rule").** Since H is real and HΩ = E₀Ω:
+  ⟨Ω, Γ(F, G)Ω⟩ = ⟨FΩ, (H − E₀)GΩ⟩. Hence K_ij = ⟨Γ(F_i, F_j)⟩_ν is exactly the energy matrix of T054 §2; the
+  compiler reproduces it without any manual weight.
+
+## 2. Leibniz rule and its scope (BEWIESEN; correction)
+
+- Γ(FG, J) = FΓ(G, J) + GΓ(F, J) holds because ∇ is a derivation (diffusion generator). Products of loops are
+  therefore compiled automatically from the T054 gradient identity (per traversal, so non-simple loops are covered).
+- **Correction:** the Euclidean check (Wilson transfer matrix T̂, T054 §3) has a non-local, jump-type Dirichlet form,
+  Γ^W(F, G)(U) = ½∫(F(U) − F(V))‾(G(U) − G(V))T̂(U, dV). Leibniz fails there (an extra term
+  ∫(F(U)−F(V))(G(U)−G(V))(J(U)−J(V)) appears). The automatic product rule holds on the Hamiltonian side only; the
+  Euclidean side needs its own compilation.
+
+## 3. Closure on loop expectations (BEWIESEN)
+
+Let ω(Π_k W(C_k)) := ⟨Π_k W(C_k)⟩_ν be the multi-loop expectation functional.
+- By Leibniz, the T054 gradient identity and Mandelstam, every Γ(F_i, F_j) for multi-loop products is a finite
+  linear combination of multi-loop products. So K = 𝒦(ω) is **linear** in ω, the second moments M_ij = ω(F̄_iF_j) are
+  linear in ω, and Cov = M − μμ† with μ_i = ω(F_i).
+- Schur bordering: for m > 0, K ⪰ m·Cov ⇔ [[𝒦(ω) − mM(ω), mμ(ω)], [mμ(ω)†, m]] ⪰ 0, an LMI **linear in ω**.
+- Hence, on a total family (T054 §7), Δ_phys ≥ m ⇔ the true ω satisfies this LMI for every finite multi-loop family.
+  G8: still an equivalent reformulation; its value is that everything is reduced to one unknown functional.
+
+## 4. The four graph operations (BEWIESEN, with one open step)
+
+| operation | exact effect on (G, K) |
+|---|---|
+| re-sorting | congruence P†GP, P†KP; spectrum of K c = λGc unchanged |
+| re-linking | new entries via Mandelstam / T054 gradient identity (exact) |
+| extending | bordering; by Cauchy interlacing the lowest generalised eigenvalue can only decrease |
+| contracting (restriction) | Rayleigh–Ritz on a subspace: lowest value can only increase; still ≥ Δ, no lower bound on Δ |
+| contracting (conditioning, F ↦ E_ν[F\|𝒢]) | Γ does not commute with conditional expectation; controlling the defect is exactly T047 (P_j) / OBL-UV — OFFEN |
+
+The inverse direction {c : c†Kc ≤ εc†Gc} is the spectral subspace below ε (counting function N(ε), T056 §2). As the
+owner notes, it is not a reconstruction: the common algebraic source must be kept.
+
+## 5. What the compiler needs: ω under dynamical constraints (Hamiltonian bootstrap)
+
+ω is not free. Exact constraints, all from the actual dynamics or group algebra:
+- positivity: M(ω) ⪰ 0 on every finite family (ν is a probability measure);
+- group algebra: Mandelstam relations (linear in ω; SU(2)-specific — U(1) has W(A)W(B) = W(AB) instead);
+- stationarity: ⟨Ω, [H, O]Ω⟩ = 0 and ground-state positivity ⟨Ω, O†(H − E₀)OΩ⟩ ≥ 0 for all O. For multiplication O
+  the first is trivial; non-trivial constraints need electric operators O = Σ F_e·E_e, which bring in electric
+  moments. **The node set of the hypergraph must therefore include electric observables, not only Wilson loops.**
+
+This is the bootstrap programme: ZITAT Han–Hartnoll–Kruthoff, PRL 125 (2020) 041601 (Hamiltonian matrix QM);
+Anderson–Kruczenski, Nucl. Phys. B 921 (2017) (lattice loop equations + positivity); Kazakov–Zheng (2022, lattice
+Yang–Mills bootstrap). It resolves the T054 §5 mismatch: stationarity constraints are formulated for ν_KS itself.
+
+**OBL-BOOT (new, OFFEN / INCOMPLETE_METHOD).** A dual (sum-of-squares) certificate showing that every functional ω
+satisfying positivity, Mandelstam and Hamiltonian stationarity up to a finite truncation also satisfies the gap LMI
+of §3 with m > 0 — uniformly in truncation, L and a. G4: the U(1) feasible set contains gapless functionals in the
+Coulomb phase, so a certificate must use a constraint absent for U(1) (Mandelstam, or the non-abelian stationarity
+terms). G5: uniformity is the core difficulty; finite truncations give rigorous bounds only at fixed truncation, and
+the gap LMI also needs E₀ (only bounds available). G8: an independent energy source in principle (constraints come
+from H and the group algebra, not from the gap).
+
+## 6. Status
+
+| item | label |
+|---|---|
+| Γ(F,G) = ½[F*,[H,G]] = (g²/2a)Σ∇F̄·∇G; ⟨Γ⟩_ν = ⟨FΩ,(H−E₀)GΩ⟩ | BEWIESEN |
+| Leibniz on the Hamiltonian side; fails for the Euclidean transfer Dirichlet form | BEWIESEN |
+| closure: K linear, M linear, Cov via μ; gap on a family ⇔ LMI linear in ω | BEWIESEN |
+| re-sorting / re-linking / extending / restriction effects | BEWIESEN |
+| conditioning-type contraction | OFFEN (= T047 (P_j)) |
+| hypergraph needs electric nodes for non-trivial dynamical constraints | BEWIESEN |
+| OBL-BOOT (uniform dual certificate) | OFFEN / INCOMPLETE_METHOD |

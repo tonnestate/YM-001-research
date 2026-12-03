@@ -4488,6 +4488,40 @@
     "T55-P1"
    ],
    "file": "theory/YM-T057-volume-uniform-local-minorisation-local-poincare-three-channel-determinant-2026-12-03.md"
+  },
+  {
+   "id": "T58-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "carre du champ Gamma(F,G)=1/2[F*,[H,G]]=(g^2/2a)sum grad F.grad G; sum rule <Gamma>_nu=<F Omega,(H-E0)G Omega>; Leibniz on Hamiltonian side only",
+   "deps": [
+    "T54-P1"
+   ],
+   "file": "theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md"
+  },
+  {
+   "id": "T58-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "compiler closes on multi-loop functional omega: K, M linear, gap on family <=> LMI linear in omega (Schur bordering); graph operations exact (interlacing), conditioning = T047 (P_j)",
+   "deps": [
+    "T58-P1",
+    "T54-P2"
+   ],
+   "file": "theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md"
+  },
+  {
+   "id": "OBL-BOOT",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "uniform dual (SOS) certificate: all omega with positivity, Mandelstam, Hamiltonian stationarity (incl. electric nodes) satisfy gap LMI; must use SU(2)-specific constraint (G4); INCOMPLETE_METHOD",
+   "deps": [
+    "T58-P2"
+   ],
+   "file": "theory/YM-T058-carre-du-champ-compiler-loop-functional-lmi-hamiltonian-bootstrap-2026-12-03.md"
   }
  ]
 }
