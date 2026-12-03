@@ -90,3 +90,29 @@ non-negative.
 The new, potentially non-circular input identified is the small-box Yang–Mills spectrum at bΛ ≪ 1, which is
 perturbatively controlled. Route 1 could use it if conditional block gaps of ν can be compared with periodic small-box
 gaps (OFFEN, G6).
+
+## 6. Referee corrections (2026-12-03; nothing WRONG, two GAPs fixed, labels adjusted)
+
+- **§1.**
+  - λ_P(ν) must be taken over **gauge-invariant** f ⊥ 1. Over all of L²(ν) it is the minimum of the physical gap and
+    the charged-sector (static-source) excitation.
+  - Ω > 0 holds at finite volume (Perron–Frobenius).
+  - L_e is local only after conjugation by Ω. On the original Hilbert space it is Ω⁻¹(−Δ_e + Δ_eΩ/Ω)Ω, which is
+    non-local. Drop "local positive terms" and read "frustration-free after the ground-state transform".
+- **§2.2.**
+  - The bound reads L_e ≥ (g²/2a)λ_e h_e.
+  - For a near-Gaussian vacuum λ_e ~ 1/g², so uniform r < 1 would give m ≳ (1 − r)/a. The contradiction is stronger.
+  - Label: **BEDINGT** (asymptotic scaling plus the width heuristic), not BEWIESEN.
+  - r may exceed 1; it need not tend to 1.
+  - For fixed blocks, restrict to gauge-invariant functions (interior gauge zero modes).
+- **§3.2.**
+  - Corrected: L_Φ² ≳ g²C_G/(2am).
+  - "Strictly stronger than the gap" is unsupported; for massive Gaussians the LSI and Poincaré constants coincide.
+    Read: **at least as strong** (it implies a uniform LSI).
+- **§4.1.** Use one-sided Dini derivatives at level crossings; Δ is Lipschitz.
+- **§4.2.**
+  - At degenerate levels the sign hypotheses must hold for every state in the eigenspace.
+  - The counter-witness needs the lemma uniformly in L, a strong-coupling gap uniform in L, and Δ_∞ ≥ liminf Δ_L. At
+    finite L, small-box gaps are themselves power-law, so there is no contradiction there.
+  - Conclusion: the signs fail **for some** g² ∈ (0, g₀²], not "along the trajectory". BEDINGT.
+- The G8 table (§5) stands with these corrections.
