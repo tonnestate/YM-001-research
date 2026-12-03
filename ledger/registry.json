@@ -4280,6 +4280,57 @@
     "T52-P1"
    ],
    "file": "theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md"
+  },
+  {
+   "id": "T53-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "unitary and Euclidean transport carry the same spectral information (Fourier/Laplace uniqueness)",
+   "deps": [],
+   "file": "theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md"
+  },
+  {
+   "id": "T53-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "no linear global-gauge-invariant SU(2) observable (Schur); gauge-invariant observables create >= 2 quanta",
+   "deps": [],
+   "file": "theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md"
+  },
+  {
+   "id": "T53-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "singlet recomposition alone forces a threshold: linearised SU(2) singlet psi_k has energy 2|k| -> 0",
+   "deps": [
+    "T53-P2"
+   ],
+   "file": "theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md"
+  },
+  {
+   "id": "T53-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Simon lifting: p_x^2+p_y^2+x^2y^2 has discrete spectrum (transverse zero-point energy lifts flat valley)",
+   "deps": [],
+   "file": "theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md"
+  },
+  {
+   "id": "OBL-VALLEY",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning",
+   "deps": [
+    "T53-P3",
+    "OBL-SUPERPOS",
+    "OBL-NAUNC"
+   ],
+   "file": "theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md"
   }
  ]
 }
