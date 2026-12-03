@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-447 nodes, 549 dependency edges. Status counts: BEWIESEN 275, OFFEN 65, WIDERLEGT 33, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1
+452 nodes, 554 dependency edges. Status counts: BEWIESEN 278, OFFEN 66, WIDERLEGT 34, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1
 
 ## Open obligations
 
@@ -69,6 +69,7 @@
 - **OBL-TWOSCALE-O** — two-scale lower bound via observable O: projected gap of (mu,A) + fibre Poincare for nu(.|O=y) uniform in y + coupling bound, uniform in L and along beta(a); fibre part = T046 (UV) with G=sigma(O)  (deps: T61-P2)
 - **OBL-BLOCKHESS** — Otto-Reznikoff-type criterion for nu: uniform conditional LSI/PI(rho_i) on blocks + |grad_i grad_j F|<=kappa_ij with (rho_i delta_ij - kappa_ij)>=rho>0, uniform in L and along beta(a); compact-block extension BEDINGT; Maxwell fails at every L (gauge zero modes)  (deps: T65-P1, T65-P3)
 - **OBL-CAPFLAT** — SU(2) gauge-invariant family O (continuum, L->inf first) with diverging capacity quantity of flat-direction type: counter-witness search target  (deps: T68-P2)
+- **OBL-VALLEY-UB** — gauge-invariant valley test function (spatial Polyakov loops) giving Delta_phys<=C g^2/(aN) at fixed N, g->0; makes T69-W1 unconditional  (deps: T69-W1)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -605,3 +606,8 @@ graph LR
 | T68-W1 | theorem | WIDERLEGT | naive transfer superinstanton scaling + coherent shift to SU(2): shift A->A+B gauge-equivariant iff B central; no nonzero shift descends to orbit space for SU(2) | T68-P1 | theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md |
 | T68-P2 | theorem | BEWIESEN | capacity witness: Delta_phys <= (p-+p+)/(p-p+ int dy/(A p)); sharp for projected 1D gap up to factor 4 (Muckenhoupt); bottleneck in infinite volume needs phase coexistence | T61-P1 | theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md |
 | OBL-CAPFLAT | obligation | OFFEN | SU(2) gauge-invariant family O (continuum, L->inf first) with diverging capacity quantity of flat-direction type: counter-witness search target | T68-P2 | theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md |
+| T69-P1 | theorem | BEWIESEN | KS lattice mechanical connection omega=L^+D*; O Neill A_XY=-+1/2 D L^+ S*[X,Y], \|A_XY\|^2=1/4<b,L^+b>; L<=12I => \|A\|^2>=\|b\|^2/48; A=0 for U(1) | T66-P1 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |
+| T69-P2 | theorem | BEWIESEN | orbit volume J=c sqrt det L, F_phys=F-1/2 log det L; by Lott identity not an independent term: Ric^B+Hess F_phys=(Ric+Hess F)\|hor+2\|A\|^2+\|T\|^2 | T69-P1 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |
+| T69-W1 | theorem | WIDERLEGT | fixed pointwise quotient Bakry-Emery bound uniform along beta(a) (O Neill terms O(1) in lattice units; Delta>=rho g^2/2a contradicts AF scaling) - CONDITIONAL on AF scaling | T69-P2 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |
+| T69-P3 | theorem | BEWIESEN | O Neill tensor blows up at reducible (Cartan) stratum: \|A_XY\|^2>=1/4\|<phi_min,b>\|^2/lambda_min(L)->inf, orbit volume ->0 | T69-P1 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |
+| OBL-VALLEY-UB | obligation | OFFEN | gauge-invariant valley test function (spatial Polyakov loops) giving Delta_phys<=C g^2/(aN) at fixed N, g->0; makes T69-W1 unconditional | T69-W1 | theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md |

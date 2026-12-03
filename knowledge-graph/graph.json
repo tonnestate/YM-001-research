@@ -4868,6 +4868,61 @@
     "T68-P2"
    ],
    "file": "theory/YM-T068-scaling-valley-capacity-maxwell-coherent-witness-nonabelian-shift-not-equivariant-2026-12-03.md"
+  },
+  {
+   "id": "T69-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "KS lattice mechanical connection omega=L^+D*; O Neill A_XY=-+1/2 D L^+ S*[X,Y], |A_XY|^2=1/4<b,L^+b>; L<=12I => |A|^2>=|b|^2/48; A=0 for U(1)",
+   "deps": [
+    "T66-P1"
+   ],
+   "file": "theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md"
+  },
+  {
+   "id": "T69-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "orbit volume J=c sqrt det L, F_phys=F-1/2 log det L; by Lott identity not an independent term: Ric^B+Hess F_phys=(Ric+Hess F)|hor+2|A|^2+|T|^2",
+   "deps": [
+    "T69-P1"
+   ],
+   "file": "theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md"
+  },
+  {
+   "id": "T69-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "fixed pointwise quotient Bakry-Emery bound uniform along beta(a) (O Neill terms O(1) in lattice units; Delta>=rho g^2/2a contradicts AF scaling) - CONDITIONAL on AF scaling",
+   "deps": [
+    "T69-P2"
+   ],
+   "file": "theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md"
+  },
+  {
+   "id": "T69-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "O Neill tensor blows up at reducible (Cartan) stratum: |A_XY|^2>=1/4|<phi_min,b>|^2/lambda_min(L)->inf, orbit volume ->0",
+   "deps": [
+    "T69-P1"
+   ],
+   "file": "theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md"
+  },
+  {
+   "id": "OBL-VALLEY-UB",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "gauge-invariant valley test function (spatial Polyakov loops) giving Delta_phys<=C g^2/(aN) at fixed N, g->0; makes T69-W1 unconditional",
+   "deps": [
+    "T69-W1"
+   ],
+   "file": "theory/YM-T069-mechanical-connection-oneill-tensor-orbit-volume-lattice-formulas-reducible-blowup-2026-12-03.md"
   }
  ],
  "edges": [
@@ -7614,6 +7669,31 @@
   {
    "from": "T68-P2",
    "to": "OBL-CAPFLAT",
+   "type": "depends_on"
+  },
+  {
+   "from": "T66-P1",
+   "to": "T69-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T69-P1",
+   "to": "T69-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T69-P2",
+   "to": "T69-W1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T69-P1",
+   "to": "T69-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "T69-W1",
+   "to": "OBL-VALLEY-UB",
    "type": "depends_on"
   }
  ],
