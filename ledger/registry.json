@@ -3393,6 +3393,53 @@
     "T32-P4"
    ],
    "file": "theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md"
+  },
+  {
+   "id": "T33-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Transfer reduction is an identity; liminf Delta >= -log q/l under q,l uniform in a; continuum passage sufficient under bounded OS norms + convergent correlations; 0<T_hat<=1 on gauge-invariant L2 (Wilson, all beta_0i>0)",
+   "deps": [],
+   "file": "theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md"
+  },
+  {
+   "id": "T33-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "For T>=0: diagonal decay rate m on family A <=> gap >= m on cyclic subspace H_A; time-zero loop algebra total at finite volume (infinite volume OFFEN)",
+   "deps": [],
+   "file": "theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md"
+  },
+  {
+   "id": "T33-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Mixture criterion: C_F = int C_{F,alpha} + Var_pi; clustering <=> unique vacuum; q<1 uniform in L => every weak limit has unique vacuum (not uniqueness across limit points)",
+   "deps": [
+    "T33-P1"
+   ],
+   "file": "theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md"
+  },
+  {
+   "id": "T33-P4",
+   "type": "theorem",
+   "status": "EXTERN BEHAUPTET",
+   "label": "EXTERN BEHAUPTET",
+   "statement": "External construction (YM@319ecd5): subsequential mixed limit S = int omega_i dmu, per-phase unique vacua, OS for one selected phase; MassLimit not spectral; no gap predicate; uniform lattice clustering would force Var_mu=0",
+   "deps": [],
+   "file": "theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md"
+  },
+  {
+   "id": "T33-P5",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Shen pointwise-marking obstruction: q >= 1-exp(-2 osc V), so disagreement percolation fails at weak coupling in all orientations; bridge must be non-pointwise (averaged, as T031/T032)",
+   "deps": [],
+   "file": "theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md"
   }
  ]
 }

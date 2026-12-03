@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-308 nodes, 420 dependency edges. Status counts: BEWIESEN 186, OFFEN 37, EXTERN BEHAUPTET 21, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+313 nodes, 421 dependency edges. Status counts: BEWIESEN 190, OFFEN 37, EXTERN BEHAUPTET 22, WIDERLEGT 16, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -438,3 +438,8 @@ graph LR
 | T32-P3 | theorem | BEWIESEN | small ball P(lambda_min(A_i(t))<eta) <= C eta (beta=1) | T32-P2, T31-P3 | theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md |
 | T32-P4 | theorem | BEWIESEN | E prod_k q_k <= C exp(-c d^{3/8}) for scalar photon factors at distinct sites, no independence | T32-P3 | theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md |
 | OBL-BLOCKGRAD-1 | obligation | OFFEN | contraction of matrix-valued time-dependent composed photon mean map (repeated visits, path laws) | T32-P4 | theory/YM-T032-fluctuation-induced-photon-channel-contraction-2026-12-03.md |
+| T33-P1 | theorem | BEWIESEN | Transfer reduction is an identity; liminf Delta >= -log q/l under q,l uniform in a; continuum passage sufficient under bounded OS norms + convergent correlations; 0<T_hat<=1 on gauge-invariant L2 (Wilson, all beta_0i>0) |  | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
+| T33-P2 | theorem | BEWIESEN | For T>=0: diagonal decay rate m on family A <=> gap >= m on cyclic subspace H_A; time-zero loop algebra total at finite volume (infinite volume OFFEN) |  | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
+| T33-P3 | theorem | BEWIESEN | Mixture criterion: C_F = int C_{F,alpha} + Var_pi; clustering <=> unique vacuum; q<1 uniform in L => every weak limit has unique vacuum (not uniqueness across limit points) | T33-P1 | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
+| T33-P4 | theorem | EXTERN BEHAUPTET | External construction (YM@319ecd5): subsequential mixed limit S = int omega_i dmu, per-phase unique vacua, OS for one selected phase; MassLimit not spectral; no gap predicate; uniform lattice clustering would force Var_mu=0 |  | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
+| T33-P5 | theorem | BEWIESEN | Shen pointwise-marking obstruction: q >= 1-exp(-2 osc V), so disagreement percolation fails at weak coupling in all orientations; bridge must be non-pointwise (averaged, as T031/T032) |  | theory/YM-T033-transfer-reduction-mixture-criterion-external-phase-structure-2026-12-03.md |
