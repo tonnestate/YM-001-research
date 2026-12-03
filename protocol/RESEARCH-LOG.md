@@ -141,3 +141,4 @@
 - 2026-12-03 Owner: (LP) constant sharpened (T057 §8); Schur/Feshbach contraction of pencil K−zG added (T058 §7, T58-P3): exact Ritz count, z-dependent M_eff = isospectral RG (Bach–Fröhlich–Sigal); two-scale form UV M_SS≻0 / IR n₋(M_eff)=0.
 - 2026-12-03 T057 referee: nothing WRONG; J_S SU(2) = 4/(g²a) per plaquette; infinite volume only limit points; ZITAT label on e^{−C|S|/g²}; 'mass in (AT)' fixed a only; T055 §7 remark superseded (pointer).
 - 2026-12-03 T058 §8 (owner): reconstruction operator R(z); G_eff=−M_eff′=R*GR, K_eff=R*KR exact; monotone eigen-branches; recursive order-independence; Cartan clarification for T057 §5.
+- 2026-12-03 T058 referee: 3 WRONG fixed — Schur-bordering LMI (sign; set non-convex), Mandelstam not SU(2)-specific (U(1) cos), 'gap LMI needs E₀'; OBL-BOOT restated; citations fixed; §8 forms not linear in ω.

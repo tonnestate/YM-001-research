@@ -4505,7 +4505,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "compiler closes on multi-loop functional omega: K, M linear, gap on family <=> LMI linear in omega (Schur bordering); graph operations exact (interlacing), conditioning = T047 (P_j)",
+   "statement": "compiler closes on multi-loop functional omega: K, M linear, Cov quadratic; [§9: \"gap on family <=> LMI linear in omega\" WIDERLEGT (sign, non-convex); per-c refutation is SDP]; graph operations exact (interlacing)",
    "deps": [
     "T58-P1",
     "T54-P2"
@@ -4517,7 +4517,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "uniform dual (SOS) certificate: all omega with positivity, Mandelstam, Hamiltonian stationarity (incl. electric nodes) satisfy gap LMI; must use SU(2)-specific constraint (G4); INCOMPLETE_METHOD",
+   "statement": "(restated T058 §9) for every finite family a truncation such that all omega with positivity, Mandelstam, Hamiltonian stationarity and ground-state positivity (quadratic in omega via E0=omega(H)) satisfy K >= m Cov, m uniform in L,a; non-convex; SU(2)-specific input must be commutator/stationarity terms (Mandelstam holds for U(1) cos); INCOMPLETE_METHOD",
    "deps": [
     "T58-P2"
    ],

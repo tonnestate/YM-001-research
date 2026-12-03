@@ -31,8 +31,10 @@ Let ω(Π_k W(C_k)) := ⟨Π_k W(C_k)⟩_ν be the multi-loop expectation functi
 - By Leibniz, the T054 gradient identity and Mandelstam, every Γ(F_i, F_j) for multi-loop products is a finite
   linear combination of multi-loop products. So K = 𝒦(ω) is **linear** in ω, the second moments M_ij = ω(F̄_iF_j) are
   linear in ω, and Cov = M − μμ† with μ_i = ω(F_i).
-- Schur bordering: for m > 0, K ⪰ m·Cov ⇔ [[𝒦(ω) − mM(ω), mμ(ω)], [mμ(ω)†, m]] ⪰ 0, an LMI **linear in ω**.
-- Hence, on a total family (T054 §7), Δ_phys ≥ m ⇔ the true ω satisfies this LMI for every finite multi-loop family.
+- ~~Schur bordering gives an LMI linear in ω~~ **WRONG (withdrawn, §9):** the bordered Schur complement is
+  K − mM − mμμ†, not K − m·Cov = K − mM + mμμ†. Cov is matrix-concave in ω, so {ω : K ⪰ m·Cov} is in general
+  non-convex. For each fixed c the violation set is convex (a refutation for fixed c is an SDP).
+- On a total family (T054 §7), Δ_phys ≥ m ⇔ the true ω satisfies K ⪰ m·Cov for every finite multi-loop family.
   G8: still an equivalent reformulation; its value is that everything is reduced to one unknown functional.
 
 ## 4. The four graph operations (BEWIESEN, with one open step)
@@ -52,7 +54,8 @@ owner notes, it is not a reconstruction: the common algebraic source must be kep
 
 ω is not free. Exact constraints, all from the actual dynamics or group algebra:
 - positivity: M(ω) ⪰ 0 on every finite family (ν is a probability measure);
-- group algebra: Mandelstam relations (linear in ω; SU(2)-specific — U(1) has W(A)W(B) = W(AB) instead);
+- group algebra: Mandelstam relations (linear in ω; **not** SU(2)-specific: for real U(1) loops W = cos θ it is the
+  cosine addition formula, §9);
 - stationarity: ⟨Ω, [H, O]Ω⟩ = 0 and ground-state positivity ⟨Ω, O†(H − E₀)OΩ⟩ ≥ 0 for all O. For multiplication O
   the first is trivial; non-trivial constraints need electric operators O = Σ F_e·E_e, which bring in electric
   moments. **The node set of the hypergraph must therefore include electric observables, not only Wilson loops.**
@@ -75,7 +78,8 @@ from H and the group algebra, not from the gap).
 |---|---|
 | Γ(F,G) = ½[F*,[H,G]] = (g²/2a)Σ∇F̄·∇G; ⟨Γ⟩_ν = ⟨FΩ,(H−E₀)GΩ⟩ | BEWIESEN |
 | Leibniz on the Hamiltonian side; fails for the Euclidean transfer Dirichlet form | BEWIESEN |
-| closure: K linear, M linear, Cov via μ; gap on a family ⇔ LMI linear in ω | BEWIESEN |
+| closure: K linear, M linear, Cov quadratic via μ | BEWIESEN |
+| gap on a family ⇔ LMI linear in ω | WIDERLEGT (sign; non-convex, §9) |
 | re-sorting / re-linking / extending / restriction effects | BEWIESEN |
 | conditioning-type contraction | OFFEN (= T047 (P_j)) |
 | hypergraph needs electric nodes for non-trivial dynamical constraints | BEWIESEN |
@@ -122,3 +126,29 @@ Finite pencil M(z) = K − zG (G ≻ 0), z real, M_SS(z) invertible, R(z) = (I; 
 - Status: a finite-dimensional spectral compiler (contraction + reconstruction preserving both quadratic forms). It
   creates no mass; the open parts are infinitely many channels, the dense G, uniform control of M_SS(z)⁻¹ and the
   continuum limit. Verification: Claude re-derived the identities; the §1–§7 referee does not cover §8.
+
+## 9. Referee corrections to §1–§7 (adversarial referee, 2026-12-03; accepted)
+
+Γ formula, linearity of K and M, re-sort/extend/restrict, the need for electric nodes, Haynsworth/Sylvester,
+isospectrality and BFS hold.
+- **§1.** The sum rule needs H real *and* Ω real (Ω > 0, T050). F, G need not be real; shorter proof: polarise the
+  ground-state identity of T050.
+- **§2.** Leibniz with the conjugate-linear first slot: Γ(FG, J) = F̄Γ(G, J) + ḠΓ(F, J). The jump-form extra term is
+  −½∫δFδGδJ, and the Markov kernel is the ground-state (Doob) transform Ω(V)T(U,V)/(λΩ(U)) on the Wilson vacuum.
+- **§3 (WRONG, withdrawn).** "Gap on a family ⇔ one LMI linear in ω" is false (sign error; non-convex set).
+- **§4.** "Conditioning = T047 (P_j)" is a heuristic identification.
+- **§5 Mandelstam (WRONG, corrected).** It holds for real U(1) loops (U(1) ⊂ SU(2) diagonally), consistent with T054
+  §4. Remaining SU(2)-specific candidates: non-abelian stationarity/commutator terms (m × n, e.g. the T055/T057
+  determinants) and Haar structure. Cleaner proof that multiplication data carry no dynamics: every smooth Ω > 0 is
+  the ground state of V = E₀ + (g²/2a)ΔΩ/Ω.
+- **Citations.** Anderson–Kruczenski NPB 921 (2017) 702; Kazakov–Zheng PRD 107 (2023) L051501 (arXiv 2203.11360).
+  Both bootstrap the Euclidean Wilson measure; only HHK-type constraints are formulated for ν_KS. The claim that §5
+  resolves the T054 §5 mismatch is overstated.
+- **OBL-BOOT (restated).** (a) The target is non-convex: certificates per c, or a non-convex dual. (b) The gap
+  condition needs **no** E₀ (K is a pure ν-moment); E₀ = ω(H) enters ground-state positivity, which is quadratic in
+  ω — that is the real non-linearity ("needs E₀" was WRONG). (c) Quantifiers: for every finite family there is a
+  truncation such that every feasible ω satisfies K ⪰ m·Cov, with m uniform in L and a. (d) Without ground-state
+  positivity stationary mixed states are feasible. Status: OFFEN / INCOMPLETE_METHOD.
+- **§7.** Only the count lives on R; eigenvectors keep S-components −M_SS⁻¹M_SR c_R. The T046 identification is
+  unchecked (heuristic). Haynsworth: LAA 1 (1968) 73–81; counts are strict.
+- **Note on §8:** R(z) depends on K and G, hence on ω; G_eff, K_eff are therefore **not** linear in ω.
