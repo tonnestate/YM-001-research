@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-398 nodes, 496 dependency edges. Status counts: BEWIESEN 240, OFFEN 60, WIDERLEGT 28, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+401 nodes, 500 dependency edges. Status counts: BEWIESEN 243, OFFEN 60, WIDERLEGT 28, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -62,8 +62,8 @@
 - **OBL-EXIT** — Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions  (deps: —)
 - **OBL-SMALLBOX** — Compare conditional block gaps of the vacuum measure nu with the perturbatively controlled small-box (b Lambda<<1) Yang-Mills spectrum; candidate non-circular energy source for route 1  (deps: —)
 - **OBL-NAUNC** — Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates)  (deps: —)
-- **OBL-SUPERPOS** — (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*  (deps: OBL-NAUNC, T52-P3)
-- **OBL-VALLEY** — quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning  (deps: T53-P3, OBL-SUPERPOS, OBL-NAUNC)
+- **OBL-SUPERPOS** — (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*  (deps: OBL-NAUNC, T52-P3, T54-P2)
+- **OBL-VALLEY** — quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning [T053 §8: formulation incomplete (W_eff undefined, valley only for constant modes); INCOMPLETE_METHOD]  (deps: T53-P3, OBL-SUPERPOS, OBL-NAUNC)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -544,10 +544,13 @@ graph LR
 | OBL-NAUNC | obligation | OFFEN | Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates) |  | theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md |
 | T52-P1 | theorem | BEWIESEN | Single-loop channel: E_C(f)=(N g^2/2a) int \|grad f\|^2 dnu_C; loop Rayleigh quotient m_C >= gap (upper bound on the gap only) | T50-P1 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
 | T52-P2 | theorem | BEWIESEN | Gap equivalent to energy-distinguishability inequality <psi,(H-E0)psi> >= m D(psi,Omega)^2 | T50-P1 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
-| OBL-SUPERPOS | obligation | OFFEN | (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e\|Σ_i n_ie Ad(h_ie)ᵀ∇_i f\|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁* | OBL-NAUNC, T52-P3 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
+| OBL-SUPERPOS | obligation | OFFEN | (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e\|Σ_i n_ie Ad(h_ie)ᵀ∇_i f\|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁* | OBL-NAUNC, T52-P3, T54-P2 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
 | T52-P3 | theorem | BEWIESEN | multi-loop channel identity: Gram-weighted Dirichlet form, exact Γ=d₁d₁* for U(1); class functions required for m_C ≥ Δ_phys | T52-P1 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
 | T53-P1 | theorem | BEWIESEN | unitary and Euclidean transport carry the same spectral information (Fourier/Laplace uniqueness) |  | theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md |
 | T53-P2 | theorem | BEWIESEN | no linear global-gauge-invariant SU(2) observable (Schur); gauge-invariant observables create >= 2 quanta |  | theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md |
 | T53-W1 | theorem | WIDERLEGT | singlet recomposition alone forces a threshold: linearised SU(2) singlet psi_k has energy 2\|k\| -> 0 | T53-P2 | theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md |
 | T53-P3 | theorem | BEWIESEN | Simon lifting: p_x^2+p_y^2+x^2y^2 has discrete spectrum (transverse zero-point energy lifts flat valley) |  | theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md |
-| OBL-VALLEY | obligation | OFFEN | quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning | T53-P3, OBL-SUPERPOS, OBL-NAUNC | theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md |
+| OBL-VALLEY | obligation | OFFEN | quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning [T053 §8: formulation incomplete (W_eff undefined, valley only for constant modes); INCOMPLETE_METHOD] | T53-P3, OBL-SUPERPOS, OBL-NAUNC | theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md |
+| T54-P1 | theorem | BEWIESEN | Mandelstam gradient identity grad W(A).grad W(B) = [W(AB^-1)-W(AB)]/8; exact K/G quotient (K contact, G long-range) | T52-P3 | theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md |
+| T54-P2 | theorem | BEWIESEN | K >= mG on all finite multi-loop families <=> gap (Stone-Weierstrass/Giles); Euclidean K^W = G(0)-G(a) | T54-P1 | theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md |
+| T54-P3 | theorem | BEWIESEN | G4: identities identical on Cartan; linearised K/G identical for SU(2), U(1) (colour factor cancels) -> difference only in non-Gaussian part of nu | T54-P1 | theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md |

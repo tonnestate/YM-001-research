@@ -4265,7 +4265,8 @@
    "statement": "(T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*",
    "deps": [
     "OBL-NAUNC",
-    "T52-P3"
+    "T52-P3",
+    "T54-P2"
    ],
    "file": "theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md"
   },
@@ -4323,13 +4324,46 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning",
+   "statement": "quantum lifting of the abelian valley for 4D SU(2), uniform in a,L, threshold with dimensional transmutation; fails for U(1) and SUSY balance; Nielsen-Olesen warning [T053 §8: formulation incomplete (W_eff undefined, valley only for constant modes); INCOMPLETE_METHOD]",
    "deps": [
     "T53-P3",
     "OBL-SUPERPOS",
     "OBL-NAUNC"
    ],
    "file": "theory/YM-T053-mass-free-transport-noncommutative-recomposition-valley-lifting-2026-12-03.md"
+  },
+  {
+   "id": "T54-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Mandelstam gradient identity grad W(A).grad W(B) = [W(AB^-1)-W(AB)]/8; exact K/G quotient (K contact, G long-range)",
+   "deps": [
+    "T52-P3"
+   ],
+   "file": "theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md"
+  },
+  {
+   "id": "T54-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "K >= mG on all finite multi-loop families <=> gap (Stone-Weierstrass/Giles); Euclidean K^W = G(0)-G(a)",
+   "deps": [
+    "T54-P1"
+   ],
+   "file": "theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md"
+  },
+  {
+   "id": "T54-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "G4: identities identical on Cartan; linearised K/G identical for SU(2), U(1) (colour factor cancels) -> difference only in non-Gaussian part of nu",
+   "deps": [
+    "T54-P1"
+   ],
+   "file": "theory/YM-T054-recombination-energy-matrix-mandelstam-gradient-kg-criterion-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6789,6 +6823,11 @@
    "type": "depends_on"
   },
   {
+   "from": "T54-P2",
+   "to": "OBL-SUPERPOS",
+   "type": "depends_on"
+  },
+  {
    "from": "T52-P1",
    "to": "T52-P3",
    "type": "depends_on"
@@ -6811,6 +6850,21 @@
   {
    "from": "OBL-NAUNC",
    "to": "OBL-VALLEY",
+   "type": "depends_on"
+  },
+  {
+   "from": "T52-P3",
+   "to": "T54-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T54-P1",
+   "to": "T54-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T54-P1",
+   "to": "T54-P3",
    "type": "depends_on"
   }
  ],

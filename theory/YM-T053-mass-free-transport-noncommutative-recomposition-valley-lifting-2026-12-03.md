@@ -124,3 +124,24 @@ PNP quantum graph: not used; no identification of PNP colours, 0x16 or GF(3) wit
 ## 7. Verification
 
 Claude derived §1, Lemma 3.1, Counter-witness 3.2 and Prop 5.1 independently. Adversarial referee: pending.
+
+## 8. Referee corrections (adversarial referee, 2026-12-03; accepted)
+
+Lemma 3.1, Counter-witness 3.2 (scope correct), §1, §2 and the Simon proof hold. Corrections:
+- **§4 (downgraded to heuristic).** The pointwise zero set of Σ|[A_i, A_j]|² (A_i(x) ∥ n(x)) is larger than the gauge
+  orbit of Cartan fields; for varying n(x) the quadratic term keeps non-abelian ∂n content. "U(1)-like on the valley"
+  is exact only for constant modes (Lüscher setting).
+- **Prop 5.1.** A strictly positive gap also needs a simple ground state (Perron–Frobenius, positivity-improving
+  semigroup). The interpretation "non-commutative coupling, entanglement … none alone suffices" is an **analogy**:
+  x²y² is a commuting potential.
+- **Lemma 3.1** holds at A = 0 only; around backgrounds not fixed by conjugation (torons) linear invariants exist.
+  "At least two quanta" is a heuristic reading.
+- **U(1) controls.** "Free, continuous from 0" holds for non-compact / continuum U(1) only. Compact lattice U(1) is
+  gapped at strong coupling in 4D and at all couplings in 3D (Polyakov; Göpfert–Mack). G4 statements are restricted to
+  the 4D Coulomb phase (weak coupling).
+- **Nielsen–Olesen:** the unstable mode has ω² = −gB (tachyonic), not energy −gB.
+- **Label upgrade:** discreteness of the SU(2) zero-mode Hamiltonian is a Simon-type theorem (likely in Simon 1983;
+  not checked) — EXTERN BEHAUPTET kept until checked.
+- **OBL-VALLEY (reformulation needed).** With W_eff undefined it nearly restates the gap; "uniform" must mean physical
+  units; the valley needs a lattice definition beyond constant fields. Status: OFFEN, formulation incomplete
+  (INCOMPLETE_METHOD).
