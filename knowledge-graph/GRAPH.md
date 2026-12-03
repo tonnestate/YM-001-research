@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-428 nodes, 530 dependency edges. Status counts: BEWIESEN 262, OFFEN 63, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+430 nodes, 532 dependency edges. Status counts: BEWIESEN 264, OFFEN 63, WIDERLEGT 30, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 11, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -584,3 +584,5 @@ graph LR
 | T61-P3 | theorem | BEWIESEN | free noncompact lattice Maxwell: single transverse B Fourier mode has projected Rayleigh quotient omega_k=(2/a)sin(pi a/L)->0; G4 calibration of observable tunnel passed with one collective observable (compact U(1): BEDINGT) | T61-P2 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
 | T61-P4 | theorem | BEWIESEN | Lifshitz-type lower bound IDS(lambda) >= c exp(-C lambda^{-3/2} log(1/lambda)) for covariant Laplacian under nu at fixed a; 0 in a.s. spectrum; adjoint blind to all Cartan configurations | T57-P1 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
 | OBL-TWOSCALE-O | obligation | OFFEN | two-scale lower bound via observable O: projected gap of (mu,A) + fibre Poincare for nu(.\|O=y) uniform in y + coupling bound, uniform in L and along beta(a); fibre part = T046 (UV) with G=sigma(O) | T61-P2 | theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md |
+| T62-P1 | theorem | BEWIESEN | two-block AT: E Var_A f + E Var_B f >= (1-c_AB) Var f, c_AB=\|\|P_A P_B\|\| on L2_0; nontrivial only for covers A u B = all links | T56-P3 | theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md |
+| T62-W1 | counterwitness | BEWIESEN | recursion with c_k <= 1-delta gives only C_AT ~ L^{log2(1/delta)}; uniformity needs summable c_k (spatial mixing across overlap) | T62-P1 | theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md |

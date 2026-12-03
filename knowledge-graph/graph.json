@@ -4661,6 +4661,28 @@
     "T61-P2"
    ],
    "file": "theory/YM-T061-interlayer-observable-tunnel-projected-dirichlet-form-covariant-laplacian-counterwitness-2026-12-03.md"
+  },
+  {
+   "id": "T62-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "two-block AT: E Var_A f + E Var_B f >= (1-c_AB) Var f, c_AB=||P_A P_B|| on L2_0; nontrivial only for covers A u B = all links",
+   "deps": [
+    "T56-P3"
+   ],
+   "file": "theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md"
+  },
+  {
+   "id": "T62-W1",
+   "type": "counterwitness",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "recursion with c_k <= 1-delta gives only C_AT ~ L^{log2(1/delta)}; uniformity needs summable c_k (spatial mixing across overlap)",
+   "deps": [
+    "T62-P1"
+   ],
+   "file": "theory/YM-T062-two-block-angle-tensorisation-maximal-correlation-recursive-composition-2026-12-03.md"
   }
  ],
  "edges": [
@@ -7312,6 +7334,16 @@
   {
    "from": "T61-P2",
    "to": "OBL-TWOSCALE-O",
+   "type": "depends_on"
+  },
+  {
+   "from": "T56-P3",
+   "to": "T62-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T62-P1",
+   "to": "T62-W1",
    "type": "depends_on"
   }
  ],
