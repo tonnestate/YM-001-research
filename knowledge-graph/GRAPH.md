@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-392 nodes, 490 dependency edges. Status counts: BEWIESEN 236, OFFEN 59, WIDERLEGT 27, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+393 nodes, 492 dependency edges. Status counts: BEWIESEN 237, OFFEN 59, WIDERLEGT 27, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -62,7 +62,7 @@
 - **OBL-EXIT** — Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions  (deps: —)
 - **OBL-SMALLBOX** — Compare conditional block gaps of the vacuum measure nu with the perturbatively controlled small-box (b Lambda<<1) Yang-Mills spectrum; candidate non-circular energy source for route 1  (deps: —)
 - **OBL-NAUNC** — Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates)  (deps: —)
-- **OBL-SUPERPOS** — Energy lower bound for coherent superpositions of closed channels (where soft modes live), must fail for U(1) d=4  (deps: OBL-NAUNC)
+- **OBL-SUPERPOS** — (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*  (deps: OBL-NAUNC, T52-P3)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -543,4 +543,5 @@ graph LR
 | OBL-NAUNC | obligation | OFFEN | Vacuum-relative, collective (multi-link) electric-magnetic uncertainty relation that fails for U(1) in d=4; single-link su(2) commutator/Casimir bounds vanish on gauge-invariant states (T051 sec.7, refuted as candidates) |  | theory/YM-T051-representation-overlap-phase-excitations-quaternion-frustration-2026-12-03.md |
 | T52-P1 | theorem | BEWIESEN | Single-loop channel: E_C(f)=(N g^2/2a) int \|grad f\|^2 dnu_C; loop Rayleigh quotient m_C >= gap (upper bound on the gap only) | T50-P1 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
 | T52-P2 | theorem | BEWIESEN | Gap equivalent to energy-distinguishability inequality <psi,(H-E0)psi> >= m D(psi,Omega)^2 | T50-P1 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
-| OBL-SUPERPOS | obligation | OFFEN | Energy lower bound for coherent superpositions of closed channels (where soft modes live), must fail for U(1) d=4 | OBL-NAUNC | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
+| OBL-SUPERPOS | obligation | OFFEN | (T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e\|Σ_i n_ie Ad(h_ie)ᵀ∇_i f\|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁* | OBL-NAUNC, T52-P3 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |
+| T52-P3 | theorem | BEWIESEN | multi-loop channel identity: Gram-weighted Dirichlet form, exact Γ=d₁d₁* for U(1); class functions required for m_C ≥ Δ_phys | T52-P1 | theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md |

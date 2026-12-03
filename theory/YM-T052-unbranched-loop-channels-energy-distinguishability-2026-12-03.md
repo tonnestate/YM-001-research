@@ -61,3 +61,47 @@ Possible tools (G9, UNRESOLVED): Bures/Fubini–Study geometry and Mandelstam–
 | E − E₀ ≥ mD² ⇔ gap | BEWIESEN (equivalence) |
 | single loops G4-blind; soft modes are superpositions | heuristic |
 | energy bound for coherent superpositions of closed channels | OFFEN |
+
+## 5. Referee corrections (adversarial referee, 2026-12-03; accepted)
+
+Nothing was found WRONG. Gaps and fixes:
+- **§1.** (Ng²/2a)j(j+1) is the *electric* energy E_el only; H also contains the magnetic term. "Equal j" is the SU(2)
+  statement (SU(N): conjugate representation according to orientation).
+- **§2.1.** The identity needs a simple loop (each edge traversed once) and smooth f. A doubly traversed edge adds two
+  coherent terms and the factor N fails. Reversed edges are fine (inversion is an isometry).
+- **§2.2–2.3 (main gap, fixed).** The infimum must run over **class functions** f(gWg⁻¹) = f(W). Otherwise fΩ leaves the
+  Gauss-law sector and only m_C ≥ Δ_full follows, which would break the test "m_C → 0 refutes the gap". ν_C is
+  conjugation-invariant, so the restriction is consistent. The variational statement needs a nondegenerate Ω > 0 at
+  finite volume; the infinite-volume version needs a limit argument (OFFEN).
+- **§3.** The equivalence is the spectral theorem (G8: no independent content). Mandelstam–Tamm uses the energy
+  variance ΔH, not ⟨H−E₀⟩; that combination is withdrawn.
+- **§4.** ν_C → Haar holds only weakly, and Poincaré constants are not weakly continuous, so m_C ≈ N·λ_Haar is
+  unproved. U(1), free approximation (σ² ∝ g²N): for g²N ≪ 1, m_C ≈ const/a, not growing; growth starts at N ≳ 1/g².
+  Physical loops in the continuum have Ng² → ∞, so the heuristic survives with this crossover.
+- **G9 (wrongly excluded, fixed).** Superpositions are not outside the channel framework. They are its multi-loop case.
+
+## 6. Multi-loop channels: exact Gram-weighted Rayleigh quotient (BEWIESEN)
+
+Let C₁,…,C_k be simple loops, each traversing each of its edges at most once, n_ie ∈ {0, ±1} the signed incidence,
+and F = f(W₁,…,W_k) a smooth function, conjugation-invariant in each argument.
+- By the chain rule of §2.1, a variation along X at edge e moves W_i along Ad(h_ie)X for every loop i ∋ e
+  (h_ie fixed by the position of e in C_i). Summing over an orthonormal basis of 𝔤:
+  𝓔(F) = (g²/2a) ∫ Σ_e |Σ_i n_ie Ad(h_ie)ᵀ∇_i f|² dν_{C₁…C_k}.
+- **U(1) (exact, configuration-independent):** 𝓔(F) = (g²/2a) ∫ ⟨∇f, Γ∇f⟩ dν, with the loop Gram matrix
+  Γ_ij = Σ_e n_ie n_je (signed shared-edge count). For plaquettes, Γ = d₁d₁* restricted to the chosen plaquettes (d₁ maps link angles to plaquette angles).
+- Any superposition Σ_x c_x f_x(W_x) is such an F, so OBL-SUPERPOS is now a concrete inequality:
+  **OBL-SUPERPOS (restated, OFFEN).** For gauge-invariant F of finitely many simple loops,
+  (g²/2a) ∫ Σ_e |Σ_i n_ie Ad(h_ie)ᵀ∇_i f|² dν ≥ Δ_phys · Var_ν F, uniformly in a, L.
+- G4 (U(1)): the plaquette Gram matrix d₁d₁* has spectrum ~|k|² on exact plaquette modes, accumulating at 0 as L → ∞ (k → 0 in infinite
+  volume, so the restated OBL-SUPERPOS fails for U(1), as it must. In SU(2) the factors Ad(h_ie) depend on the
+  configuration and can destroy the coherent cancellation. Whether they do, uniformly in a, is precisely the open
+  question (it is OBL-NAUNC in channel form).
+
+| item | label |
+|---|---|
+| §2.3 with class functions; m_C ≥ Δ_phys | BEWIESEN (finite volume) |
+| §1 energy formula | BEWIESEN, electric part only |
+| multi-loop identity (Gram form; exact Γ for U(1)) | BEWIESEN |
+| OBL-SUPERPOS as the Gram-weighted inequality | OFFEN |
+| E ≥ mD² + Mandelstam–Tamm | withdrawn (wrong energy functional) |
+| U(1) single-loop crossover N ≳ 1/g² | heuristic (free approximation) |

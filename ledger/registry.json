@@ -4263,9 +4263,21 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "Energy lower bound for coherent superpositions of closed channels (where soft modes live), must fail for U(1) d=4",
+   "statement": "(T052 §6, restated) for gauge-invariant F of finitely many simple loops: (g²/2a)∫Σ_e|Σ_i n_ie Ad(h_ie)ᵀ∇_i f|²dν ≥ Δ_phys·Var F uniformly in a,L; fails for U(1) via Gram d₁d₁*",
    "deps": [
-    "OBL-NAUNC"
+    "OBL-NAUNC",
+    "T52-P3"
+   ],
+   "file": "theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md"
+  },
+  {
+   "id": "T52-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "multi-loop channel identity: Gram-weighted Dirichlet form, exact Γ=d₁d₁* for U(1); class functions required for m_C ≥ Δ_phys",
+   "deps": [
+    "T52-P1"
    ],
    "file": "theory/YM-T052-unbranched-loop-channels-energy-distinguishability-2026-12-03.md"
   }
