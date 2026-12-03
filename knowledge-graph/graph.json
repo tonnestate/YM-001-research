@@ -4841,7 +4841,7 @@
    "type": "theorem",
    "status": "WIDERLEGT",
    "label": "WIDERLEGT",
-   "statement": "naive transfer superinstanton scaling + coherent shift to SU(2): shift A->A+B gauge-equivariant iff B central; no nonzero shift descends to orbit space for SU(2)",
+   "statement": "naive transfer to SU(2) by FIELD-INDEPENDENT shift: A->A+B equivariant iff B central (none for SU(2)); covariant field-dependent displacements X(A) UNRESOLVED (referee §8)",
    "deps": [
     "T68-P1"
    ],
@@ -4852,7 +4852,7 @@
    "type": "theorem",
    "status": "BEWIESEN",
    "label": "BEWIESEN",
-   "statement": "capacity witness: Delta_phys <= (p-+p+)/(p-p+ int dy/(A p)); sharp for projected 1D gap up to factor 4 (Muckenhoupt); bottleneck in infinite volume needs phase coexistence",
+   "statement": "capacity witness: Delta_phys <= 1/cap, cap=p-p+/(p-+p+) int dy/(A p); sharp for projected 1D gap up to universal constant <=8; bottleneck=>phase coexistence only heuristic (referee §8)",
    "deps": [
     "T61-P1"
    ],
@@ -4918,7 +4918,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "gauge-invariant valley test function (spatial Polyakov loops) giving Delta_phys<=C g^2/(aN) at fixed N, g->0; makes T69-W1 unconditional",
+   "statement": "gauge-invariant valley test function (spatial Polyakov loops) giving Delta_phys<=C g/(aN) for 1<<N<<1/(a Lambda); with N>2C/(rho g) makes T69-W1 unconditional",
    "deps": [
     "T69-W1"
    ],

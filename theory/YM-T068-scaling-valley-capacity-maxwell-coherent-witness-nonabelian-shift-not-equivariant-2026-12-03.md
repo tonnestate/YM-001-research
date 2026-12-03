@@ -82,4 +82,24 @@ is large (van Baal's own caveat).
 | valley excitations O(g²/L) | heuristic; finite-volume, not a witness |
 | SU(2) family O with diverging capacity quantity, flat-direction type | OFFEN — the counter-witness search target |
 
-Verification: Claude re-derived §1–§5. Referee: pending.
+Verification: Claude re-derived §1–§5. Referee: §8.
+
+## 8. Referee corrections (adversarial referee, 2026-12-03)
+
+§1, §2 OK (d = 3; in 4D the action is scale-invariant; N = ½∫d³k/(2π)³ ω|Â|² < ∞ for compactly supported
+divergence-free A; one-photon states at k → 0 would serve as well). Corrections:
+- **§3 (wrongful-exclusion flag, G9).** Only *field-independent* shifts fail to descend. A field-dependent covariant shift
+  X(A) with X(g·A) = gX(A)g⁻¹ is an equivariant vector field and descends: B₀ dressed by parallel transport along a
+  maximal tree, D_A*F, gradient-flowed fields. Its generator exp(i∫tr E·X(A)) is gauge-invariant. T68-W1 is therefore
+  restricted to field-independent shifts; **covariant displacement is UNRESOLVED**, its obstacle being the commutator
+  terms [E², X(A)], not equivariance. "Gauge-averaged energy ≠ E_mag(B)/R" and the O'Neill link are heuristic.
+- **§4.** The sharp witness quantity is cap(α,β) = p₋p₊/(p₋+p₊)·∫_α^β dy/(Ap) (p₋p₊ alone wrongly excludes small-mass
+  bottlenecks). Sharpness: with α at the median, 1/Δ_proj ≤ 4B ≤ 8 sup cap, so up to a universal constant ≤ 8, not 4.
+  "Bottleneck in infinite volume ⇒ phase coexistence" is **not proven**: T044 Prop 2.2 needs a tail-measurable Z; a
+  bottleneck in one quasi-local O only gives a slow mode (Maxwell: unique vacuum, gapless). Downgraded to heuristic;
+  bottleneck-type SU(2) witnesses stay UNRESOLVED. "Bottleneck or flat" is a heuristic split, not a dichotomy.
+- **§5.** Collective metric G_θθ = (L/a)³(a/L)² = L/a gives the kinetic term g²/(2L)(−∂²_θ) (OK). But the one-loop
+  potential V₁(θ)/L dominates by 1/g², so valley levels are O(g/L) (harmonic), transverse quartic O(g^{2/3}/L)
+  (Lüscher), and tunnelling between centre images e^{−c/g}/L, the electric-flux splittings of T040. Born–Oppenheimer
+  holds only for L ≪ 1/Λ; in a confining theory zero-momentum levels tend to glueball masses and flux energies grow
+  ~ σL. The valley is a small-volume tool; with L → ∞ first it is not a witness (stands).

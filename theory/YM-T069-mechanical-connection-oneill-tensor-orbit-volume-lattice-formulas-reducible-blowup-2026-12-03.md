@@ -47,8 +47,8 @@ right-invariant fields is −[X,Y] edgewise. Summing: dω(X,Y) = L^†S_U*[X,Y],
 bound R^B ≥ ρ > 0 with fixed ρ gives Δ_phys ≥ κρ = ρg²/(2a) (T066 §2 min formula on the quotient). Along β(a),
 a·m_phys ~ e^{−1/(2b₀g²)} ≪ g², so no fixed pointwise quotient bound can hold uniformly (same G5 argument as T066).
 The O'Neill terms cannot rescue a pointwise route. They can enter only through integrated or relative bounds (T067 §5).
-Rigorous version: a gauge-invariant valley test function with Δ_phys ≤ Cg²/(aN) at fixed N, g → 0 (OBL-VALLEY-UB,
-OFFEN; candidate f = N⁻² Σ tr P_x(spatial Polyakov loops), needs liminf Var f > 0 uniformly in N).
+Rigorous version: a gauge-invariant valley test function with Δ_phys ≤ Cg/(aN) for 1 ≪ N ≪ 1/(aΛ) (valley levels O(g/L), T068 §8); this contradicts Δ ≥ ρg²/(2a) once N > 2C/(ρg) (OBL-VALLEY-UB,
+OFFEN; candidate f = N⁻² Σ tr P_x (spatial Polyakov loops); needs liminf Var f > 0 in that window).
 
 ## 5. Blow-up at the reducible stratum (BEWIESEN; Claude)
 
