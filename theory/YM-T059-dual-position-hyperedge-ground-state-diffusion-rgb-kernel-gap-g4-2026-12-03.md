@@ -66,3 +66,23 @@ contraction / Feshbach elimination over separators — analogy (G9), no identifi
 | Ramanujan graph Poincaré (PNP V26) | ZITAT / owner-cited; not a YM mechanism (ℤ³ not an expander, G4) |
 | dual-position hyperedge (U_e ↔ (j,m,m′) via Peter–Weyl) | BEWIESEN as construction |
 | PNP Prop. 9.11 ↔ intertwiner / Feshbach contraction | analogy |
+
+## 6. Referee corrections (adversarial referee, 2026-12-03; accepted)
+
+Nothing WRONG. RGB spectrum, the ground-state formula (sign and normalisation), "phases add no soft directions"
+(cross terms cancel for real H; (a₁+a₂)/(b₁+b₂) ≥ min aᵢ/bᵢ), the Ramanujan bound and Casimir/spin-network facts hold.
+- **§1.** L_T is half the combinatorial D − A of C₃×C₃ (gap 3). The gap 3/2 for n copies holds for the summed
+  Laplacian; with averaged normalisation it is 3/(2n).
+- **§2 (GAP, corrected).** f ↦ fΩ maps L²(ν) onto all of L²(G^E); the physical space is the gauge-invariant subspace
+  L²(ν)^G. On unrestricted L²(ν) the bottom of spec L_ν is min(physical gap, charged-sector energy) (as in T050 §6).
+  The Poincaré statement is: Poincaré constant on L²(ν)^G = (2a/g²)/Δ_phys (T056 §8). The vacuum-coherence statement
+  is true but trivial (any real positive pure state). Phase statement: fails with a θ-term or chemical potential.
+- **§3.** No 4-regular LPS graph exists (p ≡ 1 mod 4 gives p+1 ≠ 4); Morgenstern (q = 3) or Marcus–Spielman–Srivastava
+  are the sources. The photon gap on a torus is ~1/L (1/L² is the scalar graph gap). Scope: on other spatial complexes
+  the question changes but stays G4-consistent — on H³ coexact 1-forms have bottom of spectrum 0 (Maxwell gapless),
+  and on high-dimensional coboundary expanders Maxwell itself can be gapped; expansion does not separate YM from
+  Maxwell.
+- **§4 (wording).** For non-abelian SU(2) there is no Pontryagin dual group; (j, m, m′) diagonalise only Casimir and
+  E_z^L, E_z^R, which do not commute with the other Eᵃ. "Conjugate position" and the exact Hadamard/Z₃-Fourier
+  analogy hold only in the abelian case. At 6-valent vertices the intertwiner space has dimension > 1, so a basis
+  choice is needed.
