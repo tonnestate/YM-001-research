@@ -4092,6 +4092,58 @@
     "T47-P1"
    ],
    "file": "theory/YM-T047-obl-uv-multiscale-reduction-one-step-inequality-2026-12-03.md"
+  },
+  {
+   "id": "T48-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Exact nesting of gauge-invariant block algebras by path products of transporters",
+   "deps": [
+    "T47-P1"
+   ],
+   "file": "theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md"
+  },
+  {
+   "id": "T48-W1",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Rarity of large fields implies a functional (Poincare) inequality: two-state model, weight cancels from Rayleigh quotient",
+   "deps": [
+    "OBL-PJ"
+   ],
+   "file": "theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md"
+  },
+  {
+   "id": "T48-W2",
+   "type": "theorem",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "Thin-holonomy blocking satisfies OBL-UV: Maxwell aliasing gives ||(I-Q)psi_k||^2/||psi_k||^2 -> 1, K >~ 1/|k|",
+   "deps": [
+    "OBL-UV",
+    "T46-P4"
+   ],
+   "file": "theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md"
+  },
+  {
+   "id": "OBL-AVG",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Gauge-covariant averaged (low-pass) blocking preserves low-energy states (spectral reconstructibility), uniform in a",
+   "deps": [],
+   "file": "theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md"
+  },
+  {
+   "id": "OBL-EXIT",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Large-field exit control for 4D SU(2) Wilson: no low-energy states trapped in large-field regions",
+   "deps": [],
+   "file": "theory/YM-T048-thin-holonomy-blocking-fails-uv-rarity-is-not-energy-control-2026-12-03.md"
   }
  ]
 }
