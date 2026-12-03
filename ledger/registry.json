@@ -4788,11 +4788,45 @@
    "type": "assessment",
    "status": "INCOMPLETE_METHOD",
    "label": "INCOMPLETE_METHOD",
-   "statement": "pointwise Bakry-Emery R_F>=rho on KS vacuum at weak coupling: kappa*Ric ~ g^2/a lattice scale contradicts asymptotic-freedom scaling, so Hess F <~ -Ric somewhere (heuristic G5); strong coupling works (Shen-Zhu-Zhu, Euclidean)",
+   "statement": "pointwise Bakry-Emery R_F>=rho on KS vacuum at weak coupling: kappa*Ric ~ g^2/a lattice scale contradicts asymptotic-freedom scaling, so Hess F <~ -Ric somewhere (heuristic G5); strong coupling works (Shen-Zhu-Zhu, Euclidean); ambient (full-space) form upgraded to WIDERLEGT by T67-W1",
    "deps": [
     "T66-P1"
    ],
    "file": "theory/YM-T066-change-space-witten-bochner-on-ks-vacuum-ricci-plus-hessian-2026-12-03.md"
+  },
+  {
+   "id": "T67-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "differentiated Riccati: L0(XF)=2XV, L0(YXF)=2YXV-kappa<grad XF,grad YF>; f-sum-rule sparsity int<grad X_iF,grad X_jF>dnu=0 off plaquette neighbours; family E_i Omega lies in adjoint-charged sectors",
+   "deps": [
+    "T65-P3"
+   ],
+   "file": "theory/YM-T067-differentiated-riccati-f-sum-rule-sparsity-ambient-bakry-emery-excluded-weak-coupling-2026-12-03.md"
+  },
+  {
+   "id": "T67-W1",
+   "type": "counterwitness",
+   "status": "WIDERLEGT",
+   "label": "WIDERLEGT",
+   "statement": "ambient pointwise Bakry-Emery Ric+Hess F>=rho>0 on full link configuration space at weak coupling: single-link Hess lower bound h_e>=(2/D_G^2)log(1/(C g^2)) (osc + Haar minorisation + variational E0<=C|E|/a); horizontal/conditional routes not excluded",
+   "deps": [
+    "T66-P1",
+    "T67-P1"
+   ],
+   "file": "theory/YM-T067-differentiated-riccati-f-sum-rule-sparsity-ambient-bakry-emery-excluded-weak-coupling-2026-12-03.md"
+  },
+  {
+   "id": "T67-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "relative form bound: int<v,R_- v> <= theta int(|grad v|^2+<v,R_+ v>), positive part >= b ||v||^2 => gap >= kappa(1-theta)b (inputs OFFEN)",
+   "deps": [
+    "T66-P1"
+   ],
+   "file": "theory/YM-T067-differentiated-riccati-f-sum-rule-sparsity-ambient-bakry-emery-excluded-weak-coupling-2026-12-03.md"
   }
  ]
 }
