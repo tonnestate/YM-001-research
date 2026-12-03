@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-358 nodes, 464 dependency edges. Status counts: BEWIESEN 217, OFFEN 48, WIDERLEGT 23, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
+363 nodes, 469 dependency edges. Status counts: BEWIESEN 220, OFFEN 50, WIDERLEGT 23, EXTERN BEHAUPTET 22, ZITAT 16, CITED 12, BEDINGT 8, BEDINGT BEWIESEN 7, DEFINED 3, NOT READ 1, NUMERISCH 1
 
 ## Open obligations
 
@@ -49,9 +49,11 @@
 - **OBL-FLUX** — Node F1: OBL-BRIDGE on the full periodic Hilbert space needs E(e)-E(0) >= m uniformly in L >= L0; else restrict to e=0 or take L_t->inf first  (deps: OBL-BRIDGE)
 - **OBL-GQXOR** — Gauge-compatible replica XOR (relative gauge fixing; Peierls-level saturation; G4 must fail for compact U(1) Coulomb phase)  (deps: OBL-POSBLOCK)
 - **OBL-ACYL** — Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing)  (deps: OBL-BRIDGE)
-- **OBL-BCYL** — Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l  (deps: OBL-BRIDGE)
+- **OBL-BCYL** — Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l [T044: closed at fixed a (Doeblin); open uniformly in a]  (deps: OBL-BRIDGE)
 - **OBL-DIS** — Projected-flux channel contraction sup_k <Psi_k,T^{2N}Psi_k> <= q_H^2||Psi_k||^2 uniform in a,L; implied by OBL-BRIDGE (necessary test)  (deps: OBL-BRIDGE)
 - **OBL-WITTEN** — Route D: coercivity alpha_a/J_a >= c a^2 on all (incl. vertical) 1-forms at weak coupling, uniform in L (gauge obstruction)  (deps: OBL-BRIDGE)
+- **OBL-PHYS** — TOP NODE: continuum connected correlations of a total family of local gauge-invariant observables decay with rate m>0, unique vacuum (OBL-BRIDGE is one sufficient route)  (deps: —)
+- **OBL-WCYL** — Open core of B4: C* < inf uniformly in a,L for renormalised block-scale column coefficients  (deps: OBL-ACYL, OBL-BCYL)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -492,10 +494,15 @@ graph LR
 | T41-P4 | theorem | BEWIESEN | Massless field: (A) fails, C >= cR/b (Gagliardo); massive Gaussian: (A) holds; Maxwell failure sits in (A) |  | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
 | T41-W1 | theorem | WIDERLEGT | T038 rate \|\|K_hat(q)\|\| <= C\|q\| from l1 alone (counterexample \|n\|^{1/2}P_perp); needs first moment | T38-P1 | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
 | OBL-ACYL | obligation | OFFEN | Branch B4 core: uniform column factorisation (A_cyl) of the 4D Wilson measure, uniform in a and L (spatial strong mixing) | OBL-BRIDGE | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
-| OBL-BCYL | obligation | OFFEN | Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l | OBL-BRIDGE | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
+| OBL-BCYL | obligation | OFFEN | Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l [T044: closed at fixed a (Doeblin); open uniformly in a] | OBL-BRIDGE | theory/YM-T041-centre-decomposition-slab-variance-reduction-column-factorisation-2026-12-03.md |
 | T42-P1 | theorem | BEWIESEN | Non-commutativity forces misalignment of any covariant projection field n (all Gribov copies); projected flux gauge-invariant; monopole dichotomy | T38-P1 | theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md |
 | T42-W1 | theorem | WIDERLEGT | Kinematic disorder routes: uniform monopole density => decay (compact U(1) massless); config-level non-commutativity => projected Cartan decay (U(1)^3 Gaussian) | T38-P1 | theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md |
 | OBL-DIS | obligation | OFFEN | Projected-flux channel contraction sup_k <Psi_k,T^{2N}Psi_k> <= q_H^2\|\|Psi_k\|\|^2 uniform in a,L; implied by OBL-BRIDGE (necessary test) | OBL-BRIDGE | theory/YM-T042-abelian-projection-kinematic-disorder-refuted-obl-dis-2026-12-03.md |
 | T43-P1 | theorem | BEWIESEN | Helffer-Sjostrand on SU(2)^E (A invertible, H^1=0); weighted conjugation: A>=alpha on all 1-forms => \|Cov\| <= (2/alpha)e^{-theta d}\|\|dF\|\| \|\|dG\|\|, theta~sqrt(alpha/J) | T41-P2 | theory/YM-T043-witten-laplacian-route-weighted-resolvent-scope-and-gauge-obstruction-2026-12-03.md |
 | T43-W1 | theorem | WIDERLEGT | Variance form of the route-D bound; route D necessary for the gap (strictly stronger, Ising analogue) |  | theory/YM-T043-witten-laplacian-route-weighted-resolvent-scope-and-gauge-obstruction-2026-12-03.md |
 | OBL-WITTEN | obligation | OFFEN | Route D: coercivity alpha_a/J_a >= c a^2 on all (incl. vertical) 1-forms at weak coupling, uniform in L (gauge obstruction) | OBL-BRIDGE | theory/YM-T043-witten-laplacian-route-weighted-resolvent-scope-and-gauge-obstruction-2026-12-03.md |
+| T44-P1 | theorem | BEWIESEN | Column Doeblin: c_BCYL >= 1-(1-e^{-2J})^{2k}, volume-independent at fixed a; bound degenerates super-exponentially as a->0 | T41-P3 | theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md |
+| T44-P2 | theorem | BEWIESEN | Weighted factorisation Var F <= C* sum E[c_j Var(F\|F_j)] => delta >= 1/(rC*); compact U(1) Coulomb must fail it; exterior-measurable Z refutes (A_cyl) | T41-P3 | theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md |
+| T44-P3 | theorem | BEWIESEN | Spectral criterion: moment convergence + vanishing weight below m' for a total family + unique vacuum => sigma(H) in {0} u [m,inf) | T33-P2 | theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md |
+| OBL-PHYS | obligation | OFFEN | TOP NODE: continuum connected correlations of a total family of local gauge-invariant observables decay with rate m>0, unique vacuum (OBL-BRIDGE is one sufficient route) |  | theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md |
+| OBL-WCYL | obligation | OFFEN | Open core of B4: C* < inf uniformly in a,L for renormalised block-scale column coefficients | OBL-ACYL, OBL-BCYL | theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md |

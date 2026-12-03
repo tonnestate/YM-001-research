@@ -3846,7 +3846,7 @@
    "type": "obligation",
    "status": "OFFEN",
    "label": "OFFEN",
-   "statement": "Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l",
+   "statement": "Branch B4: column information loss (B_cyl) uniform in boundary data at fixed beta,b,l [T044: closed at fixed a (Doeblin); open uniformly in a]",
    "deps": [
     "OBL-BRIDGE"
    ],
@@ -3915,6 +3915,60 @@
     "OBL-BRIDGE"
    ],
    "file": "theory/YM-T043-witten-laplacian-route-weighted-resolvent-scope-and-gauge-obstruction-2026-12-03.md"
+  },
+  {
+   "id": "T44-P1",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Column Doeblin: c_BCYL >= 1-(1-e^{-2J})^{2k}, volume-independent at fixed a; bound degenerates super-exponentially as a->0",
+   "deps": [
+    "T41-P3"
+   ],
+   "file": "theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md"
+  },
+  {
+   "id": "T44-P2",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Weighted factorisation Var F <= C* sum E[c_j Var(F|F_j)] => delta >= 1/(rC*); compact U(1) Coulomb must fail it; exterior-measurable Z refutes (A_cyl)",
+   "deps": [
+    "T41-P3"
+   ],
+   "file": "theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md"
+  },
+  {
+   "id": "T44-P3",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "BEWIESEN",
+   "statement": "Spectral criterion: moment convergence + vanishing weight below m' for a total family + unique vacuum => sigma(H) in {0} u [m,inf)",
+   "deps": [
+    "T33-P2"
+   ],
+   "file": "theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md"
+  },
+  {
+   "id": "OBL-PHYS",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "TOP NODE: continuum connected correlations of a total family of local gauge-invariant observables decay with rate m>0, unique vacuum (OBL-BRIDGE is one sufficient route)",
+   "deps": [],
+   "file": "theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md"
+  },
+  {
+   "id": "OBL-WCYL",
+   "type": "obligation",
+   "status": "OFFEN",
+   "label": "OFFEN",
+   "statement": "Open core of B4: C* < inf uniformly in a,L for renormalised block-scale column coefficients",
+   "deps": [
+    "OBL-ACYL",
+    "OBL-BCYL"
+   ],
+   "file": "theory/YM-T044-column-doeblin-contraction-weighted-factorisation-physical-spectral-criterion-2026-12-03.md"
   }
  ],
  "edges": [
@@ -6236,6 +6290,31 @@
   {
    "from": "OBL-BRIDGE",
    "to": "OBL-WITTEN",
+   "type": "depends_on"
+  },
+  {
+   "from": "T41-P3",
+   "to": "T44-P1",
+   "type": "depends_on"
+  },
+  {
+   "from": "T41-P3",
+   "to": "T44-P2",
+   "type": "depends_on"
+  },
+  {
+   "from": "T33-P2",
+   "to": "T44-P3",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-ACYL",
+   "to": "OBL-WCYL",
+   "type": "depends_on"
+  },
+  {
+   "from": "OBL-BCYL",
+   "to": "OBL-WCYL",
    "type": "depends_on"
   }
  ],
