@@ -104,3 +104,4 @@
 - 2026-12-03 T043 route D (Witten Laplacian) refereed: decay bound in Dirichlet norms, variance form refuted, gauge obstruction on vertical forms, strictly stronger than gap. FruitStack: multi-route A-D and YM-FINAL-01 submitted.
 - 2026-12-03 T044 (owner: column Doeblin, weighted factorisation, observational spectral criterion) refereed: OBL-BCYL closed at fixed a only; OBL-PHYS new top node; open core OBL-WCYL.
 - 2026-12-03 T045: wave 7 evaluated. Sharp (A_cyl) excluded as gap consequence (face-sheet log counter-witness, slice obs.; wave spacetime test 1+6/(abm^2) does not apply to slice obs.). Collared repair: Lemma 2.1 + Gaussian K<=2+2cr'/(wm)^2. Tree: OBL-ACYL-w open core. Reduction F not added (general reduction). Next gate: Proca collared calibration.
+- 2026-12-03 FruitStack bridge01 evaluated: UNRESOLVED; supported claims (K(0)=0, replica XOR bound) already in T038/T035; no new node.
