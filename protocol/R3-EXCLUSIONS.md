@@ -36,7 +36,7 @@ Reichweite (D175): Jede Zeile schließt nur die genannte Konstruktion/Realisieru
 | Strukturtreue Interpolation L → 2L | D168, D163, §15, Tomboulis | D174-VF2 |
 | Bedingte Rekonstruktion / Kreuzverhältnis C_L | = Purity-Bootstrap D67 (eingefroren), Transfermatrix | D174-VF3 |
 | NUR Einteilchen-Caging in extern vorgegebenem Eichfeld | abelsches Caging existiert ebenso; keine Eichfelddynamik | D174-VF4, D175 |
-| NUR Einteilchen-/Materie-Analogie (lokale Parität als Gauß-Gesetz-Bild) | gilt ebenso für Maxwell; G₂ ohne Z₂ | D174-VF5, D175 |
+| NUR Einteilchen-/Materie-Analogie (Einteilchentransport als Erklärung) | Einteilchenbild erfasst keine Eichfelddynamik | D174-VF5, D175 |
 
 ## Ausdrücklich NICHT ausgeschlossen (D175)
 - Wechselwirkende Vielteilchensysteme, dynamische Eichfelder.
