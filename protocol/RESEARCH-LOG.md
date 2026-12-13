@@ -8379,3 +8379,112 @@ Status nach Refuter:
 - **Modellvorbehalt:** Gerechnet wurde der gitterregularisierte Kontinuumsoperator (Spinvertex −2iF, Laplace-Propagator), nicht die Gauß-Näherung der Wilson-Wirkung. Die Log-Koeffizienten sind universell; die Gitterkonstanten sind nicht die der Wilson-Wirkung.
 - **Nächste Probe (OFFEN):** Gauß-Prüfung mit kovarianter Testfunktion O = S′_spin + S′_orb mit exakter Ward-Subtraktion. Reproduziert die CS-Schranke −11/(12π²)? Damit wäre geklärt, ob (a) echt ist oder nur eine Schwäche des naiven Splits.
 
+
+## D261 — Tensor-Konkurrenz, renormierte Aktivierung, dynamisches Gewicht; Transfer der PNP-Tensormaschinerie (2026-12-13)
+
+**Auftrag (Owner):** konstruktive nichtabelsche Tensor-Konkurrenz mit renormierter Aktivierung, ergänzt um den Transfer der PNP-Tensormaschinerie und die Kopplung an D263. Teilaufgaben:
+- Identität P₁₂P₂₃P₁₂ = d_R⁻²P₁₂ und die Schranke P₁₂ + P₂₃ ⪯ (1 + 1/d_R)I.
+- Einbettung ins Wilson-Maß; kollektives Budget.
+- Renormierte Aktivierung X = √(1+t)θ mit inf_t P_t(½ ≤ X ≤ 1) > 0.008.
+- SU(3)/G₂-Erweiterung; dynamisches Gewicht konkurrierender Intertwiner.
+- Kontraktion der gewichteten Transportentwicklung statt einer Peierls-Strafe.
+- Absolute Schranke für Windungsbeiträge und Anschluss an R3.
+- Transfer der PNP-Maschinerie (T76, T167/T168, T174, T199–T216, T286/T287, T315/T316, T346/T347, T363, T364, T367).
+
+**Verfahren:**
+- Owner-Vorgabe: keine weiteren Subagenten. Die REFUTE-Prüfung ist deshalb **inline** nach der Rubrik von scientific-method:refuter ausgeführt (siehe unten), nicht durch einen frischen Kontext. Die Konfidenzen sind entsprechend vorsichtig.
+- Ledger-Abgleich: Recoupling.lean und CasimirSplit.lean (formal/YM001, beide 2026-12-13 verifiziert). Eingefroren sind D80, D128–D131 und D136–D138; sie wurden nicht wieder aufgenommen.
+
+**Vorhersagen (vor dem Rust-Lauf):**
+- (1) Die Identität ist exakt und hängt nur von d ab, nicht von der Gruppe.
+- (2) P_0 = Haar-Wert 0.1484 und P_∞ = χ₃-Wert 0.168; das Infimum liegt dazwischen in der Größenordnung 0.1.
+- (3) Das Plancherel-gewichtete ⟨1/d⟩_t verhält sich wie √(2/(πt)) für t → ∞.
+
+### 1. Die Konkurrenzidentität ist gruppenunabhängig (BEWIESEN, elementar)
+- Das Singulett in R⊗R̄ ist |Ω⟩ = d^{−1/2}Σ_i|i⟩|ī⟩ für **jede** unitäre Darstellung (U⊗Ū-invariant).
+- Mit P₁₂ = |Ω⟩⟨Ω|⊗I und P₂₃ = I⊗|Ω⟩⟨Ω| gilt ⟨Ω|₁₂P₂₃|Ω⟩₁₂ = d⁻²I₃ (Teleportationsidentität). Daraus folgen P₁₂P₂₃P₁₂ = d⁻²P₁₂ und ‖P₁₂P₂₃‖ = 1/d, und damit λ_max(P₁₂+P₂₃) = 1 + 1/d.
+- Rust-Bestätigung für d = 1…6: Fehler ≤ 1.7·10⁻¹⁸; λ_max = 2, 1.5, 1.3̄, 1.25, 1.2, 1.1̄6.
+- Folgen:
+  - Die Identität ist reine lineare Algebra über die Dimension. Gruppenstruktur geht nur über d_R ein.
+  - **Maxwell/U(1):** alle Irreps haben d = 1, also P₁₂P₂₃P₁₂ = P₁₂. Keine Konkurrenz ✓.
+  - **5D:** Die Identität ist dimensionsunabhängig und unterscheidet 4D/5D nicht. Eine Unterscheidung muss aus der Dynamik kommen (D174-Vorfilter 2).
+
+### 2. Renormierte Aktivierung (SU(2): BEWIESEN; SU(3)/G₂: OFFEN)
+- **Exaktheit der Ein-Link-Form:**
+  - Für SU(2) ist die Stapelsumme V = Σ Staples als Quaternionensumme ein nichtnegatives Vielfaches eines SU(2)-Elements. Die bedingte Linkverteilung ist daher **exakt** e^{t cos θ}·(2/π)sin²θ dθ, mit θ dem Winkel von UV̂ und t = β|V|/2 ∈ [0, 6β] (Normierung β/2 Re tr).
+  - Die Owner-Form ist also für SU(2) exakt, nicht nur nach Zentrierung.
+- **Schranke:**
+  - Mit a = 1/(2√(1+t)) gelten 1−cos θ ≤ θ²/2 und sin θ ≥ θ(1−θ²/6) auf [0, 2a], 2a ≤ 1. Daraus: Zähler ≥ e^{−t/(2(1+t))}(1−(2a)²/6)²(7/3)a³.
+  - Mit sin²θ ≤ θ² und 1−cos θ ≥ 2θ²/π² auf [0,π]: Nenner ≤ min(π³/3, (√π/4)(π²/(2t))^{3/2}).
+  - Das Minimum dieser expliziten 1D-Funktion beträgt **0.009236** bei t ≈ 0.60 (Rust, 2·10⁶ Gitterpunkte in t; eine formale Ableitungsschranke fehlt).
+  - Die Owner-Behauptung inf > 0.008 ist damit bestätigt.
+  - Anmerkung: Mit der gröberen Abschätzung sin θ ≥ (5/6)θ ergibt meine Kette nur 0.007987, knapp unter 0.008. Ob die Owner-Kette mit genau diesen Ungleichungen 0.008 erreicht, hängt von weiteren Details ab.
+- **Tatsächliche Werte (EMPIRISCH, Quadratur):**
+  - P_0 = 0.148360 (Haar), P_∞ = 0.167888 (χ₃-Grenze).
+  - Infimum auf dem Gitter: **0.1206** bei t ≈ 1.19.
+  - Die Aktivierung ist kopplungsuniform, und die Schranke ist um den Faktor 13 konservativ.
+- **Einordnung (Owner-Hinweis bestätigt):** Das Ereignis E_t ist eine Gaußsche Fluktuation auf der natürlichen Skala θ ~ t^{−1/2}. Es unterscheidet nicht zwischen abelsch und nichtabelsch (U(1) analog mit dem Winkel e^{t cos θ}dθ).
+- **SU(3)/G₂: OFFEN.** Dort ist V kein Vielfaches eines Gruppenelements. Die bedingte Dichte e^{(β/N)Re tr(UV)} hängt von den Singulärwerten von V ab (Polarzerlegung V = W|V|), und die Renormierung muss anisotrop je Singulärwertrichtung erfolgen.
+
+### 3. Dynamisches Gewicht konkurrierender Intertwiner (BEWIESEN für SU(2), Asymptotik EMPIRISCH bestätigt)
+- **Herkunft:** Im Wilson-Maß tritt die Konkurrenz über die Schur-Orthogonalität auf: ∫D^r_{ij}(U)D̄^s_{kl}(U)dU = δ_{rs}δ_{ik}δ_{jl}/d_r.
+  - Ein Link in zwei angeregten Plaketten derselben Darstellung r liefert den Faktor 1/d_r. Das ist genau ‖P₁₂P₂₃‖ = 1/d.
+  - Für k Plaketten bestimmt die Invariantenzahl von r^{⊗k} den Faktor.
+- **Gewicht:** Das relevante Gewicht ist der Plancherel-gewichtete Mittelwert über die Darstellungen der bedingten Linkverteilung, ⟨1/d⟩_t = Σ_n n ĉ_n / Σ_n n² ĉ_n mit ĉ_n = I_n(t)/I_1(t) (SU(2)-Charakterkoeffizienten von e^{t cos θ}).
+  - Analytisch: ĉ_n ≈ e^{−(n²−1)/(2t)}, Σ n e^{−n²/2t} ≈ t, Σ n² e^{−n²/2t} ≈ √(π/2)t^{3/2}, also **⟨1/d⟩_t ≈ √(2/(πt))**.
+  - Rust: t = 16 → 0.197894 (Asymptote 0.199471); t = 4096 → 0.012467 (Verhältnis 0.99997). t → 0: ⟨1/d⟩ → 1.
+- **Folge (BEWIESEN als Rechnung, Interpretation research):**
+  - Die Konkurrenz wirkt pro Link mit der Stärke ~ (2/(πt))^{1/2}. Bei schwacher Kopplung verschwindet sie, weil die Plancherel-Multiplizität d_r² die Schur-Faktoren 1/d_r kompensiert.
+  - Bei starker Kopplung ist sie O(1). Dort konvergiert aber auch die U(1)-Entwicklung (Osterwalder–Seiler, EXTERN), sodass die Konkurrenz dort nicht der unterscheidende Mechanismus ist.
+  - **O(1) und zugleich unterscheidend ist sie genau im Zwischenfenster t = O(1), also im O-cross-Fenster (D253).**
+  - Gegenläufige Skalen: Der D260-Logarithmus ist O(1) je Skala auf Gauß-Niveau und dominiert bei schwacher Kopplung. Die Konkurrenz ~ t^{−1/2} dominiert bei starker Kopplung. Beide sind im Fenster vergleichbar, und keiner ist dort kontrolliert.
+
+### 4. Kollektives Budget, Transportkontraktion, Windungsschranke (OFFEN)
+- **Owner-Korrektur übernommen:**
+  - Eine Peierls-Strafe (2d−1)e^{−cβ} für kohärente Kanäle ist unbegründet, weil flache Verbindungen nichts kosten. Sie würde auch für U(1) gelten.
+  - Das richtige Objekt ist die gewichtete Transportentwicklung mit den Schur-Faktoren aus §3.
+- **Polymerform:** Pro Link mit k angeregten Plaketten gibt es Faktoren der Invariantenzahl von r^{⊗k} geteilt durch Potenzen von d_r, gegen die Multiplizität d_r² und ĉ_r^{(Plakettenzahl)}.
+  - Eine Kontraktion braucht Σ_Polymere |Aktivität|·e^{a|P|} < 1 unter Kontrolle von Normierung, Vorzeichen und Transportentropie.
+  - Mit §3 ist das bei kleinem t erfüllt (Standard-Hochtemperaturgebiet, gruppenagnostisch).
+  - Im Fenster t = O(1) folgt es nicht: Die Konkurrenz reduziert die Aktivität um den Faktor ⟨1/d⟩_t ≈ 0.39–0.67 (t = 1…4) pro geteiltem Link. Die Transportentropie wächst wie (2d−1)^{Länge} = 7^ℓ, und ĉ_1(t) = I_2/I_1 → 1. Ohne zusätzliche Auslöschung ergibt das keine Kontraktion (EMPIRISCH-arithmetisch, kein Unmöglichkeitssatz).
+- **Windungsbeiträge:** Eine absolute Schranke Σ_{e≠e*} Z_e/Z_{e*} ≤ 1.39·10⁻⁴ (notwendig nach D252-F) folgt aus §1–§3 nicht. OFFEN.
+- **Gescheitert ist nur diese Realisierung** (Ein-Link-Schur-Faktor plus Polymerzählung im Fenster). Kollektive Mechanismen (Überlappung mehrerer geteilter Links, nichtlineare Rekopplung, 6j-Auslöschung, Kopplung an D263-RP) bleiben OFFEN und werden in D263 weitergeführt.
+
+### 5. Transfer der PNP-Tensormaschinerie (am Originaltext geprüft, read-only)
+- **Gelesen:**
+  - T76 (Gram-/Nerode-Quotient, Satz „reduced interface“: dim Q = rank(VᵀU));
+  - T315/T316 (inkl. lean/T316_ERTAbsorption.lean: `absorb`, `lists_large`, `pin_codim2`; ERT-Satz dort nicht formalisiert);
+  - T346/T347 (Lean, 17 Sätze: `char_sum`, `phase_filter`, `quad_diag`, `window_filter`, `recombine`);
+  - T364 (Selektionsidentität, Φ, quadratischer Terminalsatz);
+  - Dateiliste T167/T168/T174/T199–T216/T363/T367. T286/T287 sind im theory-Ordner nicht als eigene Datei vorhanden, nur Verweise in consolidation/.
+- Alle PNP-Sätze sind Aussagen über F₂ bzw. endliche boolesche Strukturen. **Übertragbar ist nur der strukturelle Kern:**
+  - (a) **Gram-Quotient (T76) ↔ OS-Rekonstruktion:** Die RP-Form ⟨A,θB⟩ auf der Halbraumalgebra hat Kern N. Der physikalische Raum ist Halbraum/N, mit dim = Rang der Gram-Matrix (Standard, EXTERN). Für D263 liefert das d_j ≥ 0 (Positivität), aber keine Größe.
+  - (b) **char_sum/phase_filter ↔ Schur/Peter–Weyl-Orthogonalität:** ∫χ_r(gU)χ̄_s(gV)dg = δ_rs χ_r(UV̄ᵀ)/d_r (BEWIESEN, Standard). Die exakte Charakterkontraktion verallgemeinert sich auf kompakte Gruppen, aber mit dem Faktor 1/d_r statt 2^d. Das ist genau die Konkurrenz aus §3.
+  - (c) **absorb (T316) ↔ exakte Haar-Integration:** Links in genau zwei Plaketten werden durch Charakterfaltung integriert, Maximalbaum-Eichfixierung ist exakt. „Absorption vor Tensorbildung“ ist dort exakt, betrifft aber nur reine Eichanteile bzw. 2-Plaketten-Links und keine IR-Information. Die Bedingung „jede Randkonfiguration setzt fort“ entspricht randunabhängigen bedingten Gesetzen und gilt im Wilson-Maß nur trivial.
+  - (d) **Rangform der Gauß-Summe (T346) ↔ Gauß-Integral/Heat-Kernel:** Das Analogon ist die D260-Proper-time-Rechnung. Das Vorzeichen (−1)^{rank} hat kein direktes Analogon (Integrale positiv).
+- **Kein PNP-Satz liefert eine quantitative Schranke an d_j = λ_j − λ_{j+1}.** Die Zerlegung λ₀ − Var J_v = (15d₀ + 11d₁ + 5d₂ + d₃)/16 ist geprüft (BEWIESEN, hyperkubisch, Multiplizitäten 1, 4, 6, 4, 1).
+
+### Inline-REFUTE (Rubrik refuter, Owner-Vorgabe ohne Subagent)
+- §1 trivial-korrekt. Einwand geprüft: Die Identität gilt für jedes d, ist also nicht „nichtabelsch“ im dynamischen Sinn. Bestätigt und oben so formuliert.
+- §2: Die Ungleichungen sind einzeln geprüft (sin θ ≥ θ−θ³/6 für θ ≥ 0; (1−cos θ)/θ² fällt von ½ auf 2/π² auf [0,π]). Restlücke: Das Minimum einer expliziten Funktion ist nur numerisch bestimmt, deshalb BEWIESEN bis auf eine Gitterminimum-Prüfung.
+- §3: Das Plancherel-Gewicht als „das“ relevante Gewicht ist eine Modellwahl für zwei geteilte Plaketten. Für k > 2 gelten andere Potenzen. Deshalb research, nicht confirmed.
+- §4: Die Aussage „keine Kontraktion im Fenster“ ist Arithmetik ohne Auslöschung. Kein Unmöglichkeitsargument, die Richtung bleibt offen.
+- Urteil: §1 confirmed; §2 confirmed (SU(2)); §3 prototype; §4/§5 research.
+
+### Ergebnis
+- **BEWIESEN:**
+  - Die Konkurrenzidentität (gruppenunabhängig, nur d).
+  - Die exakte SU(2)-Ein-Link-Form.
+  - inf_t P_t(½ ≤ X ≤ 1) ≥ 0.0092 (explizite Kette mit numerischem Minimum; wahrer Wert 0.1206).
+  - Die Schur-Herkunft der Konkurrenz.
+- **Abgeleitet (prototype):** Die Konkurrenzstärke pro Link beträgt ⟨1/d⟩_t ≈ √(2/(πt)). Sie verschwindet bei schwacher Kopplung und ist O(1) genau im O-cross-Fenster.
+- **OFFEN:**
+  - SU(3)/G₂-Aktivierung.
+  - Die kollektive Kontraktion im Fenster.
+  - Die Windungsschranke.
+  - Die Kopplung an die D263-RP-Moden.
+- Kein Fortschritt auf A, R3 OFFEN. Die Tensorrichtung ist nicht verworfen.
+- Konfidenz: §1 0.97; §2 0.9; §3 0.7; §4 „im Fenster ohne zusätzliche Auslöschung keine Kontraktion“ 0.6.
+- Reproduce:
+  - `rustc -O --edition 2021 code/d261/tc.rs` (sha256 01870cce314ca847…) und `code/d261/lb.rs` (14a7a4e8ed890b45…).
+  - Ausgabe: `results/d261_tensor.txt`.
