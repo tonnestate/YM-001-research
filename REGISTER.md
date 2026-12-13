@@ -234,6 +234,7 @@
 | D262-L | BEWIESEN | Decoherence lemma: conj.-invariant link law maps isotropic q-qbar colour state F -> E[chi_adj]/(N^2-1) F | Φ_μ(ρ)=E_μ[(V⊗1)ρ(V⊗1)†], μ konjugationsinvariant: kommutiert mit Ad(U⊗Ū); Kommutante span{I,P}; F'=(E|trV|²−1)/(N²−1). Unabhängige Links: F(R)=∏c, A=1. Haar c=0; U(1) trivial; Wärmekern c=e^{−C_A s}. F=0-Basis I/N² = d⁻²-Faktor aus D261-ID. Rust-Twirl SU(2) Abw. 4.2e-4. | D261-ID |
 | D262-C | BEWIESEN | SU(2) Wilson one-link decoherence factor c(t)=1-4I2(t)/(tI1(t)); 1-c=4/t-6/t^2+... | Aus ∫e^{t cosθ}sin^{2n}θ=π(2n−1)!!Iₙ(t)/tⁿ. Quadratur 8.8e-15. t≤6β ⇒ 1−c ≳ 2/(3β): Ein-Link-Gewicht verschwindet wie 1/β (schwache Kopplung), analog D261-WEIGHT. | D262-L, D261-ACT |
 | D262-KIN | BEWIESEN | Werner form of SU(N) static colour density matrix is kinematic (residual global symmetry); G2 7x7 commutant dim 4 -> not forced | Coulomb-Eichmaß: globale Rest-Symmetrie ⇒ ρ ∈ span{I,P} für SU(2), SU(3). Ansatz-Bestätigung in 1910.00859 nur Symmetriekonsistenz. G₂: 1⊕7⊕14⊕27, 3 freie Parameter; Werner-Form wäre dynamische Zusatzbehauptung (falsifizierbare Vorhersage). | D262-L |
+| D263-P0 | BEWIESEN | Weighted Grover recursion (weights 8,4,2,1): D'<=75 D^2 for D<=1/160; entry threshold 1/160 (x2.81 vs ln(450/449)); numerics D*=1/68.06 | Struktur an 2611.07400 (3),(13),(A3)-(A7) nachvollzogen; Lean WeightedGrover.lean: f_le (f(s)≤3/5 s² auf [0,3/50]), recursion, iterate. Worst case x=(0,0,0,D), sup G/D²=63.17. Anwendung auf YM BEDINGT (hermitesche Transfermatrix alle 4 Richtungen). D*=1/68.06 nur numerisch. |  |
 
 ## Counterexamples
 

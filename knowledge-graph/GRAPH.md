@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1012 nodes, 1343 dependency edges. Status counts: BEWIESEN 522, BEDINGT 166, OFFEN 113, WIDERLEGT 52, ZITAT 47, EMPIRISCH 31, EXTERN BEHAUPTET 22, UEBERHOLT 15, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1013 nodes, 1343 dependency edges. Status counts: BEWIESEN 523, BEDINGT 166, OFFEN 113, WIDERLEGT 52, ZITAT 47, EMPIRISCH 31, EXTERN BEHAUPTET 22, UEBERHOLT 15, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -1218,3 +1218,4 @@ graph LR
 | D262-E | EVIDENCE | EMPIRISCH | EXTERN/ZITAT 1910.00859, 2411.13833 (Hybride starten Oktett, B-Hierarchie Σg⁺≈Πu<Δg≈Πu′<Δg′<Σg⁺′), 0807.1390 (G₂ σ₁₄/σ₇=1.87–2.02 vs 2). Eichabhängig, statische Quellen, quenched. Über T_c stärkere Dekohärenz (EXTERN) ⇒ kein Gap-Indikator allein. | D262-L, D262-KIN | protocol/RESEARCH-LOG.md |
 | D262-H | CONJECTURE | OFFEN | Probe: SU(2)/G₂ Coulomb-Eichmaß ρ(R) bei gleicher √σ-Skala; G₂-Sektorgewichte p₇:p₁₄:p₂₇ gegen 7:14:27. Keine Daten gefunden. | D262-E | protocol/RESEARCH-LOG.md |
 | D262-OBST | OBSTRUCTION | OFFEN | Benötigt (i) eichinvariante Version (geschlossene adjungierte Schleifen), (ii) Beweis, dass Korrelation (A≠1) λ₀ hebt. Urteil Mechanismus beobachtet: INCONCLUSIVE, Tendenz ja, 0.6. | D262-E, D261-OPEN | protocol/RESEARCH-LOG.md |
+| D263-P0 | THEOREM | BEWIESEN | Struktur an 2611.07400 (3),(13),(A3)-(A7) nachvollzogen; Lean WeightedGrover.lean: f_le (f(s)≤3/5 s² auf [0,3/50]), recursion, iterate. Worst case x=(0,0,0,D), sup G/D²=63.17. Anwendung auf YM BEDINGT (hermitesche Transfermatrix alle 4 Richtungen). D*=1/68.06 nur numerisch. |  | protocol/RESEARCH-LOG.md |

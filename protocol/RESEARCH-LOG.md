@@ -8600,3 +8600,46 @@ Status nach Refuter:
   - 5D und Phasenkoexistenz: keine Daten, nicht diskriminiert.
   - Die Dekohärenz oberhalb T_c (EXTERN) ist eine Gegenkontrolle: Sie zeigt, dass Dekohärenz allein Confinement **nicht** diskriminiert.
 - R7. D262-C ist reproduzierbar (Quadratur 8.8e-15). Die t⁻¹-Aussage stimmt mit der Bessel-Asymptotik überein.
+
+## D263 Teil 0 — Unabhängige Prüfung der gewichteten Grover-Rekursion (Owner-Vorschlag, 2026-12-13)
+
+**Gegenstand:** Der Owner schlägt eine gewichtete Rekursion vor:
+- D₄ = 8x₁ + 4x₂ + 2x₃ + x₄ mit x_i = −log P_i ≥ 0;
+- x'_k ≤ f(s_k) mit f(s) = −log(1 − (e^s−1)²/2);
+- Behauptung: D_{j+1} ≤ 75·D_j² und Eintrittsschranke 1/160 statt ln(450/449) = 0.002224695.
+
+**Primärquelle gelesen (ZITAT):** Grover, arXiv 2611.07400, Gl. (3), (12)–(14), Anhang A2 (A3)–(A7).
+
+**Verfahren:**
+- Vorhersagen: `code/d263/PREDICTIONS-P0.md`.
+- Rust: `code/d263/rec.rs`, Ausgabe in `results/d263_p0_recursion.txt`.
+- Lean: `formal/YM001/WeightedGrover.lean`.
+
+**Strukturprüfung (BEWIESEN, Nachvollzug an der Quelle):**
+- Gewichte: Q(L,β) = Z(2L,2β)/Z(L,β)^{16} zerfällt exakt in das Produkt der vier gestaffelten Purities mit den Exponenten 8, 4, 2, 1 (Grover Gl. (13), d = 3). Also gilt −log Q = D₄ = 8x₁ + 4x₂ + 2x₃ + x₄.
+- Quadrierungsschritt: Hat die Zwischen-Purity den Wert p ≥ e^{−s}, so liefert Grover Gl. (3) 1 − p' ≤ (1−p)²/(2p²) ≤ (e^s−1)²/2, also x' ≤ f(s). Das gilt ohne Cutoff.
+- Zyklische Fortschreibung: (A5) und (A7) verwenden die bereits verbesserten Purities mit Gewicht 1, 2, 4. Das ist genau das System des Owners.
+- Die Ausgabe hat wieder die Eingabeform, mit (L,β) ersetzt durch (2L,2β). Damit gilt D₄' = 8x'₁ + 4x'₂ + 2x'₃ + x'₄ exakt.
+
+**Vorhersagen → Ergebnis:**
+- Q1: Der Worst Case über x ≥ 0 mit Σw·x = D ist x = (0,0,0,D). Alle vier s_k werden dort gleichzeitig maximal (s₂ ≤ 2D + x'₁, s₃ ≤ 4D + …, s₄ ≤ 8D + …). Die Zufallssuche über 2·10⁶ Punkte ergab Verhältnis 1.000000000 ✓.
+- Q2: sup_{D≤1/160} G(D)/D² = 63.17. Führender Koeffizient ist 60 (4 + 8 + 16 + 32 bei f ≈ s²/2). Die Konstante 75 des Owners ist gültig und konservativ ✓.
+- Q3: sup_{(0,0.06]} f(s)/s² = 0.5316 ≤ 0.6 ✓.
+- Q4: Der Fixpunkt G(D*) = D* liegt bei D* = 0.014692 = 1/68.06 ✓, im vorhergesagten Bereich.
+
+**D263-P0 (BEWIESEN in Lean, ohne sorry; Axiome ⊆ {propext, Classical.choice, Quot.sound}; Lean 4.35.0 + Mathlib):**
+- `f_le`: f(s) ≤ (3/5)s² auf [0, 3/50]. Beweis über e^{−s} ≥ 1 − s und log x ≤ x − 1.
+- `recursion`: Aus x_i ≥ 0, D ≤ 1/160 und x'_k ≤ (3/5)s_k² folgt D' ≤ 75D². Zwischenschranken: s₂ ≤ 2.01D, s₃ ≤ 4.03D, s₄ ≤ 8.17D. Alle s_k liegen ≤ 8.17/160 = 0.051 ≤ 3/50, `f_le` ist also anwendbar.
+- `iterate`: 75·D_j ≤ (75·D₀)^{2^j}.
+
+**Folgerung (BEDINGT unter Grovers Voraussetzungen, d. h. hermitesche Transfermatrix in allen vier Richtungen, für das Wilson-Gitter via OS-RP; EXTERN-Standard):**
+- Eintrittskriterium: D₄^{(0)} < 1/160 − B_UV. Das ist das 2.81-Fache von ln(450/449).
+- Gap-Rate: Δ > ln(32/15)/β₀ für D₀ = 1/160.
+- Numerisch (EMPIRISCH, Gleitkomma, nicht zertifiziert): Die skalare Majorante kontrahiert für alle D₀ < D* = 1/68.06; die quadratische Phase setzt nach wenigen Schritten ein. Ein zertifizierbarer Kandidat ist 1/100 mit derselben Lean-Technik (Rechnung: D' ≤ 74.1D²).
+- Das ist keine Schließung von R3. Die Rechnung verschärft das Zertifizierungsbudget; eine Tensorkompensation ist nicht nachgewiesen.
+
+**Inline-REFUTE:**
+- (i) Prüft der Worst Case nur die Majorante? Ja. Jeder einzelne Schritt ist eine Ungleichung, die Monotonie von f ist gesichert (f wächst auf [0, ln(1+√2))).
+- (ii) Ist D₄ dieselbe Größe wie im Repository, 16 log Z_L − log Z_{2L}? Ja, auf dem isotropen Gitter mit der vierten Richtung als euklidischer Zeit.
+- (iii) Eine Lücke bleibt: Die Lean-Kette verknüpft `f_le` und `recursion` nicht in einem einzigen Theorem. Die Zwischenschranken s_k ≤ 3/50 stehen im Beweis von `recursion` (hs2–hs4) und sind von Hand übertragen.
+- Konfidenz für „Owner-Rekursion korrekt": 0.93. Der Rest betrifft Grovers Voraussetzungen für Yang–Mills.
