@@ -11199,6 +11199,83 @@
    "statement": "Struktur an 2611.07400 (3),(13),(A3)-(A7) nachvollzogen; Lean WeightedGrover.lean: f_le (f(s)≤3/5 s² auf [0,3/50]), recursion, iterate. Worst case x=(0,0,0,D), sup G/D²=63.17. Anwendung auf YM BEDINGT (hermitesche Transfermatrix alle 4 Richtungen). D*=1/68.06 nur numerisch.",
    "deps": [],
    "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D263-Z16-WALSH",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "D4=2Σ_odd F̂: 8 even Walsh modes (incl. zero mode) cancel exactly; covariance: only λ0 enters, per-block averaging loses up to factor 16",
+   "statement": "Var ΣJ=16λ0, 16c(0)=Σλ_k; φ=λ0/(16c0)∈[0,1], RP-monoton ≥1/16. Walsh-Nullsektor = gerade Impulse ⊋ p=0 ⊋ span(Ω). Nur p(0000)=Q kettenunabhängig.",
+   "deps": [],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D263-REPLICA",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Gauge-invariant replica: P=Z(2L)/Z(L)^2=E_{μL⊗μL}[e^{J_glue}]=Tr(ρ⊗ρ SWAP) on H_phys; exact event only SWAP-reject with prob (1-P)/2",
+   "statement": "Kein Ereignis mit Wahrscheinlichkeit P (e^J unbeschränkt); Sektoren P=Σq_e²P_e; Teilblock-Purity nach Donnelly (27) mit ∏1/d_l ⇒ Blockregister inkompatibel (Flächenabfall BEDINGT). Lean union_bound: 1−Q ≤ Σm_i(1−P_i) ≤ D4.",
+   "deps": [
+    "D263-P0"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D263-SANDWICH",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Zero state vs vacuum: w_max^2 ≤ P ≤ w_max ⇒ E ≤ D4 ≤ 2E, E=Σ m_i log(1+Z_exc,i) (ground-state dominance)",
+   "statement": "Lean purity_le_max, purity_ge_sq. Hinreichend für R3: E<(1/160−B_UV)/2; notwendig E<1/160−B_UV.",
+   "deps": [
+    "D263-P0"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D263-450",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "450=2a^2, a=2^n-1: a^2 from uniform worst case, factor 2 = one-bit choice; weighted leading constant 2^{n-2}(2^n-1)≈a^2/4",
+   "statement": "Rust n=2..6: 3,14,60,248,1008. 512−64+2 nur Binärentwicklung. Konstantengewinn, keine Skalierungsänderung.",
+   "deps": [
+    "D263-P0"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D263-BITS",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "One bit at fixed scale from a single purity ≥2/3 (intrinsic); uniform propagation needs 7.32 bits at entry (1/160, Lean), 6.08 (numeric); b bits/β0 ⇔ D0 ≤ 2^{-b}/75",
+   "statement": "Lean readout, bits. Untergrenze für beliebige Purity-Schemata OFFEN.",
+   "deps": [
+    "D263-P0",
+    "D263-SANDWICH"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D263-CTRL",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Free lattice Maxwell fails the certificate at every L: rejection ≥ 12e^{-2π}/(1+12e^{-2π})=0.0219 per purity",
+   "statement": "Skaleninvarianz Lω<2π. SU(N)-Flussbedingung (BEDINGT, Flussenergie σL): σL²≥6.17/6.86 (1/160) ⇒ L≳1.11/1.17 fm; G₂ keine Flussbedingung.",
+   "deps": [
+    "D263-BITS"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D263-REJ-OPEN",
+   "type": "OBSTRUCTION",
+   "status": "OFFEN",
+   "label": "No constructive upper bound on rejected (nonzero-state) weight from Wilson dynamics outside strong coupling",
+   "statement": "Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen.",
+   "deps": [
+    "D263-SANDWICH",
+    "D263-CTRL"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
   }
  ],
  "edges": [
@@ -17915,6 +17992,46 @@
   {
    "from": "D261-OPEN",
    "to": "D262-OBST",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-P0",
+   "to": "D263-REPLICA",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-P0",
+   "to": "D263-SANDWICH",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-P0",
+   "to": "D263-450",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-P0",
+   "to": "D263-BITS",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-SANDWICH",
+   "to": "D263-BITS",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-BITS",
+   "to": "D263-CTRL",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-SANDWICH",
+   "to": "D263-REJ-OPEN",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-CTRL",
+   "to": "D263-REJ-OPEN",
    "type": "depends_on"
   }
  ],

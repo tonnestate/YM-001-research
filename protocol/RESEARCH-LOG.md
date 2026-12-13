@@ -8643,3 +8643,177 @@ Status nach Refuter:
 - (ii) Ist D₄ dieselbe Größe wie im Repository, 16 log Z_L − log Z_{2L}? Ja, auf dem isotropen Gitter mit der vierten Richtung als euklidischer Zeit.
 - (iii) Eine Lücke bleibt: Die Lean-Kette verknüpft `f_le` und `recursion` nicht in einem einzigen Theorem. Die Zwischenschranken s_k ≤ 3/50 stehen im Beweis von `recursion` (hs2–hs4) und sind von Hand übertragen.
 - Konfidenz für „Owner-Rekursion korrekt": 0.93. Der Rest betrifft Grovers Voraussetzungen für Yang–Mills.
+
+## D263-Erweiterung — Vollständiger 16-Zustands-Raum, Nullmodus, binäres Akzeptanzzertifikat (2026-12-13)
+
+**Auftrag (Owner, zwei Nachrichten zusammengeführt):**
+- Die 15 nichtleeren Masken auf den 16-Zustands-Booleraum erweitern und den Nullzustand erhalten. Dabei sind 15 Operationen von 16 Informationszuständen zu unterscheiden.
+- Den Nullmodus durch alle Walsh-, Möbius-, Gram- und Tensorkontraktionen erhalten.
+- Beziehungen zwischen λ₀ und den übrigen 15 Moden herleiten.
+- 450 = 2(16−1)² untersuchen.
+- Ein-Bit-Dämpfung intrinsisch begründen.
+- Binäres Register Pr(0000) = Q: eichinvariante Replika-Konstruktion aus dem Wilson-Maß, SWAP/Schur/Gram, Redundanz und Auslöschung unter den 15 Nichtnull-Zuständen, Nullzustand gegen Vakuum.
+- Quantitative Schranke für das Gewicht der abgelehnten Zustände aus der Wilson-Dynamik, mit UV-Budget.
+- Anschluss an R3.
+
+**Verfahren:**
+- Vorhersagen: `code/d263/PREDICTIONS-Z16.md`, vor dem Lauf geschrieben.
+- Rust: `code/d263/z16.rs`, Ausgabe in `results/d263_z16.txt`.
+- Lean: `formal/YM001/ZeroState.lean` (5 Sätze, ohne sorry; Axiome ⊆ {propext, Classical.choice, Quot.sound}; Lean 4.35.0 + Mathlib).
+- Primärquelle gelesen (ZITAT): Donnelly 1109.0036 (Zerlegung des reduzierten Zustands nach Randdarstellungen, Gl. (19), (27), (32)).
+- PRL 127, 140501 ließ sich über die Websuche nicht identifizieren und wurde **nicht verwendet**.
+- Keine Subagenten; REFUTE inline.
+
+**Vorhersagen → Ergebnis:**
+
+| # | Ergebnis |
+|---|---|
+| Z1 | ✓ |
+| Z2 | ✓ (RP-Minimum 0.0632 ≥ 1/16) |
+| Z3 | ✓ (Fehler 1.9e-16) |
+| Z4 | ✓ (exakt bis auf Rundung) |
+| Z5 | ✓ |
+| Z6 | 8.811 / 7.317 / 6.078 Bit ✓ |
+| Z7 | 3, 14, 60, 248, 1008 ✓ |
+| Z8 | 0.02192 ✓ |
+
+### 1. 16 Zustände gegen 15 Operationen; Nullmodus (BEWIESEN)
+
+**Walsh.**
+- D₄ = F(0) − F(1111) = Σ_k F̂(k)(1 − (−1)^{|k|}) = 2Σ_{|k| ungerade}F̂(k).
+- Die 8 geraden Moden (Gewichte 0, 2, 4: 1 + 6 + 1) heben sich **exakt** auf, darunter der Walsh-Nullmodus F̂(0). Die 8 ungeraden Moden (4 + 4) tragen.
+- Z1: 10⁴ ganzzahlige Proben, dazu Invarianz unter beliebigen geraden Zusätzen.
+- Folgerung: Den Free-Energy-Nullmodus F̂(0) zu eliminieren verliert für D₄ **nichts**.
+
+**Kovarianz.** Hier liegt die Information in der Nullmode:
+- Var(ΣJ) = Σ_{u,v}C_uv = 16λ₀ und 16·c(0) = Σ_kλ_k mit λ_k ≥ 0 (PSD).
+- D₄ < ε ⇔ 16∫(1−t)λ₀ dt > E₀ΣJ − ε, und darin geht **nur λ₀** ein.
+- Der Anteil φ = λ₀/(16c(0)) liegt allgemein in [0, 1]. Unter RP-Monotonie (λ₀ ≥ λ_{|k|} ≥ …) gilt φ ≥ 1/16, also λ₀ ≥ Var J_v; die Identität λ₀ − c(0) = (15d₀ + 11d₁ + 5d₂ + d₃)/16 ist numerisch bestätigt.
+- **Antwort auf Frage 2:** Ersetzt man λ₀ durch die Einzelblockvarianz (Mittelung über alle 16 Moden), verliert man bis zu den Faktor 16, genau die Zahl der Zustände. Die Kovarianz-Nullmode zu eliminieren verliert alles.
+- Freie-Energie-Nullmode und Kovarianz-Nullmode sind verschiedene Objekte und dürfen nicht verwechselt werden.
+
+**Drei verschiedene „Null"-Objekte** (Owner-Warnung bestätigt):
+- Walsh-Nullsektor auf dem 2L-Torus: invariant unter Translation um L, also Impulse p = πm/L mit allen m_i gerade.
+- Dieser Sektor ist ⊋ Nullimpuls-Sektor ⊋ span(Ω) (Vakuum).
+- Die Einschlüsse sind strikt.
+
+**15 gegen 16:**
+- Die 15 = 8 + 4 + 2 + 1 Elementarvergleiche einer Verdopplungskette stimmen mit der Zahl der 15 Nichtnull-Zustände von 4 Bits nur deshalb überein, weil die Vielfachheiten Zweierpotenzen sind (Σ_{k<4}2^k = 2⁴ − 1). Das ist ein Binärzählwerk und kein physikalisches Gesetz.
+- Die Faktorisierung Q = P₁⁸P₂⁴P₃²P₄ hängt von der Kette ab (4! = 24 Ordnungen der Richtungen). Alle Ketten liefern dasselbe Q, aber verschiedene Einzel-Purities.
+- **Intrinsisch ist nur der Nullzustand p(0000) = Q.** Die Verteilung über die 15 Nichtnull-Zustände ist Buchhaltung der Kettenwahl, also redundant.
+
+### 2. Register, Replikas, SWAP (BEWIESEN, wo nicht anders vermerkt)
+
+**Modell unabhängiger Replikas (Z3):**
+- Pr(0000) = Q und Σ_{s≠0}p(s) = 1 − Q.
+- Lean `union_bound`: 1 − Q ≤ Σm_i(1 − P_i) ≤ D₄.
+- Die Akzeptanzschwelle ist äquivalent zu 1 − Q < 1 − e^{−(1/160 − B_UV)} (D263-P0) bzw. < 1/450 (alt).
+
+**Eichinvariante Replika-Konstruktion aus dem Wilson-Maß:**
+- P = Z(2L)/Z(L)² = E_{μ_L⊗μ_L}[e^{J_glue}]. Der Faktor J_glue ist die Differenz der kreuzenden Plaketten nach dem Umkleben zweier L-Tori an den beiden Schnittschichten; die Linkmengen stimmen exakt überein.
+- Mit Transferpositivität (Lüscher, EXTERN) gilt P = Tr((ρ⊗ρ)SWAP) mit ρ = T^L/Tr T^L auf H_phys.
+- SWAP lässt H_phys⊗H_phys invariant (simultane und unabhängige Eichtransformationen). Die Konstruktion ist also eichinvariant.
+- **Ein Ereignis mit Wahrscheinlichkeit genau P gibt es nicht**, denn e^{J} ist nicht punktweise ≤ 1. Exakt existiert der SWAP-Test: Pr(Ablehnung) = Tr((ρ⊗ρ)P_anti) = (1−P)/2 (Z4).
+- Das exakte, eichinvariante Register hat deshalb pro Vergleich Ablehnungswahrscheinlichkeit (1−P_i)/2, also gilt 1 − Q ≤ 2Σm_i·Pr_i(Ablehnung). Der Faktor 2 gehört zur Normierung.
+- „Übereinstimmung mit Wahrscheinlichkeit P" ist nur als klassisches Ziehen in der Spektralbasis von T realisiert: eichinvariant, aber nicht konstruktiv.
+
+**Sektoren:**
+- T kommutiert mit der Zentrumssymmetrie (Fluss-Sektoren e ∈ Z_N³), also ρ = ⊕q_eρ_e und P = Σq_e²P_e.
+- Damit gilt 1 − P ≥ 1 − Σq_e²: Sektormischung wird zwingend abgelehnt.
+
+**Randdarstellungen (aus Donnelly Gl. (27)):**
+- Für den reduzierten Zustand eines **Teilblocks** gilt Tr ρ_A² = Σ_{R∂}p(R∂)²·Tr ρ_A(R∂)²/∏_l dim r_l.
+- Jede kreuzende Kante mit nichttrivialer Darstellung kostet den Faktor 1/d. Das ist derselbe nichtabelsche 1/d-Faktor wie in D261-ID und D262-L.
+- Konsequenz (BEDINGT; die Flächen-Abnahme gilt für Zustände mit Dichte nichttrivialer Randdarstellungen > 0, z. B. starke Kopplung nach Donnelly (53)): Register auf reduzierten Teilblock-Zuständen der 16-Block-Zerlegung haben flächenexponentiell kleine Purity. Sie sind als Replikas **inkompatibel**.
+- Die richtigen Objekte sind die Transferschicht-Purities des vollen Torus, die keine Kanten haben.
+
+### 3. Nullzustand und Vakuum: Zwei-Seiten-Schranke (BEWIESEN, Lean `purity_le_max`, `purity_ge_sq`)
+
+- Es gilt w_max² ≤ P ≤ w_max mit w_max als maximalem Spektralgewicht. Eindeutigkeit wird nicht vorausgesetzt; Entartete zählen als eigene Einträge.
+- Gewichtetes Vakuumdefizit: E := −Σm_i log w_{max,i}. Bei Grundzustandsdominanz ist das Σm_i log(1 + Z_exc,i) mit Z_exc,i = Tr e^{−L_i(H_i−E_{0,i})}(I − P_Ω).
+- Daraus folgt **E ≤ D₄ ≤ 2E** und 1 − e^{−E} ≤ 1 − Q ≤ 1 − e^{−2E}.
+- Der Nullzustand trennt damit Vakuum und Anregungen bis auf den Faktor 2. Konstruktiv heißt das: Das Gewicht der Nichtnull-Zustände wird bis auf Faktor 2 genau durch die gewichteten Anregungs-Zustandssummen der Transferoperatoren gegeben.
+- Hinreichend für R3 ist E < (1/160 − B_UV)/2, notwendig ist E < 1/160 − B_UV.
+
+### 4. 450 = 2(16−1)² = 512 − 64 + 2 (BEWIESEN; rein kombinatorisch)
+
+- a = 2^{n}−1 = 15 ist die Zahl der nichtleeren Masken, gleich der Summe der Gewichte, für n = 4 Richtungen.
+- a² stammt aus der uniformen Worst-Case-Abschätzung: Jede Purity wird durch das volle D statt gewichtet beschränkt.
+- **Der Faktor 2 ist die Ein-Bit-Wahl:** u₀a² ≤ 1/2 ⇒ u_j ≤ a^{−2}2^{−2^j} ⇒ Δ > ln2/β₀ (Grover).
+- 512 − 64 + 2 ist nur die Binärentwicklung von 2·15².
+- Eine stärkere konstruktive Ungleichung existiert (D263-P0, gewichtet). Ihr führender Koeffizient ist **2^{n−2}(2^n − 1) = 2^{n−2}a**:
+  - Herleitung: Worst Case x = (0,…,0,D), s_k ≤ 2^{k−1}D, f(s) ≈ s²/2, also ½Σ_k 2^{n−k}·4^{k−1} = 2^{n−2}(2^n − 1).
+  - Rust (Z7) für n = 2…6: 3, 14, 60, 248, 1008 ✓.
+  - Gegenüber a² ist das ein Gewinn um den Faktor a²/(2^{n−2}a) → 4 (n = 4: 3.75). Die Skalierung bleibt gleich, nur die Konstante verbessert sich.
+
+### 5. Ein-Bit-Dämpfung: intrinsisch oder gewählt? (BEWIESEN, Lean `readout`, `bits`)
+
+**Auf einer festen Skala ist sie intrinsisch:**
+- Aus P ≥ 1 − u folgt w_max ≥ 1 − u, jedes andere w ≤ u, also e^{−LΔ}·(Vielfachheit) ≤ u/(1−u).
+- Ein Bit, ‖e^{−LH}(I − P_Ω)‖ ≤ 1/2, folgt schon aus **einer** Purity ≥ 2/3 (u = 1/3, D ≤ ln(3/2)). Das ist weit schwächer als jede Bootstrap-Schwelle.
+
+**Für die Gleichmäßigkeit über das Volumen ist sie gewählt:**
+- Die Rekursion braucht beim Eintritt die notwendige Dämpfung log₂((1−u)/u):
+
+  | Schwelle | notwendige Dämpfung beim Eintritt | Status |
+  |---|---|---|
+  | 1/450 | 8.81 Bit | alt |
+  | 1/160 | 7.32 Bit | Lean |
+  | D* | 6.08 Bit | numerisch |
+
+- Austrittsrate: b Bit pro β₀ ⇔ D₀ ≤ 2^{−b}/75 (Lean-Majorante), z. B. b = 1 ⇔ D₀ ≤ 1/150. Bei D₀ = 1/160 sind es 1.093 Bit/β₀.
+- Die „1" in Grovers Schluss ist die Wahl in 450 und kein Naturgesetz.
+- Der Abstand von etwa 6 bis 7 Bit zwischen Eintritt und Austritt ist der Preis der Fortpflanzung durch das Quadrieren.
+- Ob irgendein Purity-Schema mit weniger Eintritts-Bits auskommt, ist **OFFEN**; eine Untergrenze ist nicht bewiesen.
+
+### 6. Quantitative Ablehnungsschranken und Kontrollen
+
+**Maxwell-Kontrolle (BEWIESEN für das freie Gitter-Maxwell-Feld; Gauß-Sektor, Nullmoden-Sektoren erhöhen die Ablehnung nur):**
+- Transfer in x-Richtung, transversaler 3-Torus der Größe L.
+- 12 Ein-Photon-Zustände (6 Impulse ±2π/L, 2 Polarisationen) mit ω = 2·arcsinh(sin(π/L)) < 2π/L.
+- Daraus folgt 1 − P ≥ 12e^{−2π}/(1 + 12e^{−2π}) = **0.02192 für jedes L**, ganz durch Skaleninvarianz bestimmt.
+- Das liegt über 1/450, über 1 − e^{−1/160} = 0.00623 und über D* (0.01458). Das Zertifikat ist für das masselose freie Feld auf jeder Skala korrekt ausgeschlossen ✓.
+
+**Fluss-Sektoren SU(N) (notwendige Bedingung, BEDINGT an die Hypothese Flussenergie = σL pro Einheitsfluss; σ EXTERN, √σ = 440 MeV):**
+- Aus readout folgt n_min·e^{−σL²} ≤ u/(1−u), mit n_min = 3 (SU(2)) bzw. 6 (SU(3)).
+
+  | Gruppe | 1/450 | 1/160 |
+  |---|---|---|
+  | SU(2) | σL² ≥ 7.21 (L ≥ 1.20 fm) | σL² ≥ 6.17 (L ≥ 1.11 fm) |
+  | SU(3) | σL² ≥ 7.90 (L ≥ 1.26 fm) | σL² ≥ 6.86 (L ≥ 1.17 fm) |
+
+- G₂ hat kein Zentrum und daher keine Flussbedingung; es zählt nur der Glueball-Gap. Das ist eine Kontrolle, die unterscheidet.
+- Mit Mischungsbedingung aus §2: Die Sektormischung muss ≤ u sein.
+
+**Obere Schranke aus der Wilson-Dynamik:**
+- Nur bei starker Kopplung (D4Bootstrap.lean `d4_hoeffding`): 1 − Q ≤ D₄ ≤ 1152n⁴β².
+- Mit der Schwelle 1/160 gilt das Zertifikat für β ≤ 1/(429.3n²) statt 1/(720n²) (Faktor 1.68).
+- Eine konstruktive obere Schranke für das Gewicht der abgelehnten Zustände im O-cross- oder Schwachkopplungsfenster wurde **nicht** gefunden → D263-REJ-OPEN (OFFEN).
+- Die probabilistische Umformulierung allein ist kein Fortschritt; das ist eingehalten, sie ist nur als exakte Buchhaltung geführt.
+
+### 7. Anschluss an R3 (alle überlebenden Größen)
+
+- (a) R3 ⇔ D₄ < 1/160 − B_UV (hinreichend, D263-P0).
+- (b) Das ist bis auf den Faktor 2 äquivalent zu einer Schranke für E = Σm_i log(1 + Z_exc,i) (§3).
+- (c) Notwendig sind ≥ 7.32 Bit Transferdämpfung beim Eintritt in allen vier Richtungen (§5).
+- (d) Notwendig ist ein Eintrittsvolumen jenseits der Stringskala (§6, bedingt). Für das freie masselose Feld ist das Zertifikat auf jeder Skala ausgeschlossen.
+- Die UV-Kontrolle (B_UV) muss also bis zu einem physikalischen Volumen von etwa 1.1 fm (SU(2)) bzw. 1.2 fm (SU(3)) reichen. Das quantifiziert die UV-IR-Brücke von R3, schließt sie aber nicht.
+- (e) Die kollektive Kompensation muss in der Kovarianz-Nullmode λ₀ sitzen. Pro-Block-Argumente verlieren bis zum Faktor 16 (§1).
+- Kein Beitrag zu Theorem A.
+
+### PNP-Transfer (strukturell)
+
+- „Absorption vor Tensorbildung" entspricht der exakten Haar-Integration der Kantenmoden in der Donnelly-Zerlegung: Sie liefert die 1/d-Faktoren. Deshalb ist die Kantenfreiheit (Transferschichten) der geschützte Block.
+- „Akzeptanzzertifikat" entspricht p(0000) = Q als einzig kettenunabhängiger Größe.
+- „Geschützte Blockelimination" entspricht der Sektorzerlegung ρ = ⊕q_eρ_e.
+- Eine neue Schranke ergibt sich daraus nicht, nur die Inkompatibilitätsaussage in §2.
+
+### Inline-REFUTE
+
+- (i) §3: Der Faktor 2 der Sandwich-Schranke ist unvermeidlich (Beispiel: gleichverteilte Gewichte). E ist nur bei Grundzustandsdominanz gleich Σ log(1 + Z_exc). Allgemein gilt die Form mit w_max.
+- (ii) Die Maxwell-Schranke verwendet nur die 12 Ein-Photon-Zustände, als Untergrenze korrekt. Gitterdispersion: arcsinh(x) < x ⇒ Lω < 2π (Z8: 5.27 … 6.2832).
+- (iii) Die Fluss-Bedingung setzt Flussenergie σL voraus. Das ist **keine** bewiesene Confinement-Annahme, sondern als Hypothese markiert. Ohne sie bleibt nur die rigorose Form 1 − P ≥ 1 − Σq_e².
+- (iv) Die Donnelly-Folgerung gilt für reduzierte Teilblock-Zustände und nicht für die Transfer-Purities. Der Flächen-Abfall ist bedingt.
+- (v) Z2: Die Zufallsstichprobe zeigt φ ≤ 0.24 nur stichprobenbedingt; die Schranke [0, 1] ist trivial und scharf (λ_k = 0 für k ≠ 0).
+- (vi) Die Ein-Bit-Aussage bei fester Skala ist ein finites Ergebnis und **kein** Volumen-uniformer Gap.
+- Konfidenz: 0.9 für die BEWIESEN-Teile. Für den Anschluss (d) an R3 0.6: Die Flusshypothese und √σ sind EXTERN.

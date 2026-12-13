@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1013 nodes, 1343 dependency edges. Status counts: BEWIESEN 523, BEDINGT 166, OFFEN 113, WIDERLEGT 52, ZITAT 47, EMPIRISCH 31, EXTERN BEHAUPTET 22, UEBERHOLT 15, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1020 nodes, 1351 dependency edges. Status counts: BEWIESEN 529, BEDINGT 166, OFFEN 114, WIDERLEGT 52, ZITAT 47, EMPIRISCH 31, EXTERN BEHAUPTET 22, UEBERHOLT 15, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -117,6 +117,7 @@
 - **D261-OPEN** — OFFEN: Kontraktion der gewichteten Transportentwicklung im Fenster (Ein-Link-Schur-Faktor 0.39–0.67 gegen Entropie 7^ℓ und ĉ_1→1: ohne zusätzliche Auslöschung keine Kontraktion; kein Unmöglichkeitssatz); absolute Windungsschranke Σ Z_e/Z_e* ≤1.39e-4 (D252-F); SU(3)/G₂-Aktivierung; Kopplung an D263-RP-Moden. Nur diese Realisierung gescheitert.  (deps: D261-WEIGHT, D252-F, D253-OCROSS)
 - **D262-H** — Probe: SU(2)/G₂ Coulomb-Eichmaß ρ(R) bei gleicher √σ-Skala; G₂-Sektorgewichte p₇:p₁₄:p₂₇ gegen 7:14:27. Keine Daten gefunden.  (deps: D262-E)
 - **D262-OBST** — Benötigt (i) eichinvariante Version (geschlossene adjungierte Schleifen), (ii) Beweis, dass Korrelation (A≠1) λ₀ hebt. Urteil Mechanismus beobachtet: INCONCLUSIVE, Tendenz ja, 0.6.  (deps: D262-E, D261-OPEN)
+- **D263-REJ-OPEN** — Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen.  (deps: D263-SANDWICH, D263-CTRL)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -1219,3 +1220,10 @@ graph LR
 | D262-H | CONJECTURE | OFFEN | Probe: SU(2)/G₂ Coulomb-Eichmaß ρ(R) bei gleicher √σ-Skala; G₂-Sektorgewichte p₇:p₁₄:p₂₇ gegen 7:14:27. Keine Daten gefunden. | D262-E | protocol/RESEARCH-LOG.md |
 | D262-OBST | OBSTRUCTION | OFFEN | Benötigt (i) eichinvariante Version (geschlossene adjungierte Schleifen), (ii) Beweis, dass Korrelation (A≠1) λ₀ hebt. Urteil Mechanismus beobachtet: INCONCLUSIVE, Tendenz ja, 0.6. | D262-E, D261-OPEN | protocol/RESEARCH-LOG.md |
 | D263-P0 | THEOREM | BEWIESEN | Struktur an 2611.07400 (3),(13),(A3)-(A7) nachvollzogen; Lean WeightedGrover.lean: f_le (f(s)≤3/5 s² auf [0,3/50]), recursion, iterate. Worst case x=(0,0,0,D), sup G/D²=63.17. Anwendung auf YM BEDINGT (hermitesche Transfermatrix alle 4 Richtungen). D*=1/68.06 nur numerisch. |  | protocol/RESEARCH-LOG.md |
+| D263-Z16-WALSH | THEOREM | BEWIESEN | Var ΣJ=16λ0, 16c(0)=Σλ_k; φ=λ0/(16c0)∈[0,1], RP-monoton ≥1/16. Walsh-Nullsektor = gerade Impulse ⊋ p=0 ⊋ span(Ω). Nur p(0000)=Q kettenunabhängig. |  | protocol/RESEARCH-LOG.md |
+| D263-REPLICA | THEOREM | BEWIESEN | Kein Ereignis mit Wahrscheinlichkeit P (e^J unbeschränkt); Sektoren P=Σq_e²P_e; Teilblock-Purity nach Donnelly (27) mit ∏1/d_l ⇒ Blockregister inkompatibel (Flächenabfall BEDINGT). Lean union_bound: 1−Q ≤ Σm_i(1−P_i) ≤ D4. | D263-P0 | protocol/RESEARCH-LOG.md |
+| D263-SANDWICH | THEOREM | BEWIESEN | Lean purity_le_max, purity_ge_sq. Hinreichend für R3: E<(1/160−B_UV)/2; notwendig E<1/160−B_UV. | D263-P0 | protocol/RESEARCH-LOG.md |
+| D263-450 | THEOREM | BEWIESEN | Rust n=2..6: 3,14,60,248,1008. 512−64+2 nur Binärentwicklung. Konstantengewinn, keine Skalierungsänderung. | D263-P0 | protocol/RESEARCH-LOG.md |
+| D263-BITS | THEOREM | BEWIESEN | Lean readout, bits. Untergrenze für beliebige Purity-Schemata OFFEN. | D263-P0, D263-SANDWICH | protocol/RESEARCH-LOG.md |
+| D263-CTRL | THEOREM | BEWIESEN | Skaleninvarianz Lω<2π. SU(N)-Flussbedingung (BEDINGT, Flussenergie σL): σL²≥6.17/6.86 (1/160) ⇒ L≳1.11/1.17 fm; G₂ keine Flussbedingung. | D263-BITS | protocol/RESEARCH-LOG.md |
+| D263-REJ-OPEN | OBSTRUCTION | OFFEN | Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen. | D263-SANDWICH, D263-CTRL | protocol/RESEARCH-LOG.md |
