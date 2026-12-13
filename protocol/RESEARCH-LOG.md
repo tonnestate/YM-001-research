@@ -8260,3 +8260,122 @@ Status nach Refuter:
 - Nächste Prüfung (Rust, Gauß-Niveau, T204-Geometrie):
   - Σ_i E[(∂_iJ)Y_i] mit herausprojiziertem reinem Eichanteil bei zwei Werten von K berechnen.
   - Vorhersage-Tabelle: ∝ log K → |k|⁻⁴ (Mechanismus lebt); ∝ K² → |k|⁻² (lineare Scores tot in 4D, nur bilineare bleiben).
+
+## D260 — Bilineare Fluktuationsverstärkung: eichprojizierte lineare und bilineare Scores in der T204-Geometrie (2026-12-13)
+
+**Auftrag (Owner):**
+- Eichprojizierte lineare und bilineare Scores explizit herleiten.
+- Propagatorpotenzen und alle Zählerfaktoren bestimmen.
+- Rust-Rechnung bei mehreren Cutoffs: quadratisch, logarithmisch oder Auslöschung?
+- Analytische Asymptotik mit Koeffizient und Vorzeichen.
+- Prüfen, ob der bilineare Anteil die Eichprojektion überlebt und eine kontrollierte Steifigkeitsreduktion für das Wilson-Maß liefert.
+- Gauß-Näherung strikt von der wechselwirkenden Theorie trennen. G5/G6 nur bei etabliertem, kontrolliertem Mechanismus.
+
+**Geometrie und Normierung:**
+- SU(2), Hintergrund im Cartan-Generator T3 (T204: zeitlicher Twist, F₀₁ = ε f).
+- Geladene Fluktuationen W = (a¹+ia²)/√2: ein komplexes Vektorfeld mit Ladung 1. Hintergrund-Feynman-Eichung.
+- Fluktuationsoperator W̄(−D²δ_μν − 2iF_μν)W, Geister c̄(−D²)c.
+- Steifigkeit F″ = E S″ − Var S′ (T204, = D259 §1). Gemessen wird der Koeffizient von ⟨F²⟩ je Volumen.
+
+**Vorhersagen (vor dem Rust-Lauf festgelegt):**
+
+| Größe | Vorhersage | Schluss bei Abweichung |
+|---|---|---|
+| Ward: Seagull − Var_orb(q=0) | exakt 0 | Normierungsfehler |
+| Bahn-Bilinear je komplexem Skalar | quadratischer Anteil hebt sich weg, Rest +1/(24π²)·ln(K/M) (Abschirmung) | Vorzeichen-/Faktorfehler |
+| Spin-Bilinear je komplexem Vektor | Zähler konstant, zwei Propagatoren, −1/π²·ln(K/M) (Antiabschirmung) | |
+| Netto SU(2): Spin + 2·Bahn (4 Polarisationen − 2 Geister) | −11/(12π²)·ln(K/M) = Einschleifen-β | |
+| 5D | kein Log, konvergent | |
+
+### 1. Scores (BEWIESEN, elementar)
+- **Linear.** ~~S′ hat in einem Hintergrund, der die Bewegungsgleichung löst, keinen linearen Term in W: konstantes abelsches F erfüllt D_μF_μν = 0.~~ [D260-R: Kein linearer Term in W wegen T3-Ladungserhaltung (abelscher Hintergrund). Der modulierte Bahn-Hintergrund a = cos(qx₁) löst die Bewegungsgleichung nicht; der lineare a³-Term ist Baumniveau, kein Log.]
+  - Der lineare Score trägt nur Baumniveau und Rand.
+  - Die N2-artige lineare Konstruktion hat nach D259-R das Gewicht |k|⁻²: in 4D UV-quadratisch, kein Log.
+- **Bilinear.** Var S′ = Tr(G V G V) mit zwei Propagatoren G = (k̂²+m²)⁻¹ und zwei Vertizes V = ∂_ε(Fluktuationsoperator). Es gibt zwei Vertexsorten:
+  - **Bahn:** V_orb = (2k+q)_μ·A (Gitter: 2 sin(k_μ+q_μ/2)), A = F/(iq), plus Seagull E S″ = 2∫cos k_μ/D.
+    - Zähler k²·A²: je Mode k⁻², also quadratische UV-Divergenz ∝ K².
+    - Sie hebt sich exakt gegen den Seagull weg (Gitter-Ward-Identität aus ∫∂_k[2 sin k_μ/D] = 0).
+    - Rest: q²·A² = F² mit ∫d⁴k k⁻⁴, also logarithmisch.
+  - **Spin:** V_spin = 2F·σ₀₁ mit σ₀₁ = i(E₀₁−E₁₀), Spur(σ²) = 2.
+    - Zähler konstant (F²), zwei Propagatoren: genau ∫d⁴k|k|⁻⁴, logarithmisch ohne jede Auslöschung.
+    - Die Geister tragen keinen Spinterm.
+- **Proper-time-Darstellung (Schwinger):** 1/Dⁿ = ∫sⁿ⁻¹e^{−sD}/Γ(n), Faktorisierung je Gitterrichtung. Mit S(s), C(s), G(s) (siehe Rust) gilt:
+  - c_orb = ∫ds e^{−sm²}[2s²SCG² − (8/3)s³S²G²];
+  - c_spin = −8∫ds e^{−sm²} sG⁴.
+
+### 2. Analytische Asymptotik (BEWIESEN auf Gauß-Niveau, Kontinuumsgrenze des Integranden)
+- Für s → ∞ gilt G ~ (4πs)^{−1/2}, S ~ G/(2s), C ~ G(1−1/(4s)). Daraus:
+  - s·f_orb(s) → +1/(48π²);
+  - s·f_spin(s) → −1/(2π²).
+- Jede Oktave in der Eigenzeit trägt also einen festen Betrag. Das ist ~~eine bandweise exakte Abschätzung~~ [D260-R: asymptotisch (s → ∞) eine feste Banddichte; bei s = 10 Abweichung ~2.5 %] in kovarianter Proper-time-Zerlegung, ohne Potenzterme (diese sind feldunabhängig, a₀).
+- Pro ln(K/M) mit K/M = π/m:
+  - Bahn: +1/(24π²) = +4.2217·10⁻³ je komplexem Skalar;
+  - Spin: −1/π² = −0.101321 je komplexem Vektor;
+  - netto SU(2): −1/π² + 2/(24π²) = **−11/(12π²) = −0.0928778**, also Steifigkeitsreduktion.
+- Verhältnis ~~Spin : Bahn = −4 : +1/3~~ [D260-R: je Polarisation −4 : +1/3; je komplexem Vektor bzw. Skalar −24 : 1] (Nielsen–Hughes, EXTERN). Das ist T204 (−4/π², +1/(3π²), Steigung 11/(3π²)) mit Faktor 4 aus der dortigen ε-Normierung.
+- Eichprojektion: Der Netto-Koeffizient ist der F²-Koeffizient der Hintergrundfeld-Effektivwirkung, eichinvariant und eichparameterunabhängig auf Einschleifen-Niveau (Standard, EXTERN).
+  - Er stimmt mit der physikalischen Helizitätszählung überein: zwei physikalische Polarisationen bzw. 4 − 2 Geister im Bahnteil.
+  - **Der bilineare Spinbeitrag überlebt die Eichprojektion.**
+- SU(3) und G₂: Summe über Wurzeln α(H)² = C_A|H|² [D260-R: Wurzelsummen-Identität EXTERN, nicht selbst bewiesen]. Gleiche Struktur mit Faktor C_A, Vorzeichen negativ.
+- Maxwell/U(1): keine geladenen Fluktuationen, Beitrag 0 ✓.
+- 5D: ∫ds s·G⁵ ~ ∫s^{−3/2} konvergiert. Kein Log, Banddichte ∝ s^{−1/2} → 0 ✓ (irrelevante Kopplung).
+
+### 3. Rust (EMPIRISCH; bestätigt §2 numerisch, ersetzt den Beweis nicht)
+- `code/d260/bil.rs` (sha256 a02b28643fc6cfa5…). Gitter-Brillouin-Zone, periodischer Trapez mit 8192 Punkten, Simpson in ln s auf [10⁻⁷, 4·10⁶] mit 6000 Intervallen. Laufzeit 2.8 s. Ausgabe `results/d260_bilinear.txt`.
+- Ward-Prüfung: (Seagull − Var₀)/Seagull = +4.8·10⁻¹⁶ für alle m (exakte Auslöschung der quadratischen Divergenz). [D260-R: Die Identität C = 2sS gilt punktweise in s; die Zahl prüft also nur die Quadratur, nicht die Physik.]
+- Banddichten bei s = 10⁵:
+  - s·f_orb = 2.110853·10⁻³ (Vorhersage 2.110858·10⁻³);
+  - s·f_spin = −5.066072·10⁻² (Vorhersage −5.066059·10⁻²);
+  - 5D: −4.52·10⁻⁵, fällt wie s^{−1/2} ✓.
+- Lokale Steigungen pro ln(1/m), m = 0.4 → 0.00625 (K/M = 7.85 → 503), jeweils monoton gegen die Vorhersage:
+  - Bahn 3.81 → 4.2207·10⁻³ (Vorhersage 4.2217·10⁻³);
+  - Spin −0.1106 → −0.101345 (Vorhersage −0.101321);
+  - netto −0.1030 → −0.092904 (Vorhersage −0.092878).
+- 5D-Spin sättigt bei −0.1545, kein Log ✓.
+- Kein quadratisches Wachstum im Nettokoeffizienten. Logarithmus bestätigt, Auslöschung nur im Bahnteil (Potenzterm).
+
+### 4. Wechselwirkende Theorie und Wilson-Maß (Trennung)
+- **Gauß-Niveau, BEWIESEN:** Der bilineare Mechanismus ist nichtverschwindend, eichinvariant, logarithmisch, mit Koeffizient −11/(12π²) je ln(Bandverhältnis) bei SU(2), in dieser Normierung.
+  - Er ist **identisch mit dem Einschleifen-Anteil der β-Funktion** (asymptotische Freiheit), nicht mehr und nicht weniger.
+- **Wilson-Maß:** Die Identität F″ = E S″ − Var S′ und Cauchy–Schwarz gelten exakt (D259 §1). Eine kontrollierte Reduktion braucht aber:
+  - (a) **Exakte Erfassung des Bahnkanals.** Die Reduktion ist ein Log-Rest nach Auslöschung von Termen ∝ K² (bandweise ∝ M²A²).
+    - Eine Cauchy–Schwarz-Unterschranke mit relativem Verlust δ im Bahnkanal erzeugt den Fehler δ·K² ≫ log.
+    - Projiziert man nur auf den Spinkanal, bleibt der Seagull ∝ K² unkompensiert: Die Oberschranke an F″ wird wertlos.
+    - Nur die kovariante Proper-time-Zerlegung entfernt die Potenzterme exakt, und das nur auf Gauß-Niveau. ~~In 2D (N2) fehlt dieses Problem, weil dort schon der Bahnteil nur logarithmisch ist (∫d²k k²/k⁴).~~ [D260-R: N2 ist das 2D-σ-Modell ohne Eich-Ward-Auslöschung; dort entsteht das Log direkt aus |k|⁻². In einer 2D-Eichtheorie wäre der Seagull selbst logarithmisch und der Verlust δ·log.]
+    - [D260-R: (a) ist eine Obstruktion für nicht-kovariante Cauchy–Schwarz-Schranken (OFFEN), kein Unmöglichkeitssatz. Die Testfunktion O = S′ sättigt Cauchy–Schwarz; kovariante Zerlegungen sind nicht ausgeschlossen.]
+  - (b) **Nicht-Gaußsche Korrekturen** (kubisch/quartisch) gleichmäßig im Band.
+    - Bei schwacher Kopplung liefert das die kovariante Blockierung nach Bałaban bzw. das Manuskript. Das ist die eingefrorene UV-Maschinerie; der Mechanismus reproduziert dort die bekannte Einschleifen-Rate, ohne neue Information.
+    - Im O(1)-Fenster gibt es keine Kontrolle: **O-cross** (D253), keine Verschiebung.
+- Kein Schluss aus der perturbativen β-Funktion auf nichtperturbative Kontraktion. Die Übereinstimmung ist hier eine Identität auf Gauß-Niveau, keine Folgerung.
+
+### Ergebnis
+- **BEWIESEN (Gauß-Niveau):**
+  - Lineare Scores: nur Baum/Rand, N2-Normierung |k|⁻², kein Log.
+  - Bilineare Scores: zwei Propagatoren. Spin-Zähler konstant → |k|⁻⁴ → −1/π² pro ln (Reduktion). Bahn-Zähler k² → K² hebt sich exakt (Ward) → +1/(24π²) pro ln und komplexem Skalar.
+  - Netto −11/(12π²) < 0. Überlebt die Eichprojektion. Maxwell 0, 5D kein Log, SU(3)/G₂ ∝ C_A.
+- **D259-W2 beantwortet:** Der 4D-Logarithmus entsteht aus dem bilinearen Spinkanal (Feldstärke-Vertex), nicht aus linearen Scores.
+- **OFFEN (Wilson-Maß):** kontrollierte Einband-Reduktion. Sie braucht (a) die exakte Bahnkanal-Auslöschung bei Ungleichungsverlust und (b) nicht-Gaußsche Kontrolle im O(1)-Fenster, also O-cross.
+- **Kein kontrollierter Mechanismus für das Wilson-Maß:** Gemäß Auftrag kein Weitergehen zu G5/G6. Der Mechanismus wird nicht verworfen; offen ist genau (a)+(b).
+- Kein Fortschritt auf A; die Gauß-Aussage ist die bekannte Einschleifen-Rate (Provenienz: Nielsen–Hughes/Hintergrundfeldmethode EXTERN; Proper-time-Bandform und Ward-Rechnung am Gitter eigen).
+- Konfidenz: Gauß-Aussagen 0.95 (Rechnung, Analytik, Numerik übereinstimmend). ~~„Kein kontrollierter Wilson-Mechanismus ohne O-cross" 0.8.~~ [D260-R: „Ein kontrollierter Wilson-Mechanismus ohne O-cross wurde in diesem Ansatz nicht gefunden“: 0.7. Ein Unmöglichkeitsargument gibt es nicht; die Bałaban-RG berührt O-cross direkt (D253-R).]
+- Reproduce: `cd code/d260 && rustc -O --edition 2021 bil.rs -o /tmp/bil && /tmp/bil` (rustc stable, 2026-12-13).
+
+### D260-Refuter (2026-12-13, ein frischer Refuter; Urteil: confirmed für die Gauß-Koeffizienten und den Code, Konfidenz 0.92; §4(a) research/OFFEN, 0.65)
+- **Bestätigt:**
+  - c_orb mit Feynman-Parametern unabhängig nachgerechnet; die ⟨F²⟩-Normierung ist konsistent.
+  - Spin −8∫sG⁴; Zählung 4 − 2 Geister; netto −22 je Skalar-Einheit = Nielsen–Hughes.
+  - Asymptotik 1/(48π²) und −1/(2π²).
+  - T204-Faktor 4.
+  - Byte-identische Reproduktion (sha256 a02b28643fc6cfa5).
+  - (b) = O-cross; kein Anspruch auf A; kein Schluss aus β; Richtung nicht beendet.
+- **Korrekturen (oben gestrichen):**
+  1. Begründung „kein linearer Term“: T3-Ladungserhaltung.
+  2. Banddichte nur asymptotisch fest.
+  3. Ward-Zahl prüft die Quadratur.
+  4. Verhältnis je Polarisation.
+  5. SU(3)/G₂ als EXTERN.
+  6. 2D-Vergleich korrigiert; (a) ist eine Obstruktion nur für nicht-kovariante CS-Schranken, kein Unmöglichkeitssatz.
+  7. Konfidenz 0.7 mit Formulierung „nicht gefunden“.
+- **Modellvorbehalt:** Gerechnet wurde der gitterregularisierte Kontinuumsoperator (Spinvertex −2iF, Laplace-Propagator), nicht die Gauß-Näherung der Wilson-Wirkung. Die Log-Koeffizienten sind universell; die Gitterkonstanten sind nicht die der Wilson-Wirkung.
+- **Nächste Probe (OFFEN):** Gauß-Prüfung mit kovarianter Testfunktion O = S′_spin + S′_orb mit exakter Ward-Subtraktion. Reproduziert die CS-Schranke −11/(12π²)? Damit wäre geklärt, ob (a) echt ist oder nur eine Schwäche des naiven Splits.
+

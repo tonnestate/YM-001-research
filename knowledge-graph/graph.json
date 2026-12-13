@@ -10536,9 +10536,9 @@
   {
    "id": "D259-W2",
    "type": "OBLIGATION",
-   "status": "OFFEN",
+   "status": "BEWIESEN",
    "label": "D259: Herkunft eines 4D-Logarithmus ∫d⁴k/|k|⁴ ungeklärt (|k|^-4-Gewicht nicht hergeleitet)",
-   "statement": "OFFEN (Refuter): Eichinvarianz J(Du)=0 ⇒ Score nur über du; bei N2-Normierung Gewicht |k|^-2, in 4D UV-quadratisch, kein Log. Neue Hypothese (OFFEN): 4D-Log braucht bilineare statt N2-lineare Scores. Spin/Bahn-Schwellenmodell (φ>1/12, φ≥25/36) heuristisch. Nächste Prüfung: Rust, Gauß-Niveau, T204-Geometrie (K² vs log K).",
+   "statement": "OFFEN (Refuter): Eichinvarianz J(Du)=0 ⇒ Score nur über du; bei N2-Normierung Gewicht |k|^-2, in 4D UV-quadratisch, kein Log. Neue Hypothese (OFFEN): 4D-Log braucht bilineare statt N2-lineare Scores. Spin/Bahn-Schwellenmodell (φ>1/12, φ≥25/36) heuristisch. Nächste Prüfung: Rust, Gauß-Niveau, T204-Geometrie (K² vs log K). [D260: auf Gauß-Niveau beantwortet — der 4D-Log stammt aus dem bilinearen Spinkanal (konstanter Feldstärke-Vertex, zwei Propagatoren), nicht aus linearen Scores; siehe D260-BIL.]",
    "deps": [
     "D259-N2",
     "D259-ID"
@@ -11035,6 +11035,41 @@
    "statement": "Re-verified 2026-12-13 (Lean 4.35.0 + Mathlib, /opt/lean-mathlib, lake env lean, 11s): compiles, 0 sorry, axioms ⊆ {propext, Classical.choice, Quot.sound}. Certifies only the finite/abstract statements in the file, not the analytic YM claims they abstract.",
    "deps": [],
    "file": "formal/YM001/ZeroTolerant.lean"
+  },
+  {
+   "id": "D260-BIL",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Gaussian bilinear score variance in T204 geometry: spin −1/π², orbital +1/(24π²), net SU(2) −11/(12π²) per ln(K/M)",
+   "statement": "Gauß-Niveau (gitterregularisierter Kontinuumsoperator −D²δ−2iF, Hintergrundfeld-Feynman-Eichung, Modell, nicht Gauß-Näherung der Wilson-Wirkung): Var S′ = Tr(GVGV). Spinvertex konstant → |k|⁻⁴ → −1/π² je ln und komplexem Vektor; Bahnvertex k² → K²-Term hebt sich exakt gegen Seagull (Ward), Rest +1/(24π²) je ln und komplexem Skalar; netto −11/(12π²) < 0 (= Einschleifen-β). Überlebt Eichprojektion. Maxwell 0, 5D kein Log; SU(3)/G₂ ∝ C_A EXTERN. Refuter confirmed 0.92.",
+   "deps": [
+    "D259-W2"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D260-RUST",
+   "type": "RESULT",
+   "status": "EMPIRISCH",
+   "label": "Rust check code/d260/bil.rs (sha256 a02b28643fc6cfa5)",
+   "statement": "Lokale Steigungen pro ln(1/m) bis K/M≈503: Bahn 4.2207e-3 (Vorh. 4.2217e-3), Spin −0.101345 (−0.101321), netto −0.092904 (−0.092878); 5D sättigt (kein Log); Ward-Ratio 4.8e-16 (prüft nur Quadratur). Ausgabe results/d260_bilinear.txt; byte-identisch reproduziert.",
+   "deps": [
+    "D260-BIL"
+   ],
+   "file": "code/d260/bil.rs"
+  },
+  {
+   "id": "D260-OBST",
+   "type": "OBLIGATION",
+   "status": "OFFEN",
+   "label": "Controlled one-band stiffness reduction for the Wilson measure via bilinear scores",
+   "statement": "OFFEN: (a) nicht-kovariante Cauchy–Schwarz-Schranken mit Verlust δ im Bahnkanal erzeugen δ·K² ≫ log (Obstruktion für diese Klasse, kein Unmöglichkeitssatz; kovariante Testfunktion O=S′ sättigt CS, nächste Probe); (b) nicht-Gaußsche Kontrolle im O(1)-Fenster = O-cross. Kein Weitergehen zu G5/G6. Konfidenz 'in diesem Ansatz nicht gefunden' 0.7.",
+   "deps": [
+    "D260-BIL",
+    "D253-OCROSS",
+    "D259-G"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
   }
  ],
  "edges": [
@@ -17661,6 +17696,31 @@
   {
    "from": "B-COMPAT",
    "to": "D259-R3STATE",
+   "type": "depends_on"
+  },
+  {
+   "from": "D259-W2",
+   "to": "D260-BIL",
+   "type": "depends_on"
+  },
+  {
+   "from": "D260-BIL",
+   "to": "D260-RUST",
+   "type": "depends_on"
+  },
+  {
+   "from": "D260-BIL",
+   "to": "D260-OBST",
+   "type": "depends_on"
+  },
+  {
+   "from": "D253-OCROSS",
+   "to": "D260-OBST",
+   "type": "depends_on"
+  },
+  {
+   "from": "D259-G",
+   "to": "D260-OBST",
    "type": "depends_on"
   }
  ],

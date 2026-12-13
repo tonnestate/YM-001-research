@@ -1,0 +1,15 @@
+# large-s band density s*f(s) (continuum prediction: orb +1/(48π²)=2.110858e-3, spin −1/(2π²)=-5.066059e-2)
+s=      10  s*f_orb=2.057400e-3  s*f_spin=-5.197738e-2  s*f_spin5D=-4.666546e-3
+s=     100  s*f_orb=2.105574e-3  s*f_spin=-5.078772e-2  s*f_spin5D=-1.433593e-3
+s=    1000  s*f_orb=2.110330e-3  s*f_spin=-5.067326e-2  s*f_spin5D=-4.520652e-4
+s=   10000  s*f_orb=2.110805e-3  s*f_spin=-5.066186e-2  s*f_spin5D=-1.429154e-4
+s=  100000  s*f_orb=2.110853e-3  s*f_spin=-5.066072e-2  s*f_spin5D=-4.519253e-5
+# m-scan (K/M = π/m). slopes per ln(1/m): predicted orb +1/(24π²)=4.221716e-3, spin −1/π²=-1.013212e-1
+m=0.4      ward/seagull=+4.01e-16 c_orb=+3.687662e-3 c_spin=-2.753949e-1 net=-2.680195e-1 spin5D=-1.321653e-1
+m=0.2      ward/seagull=+4.49e-16 c_orb=+6.326910e-3 c_spin=-3.520432e-1 net=-3.393894e-1 spin5D=-1.439823e-1 | slopes orb=+3.807629e-3 spin=-1.105802e-1 net=-1.029649e-1
+m=0.1      ward/seagull=+4.72e-16 c_orb=+9.159038e-3 c_spin=-4.244437e-1 net=-4.061256e-1 spin5D=-1.495480e-1 | slopes orb=+4.085897e-3 spin=-1.044519e-1 net=-9.628007e-2
+m=0.05     ward/seagull=+4.78e-16 c_orb=+1.205625e-2 c_spin=-4.953518e-1 net=-4.712393e-1 spin5D=-1.522156e-1 | slopes orb=+4.179787e-3 spin=-1.022988e-1 net=-9.393919e-2
+m=0.025    ward/seagull=+4.80e-16 c_orb=+1.497387e-2 c_spin=-5.657849e-1 net=-5.358371e-1 spin5D=-1.535170e-1 | slopes orb=+4.209250e-3 spin=-1.016135e-1 net=-9.319497e-2
+m=0.0125   ward/seagull=+4.80e-16 c_orb=+1.789764e-2 c_spin=-6.360743e-1 net=-6.002790e-1 spin5D=-1.541591e-1 | slopes orb=+4.218104e-3 spin=-1.014062e-1 net=-9.296995e-2
+m=0.00625  ward/seagull=+4.80e-16 c_orb=+2.082320e-2 c_spin=-7.063216e-1 net=-6.646752e-1 spin5D=-1.544779e-1 | slopes orb=+4.220689e-3 spin=-1.013454e-1 net=-9.290402e-2
+# predicted net slope −11/(12π²)=-9.287775e-2
