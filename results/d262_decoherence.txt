@@ -1,0 +1,33 @@
+P1 twirl SU(2): |trV|^2=0.232639 F'=-0.255787 max|twirl - isotropic|=4.214e-4 (n=400000)
+P2 SU(2) c(t)=1-4I2(t)/(tI1(t)):   t   closed   quad   |diff|   t(1-c)
+     0.01 +0.0000041666 +0.0000041666 7.5e-15 0.0100
+     0.50 +0.0102565738 +0.0102565738 8.8e-15 0.4949
+     1.00 +0.0392251045 +0.0392251045 3.4e-15 0.9608
+     1.19 +0.0542318235 +0.0542318235 4.9e-15 1.1255
+     2.00 +0.1337451466 +0.1337451466 3.3e-16 1.7325
+     4.00 +0.3419527326 +0.3419527326 3.2e-15 2.6322
+     8.00 +0.5903752948 +0.5903752948 0.0e0 3.2770
+    12.00 +0.7073836238 +0.7073836238 7.8e-16 3.5114
+    24.00 +0.8436367052 +0.8436367052 2.2e-16 3.7527
+    36.00 +0.8934854410 +0.8934854410 1.1e-16 3.8345
+P2 max|closed-quad| = 8.77e-15; Haar limit c(0)=0 (|s> fully decohered to I/4)
+P3 1910.00859: F(R)=A e^(-BR), A=1.505(0.049), B=1.347 fm^-1; independent-link model requires A=1: pull=10.3 sigma
+   beta=5.7 a=0.18 fm: B*a=0.2425 -> effective per-link factor e^(-Ba)=0.7847
+   beta=5.8 a=0.14 fm: B*a=0.1886 -> effective per-link factor e^(-Ba)=0.8281
+   beta=6 a=0.1 fm: B*a=0.1347 -> effective per-link factor e^(-Ba)=0.8740
+   fit form F=1 at R0=lnA/B=0.303 fm  (short-distance regime non-exponential)
+   2411.13833 Sg+   B*a=0.200(0.005) B=1.429 fm^-1 = 282 MeV  B/B(Sg+)=1.00  (B-B(Sg+))/(B(Pu)-B(Sg+))=0.0
+   2411.13833 Sg+'  B*a=0.489(0.021) B=3.493 fm^-1 = 689 MeV  B/B(Sg+)=2.44  (B-B(Sg+))/(B(Pu)-B(Sg+))=26.3
+   2411.13833 Pu    B*a=0.211(0.002) B=1.507 fm^-1 = 297 MeV  B/B(Sg+)=1.05  (B-B(Sg+))/(B(Pu)-B(Sg+))=1.0
+   2411.13833 Pu'   B*a=0.338(0.005) B=2.414 fm^-1 = 476 MeV  B/B(Sg+)=1.69  (B-B(Sg+))/(B(Pu)-B(Sg+))=12.5
+   2411.13833 Dg    B*a=0.322(0.002) B=2.300 fm^-1 = 454 MeV  B/B(Sg+)=1.61  (B-B(Sg+))/(B(Pu)-B(Sg+))=11.1
+   2411.13833 Dg'   B*a=0.418(0.001) B=2.986 fm^-1 = 589 MeV  B/B(Sg+)=2.09  (B-B(Sg+))/(B(Pu)-B(Sg+))=19.8
+P4 SU(2) 2x2=1+3: dim commutant = 2; free parameters of twirled state = 1
+P4 SU(3) 3x3bar=1+8: dim commutant = 2; free parameters of twirled state = 1
+P4 G2 7x7=1+7+14+27: dim commutant = 4; free parameters of twirled state = 3
+P5 SU(2) C_A/C_F = 2.6667
+P5 SU(3) C_A/C_F = 2.2500
+P5 G2 (C_7=2 norm.) C_A/C_F = 2.0000
+   G2 beta=9.5 sigma_14/sigma_7: tmin1 1.883(0.035) dev -5.8%  tmin2 1.866(0.034) dev -6.7%
+   G2 beta=9.6 sigma_14/sigma_7: tmin1 1.942(0.040) dev -2.9%  tmin2 1.960(0.030) dev -2.0%
+   G2 beta=9.7 sigma_14/sigma_7: tmin1 1.962(0.057) dev -1.9%  tmin2 2.015(0.040) dev +0.8%

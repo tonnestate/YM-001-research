@@ -8488,3 +8488,115 @@ Status nach Refuter:
 - Reproduce:
   - `rustc -O --edition 2021 code/d261/tc.rs` (sha256 01870cce314ca847…) und `code/d261/lb.rs` (14a7a4e8ed890b45…).
   - Ausgabe: `results/d261_tensor.txt`.
+
+## D262 — Experimentelle/numerische Evidenz für kollektive Farb-Dekohärenz (2026-12-13)
+
+**Auftrag (Owner):** Prüfen, ob der in D260/D261 fehlende dynamische Mechanismus bereits in publizierten Messungen oder Gittersimulationen beobachtet wurde. Dazu ρ(r) = f(r)P_sing + (1−f(r))I/d_R² rekonstruieren und mit der Identität P₁₂P₂₃P₁₂ = d⁻²P₁₂ verbinden. Gesucht ist ein gemeinsames Gesetz für Darstellungsdimension, Fluktuation, Abschirmung und Kohärenzverlust. Dabei sind statische Quelle und Vakuum, eichabhängig und eichinvariant sowie empirisch und rigoros zu trennen.
+
+**Verfahren:**
+- Ledger-Abgleich: Es gab keine Vorarbeit zu Farbdichtematrizen oder Casimir-Skalierung, nur Erwähnungen von Karabali–Nair.
+- Primärquellen gelesen (ZITAT):
+  - Takahashi–Kanada-En'yo 1910.00859 (PRD 100, 114502);
+  - Takahashi–Kanada-En'yo 2411.13833;
+  - Lipták–Olejník 0807.1390.
+- Nur aus Zusammenfassungen bekannt (EXTERN): 2011.10950 (endliche T) und 2410.00112 (eichinvariante Flussröhren-EE).
+- Rust-Code: `code/d262/dec.rs` (sha256 63bb3fb430ca0389…), Ausgabe in `results/d262_decoherence.txt`.
+- Vorhersagen: `code/d262/PREDICTIONS.md`, vor dem Lauf geschrieben.
+- Keine Subagenten (Owner-Vorgabe); REFUTE inline.
+
+**Vorhersagen → Ergebnis:**
+
+| # | Vorhersage | Ergebnis |
+|---|---|---|
+| P1 | Twirl-Abweichung < 5e-3 | 4.2e-4 (n=4·10⁵) ✓ |
+| P2 | c(t) geschlossen = Quadratur | max. Differenz 8.8e-15 ✓ |
+| P3 | A ≠ 1 (Produktmaß falsifiziert) | A = 1.505(49), Pull 10.3σ (nur statistischer Fehler) ✓ |
+| P4 | Kommutantdimension 2 / 2 / 4 | ✓ |
+| P5 | G₂-Verhältnis σ₁₄/σ₇ innerhalb 10 % von 2 | Abweichung −6.7 % … +0.8 % ✓ |
+
+**Ergebnisse:**
+
+**D262-L (BEWIESEN, elementar): Dekohärenz-Lemma.**
+- Voraussetzungen: μ ist ein konjugationsinvariantes Wahrscheinlichkeitsmaß auf SU(N), und Φ_μ(ρ) = E_μ[(V⊗1)ρ(V⊗1)†].
+- Aussage: Φ_μ bildet die isotrope Familie ρ_F = F·P + (1−F)·I/N² auf sich ab, mit F ↦ c_μF und c_μ = E_μ[χ_adj(V)]/(N²−1).
+- Beweis:
+  - Φ_μ kommutiert mit Ad(U⊗Ū), weil μ konjugationsinvariant ist. Also bleibt eine invariante Eingabe invariant.
+  - Die Kommutante von U⊗Ū ist span{I, P}, weil N⊗N̄ = 1⊕adj multiplizitätsfrei ist.
+  - Es gilt ⟨s|(V⊗1)|s⟩ = trV/N. Daraus folgt Spur(PΦ(P)) = E|trV|²/N² und damit F' = (E|trV|² − 1)/(N²−1) = E χ_adj/(N²−1). ∎
+- Folgerungen:
+  - Für unabhängige Links gilt F(R) = ∏ c_μᵢ, also exakt exponentiell mit A = 1.
+  - Haar-Maß: c = 0, vollständige Dekohärenz.
+  - U(1) (d = 1): P = I, es gibt keine Farbdekohärenz. Das ist die Maxwell-Kontrolle.
+  - Wärmekern: c = e^{−C_A s}. Die Rate ist also proportional zum **adjungierten** Casimir. Eine fundamentale Wilson-Linie zerfällt dagegen mit C_F, das Verhältnis C_A/C_F ist 8/3 (SU(2)), 9/4 (SU(3)) bzw. 2 (G₂).
+  - Bezug zur D261-Identität: Die F = 0-Komponente I/N² hat Singulettgewicht 1/N². Das ist genau der Faktor d⁻² in P₁₂P₂₃P₁₂ = d⁻²P₁₂, die „Zufallsfarben"-Komponente ist also die Teleportationsbasis.
+
+**D262-C (BEWIESEN): SU(2)-Ein-Link-Faktor zum Wilson-Gesetz e^{t cosθ}(2/π)sin²θ.**
+- c(t) = 1 − (4/3)⟨sin²θ⟩_t = 1 − 4I₂(t)/(tI₁(t)).
+- Begründung: ∫e^{t cosθ}sin^{2n}θ dθ = π(2n−1)!!/tⁿ·Iₙ(t).
+- Asymptotik: 1 − c = 4/t − 6/t² + O(t⁻³), numerisch t(1−c) = 3.83 bei t = 36.
+- Mit t ≤ 6β folgt 1 − c ≥ 2/(3β)·(1 − O(1/β)): Das Ein-Link-Dekohärenzgewicht verschwindet bei schwacher Kopplung wie 1/β. Das ist dieselbe Obstruktion wie ⟨1/d⟩_t in D261, aber schneller (t⁻¹ statt t^{−1/2}).
+
+**D262-KIN (BEWIESEN): Die Werner-Form ist für SU(N) kinematisch.**
+- Im Coulomb-Eichmaß bleibt die globale Eichsymmetrie Rest-Symmetrie, also ist das gemittelte ρ invariant unter U⊗Ū.
+- Weil die Kommutante 2-dimensional ist, hat ρ für SU(2) und SU(3) zwingend die Form F·P + (1−F)·I/N².
+- Die in 1910.00859 bestätigten „Ansatz"-Bedingungen (gleiche Oktett-Diagonale, Nebendiagonale ≈ 0) sind daher Konsistenzprüfungen der Rest-Symmetrie und keine dynamische Aussage. Dynamischer Inhalt ist allein F(R).
+- **G₂-Kontrolle:** 7⊗7 = 1⊕7⊕14⊕27, die Kommutante ist 4-dimensional, das getwirlte ρ hat also 3 freie Parameter. Die Form F·P + (1−F)·I/49 ist dort **nicht** symmetrieerzwungen. Sie wäre eine zusätzliche dynamische Behauptung (Gewichte p₇ : p₁₄ : p₂₇ = 7 : 14 : 27). Ein G₂-Kanal über die kubische Invariante ist möglich. Zu G₂-Dichtematrizen wurden keine Daten gefunden → OFFEN, als falsifizierbare Vorhersage für G₂-Gitter.
+
+**D262-E (EMPIRISCH/EXTERN): Gitterbefund.**
+- Messbedingungen: quenched SU(3), Wilson-Wirkung, **Coulomb-Eichmaß**, **statische Quellen**, T = 2-Staples (1910.00859).
+- Fit F(R) = A·e^{−BR} mit A = 1.505(49) und B = 1.347(35) fm⁻¹ = 265(7) MeV (L > 5 fm).
+- Laut Abb. 7 der Arbeit ist B in fm⁻¹ über β = 5.7, 5.8 und 6.0 nahezu konstant. Das ist eine Figurenaussage, β-weise Werte fehlen.
+- Effektiver Faktor pro Link e^{−Ba}: 0.785 / 0.828 / 0.874.
+- **A ≠ 1 mit 10σ** (nur statistisch): Das Unabhängige-Link-Modell (D262-L) ist bei kleinem R falsifiziert. F fällt dort linear (Formel-Schnitt F = 1 bei R₀ = 0.30 fm). Die Dekohärenz ist also kollektiv-korreliert und nicht produktförmig.
+- Hybridkanäle (2411.13833, β = 5.8, 32³, L = 4.5 fm < 5 fm, also endlichvolumenverzerrt), Ba-Werte:
+
+  | Kanal | Ba |
+  |---|---|
+  | Σg⁺ | 0.200(5) |
+  | Πu | 0.211(2) |
+  | Δg | 0.322(2) |
+  | Πu′ | 0.338(5) |
+  | Δg′ | 0.418(1) |
+  | Σg⁺′ | 0.489(21), mit ad-hoc-Offset δ = 0.204 |
+
+  Die Hybride starten bei R → 0 als **Oktett** (F_a) und relaxieren ebenfalls zu I/9. Ein additives „Πu-Quanten"-Gesetz lässt sich nicht testen, weil B(Πu) − B(Σg⁺) = 0.011 schlecht konditioniert ist; die Spalte in der Ausgabe ist nicht aussagekräftig.
+- Endliche T (EXTERN, 2011.10950, nur über die Zusammenfassung in 2411.13833): Oberhalb T_c ist die Dekohärenz **stärker**. Farbdekohärenz statischer Quellen ist demnach kein Confinement- oder Gap-Indikator für sich allein.
+- Casimir (0807.1390, eichinvariante Wilson-Schleifen in G₂, ZITAT): σ₁₄/σ₇ = 1.883 … 2.015 gegen 2, Abweichung −6.7 % bis +0.8 %; bei größerem β besser. Das stützt Casimir-Skalierung zwischenskaliger Spannungen auch ohne Zentrum (EMPIRISCH).
+
+**Gemeinsames Gesetz (Antwort auf den Auftrag):**
+- Exakt (D262-L): Kohärenzverlust pro Schritt = 1 − E χ_adj/(N²−1). Darin gehen Darstellungsdimension (via 1/N²-Basis), Fluktuation (adjungierte Charakterstreuung) und Wärmekern-Casimir (C_A) gemeinsam ein.
+- **H-D262 (OFFEN, Hypothese):** Die kollektive Dekohärenzrate statischer Quellen skaliert mit C_A.
+  - H0: Sie ist gruppenunspezifisch in Einheiten von √σ.
+  - Test: SU(2)- und G₂-Coulomb-Eichmaß-ρ(R) bei gleicher √σ-Skala; Vorhersage B_{SU(2)}/B_{SU(3)} = (C_A/C_F)-gewichtet. Daten dafür fehlen.
+- Abschirmung im eichinvarianten Sinn (adjungierter Stringbruch) ist von dieser eichfixierten Dekohärenz zu trennen. Die Identifikation ist nicht bewiesen.
+
+**Trennungen:**
+- Statische Quelle vs. Vakuum: Alle Daten betreffen statische Quellen. Eine quellenfreie Vakuum-Dekohärenzmessung wurde nicht gefunden.
+- Eichabhängig vs. eichinvariant: ρ hat offene Farbindizes und ist nur im Coulomb-Eichmaß definiert. Rényi-Entropien sind nur unter **globalen** Transformationen invariant. Eichinvariant sind nur die G₂-Casimir-Daten.
+- Empirisch vs. rigoros: Rigoros sind nur L, C und KIN; alles Gittermaterial ist EMPIRISCH/EXTERN.
+
+**Restobstruktion (D262-OBST, OFFEN):**
+- R3 braucht eine eichinvariante, quellenfreie kollektive Kontraktion im O-cross-Fenster, angebunden an die Walsh-Eigenwerte λ_k bzw. das Ziel 16∫(1−t)λ₀ ≥ E₀ΣJ − ε.
+- Die Daten belegen eine eichfixierte, quellengebundene, korrelierte (A ≠ 1) Dekohärenz mit physikalisch skalierender Rate.
+- Der Transfer braucht (i) eine eichinvariante Version, z. B. geschlossene adjungierte Schleifen, und (ii) einen Beweis, dass die Korrelation (A ≠ 1) die Varianz λ₀ hebt, statt sie nur umzuverteilen.
+- Kein Beitrag zu Theorem A; keine neue Pflicht, H-D262 ist eine Hypothese mit Probe.
+
+**Urteil:**
+- Hypothese „der fehlende kollektive Mechanismus ist in Gitterdaten beobachtet": **INCONCLUSIVE, Tendenz ja, Konfidenz 0.6.**
+  - Für ja: β-unabhängiges B (Prior 0.5, LR ≈ 1.5).
+  - Fehlende Prüfung: eichinvariante, quellenfreie Messung.
+
+### D262-Refuter (inline, Rubrik scientific-method:refuter; Owner: keine Subagenten)
+
+- R1. Die Werner-Form ist kinematisch (KIN); 1910.00859 präsentiert sie als dynamischen Befund. Ergebnis: Als dynamische Evidenz zurückgestuft und nicht als Stütze gezählt.
+- R2. Die 10σ für A ≠ 1 enthalten nur den statistischen Fehler. Der Hauptfehler ist laut Arbeit das endliche Volumen und die T = 2-Staples (angeregte Zustände). Ergebnis: Die Aussage „A ≠ 1" bleibt qualitativ bestehen (linearer Abfall bei kleinem R ist in Abb. 6 sichtbar). Die quantitative Signifikanz ist überschätzt, verwertbar ist sie nur als „deutlich".
+- R3. Die β-Unabhängigkeit von B ist aus einer Abbildung abgelesen und nicht tabelliert; sie ist die einzige Stütze für „physikalisch". Ergebnis: Konfidenz auf 0.6 begrenzt.
+- R4. Die Einheiten-Umrechnung der Hybrid-B mit a = 0.14 fm ist korrekt (0.200/0.14 = 1.43 fm⁻¹, 282 MeV). Der Unterschied zu 265 MeV ist mit dem Endlichvolumen-Effekt verträglich (L = 4.5 fm, B steigt bei kleinem L laut Abb. 7).
+- R5. Lemma L setzt Konjugationsinvarianz der Verteilung **und Unabhängigkeit** voraus. Eichfixierte Links verletzen die Unabhängigkeit; das ist genau der Befund A ≠ 1. Kein Widerspruch.
+- R6. Kontrollen:
+  - Maxwell: d = 1, trivial ✓.
+  - SU(2), SU(3): KIN ✓.
+  - G₂: nicht erzwungen, OFFEN.
+  - 5D und Phasenkoexistenz: keine Daten, nicht diskriminiert.
+  - Die Dekohärenz oberhalb T_c (EXTERN) ist eine Gegenkontrolle: Sie zeigt, dass Dekohärenz allein Confinement **nicht** diskriminiert.
+- R7. D262-C ist reproduzierbar (Quadratur 8.8e-15). Die t⁻¹-Aussage stimmt mit der Bessel-Asymptotik überein.

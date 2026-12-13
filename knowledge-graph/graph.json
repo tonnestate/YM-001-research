@@ -11121,6 +11121,75 @@
    "statement": "Am Originaltext geprüft (read-only): T76, T315/T316 (+Lean), T346/T347 (Lean), T364; Dateien T167/T168/T174/T199–T216/T363/T367; T286/T287 ohne eigene Datei. Alle F₂/boolesch. Übertragbar: Gram-Quotient=OS-Rekonstruktion (d_j≥0, keine Größe), char_sum↔Schur-Orthogonalität (Faktor 1/d_r statt 2^d), absorb↔exakte Haar-Integration (nur Eichanteile), Gauß-Rangform↔Heat-Kernel (D260). Kein PNP-Satz liefert quantitative Schranke an d_j. λ0−Var J_v=(15d0+11d1+5d2+d3)/16 BEWIESEN (hyperkubisch).",
    "deps": [],
    "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D262-L",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Decoherence lemma: conj.-invariant link law maps isotropic q-qbar colour state F -> E[chi_adj]/(N^2-1) F",
+   "statement": "Φ_μ(ρ)=E_μ[(V⊗1)ρ(V⊗1)†], μ konjugationsinvariant: kommutiert mit Ad(U⊗Ū); Kommutante span{I,P}; F'=(E|trV|²−1)/(N²−1). Unabhängige Links: F(R)=∏c, A=1. Haar c=0; U(1) trivial; Wärmekern c=e^{−C_A s}. F=0-Basis I/N² = d⁻²-Faktor aus D261-ID. Rust-Twirl SU(2) Abw. 4.2e-4.",
+   "deps": [
+    "D261-ID"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D262-C",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "SU(2) Wilson one-link decoherence factor c(t)=1-4I2(t)/(tI1(t)); 1-c=4/t-6/t^2+...",
+   "statement": "Aus ∫e^{t cosθ}sin^{2n}θ=π(2n−1)!!Iₙ(t)/tⁿ. Quadratur 8.8e-15. t≤6β ⇒ 1−c ≳ 2/(3β): Ein-Link-Gewicht verschwindet wie 1/β (schwache Kopplung), analog D261-WEIGHT.",
+   "deps": [
+    "D262-L",
+    "D261-ACT"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D262-KIN",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Werner form of SU(N) static colour density matrix is kinematic (residual global symmetry); G2 7x7 commutant dim 4 -> not forced",
+   "statement": "Coulomb-Eichmaß: globale Rest-Symmetrie ⇒ ρ ∈ span{I,P} für SU(2), SU(3). Ansatz-Bestätigung in 1910.00859 nur Symmetriekonsistenz. G₂: 1⊕7⊕14⊕27, 3 freie Parameter; Werner-Form wäre dynamische Zusatzbehauptung (falsifizierbare Vorhersage).",
+   "deps": [
+    "D262-L"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D262-E",
+   "type": "EVIDENCE",
+   "status": "EMPIRISCH",
+   "label": "Lattice SU(3) Coulomb-gauge static q-qbar: F(R)=A e^{-BR}, A=1.505(49), B=265(7) MeV; A!=1 => correlated (non-product) decoherence",
+   "statement": "EXTERN/ZITAT 1910.00859, 2411.13833 (Hybride starten Oktett, B-Hierarchie Σg⁺≈Πu<Δg≈Πu′<Δg′<Σg⁺′), 0807.1390 (G₂ σ₁₄/σ₇=1.87–2.02 vs 2). Eichabhängig, statische Quellen, quenched. Über T_c stärkere Dekohärenz (EXTERN) ⇒ kein Gap-Indikator allein.",
+   "deps": [
+    "D262-L",
+    "D262-KIN"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D262-H",
+   "type": "CONJECTURE",
+   "status": "OFFEN",
+   "label": "H-D262: collective decoherence rate of static sources scales with C_A (H0: group-unspecific in sqrt(sigma) units)",
+   "statement": "Probe: SU(2)/G₂ Coulomb-Eichmaß ρ(R) bei gleicher √σ-Skala; G₂-Sektorgewichte p₇:p₁₄:p₂₇ gegen 7:14:27. Keine Daten gefunden.",
+   "deps": [
+    "D262-E"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D262-OBST",
+   "type": "OBSTRUCTION",
+   "status": "OFFEN",
+   "label": "D262 remaining obstruction: gauge-fixed static-source decoherence does not transfer to gauge-invariant source-free collective contraction for R3",
+   "statement": "Benötigt (i) eichinvariante Version (geschlossene adjungierte Schleifen), (ii) Beweis, dass Korrelation (A≠1) λ₀ hebt. Urteil Mechanismus beobachtet: INCONCLUSIVE, Tendenz ja, 0.6.",
+   "deps": [
+    "D262-E",
+    "D261-OPEN"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
   }
  ],
  "edges": [
@@ -17792,6 +17861,51 @@
   {
    "from": "D253-OCROSS",
    "to": "D261-OPEN",
+   "type": "depends_on"
+  },
+  {
+   "from": "D261-ID",
+   "to": "D262-L",
+   "type": "depends_on"
+  },
+  {
+   "from": "D262-L",
+   "to": "D262-C",
+   "type": "depends_on"
+  },
+  {
+   "from": "D261-ACT",
+   "to": "D262-C",
+   "type": "depends_on"
+  },
+  {
+   "from": "D262-L",
+   "to": "D262-KIN",
+   "type": "depends_on"
+  },
+  {
+   "from": "D262-L",
+   "to": "D262-E",
+   "type": "depends_on"
+  },
+  {
+   "from": "D262-KIN",
+   "to": "D262-E",
+   "type": "depends_on"
+  },
+  {
+   "from": "D262-E",
+   "to": "D262-H",
+   "type": "depends_on"
+  },
+  {
+   "from": "D262-E",
+   "to": "D262-OBST",
+   "type": "depends_on"
+  },
+  {
+   "from": "D261-OPEN",
+   "to": "D262-OBST",
    "type": "depends_on"
   }
  ],
