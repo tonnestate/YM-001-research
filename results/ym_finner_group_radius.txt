@@ -1,0 +1,5 @@
+KP threshold: a = 0.120, eps* >= 1.091896e-2
+SU(2): E[(tr U)^6] numeric = 5.000000000000 (exact 5)
+SU(3): E[(Re tr U)^6] numeric = 2.031250000000 (exact 130/64 = 2.03125)
+SU(2) Finner+closed radius (action beta/2 tr U): |beta| < 0.016285
+SU(3) Finner+closed radius (action beta/3 Re tr U): |beta| < 0.027087

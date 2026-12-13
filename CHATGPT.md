@@ -9,7 +9,7 @@ the 4D Clay problem.
 1. `knowledge-graph/GRAPH.md` — every result with its status, dependencies and source file. It starts with
    the open obligations.
 2. `knowledge-graph/graph.json` — the same as machine-readable nodes and `depends_on` edges.
-3. `theory/YM-T0NN-*.md` — the proofs. The latest state is in T014–T021 (2026-12-02/03).
+3. `theory/YM-T0NN-*.md` — the proofs (T001–T208, RECON-001); since 2026-12-12 the work is logged as D-entries in `protocol/RESEARCH-LOG.md`.
 4. `protocol/RESEARCH-LOG.md` — a dated one-line log per step.
 5. `REGISTER.md` and `proofbook.jsonl` — the obligation register and the hash-chained proof book.
 
@@ -24,6 +24,27 @@ the 4D Clay problem.
 | ZITAT / CITED | literature |
 | NUMERISCH | finite computation, never a proof |
 | EXTERN BEHAUPTET | external claim, not checked |
+
+## Current state (2026-12-13, consolidated through D259) — read this first
+
+Target status: **OFFEN**. Theorem A (mass gap) is **not** claimed. Relative closures are conditional, never proofs of A.
+Status words in the registry: BEWIESEN = PROVED, BEDINGT = CONDITIONALLY PROVED (named assumptions), WIDERLEGT = REFUTED,
+OFFEN = OPEN, UEBERHOLT = superseded intermediate state (kept for history), EMPIRISCH = Rust computation (never a proof).
+
+Relative closures (all BEDINGT, assumptions in `ledger/registry.json`):
+- **R2** (D148-R2 → D154): closed relative to EXTERN manuscript lemmas. FROZEN.
+- **R1-b**: FROZEN.
+- **R1-a** (D251-R1A): closed relative to manuscript lemmas 11.12–11.14 (steps 4/6/7/8 modified per D250/D251), 12.3, 13.4–13.6. Refuter prototype 0.72.
+- **R-C, R-M** (D251-RC, D251-RM): closed relative to 11.13/Step 4/Step 7/§13 Step 2 and 13.4/13.5(c)/13.11/11.14(i). r_join = h_loc·B is an admissible choice (BEWIESEN).
+- **Cutoff-uniform UV bound** (D248-UV): B_UV ≤ 32c⁴(16/e)⁸Γ⁻⁴e^{−Γ/2}/(1−e^{−Γ(√3−1)/2}), c = 20(2B₀+3), L_p = cΓ, uniform in N. BEDINGT on (P) [proved D249], the h_loc reading (h_loc = 12), (S), (C′), D216, D_m ≥ 3^m, reading (a), G1, Astra (EXTERN), manuscript lemmas (EXTERN). Refuter prototype 0.65. FROZEN (factor 32).
+- Exact locality reconstruction line: D219–D220 (equivariant coordinate continuation, partition of unity K_N = 1), D222–D224, Astra source (SRC-ASTRA-2026-12-13, D240–D243).
+
+Open (R3 = the infrared core): limsup D₄ < ln(450/449), D₄ = 16 log Z_L − log Z_{2L}.
+- D252-R3 (R3-0 identity BEDINGT, spectral two-sided bound BEWIESEN, flux condition R3-F necessary), D253 O-ext / **O-cross** (no controlled block step in the O(1) coupling window), D255 (R3-X)/(W0), D256-RES, D257 (H-hol), D258 corridor h > h*, D259 W2 (origin of a 4D logarithm; bilinear scores) and G1–G6.
+- Owner 2026-12-13: D256–D259 are **not** excluded; only failed individual constructions are documented (`protocol/R3-EXCLUSIONS.md`).
+
+Lean: all 47 files in `formal/YM001/` re-verified 2026-12-13 (Lean 4.35.0 + Mathlib): exit 0, no `sorry`, axioms ⊆ {propext, Classical.choice, Quot.sound}. They certify finite/abstract statements only.
+Missing historical log entries: D221, D229, D230, D234 (never recorded; not reconstructed).
 
 ## Current state of the chain model (2026-12-03, through T078)
 

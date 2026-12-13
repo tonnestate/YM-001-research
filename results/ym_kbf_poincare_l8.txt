@@ -1,0 +1,5 @@
+POINC l=8 n1=1 s=[1.0, -1.0, 1.0, 1.0] noc=false rinv=3 m=400 lam_min=1.522409e-1 lam_max=15.8478 P=6.5685 P/l^2=0.10263
+POINC l=8 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false rinv=4 m=400 lam_min=5.857864e-1 lam_max=16.0000 P=1.7071 P/l^2=0.02667
+POINC l=8 n1=1 s=[1.0, -1.0, -1.0, -1.0] noc=false rinv=3 m=400 lam_min=4.567228e-1 lam_max=15.5433 P=2.1895 P/l^2=0.03421
+POINC l=8 n1=2 s=[1.0, 1.0, 1.0, 1.0] noc=false rinv=7 m=400 lam_min=1.522409e-1 lam_max=16.0000 P=6.5685 P/l^2=0.10263
+POINC l=8 n1=2 s=[1.0, 1.0, 1.0, 1.0] noc=true rinv=0 m=400 lam_min=1.522409e-1 lam_max=16.0000 P=6.5685 P/l^2=0.10263

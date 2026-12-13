@@ -1,0 +1,10 @@
+l=4 beta=3 eps0=0.7854 nmeas/chain=4000 H=1.58072 se=0.00504 R=H-beta=-1.41928
+l=8 beta=3 eps0=0.3927 nmeas/chain=2000 H=1.24093 se=0.01871 R=H-beta=-1.75907
+l=4 beta=8 eps0=0.7854 nmeas/chain=4000 H=6.70888 se=0.01099 R=H-beta=-1.29112
+l=8 beta=8 eps0=0.3927 nmeas/chain=2000 H=6.38457 se=0.03311 R=H-beta=-1.61543
+l=4 beta=4 eps0=0.7854 nmeas/chain=4000 H=2.63670 se=0.00669 R=H-beta=-1.36330
+l=8 beta=4 eps0=0.3927 nmeas/chain=2000 H=2.35359 se=0.01870 R=H-beta=-1.64641
+l=4 beta=8 eps0=0.3927 nmeas/chain=8000 H=6.76056 se=0.01394 R=H-beta=-1.23944
+l=8 beta=8 eps0=0.1963 nmeas/chain=4000 H=6.43153 se=0.05111 R=H-beta=-1.56847
+l=16 beta=8 eps0=0.1963 nmeas/chain=800 H=6.04220 se=0.04295 R=H-beta=-1.95780
+l=16 beta=3 eps0=0.1963 nmeas/chain=800 H=0.87626 se=0.05331 R=H-beta=-2.12374

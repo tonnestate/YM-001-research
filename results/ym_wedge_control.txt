@@ -1,0 +1,11 @@
+trial 0: Z^2-Z2n 2.749524e4 2||w2A||^2 2.749524e4 R 7.890e-4 rho 3.948e-4 bounds ok true
+trial 1: Z^2-Z2n 6.573037e6 2||w2A||^2 6.573037e6 R 3.268e-7 rho 1.634e-7 bounds ok true
+trial 2: Z^2-Z2n 1.295398e6 2||w2A||^2 1.295398e6 R 1.572e-8 rho 7.862e-9 bounds ok true
+trial 3: Z^2-Z2n 7.918846e9 2||w2A||^2 7.931070e9 R 4.701e-14 rho 2.354e-14 bounds ok true
+trial 4: Z^2-Z2n 1.250694e13 2||w2A||^2 1.257874e13 R 1.829e-14 rho 9.198e-15 bounds ok true
+max relative deviation of identity over 20 trials: 9.6e-3
+R threshold 1-e^(-1/7680) = 1.301999e-4; rank-one eta = 0.8069%  (rho threshold 6.5100e-5)
+Maxwell: rho >= 12 e^(-2pi) = 2.2409e-2, R >= 2rho/(1+rho)^2 = 4.2875e-2 (owner single-mode bound 1.864e-3)
+required n0*E_min >= 9.640 ln(1/rho_thr)
+required n0*E_min >= 10.738 +ln 3 (3 single-flux sectors)
+required n0*E_min >= 12.124 +ln 12

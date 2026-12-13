@@ -1,0 +1,5 @@
+p* = 3.307634e-8
+b= 2.0 lam1/2=0.433127 A=0.928652 n_bound=23 n_exact=23 | U(1): lam1=0.697775 n_bound=51
+b= 2.5 lam1/2=0.507195 A=1.401344 n_bound=28 n_exact=28 | U(1): lam1=0.764997 n_bound=68
+b= 8.0 lam1/2=0.819249 A=9.820105 n_bound=100 n_exact=94 | U(1): lam1=0.935235 n_bound=280
+b=10.0 lam1/2=0.854185 A=13.877317 n_bound=128 n_exact=119 | U(1): lam1=0.948600 n_bound=357

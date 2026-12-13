@@ -1,0 +1,60 @@
+== n=9 K=39
+slice 3x3, n=9, K=39
+t^27: Delta_z = 12/1   
+t^31: Delta_z = 648/1   
+t^33: Delta_z = 1512/1   
+t^35: Delta_z = 29160/1   
+t^36: Delta_z = 3762/1   
+t^37: Delta_z = 108864/1   
+t^38: Delta_z = 58158/1   
+t^39: Delta_z = 977400/1   
+== n=13 K=51
+slice 3x3, n=13, K=51
+t^39: Delta_z = 12/1   
+t^43: Delta_z = 936/1   
+t^45: Delta_z = 2808/1   
+t^47: Delta_z = 60840/1   
+t^48: Delta_z = 10608/1   
+t^49: Delta_z = 288288/1   
+t^50: Delta_z = 170352/1   
+t^51: Delta_z = 3038880/1   
+== n=14 K=54
+slice 3x3, n=14, K=54
+t^42: Delta_z = 12/1   
+t^46: Delta_z = 1008/1   
+t^48: Delta_z = 3192/1   
+t^50: Delta_z = 70560/1   
+t^51: Delta_z = 13104/1   
+t^52: Delta_z = 350784/1   
+t^53: Delta_z = 211680/1   
+t^54: Delta_z = 3813600/1   
+== n=15 K=57
+slice 3x3, n=15, K=57
+t^45: Delta_z = 12/1   
+t^49: Delta_z = 1080/1   
+t^51: Delta_z = 3600/1   
+t^53: Delta_z = 81000/1   
+t^54: Delta_z = 15960/1   
+t^55: Delta_z = 421200/1   
+t^56: Delta_z = 259200/1   
+t^57: Delta_z = 4710240/1   
+== n=16 K=60
+slice 3x3, n=16, K=60
+t^48: Delta_z = 12/1   
+t^52: Delta_z = 1152/1   
+t^54: Delta_z = 4032/1   
+t^56: Delta_z = 92160/1   
+t^57: Delta_z = 19200/1   
+t^58: Delta_z = 499968/1   
+t^59: Delta_z = 313344/1   
+t^60: Delta_z = 5738016/1   
+== n=17 K=63
+slice 3x3, n=17, K=63
+t^51: Delta_z = 12/1   
+t^55: Delta_z = 1224/1   
+t^57: Delta_z = 4488/1   
+t^59: Delta_z = 104040/1   
+t^60: Delta_z = 22848/1   
+t^61: Delta_z = 587520/1   
+t^62: Delta_z = 374544/1   
+t^63: Delta_z = 6906216/1   

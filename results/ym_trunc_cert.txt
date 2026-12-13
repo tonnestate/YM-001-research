@@ -1,0 +1,33 @@
+== tightness (SU(2), real beta): K, certified bound, measured sup relative error
+beta  2.5 K   4  bound 7.031e1  measured 6.141e0
+beta  2.5 K   8  bound 1.752e-1  measured 1.640e-2
+beta  2.5 K  12  bound 5.541e-5  measured 4.873e-6
+beta  2.5 K  16  bound 4.359e-9  measured 3.558e-10
+beta  2.5 K  20  bound 1.212e-13  measured 9.216e-15
+beta    6 K   4  bound 4.570e5  measured 1.622e4
+beta    6 K   8  bound 1.817e4  measured 1.038e3
+beta    6 K  12  bound 1.388e2  measured 8.794e0
+beta    6 K  16  bound 3.050e-1  measured 1.953e-2
+beta    6 K  20  bound 2.527e-4  measured 1.587e-5
+== K needed for |Delta_M - Delta_MK| <= delta = 0.01, M = 2: eps <= min(1/2, delta/(24 (Mn)^4))
+   n      beta=2.5 fixed   beta(n)=2.5+0.3715 ln n (one-loop SU(2))   U(1) at beta=2.5
+      2e0   K =   14          beta  2.758: K =   15                     K =   12
+      8e0   K =   16          beta  3.273: K =   19                     K =   14
+      3e1   K =   19          beta  3.788: K =   22                     K =   17
+      1e2   K =   21          beta  4.303: K =   26                     K =   19
+      1e3   K =   24          beta  5.075: K =   32                     K =   22
+      1e4   K =   27          beta  5.922: K =   38                     K =   25
+      1e6   K =   33          beta  7.632: K =   50                     K =   31
+      1e9   K =   41          beta 10.199: K =   69                     K =   39
+== complex beta: |e^{beta cos}| >= e^{-|Re beta|}, |I_k(beta)| <= e^{|beta| cosh s - ks}: eps_K <= (2/|beta|) e^{|Re beta| + |beta| cosh s} tail
+beta 2.5+0.5i: eps_12 <= 7.062e-5  (pointwise; the Z-level bound is relative to Z(Re beta), see D43.3)
+beta 2.5+2i: eps_12 <= 1.204e-3  (pointwise; the Z-level bound is relative to Z(Re beta), see D43.3)
+beta 6+1i: eps_12 <= 1.673e2  (pointwise; the Z-level bound is relative to Z(Re beta), see D43.3)
+== D45 compression gap g(beta) = beta - f_up(beta) (SU(2)), f_up = (1/6) ln(2 I_1(6 beta)/(6 beta))
+beta     1: SU(2) g >= 0.4970   U(1) g >= 0.2986
+beta     2: SU(2) g >= 0.6643   U(1) g >= 0.3584
+beta   2.5: SU(2) g >= 0.7190   U(1) g >= 0.3774
+beta     3: SU(2) g >= 0.7638   U(1) g >= 0.3928
+beta     6: SU(2) g >= 0.9353   U(1) g >= 0.4512
+beta    10: SU(2) g >= 1.0623   U(1) g >= 0.4940
+beta    20: SU(2) g >= 1.2350   U(1) g >= 0.5519

@@ -1,0 +1,10 @@
+(A) rotor: semiclassics predicts rho/beta -> min(U''(min), |U''(max)|) = min(14,6)=6 aligned; wall 6
+  beta= 5.0 rho_al/b=6.107 V_al/b=-3.893 | rho_wall/b=6.074 V_wall/b=-3.926
+  beta=10.0 rho_al/b=6.079 V_al/b=-3.921 | rho_wall/b=6.016 V_wall/b=-3.984
+  beta=20.0 rho_al/b=6.087 V_al/b=-3.913 | rho_wall/b=5.962 V_wall/b=-4.038
+(B) phi^4: predicts V_al/beta -> +4, V_wall/beta -> -2
+  beta= 5.0 rho_al/b=11.805 V_al/b=+3.805 | rho_wall/b=6.188 V_wall/b=-1.812
+  beta=10.0 rho_al/b=11.901 V_al/b=+3.901 | rho_wall/b=6.097 V_wall/b=-1.903
+  beta=20.0 rho_al/b=11.950 V_al/b=+3.950 | rho_wall/b=6.049 V_wall/b=-1.951
+  beta=40.0 rho_al/b=11.974 V_al/b=+3.974 | rho_wall/b=6.025 V_wall/b=-1.975
+  beta=80.0 rho_al/b=11.986 V_al/b=+3.986 | rho_wall/b=6.012 V_wall/b=-1.988

@@ -1,0 +1,64 @@
+slice 3x3 |t|=0.4 arg=0.1: dim 512; Lidskii |sum l - Tr T|/|Tr T| = 1.40e-15, |sum l^2 - Tr T^2|/|Tr T^2| = 1.65e-12
+  lambda0 = 1.0322687088e0 +2.4231727156e-2i  |l1/l0| = 9.996284e-1  |l2/l0| = 2.796656e-2  mass gap m = -ln|l1/l0| = 3.716873e-4
+  S_n = sum|l_k/l0|^n, n=4: 1.9985203893e0
+  S_n = sum|l_k/l0|^n, n=16: 1.9940706516e0
+  k= 0 lambda/l0 = +1.000000e0 +0.000000e0i |.|=1.000000e0  Petermann K = 1.016566e0  ln K = 1.643058e-2  resid 6.9e-15
+  k= 1 lambda/l0 = +9.996280e-1 -8.282817e-4i |.|=9.996284e-1  Petermann K = 1.015834e0  ln K = 1.571006e-2  resid 2.5e-15
+  k= 2 lambda/l0 = +2.438135e-2 +1.369958e-2i |.|=2.796656e-2  Petermann K = 1.192506e0  ln K = 1.760570e-1  resid 9.4e-16
+  k= 3 lambda/l0 = +2.365192e-2 +1.058233e-2i |.|=2.591137e-2  Petermann K = 1.070274e0  ln K = 6.791492e-2  resid 1.3e-15
+  k= 4 lambda/l0 = +2.245104e-2 +1.033834e-2i |.|=2.471701e-2  Petermann K = 1.209125e2  ln K = 4.795067e0  resid 1.3e-16
+  k= 5 lambda/l0 = +2.245104e-2 +1.033834e-2i |.|=2.471701e-2  Petermann K = 1.080337e1  ln K = 2.379858e0  resid 7.4e-17
+  k= 6 lambda/l0 = +2.245104e-2 +1.033834e-2i |.|=2.471701e-2  Petermann K = 1.580668e0  ln K = 4.578475e-1  resid 4.9e-17
+  k= 7 lambda/l0 = +2.245104e-2 +1.033834e-2i |.|=2.471701e-2  Petermann K = 3.631323e0  ln K = 1.289597e0  resid 1.2e-16
+  k= 8 lambda/l0 = +2.234816e-2 +9.653294e-3i |.|=2.434392e-2  Petermann K = 1.239137e0  ln K = 2.144153e-1  resid 1.2e-16
+  k= 9 lambda/l0 = +2.234816e-2 +9.653294e-3i |.|=2.434392e-2  Petermann K = 1.703618e0  ln K = 5.327543e-1  resid 4.6e-17
+  k=10 lambda/l0 = +2.234816e-2 +9.653294e-3i |.|=2.434392e-2  Petermann K = 1.105711e1  ln K = 2.403073e0  resid 6.4e-17
+  k=11 lambda/l0 = +2.234816e-2 +9.653294e-3i |.|=2.434392e-2  Petermann K = 1.578060e0  ln K = 4.561965e-1  resid 8.2e-17
+slice 3x3 |t|=0.4 arg=0.3: dim 512; Lidskii |sum l - Tr T|/|Tr T| = 8.00e-15, |sum l^2 - Tr T^2|/|Tr T^2| = 1.39e-12
+  lambda0 = 9.8876827231e-1 +3.5931281121e-2i  |l1/l0| = 9.993986e-1  |l2/l0| = 2.495557e-2  mass gap m = -ln|l1/l0| = 6.016170e-4
+  S_n = sum|l_k/l0|^n, n=4: 1.9976015538e0
+  S_n = sum|l_k/l0|^n, n=16: 1.9904203081e0
+  k= 0 lambda/l0 = +1.000000e0 +0.000000e0i |.|=1.000000e0  Petermann K = 1.107545e0  ln K = 1.021462e-1  resid 3.4e-15
+  k= 1 lambda/l0 = +9.993986e-1 -1.021730e-4i |.|=9.993986e-1  Petermann K = 1.107542e0  ln K = 1.021434e-1  resid 5.8e-15
+  k= 2 lambda/l0 = +6.671646e-3 +2.404723e-2i |.|=2.495557e-2  Petermann K = 1.806481e0  ln K = 5.913809e-1  resid 1.1e-15
+  k= 3 lambda/l0 = +7.967106e-3 +2.216086e-2i |.|=2.354949e-2  Petermann K = 3.378018e0  ln K = 1.217289e0  resid 1.4e-16
+  k= 4 lambda/l0 = +7.967106e-3 +2.216086e-2i |.|=2.354949e-2  Petermann K = 3.567284e0  ln K = 1.271804e0  resid 9.0e-17
+  k= 5 lambda/l0 = +7.967106e-3 +2.216086e-2i |.|=2.354949e-2  Petermann K = 1.972993e0  ln K = 6.795519e-1  resid 7.6e-17
+  k= 6 lambda/l0 = +7.967106e-3 +2.216086e-2i |.|=2.354949e-2  Petermann K = 2.363585e0  ln K = 8.601797e-1  resid 6.4e-17
+  k= 7 lambda/l0 = +7.761469e-3 +2.157421e-2i |.|=2.292787e-2  Petermann K = 7.427801e0  ln K = 2.005230e0  resid 1.5e-16
+  k= 8 lambda/l0 = +7.761469e-3 +2.157421e-2i |.|=2.292787e-2  Petermann K = 2.269870e1  ln K = 3.122308e0  resid 1.5e-16
+  k= 9 lambda/l0 = +7.761469e-3 +2.157421e-2i |.|=2.292787e-2  Petermann K = 1.857820e1  ln K = 2.921989e0  resid 1.0e-16
+  k=10 lambda/l0 = +7.761469e-3 +2.157421e-2i |.|=2.292787e-2  Petermann K = 1.975653e0  ln K = 6.808987e-1  resid 9.5e-17
+  k=11 lambda/l0 = +9.619991e-3 +2.073060e-2i |.|=2.285393e-2  Petermann K = 1.373112e0  ln K = 3.170797e-1  resid 1.5e-16
+slice 3x3 |t|=0.4 arg=0.6: dim 512; Lidskii |sum l - Tr T|/|Tr T| = 1.23e-14, |sum l^2 - Tr T^2|/|Tr T^2| = 7.10e-13
+  lambda0 = 9.6974225206e-1 -1.6781382269e-2i  |l1/l0| = 9.997646e-1  |l2/l0| = 2.368814e-2  mass gap m = -ln|l1/l0| = 2.354279e-4
+  S_n = sum|l_k/l0|^n, n=4: 1.9990635556e0
+  S_n = sum|l_k/l0|^n, n=16: 1.9962402393e0
+  k= 0 lambda/l0 = +1.000000e0 +0.000000e0i |.|=1.000000e0  Petermann K = 1.143902e0  ln K = 1.344453e-1  resid 7.1e-15
+  k= 1 lambda/l0 = +9.997646e-1 +2.155891e-4i |.|=9.997646e-1  Petermann K = 1.144045e0  ln K = 1.345706e-1  resid 2.8e-15
+  k= 2 lambda/l0 = -1.539490e-2 +1.800348e-2i |.|=2.368814e-2  Petermann K = 3.675996e0  ln K = 1.301824e0  resid 1.7e-16
+  k= 3 lambda/l0 = -1.539490e-2 +1.800348e-2i |.|=2.368814e-2  Petermann K = 3.470553e0  ln K = 1.244314e0  resid 8.3e-17
+  k= 4 lambda/l0 = -1.539490e-2 +1.800348e-2i |.|=2.368814e-2  Petermann K = 1.643135e0  ln K = 4.966063e-1  resid 2.8e-17
+  k= 5 lambda/l0 = -1.539490e-2 +1.800348e-2i |.|=2.368814e-2  Petermann K = 3.228201e0  ln K = 1.171925e0  resid 3.4e-17
+  k= 6 lambda/l0 = -1.540466e-2 +1.793185e-2i |.|=2.364011e-2  Petermann K = 2.823560e0  ln K = 1.037998e0  resid 1.6e-16
+  k= 7 lambda/l0 = -1.540466e-2 +1.793185e-2i |.|=2.364011e-2  Petermann K = 2.738859e0  ln K = 1.007541e0  resid 5.8e-17
+  k= 8 lambda/l0 = -1.540466e-2 +1.793185e-2i |.|=2.364011e-2  Petermann K = 2.145318e0  ln K = 7.632876e-1  resid 4.4e-17
+  k= 9 lambda/l0 = -1.540466e-2 +1.793185e-2i |.|=2.364011e-2  Petermann K = 3.140179e0  ln K = 1.144280e0  resid 3.6e-17
+  k=10 lambda/l0 = -1.515533e-2 +1.630839e-2i |.|=2.226314e-2  Petermann K = 2.840965e0  ln K = 1.044144e0  resid 1.1e-16
+  k=11 lambda/l0 = -1.515533e-2 +1.630839e-2i |.|=2.226314e-2  Petermann K = 4.170229e0  ln K = 1.427971e0  resid 4.0e-17
+slice 3x3 |t|=0.4 arg=1: dim 512; Lidskii |sum l - Tr T|/|Tr T| = 2.22e-15, |sum l^2 - Tr T^2|/|Tr T^2| = 3.28e-12
+  lambda0 = 1.0334506004e0 -1.1846608438e-2i  |l1/l0| = 9.996692e-1  |l2/l0| = 2.648235e-2  mass gap m = -ln|l1/l0| = 3.308437e-4
+  S_n = sum|l_k/l0|^n, n=4: 1.9986855233e0
+  S_n = sum|l_k/l0|^n, n=16: 1.9947204873e0
+  k= 0 lambda/l0 = +1.000000e0 +0.000000e0i |.|=1.000000e0  Petermann K = 1.009950e0  ln K = 9.901136e-3  resid 3.1e-15
+  k= 1 lambda/l0 = +9.996692e-1 +2.800302e-4i |.|=9.996692e-1  Petermann K = 1.010040e0  ln K = 9.990117e-3  resid 1.2e-15
+  k= 2 lambda/l0 = -2.042659e-2 -1.685435e-2i |.|=2.648235e-2  Petermann K = 2.666776e0  ln K = 9.808704e-1  resid 1.3e-16
+  k= 3 lambda/l0 = -2.042659e-2 -1.685435e-2i |.|=2.648235e-2  Petermann K = 1.190051e1  ln K = 2.476581e0  resid 9.6e-17
+  k= 4 lambda/l0 = -2.042659e-2 -1.685435e-2i |.|=2.648235e-2  Petermann K = 4.622160e0  ln K = 1.530862e0  resid 8.4e-17
+  k= 5 lambda/l0 = -2.042659e-2 -1.685435e-2i |.|=2.648235e-2  Petermann K = 2.599867e0  ln K = 9.554602e-1  resid 1.4e-16
+  k= 6 lambda/l0 = -2.041718e-2 -1.681536e-2i |.|=2.645029e-2  Petermann K = 1.266540e0  ln K = 2.362888e-1  resid 1.2e-16
+  k= 7 lambda/l0 = -2.041718e-2 -1.681536e-2i |.|=2.645029e-2  Petermann K = 2.634826e0  ln K = 9.688172e-1  resid 8.5e-17
+  k= 8 lambda/l0 = -2.041718e-2 -1.681536e-2i |.|=2.645029e-2  Petermann K = 1.541577e0  ln K = 4.328058e-1  resid 5.7e-17
+  k= 9 lambda/l0 = -2.041718e-2 -1.681536e-2i |.|=2.645029e-2  Petermann K = 2.214162e0  ln K = 7.948738e-1  resid 1.4e-16
+  k=10 lambda/l0 = -2.048779e-2 -1.509578e-2i |.|=2.544861e-2  Petermann K = 6.171998e0  ln K = 1.820023e0  resid 1.3e-16
+  k=11 lambda/l0 = -2.048779e-2 -1.509578e-2i |.|=2.544861e-2  Petermann K = 1.400603e0  ln K = 3.369032e-1  resid 9.1e-17

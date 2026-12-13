@@ -1,0 +1,12 @@
+2I closure 120/120
+(tr a)^4                                 pairing-surface +2.0000000000  2I-exact +2.0000000000  diff 0.0e0
+(tr a)^6                                 pairing-surface +5.0000000000  2I-exact +5.0000000000  diff 1.8e-15
+tr(aa) RP2                               pairing-surface -1.0000000000  2I-exact -1.0000000000  diff 0.0e0
+torus tr(a b a^-1 b^-1)                  pairing-surface +0.5000000000  2I-exact +0.5000000000  diff 1.5e-14
+Klein tr(a b a b^-1)                     pairing-surface +0.5000000000  2I-exact +0.5000000000  diff 0.0e0
+tr(ab)tr(ab)tr(a)tr(b)                   pairing-surface +0.0000000000  2I-exact -0.0000000000  diff 7.7e-20
+tr(ab)tr(a b^-1)tr(a)tr(b)               pairing-surface +0.0000000000  2I-exact +0.0000000000  diff 0.0e0
+tr(abc)tr(a c b)tr(a)tr(b)tr(c)^...      pairing-surface -0.2222222222  2I-exact -0.2222222222  diff 0.0e0
+tr(aab)tr(b)                             pairing-surface -0.5000000000  2I-exact -0.5000000000  diff 1.3e-14
+tr(abab)tr(ab^-1)tr(a^-1 b)              pairing-surface -0.6666666667  2I-exact -0.6666666667  diff 1.0e-15
+6-strand mix                             pairing-surface +0.0000000000  2I-exact +0.0000000000  diff 9.9e-16

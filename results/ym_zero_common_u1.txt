@@ -1,0 +1,4 @@
+m=3: 1 zeros of S_m refined (|b|<=20, first quadrant); min over them of |S_2m/I0^(4A)| = 1.000e0
+m=4: 4 zeros of S_m refined (|b|<=20, first quadrant); min over them of |S_2m/I0^(4A)| = 7.949e-1
+m=5: 6 zeros of S_m refined (|b|<=20, first quadrant); min over them of |S_2m/I0^(4A)| = 1.008e0
+m=6: 3 zeros of S_m refined (|b|<=20, first quadrant); min over them of |S_2m/I0^(4A)| = 1.035e0

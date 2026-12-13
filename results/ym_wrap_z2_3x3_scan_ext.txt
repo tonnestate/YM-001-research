@@ -1,0 +1,42 @@
+== n=10 K=42
+slice 3x3, n=10, K=42
+t^30: Delta_z = 12/1   (W_n coef 65765709, logW_n/vol coef 2751834/90)
+t^34: Delta_z = 720/1   (W_n coef 615662100, logW_n/vol coef 20538900/90)
+t^36: Delta_z = 1800/1   (W_n coef 1709020650, logW_n/vol coef -139153145/180)
+t^38: Delta_z = 36000/1   (W_n coef 5102781705, logW_n/vol coef 163344780/90)
+t^39: Delta_z = 5040/1   (W_n coef 6255430440, logW_n/vol coef -233899800/90)
+t^40: Delta_z = 144018/1   (W_n coef 14671540089, logW_n/vol coef -1133800857/180)
+t^41: Delta_z = 79200/1   (W_n coef 19020538440, logW_n/vol coef 658883340/90)
+t^42: Delta_z = 1354980/1   (W_n coef 41819564535, logW_n/vol coef 9716039010/630)
+
+real	0m19,960s
+user	0m14,225s
+sys	0m0,012s
+== n=11 K=45
+slice 3x3, n=11, K=45
+t^33: Delta_z = 12/1   (W_n coef 267444315, logW_n/vol coef 6610302/99)
+t^37: Delta_z = 792/1   (W_n coef 2900277468, logW_n/vol coef 72547398/99)
+t^39: Delta_z = 2112/1   (W_n coef 9550286658, logW_n/vol coef -257291496/99)
+t^41: Delta_z = 43560/1   (W_n coef 29795684391, logW_n/vol coef 724749894/99)
+t^42: Delta_z = 6600/1   (W_n coef 70232418135, logW_n/vol coef 10682449338/693)
+t^43: Delta_z = 185328/1   (W_n coef 92958785172, logW_n/vol coef -2365522632/99)
+t^44: Delta_z = 104562/1   (W_n coef 206478445941, logW_n/vol coef -4919255541/99)
+t^45: Delta_z = 1818696/1   (W_n coef 286249931220, logW_n/vol coef 34834964681/495)
+
+real	0m19,079s
+user	0m17,512s
+sys	0m0,000s
+== n=12 K=48
+slice 3x3, n=12, K=48
+t^36: Delta_z = 12/1   (W_n coef 4138053063, logW_n/vol coef -83492961/108)
+t^40: Delta_z = 864/1   (W_n coef 38963795013, logW_n/vol coef -680366493/108)
+t^42: Delta_z = 2448/1   (W_n coef 113442692238, logW_n/vol coef 11653564464/756)
+t^44: Delta_z = 51840/1   (W_n coef 340727574114, logW_n/vol coef -5366491704/108)
+t^45: Delta_z = 8448/1   (W_n coef 452691154920, logW_n/vol coef 37996840692/540)
+t^46: Delta_z = 233280/1   (W_n coef 995849474328, logW_n/vol coef 14669861724/108)
+t^47: Delta_z = 134784/1   (W_n coef 1386464314536, logW_n/vol coef -23980872528/108)
+t^48: Delta_z = 2376954/1   (W_n coef 2908613344851, logW_n/vol coef -84259425447/216)
+
+real	0m19,899s
+user	0m19,512s
+sys	0m0,008s

@@ -1,0 +1,101 @@
+cover 0 shift 0 separator links 484
+cover 1 shift 1 separator links 484
+cover 2 shift 2 separator links 484
+cover 3 shift 3 separator links 484
+j=0 alpha=2.344436e0 beta=5.647004e-1 |curl z - fz|/b=0.00e0 |z|2=1.679e-1
+j=1 alpha=2.072913e0 beta=6.624208e-1 |curl z - fz|/b=0.00e0 |z|2=2.166e-1
+j=2 alpha=1.689918e0 beta=6.282846e-1 |curl z - fz|/b=0.00e0 |z|2=2.554e-1
+j=3 alpha=1.426323e0 beta=5.672917e-1 |curl z - fz|/b=0.00e0 |z|2=2.092e-1
+j=4 alpha=1.675034e0 beta=5.382934e-1 |curl z - fz|/b=0.00e0 |z|2=2.185e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=5 ritz_min=0.600227 ritz_max=2.996643 K>=1.6660 cg_its=460
+j=5 alpha=1.575269e0 beta=6.458643e-1 |curl z - fz|/b=0.00e0 |z|2=2.335e-1
+j=6 alpha=1.514908e0 beta=7.148044e-1 |curl z - fz|/b=0.00e0 |z|2=2.240e-1
+j=7 alpha=1.591657e0 beta=5.928577e-1 |curl z - fz|/b=0.00e0 |z|2=2.059e-1
+j=8 alpha=1.668916e0 beta=5.759294e-1 |curl z - fz|/b=0.00e0 |z|2=1.883e-1
+j=9 alpha=1.868358e0 beta=6.068193e-1 |curl z - fz|/b=0.00e0 |z|2=1.829e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=10 ritz_min=0.398018 ritz_max=2.999637 K>=2.5124 cg_its=929
+j=10 alpha=1.976322e0 beta=5.923474e-1 |curl z - fz|/b=0.00e0 |z|2=1.853e-1
+j=11 alpha=1.761491e0 beta=6.147505e-1 |curl z - fz|/b=0.00e0 |z|2=1.908e-1
+j=12 alpha=1.651174e0 beta=5.856266e-1 |curl z - fz|/b=0.00e0 |z|2=1.838e-1
+j=13 alpha=1.835219e0 beta=6.295701e-1 |curl z - fz|/b=0.00e0 |z|2=1.937e-1
+j=14 alpha=1.778852e0 beta=5.874192e-1 |curl z - fz|/b=0.00e0 |z|2=1.785e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=15 ritz_min=0.393830 ritz_max=2.999803 K>=2.5392 cg_its=1409
+j=15 alpha=1.813814e0 beta=6.140408e-1 |curl z - fz|/b=0.00e0 |z|2=1.777e-1
+j=16 alpha=1.871029e0 beta=5.850843e-1 |curl z - fz|/b=0.00e0 |z|2=1.831e-1
+j=17 alpha=1.981205e0 beta=5.657942e-1 |curl z - fz|/b=0.00e0 |z|2=1.832e-1
+j=18 alpha=1.800380e0 beta=4.473368e-1 |curl z - fz|/b=0.00e0 |z|2=1.666e-1
+j=19 alpha=1.745735e0 beta=4.956745e-1 |curl z - fz|/b=0.00e0 |z|2=1.556e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=20 ritz_min=0.393814 ritz_max=2.999963 K>=2.5393 cg_its=1885
+j=20 alpha=1.760727e0 beta=4.645629e-1 |curl z - fz|/b=0.00e0 |z|2=1.912e-1
+j=21 alpha=1.629378e0 beta=6.499045e-1 |curl z - fz|/b=0.00e0 |z|2=1.904e-1
+j=22 alpha=1.720401e0 beta=6.127000e-1 |curl z - fz|/b=0.00e0 |z|2=1.705e-1
+j=23 alpha=1.862896e0 beta=6.137539e-1 |curl z - fz|/b=0.00e0 |z|2=1.940e-1
+j=24 alpha=2.048126e0 beta=5.937138e-1 |curl z - fz|/b=0.00e0 |z|2=1.875e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=25 ritz_min=0.393814 ritz_max=2.999981 K>=2.5393 cg_its=2353
+j=25 alpha=1.963639e0 beta=4.292683e-1 |curl z - fz|/b=0.00e0 |z|2=1.768e-1
+j=26 alpha=1.856170e0 beta=3.843152e-1 |curl z - fz|/b=0.00e0 |z|2=1.654e-1
+j=27 alpha=1.845471e0 beta=3.304847e-1 |curl z - fz|/b=0.00e0 |z|2=1.606e-1
+j=28 alpha=1.929279e0 beta=4.223645e-1 |curl z - fz|/b=0.00e0 |z|2=1.815e-1
+j=29 alpha=1.796971e0 beta=4.427236e-1 |curl z - fz|/b=0.00e0 |z|2=1.718e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=30 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=2817
+j=30 alpha=1.946162e0 beta=4.065342e-1 |curl z - fz|/b=0.00e0 |z|2=1.630e-1
+j=31 alpha=2.019787e0 beta=4.059356e-1 |curl z - fz|/b=0.00e0 |z|2=1.671e-1
+j=32 alpha=1.951742e0 beta=5.004937e-1 |curl z - fz|/b=0.00e0 |z|2=1.905e-1
+j=33 alpha=2.178751e0 beta=5.499986e-1 |curl z - fz|/b=0.00e0 |z|2=1.854e-1
+j=34 alpha=2.177848e0 beta=4.595726e-1 |curl z - fz|/b=0.00e0 |z|2=1.691e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=35 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=3290
+j=35 alpha=1.870661e0 beta=3.635166e-1 |curl z - fz|/b=0.00e0 |z|2=1.510e-1
+j=36 alpha=1.845260e0 beta=3.521700e-1 |curl z - fz|/b=0.00e0 |z|2=1.449e-1
+j=37 alpha=1.885241e0 beta=3.411967e-1 |curl z - fz|/b=0.00e0 |z|2=1.687e-1
+j=38 alpha=1.806055e0 beta=5.589406e-1 |curl z - fz|/b=0.00e0 |z|2=2.571e-1
+j=39 alpha=1.330312e0 beta=7.811688e-1 |curl z - fz|/b=0.00e0 |z|2=2.281e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=40 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=3754
+j=40 alpha=1.444648e0 beta=5.046854e-1 |curl z - fz|/b=0.00e0 |z|2=1.629e-1
+j=41 alpha=1.918701e0 beta=3.931065e-1 |curl z - fz|/b=0.00e0 |z|2=1.566e-1
+j=42 alpha=1.848494e0 beta=4.307222e-1 |curl z - fz|/b=0.00e0 |z|2=1.612e-1
+j=43 alpha=2.023509e0 beta=5.771957e-1 |curl z - fz|/b=0.00e0 |z|2=1.673e-1
+j=44 alpha=2.194925e0 beta=4.977044e-1 |curl z - fz|/b=0.00e0 |z|2=1.541e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=45 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=4214
+j=45 alpha=2.105828e0 beta=4.334092e-1 |curl z - fz|/b=0.00e0 |z|2=1.535e-1
+j=46 alpha=1.917232e0 beta=4.748261e-1 |curl z - fz|/b=0.00e0 |z|2=1.697e-1
+j=47 alpha=1.795210e0 beta=4.924635e-1 |curl z - fz|/b=0.00e0 |z|2=1.930e-1
+j=48 alpha=1.726871e0 beta=5.601873e-1 |curl z - fz|/b=0.00e0 |z|2=2.807e-1
+j=49 alpha=1.363655e0 beta=6.210198e-1 |curl z - fz|/b=0.00e0 |z|2=2.122e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=50 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=4674
+j=50 alpha=1.607443e0 beta=3.617889e-1 |curl z - fz|/b=0.00e0 |z|2=1.523e-1
+j=51 alpha=1.823598e0 beta=3.310097e-1 |curl z - fz|/b=0.00e0 |z|2=1.356e-1
+j=52 alpha=1.970958e0 beta=2.869625e-1 |curl z - fz|/b=0.00e0 |z|2=1.378e-1
+j=53 alpha=1.988496e0 beta=3.427308e-1 |curl z - fz|/b=0.00e0 |z|2=1.418e-1
+j=54 alpha=2.019103e0 beta=3.625688e-1 |curl z - fz|/b=0.00e0 |z|2=1.459e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=55 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=5137
+j=55 alpha=2.070829e0 beta=4.097276e-1 |curl z - fz|/b=0.00e0 |z|2=1.458e-1
+j=56 alpha=1.972953e0 beta=3.228672e-1 |curl z - fz|/b=0.00e0 |z|2=1.449e-1
+j=57 alpha=1.901557e0 beta=3.023005e-1 |curl z - fz|/b=0.00e0 |z|2=1.429e-1
+j=58 alpha=1.872888e0 beta=4.016452e-1 |curl z - fz|/b=0.00e0 |z|2=1.766e-1
+j=59 alpha=1.527180e0 beta=5.782220e-1 |curl z - fz|/b=0.00e0 |z|2=1.687e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=60 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=5597
+j=60 alpha=1.685505e0 beta=5.193933e-1 |curl z - fz|/b=0.00e0 |z|2=1.582e-1
+j=61 alpha=2.060807e0 beta=6.161093e-1 |curl z - fz|/b=0.00e0 |z|2=1.453e-1
+j=62 alpha=2.295405e0 beta=3.929545e-1 |curl z - fz|/b=0.00e0 |z|2=1.795e-1
+j=63 alpha=1.853394e0 beta=3.641135e-1 |curl z - fz|/b=0.00e0 |z|2=1.701e-1
+j=64 alpha=1.785493e0 beta=3.218664e-1 |curl z - fz|/b=0.00e0 |z|2=1.688e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=65 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=6057
+j=65 alpha=1.883455e0 beta=3.392646e-1 |curl z - fz|/b=0.00e0 |z|2=1.556e-1
+j=66 alpha=1.887039e0 beta=3.178713e-1 |curl z - fz|/b=0.00e0 |z|2=1.453e-1
+j=67 alpha=1.849108e0 beta=3.102096e-1 |curl z - fz|/b=0.00e0 |z|2=1.547e-1
+j=68 alpha=1.841880e0 beta=3.711162e-1 |curl z - fz|/b=0.00e0 |z|2=1.724e-1
+j=69 alpha=1.548574e0 beta=4.626612e-1 |curl z - fz|/b=0.00e0 |z|2=1.717e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=70 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=6517
+j=70 alpha=1.629540e0 beta=4.055398e-1 |curl z - fz|/b=0.00e0 |z|2=1.509e-1
+j=71 alpha=1.783430e0 beta=3.934879e-1 |curl z - fz|/b=0.00e0 |z|2=1.562e-1
+j=72 alpha=2.020626e0 beta=4.011156e-1 |curl z - fz|/b=0.00e0 |z|2=1.889e-1
+j=73 alpha=2.430445e0 beta=4.913799e-1 |curl z - fz|/b=0.00e0 |z|2=1.681e-1
+j=74 alpha=2.201864e0 beta=3.478403e-1 |curl z - fz|/b=0.00e0 |z|2=1.482e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=75 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=6988
+j=75 alpha=1.896194e0 beta=3.099187e-1 |curl z - fz|/b=0.00e0 |z|2=1.556e-1
+j=76 alpha=1.764943e0 beta=4.450027e-1 |curl z - fz|/b=0.00e0 |z|2=2.172e-1
+j=77 alpha=1.637566e0 beta=6.638862e-1 |curl z - fz|/b=0.00e0 |z|2=2.903e-1
+j=78 alpha=1.349799e0 beta=5.680970e-1 |curl z - fz|/b=0.00e0 |z|2=1.729e-1
+j=79 alpha=2.049351e0 beta=4.689642e-1 |curl z - fz|/b=0.00e0 |z|2=1.511e-1
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=80 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=7451
+check: theta=3.938137e-1 rayleigh=3.938137e-1 E(y)=1.0000e0 |y|2=3.8948e-1 Lrows=["2.00e-15", "4.74e-16", "8.95e-17", "1.14e-16"] means=["1.95e-18", "4.62e-19", "8.74e-20", "1.11e-19"]

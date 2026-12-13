@@ -1,0 +1,1 @@
+Haar moment formula: E[q0^2]=1/4, E[q0^4]=1/8, normalisation 1, and sum identity exact for 1085 monomials (2R ≤ 22). OK

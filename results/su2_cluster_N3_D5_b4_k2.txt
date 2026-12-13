@@ -1,0 +1,6 @@
+su2_cluster N=3 D=5 m=91 beta=4 k=2 mode=coll
+  s_L=+1 s_R=+1: e0=6.70e-6 r=3.81400
+  s_L=+1 s_R=-1: e0=4.13e-6 r=3.40352
+  s_L=-1 s_R=+1: e0=4.13e-6 r=3.40352
+  s_L=-1 s_R=-1: e0=2.09e-6 r=2.96232
+  r_cluster(collinear) = 2.96232

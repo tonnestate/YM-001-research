@@ -1,0 +1,36 @@
+slice 2x2 |t|=0.4 arg=0.1: dim 16; Lidskii |sum l - Tr T|/|Tr T| = 1.82e-17, |sum l^2 - Tr T^2|/|Tr T^2| = 1.50e-15
+  sigma0/|l0| = 1.0059356659e0  ln = 5.918119e-3  ln/(ab) = 1.479530e-3; sigma1/|l0| = 9.457514e-1
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 1.637351e-2  per n = 4.093377e-3
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 7.626459e-2  per n = 4.766537e-3
+slice 2x2 |t|=0.4 arg=0.3: dim 16; Lidskii |sum l - Tr T|/|Tr T| = 1.47e-15, |sum l^2 - Tr T^2|/|Tr T^2| = 2.57e-15
+  sigma0/|l0| = 1.0389713838e0  ln = 3.823117e-2  ln/(ab) = 9.557792e-3; sigma1/|l0| = 1.005939e0
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 1.058546e-1  per n = 2.646366e-2
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 4.466627e-1  per n = 2.791642e-2
+slice 2x2 |t|=0.4 arg=0.6: dim 16; Lidskii |sum l - Tr T|/|Tr T| = 3.85e-16, |sum l^2 - Tr T^2|/|Tr T^2| = 3.43e-16
+  sigma0/|l0| = 1.0287730585e0  ln = 2.836689e-2  ln/(ab) = 7.091722e-3; sigma1/|l0| = 1.001131e0
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 1.317651e-1  per n = 3.294128e-2
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 5.124260e-1  per n = 3.202663e-2
+slice 2x3 |t|=0.4 arg=0.1: dim 64; Lidskii |sum l - Tr T|/|Tr T| = 1.58e-15, |sum l^2 - Tr T^2|/|Tr T^2| = 1.71e-14
+  sigma0/|l0| = 1.0067745171e0  ln = 6.751673e-3  ln/(ab) = 1.125279e-3; sigma1/|l0| = 9.954598e-1
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 2.263226e-2  per n = 5.658065e-3
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 9.161753e-2  per n = 5.726096e-3
+slice 2x3 |t|=0.4 arg=0.3: dim 64; Lidskii |sum l - Tr T|/|Tr T| = 4.16e-16, |sum l^2 - Tr T^2|/|Tr T^2| = 1.06e-14
+  sigma0/|l0| = 1.0345165760e0  ln = 3.393424e-2  ln/(ab) = 5.655707e-3; sigma1/|l0| = 1.033124e0
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 1.455434e-1  per n = 3.638585e-2
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 5.812666e-1  per n = 3.632916e-2
+slice 2x3 |t|=0.4 arg=0.6: dim 64; Lidskii |sum l - Tr T|/|Tr T| = 6.42e-16, |sum l^2 - Tr T^2|/|Tr T^2| = 5.43e-15
+  sigma0/|l0| = 1.0511524943e0  ln = 4.988718e-2  ln/(ab) = 8.314529e-3; sigma1/|l0| = 1.043216e0
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 1.918672e-1  per n = 4.796679e-2
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 7.685040e-1  per n = 4.803150e-2
+slice 3x3 |t|=0.4 arg=0.1: dim 512; Lidskii |sum l - Tr T|/|Tr T| = 1.40e-15, |sum l^2 - Tr T^2|/|Tr T^2| = 1.65e-12
+  sigma0/|l0| = 1.0078513370e0  ln = 7.820676e-3  ln/(ab) = 8.689640e-4; sigma1/|l0| = 1.007148e0
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 3.063152e-2  per n = 7.657880e-3
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 1.225339e-1  per n = 7.658368e-3
+slice 3x3 |t|=0.4 arg=0.3: dim 512; Lidskii |sum l - Tr T|/|Tr T| = 8.00e-15, |sum l^2 - Tr T^2|/|Tr T^2| = 1.39e-12
+  sigma0/|l0| = 1.0514709263e0  ln = 5.019007e-2  ln/(ab) = 5.576674e-3; sigma1/|l0| = 1.050989e0
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 2.010466e-1  per n = 5.026166e-2
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 8.041790e-1  per n = 5.026119e-2
+slice 3x3 |t|=0.4 arg=0.6: dim 512; Lidskii |sum l - Tr T|/|Tr T| = 1.23e-14, |sum l^2 - Tr T^2|/|Tr T^2| = 7.10e-13
+  sigma0/|l0| = 1.0718909839e0  ln = 6.942436e-2  ln/(ab) = 7.713818e-3; sigma1/|l0| = 1.071770e0
+  Weyl n=4: ln(sum sigma^n / sum|l|^n) = 2.779441e-1  per n = 6.948602e-2
+  Weyl n=16: ln(sum sigma^n / sum|l|^n) = 1.111766e0  per n = 6.948536e-2

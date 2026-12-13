@@ -1,0 +1,6 @@
+K= 2 (2j<= 1): label configs         64, admissible         32, channels C =           51, max m =      5, dense link dim            15625, log2 C = 5.67
+K= 3 (2j<= 2): label configs        729, admissible        359, channels C =          977, max m =     15, dense link dim          7529536, log2 C = 9.93
+K= 4 (2j<= 3): label configs       4096, admissible       2012, channels C =         9145, max m =     34, dense link dim        729000000, log2 C = 13.16
+K= 5 (2j<= 4): label configs      15625, admissible       7681, channels C =        55031, max m =     65, dense link dim      27680640625, log2 C = 15.75
+K= 6 (2j<= 5): label configs      46656, admissible      22956, channels C =       245963, max m =    111, dense link dim     567869252041, log2 C = 17.91
+K= 7 (2j<= 6): label configs     117649, admissible      57937, channels C =       888324, max m =    175, dense link dim    7529536000000, log2 C = 19.76

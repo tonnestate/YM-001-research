@@ -1,0 +1,3 @@
+delta=1.953125e-3 maxx=0.01584 (≤1/4 needed) C=bound/Δ²=250.0566 C·δ=0.4884
+delta=9.765625e-4 maxx=0.00787 (≤1/4 needed) C=bound/Δ²=244.9344 C·δ=0.2392
+delta=1.000000e-6 maxx=0.00001 (≤1/4 needed) C=bound/Δ²=240.0050 C·δ=0.0002

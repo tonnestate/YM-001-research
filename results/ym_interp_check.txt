@@ -1,0 +1,62 @@
+m=1 n= 4 E=1.5594e-1 z=4.5203e-2 e^2E-1=3.6598e-1 2B-Brect=8.7943e-2 n_k=4 16E(n_k)=2.4950e0 ok=true
+m=1 n= 8 E=4.8650e-3 z=1.2529e-3 e^2E-1=9.7775e-3 2B-Brect=2.5041e-3 n_k=8 16E(n_k)=7.7840e-2 ok=true
+m=1 n=11 E=3.7406e-4 z=9.4325e-5 e^2E-1=7.4839e-4 2B-Brect=1.8864e-4 n_k=8 16E(n_k)=7.7840e-2 ok=true
+m=1 n=12 E=1.5793e-4 z=3.9708e-5 e^2E-1=3.1591e-4 2B-Brect=7.9414e-5 n_k=8 16E(n_k)=7.7840e-2 ok=true
+m=1 n=13 E=6.6370e-5 z=1.6655e-5 e^2E-1=1.3275e-4 2B-Brect=3.3310e-5 n_k=8 16E(n_k)=7.7840e-2 ok=true
+m=1 n=14 E=2.7764e-5 z=6.9582e-6 e^2E-1=5.5530e-5 2B-Brect=1.3916e-5 n_k=8 16E(n_k)=7.7840e-2 ok=true
+m=1 n=16 E=4.7955e-6 z=1.2002e-6 e^2E-1=9.5910e-6 2B-Brect=2.4003e-6 n_k=16 16E(n_k)=7.6728e-5 ok=true
+m=1 n=20 E=1.368e-7 below f64 floor 1.6e-7: unresolved, skipped
+m=1 n=21 E=5.579e-8 below f64 floor 1.9e-7: unresolved, skipped
+m=1 n=22 E=2.268e-8 below f64 floor 2.3e-7: unresolved, skipped
+m=1 n=23 E=9.197e-9 below f64 floor 2.8e-7: unresolved, skipped
+m=1 n=24 E=3.717e-9 below f64 floor 3.3e-7: unresolved, skipped
+m=1 n=25 E=1.494e-9 below f64 floor 3.9e-7: unresolved, skipped
+m=1 n=26 E=5.850e-10 below f64 floor 4.6e-7: unresolved, skipped
+m=1 n=27 E=2.352e-10 below f64 floor 5.3e-7: unresolved, skipped
+m=1 n=28 E=8.242e-11 below f64 floor 6.1e-7: unresolved, skipped
+m=1 n=29 E=1.338e-11 below f64 floor 7.1e-7: unresolved, skipped
+m=1 n=30 E=-7.331e-12 below f64 floor 8.1e-7: unresolved, skipped
+m=1 n=31 E=-1.941e-11 below f64 floor 9.2e-7: unresolved, skipped
+m=1 n=32 E=-4.080e-11 below f64 floor 1.0e-6: unresolved, skipped
+m=1 n=33 E=-2.770e-11 below f64 floor 1.2e-6: unresolved, skipped
+m=1 n=34 E=-4.038e-11 below f64 floor 1.3e-6: unresolved, skipped
+m=1 n=35 E=-5.209e-11 below f64 floor 1.5e-6: unresolved, skipped
+m=1 n=36 E=-6.839e-12 below f64 floor 1.7e-6: unresolved, skipped
+m=1 n=37 E=-6.606e-11 below f64 floor 1.9e-6: unresolved, skipped
+m=1 n=38 E=-6.272e-11 below f64 floor 2.1e-6: unresolved, skipped
+m=1 n=39 E=-3.383e-11 below f64 floor 2.3e-6: unresolved, skipped
+m=1 n=40 E=-6.857e-11 below f64 floor 2.6e-6: unresolved, skipped
+m=1 ALL_OK=true
+m=0.5 n= 4 E=5.1459e-1 z=2.0846e-1 e^2E-1=1.7988e0 2B-Brect=3.5933e-1 n_k=4 16E(n_k)=8.2335e0 ok=true
+m=0.5 n= 8 E=8.5642e-2 z=2.6579e-2 e^2E-1=1.8683e-1 2B-Brect=5.2096e-2 n_k=8 16E(n_k)=1.3703e0 ok=true
+m=0.5 n=11 E=2.4429e-2 z=6.8640e-3 e^2E-1=5.0072e-2 2B-Brect=1.3662e-2 n_k=8 16E(n_k)=1.3703e0 ok=true
+m=0.5 n=12 E=1.6080e-2 z=4.4199e-3 e^2E-1=3.2682e-2 2B-Brect=8.8131e-3 n_k=8 16E(n_k)=1.3703e0 ok=true
+m=0.5 n=13 E=1.0570e-2 z=2.8538e-3 e^2E-1=2.1364e-2 2B-Brect=5.6968e-3 n_k=8 16E(n_k)=1.3703e0 ok=true
+m=0.5 n=14 E=6.9361e-3 z=1.8457e-3 e^2E-1=1.3969e-2 2B-Brect=3.6870e-3 n_k=8 16E(n_k)=1.3703e0 ok=true
+m=0.5 n=16 E=2.9699e-3 z=7.7356e-4 e^2E-1=5.9575e-3 2B-Brect=1.5464e-3 n_k=16 16E(n_k)=4.7518e-2 ok=true
+m=0.5 n=20 E=5.3146e-4 z=1.3524e-4 e^2E-1=1.0635e-3 2B-Brect=2.7046e-4 n_k=16 16E(n_k)=4.7518e-2 ok=true
+m=0.5 n=24 E=9.2225e-5 z=2.3234e-5 e^2E-1=1.8447e-4 2B-Brect=4.6467e-5 n_k=16 16E(n_k)=4.7518e-2 ok=true
+m=0.5 n=28 E=1.5584e-5 z=3.9089e-6 e^2E-1=3.1168e-5 2B-Brect=7.8178e-6 n_k=16 16E(n_k)=4.7518e-2 ok=true
+m=0.5 n=32 E=2.5753e-6 z=6.4478e-7 e^2E-1=5.1507e-6 2B-Brect=1.2896e-6 n_k=32 16E(n_k)=4.1206e-5 ok=true
+m=0.5 n=34 E=1.040e-6 below f64 floor 1.3e-6: unresolved, skipped
+m=0.5 n=35 E=6.594e-7 below f64 floor 1.5e-6: unresolved, skipped
+m=0.5 n=36 E=4.179e-7 below f64 floor 1.7e-6: unresolved, skipped
+m=0.5 n=37 E=2.645e-7 below f64 floor 1.9e-6: unresolved, skipped
+m=0.5 n=38 E=1.673e-7 below f64 floor 2.1e-6: unresolved, skipped
+m=0.5 n=39 E=1.057e-7 below f64 floor 2.3e-6: unresolved, skipped
+m=0.5 n=40 E=6.671e-8 below f64 floor 2.6e-6: unresolved, skipped
+m=0.5 ALL_OK=true
+m=0.05 n= 4 E=2.6268e0 z=4.8058e0 e^2E-1=1.9025e2 2B-Brect=2.4078e0 n_k=4 16E(n_k)=4.2028e1 ok=true
+m=0.05 n= 8 E=1.8055e0 z=2.0912e0 e^2E-1=3.6003e1 2B-Brect=1.6604e0 n_k=8 16E(n_k)=2.8888e1 ok=true
+m=0.05 n=11 E=1.4825e0 z=1.4012e0 e^2E-1=1.8396e1 2B-Brect=1.3471e0 n_k=8 16E(n_k)=2.8888e1 ok=true
+m=0.05 n=12 E=1.3970e0 z=1.2502e0 e^2E-1=1.5346e1 2B-Brect=1.2636e0 n_k=8 16E(n_k)=2.8888e1 ok=true
+m=0.05 n=13 E=1.3192e0 z=1.1233e0 e^2E-1=1.2992e1 2B-Brect=1.1876e0 n_k=8 16E(n_k)=2.8888e1 ok=true
+m=0.05 n=14 E=1.2481e0 z=1.0152e0 e^2E-1=1.1136e1 2B-Brect=1.1182e0 n_k=8 16E(n_k)=2.8888e1 ok=true
+m=0.05 n=16 E=1.1221e0 z=8.4117e-1 e^2E-1=8.4327e0 2B-Brect=9.9522e-1 n_k=16 16E(n_k)=1.7953e1 ok=true
+m=0.05 n=20 E=9.1873e-1 z=6.0261e-1 e^2E-1=5.2805e0 2B-Brect=7.9781e-1 n_k=16 16E(n_k)=1.7953e1 ok=true
+m=0.05 n=24 E=7.6090e-1 z=4.4873e-1 e^2E-1=3.5804e0 2B-Brect=6.4623e-1 n_k=16 16E(n_k)=1.7953e1 ok=true
+m=0.05 n=28 E=6.3488e-1 z=3.4293e-1 e^2E-1=2.5600e0 2B-Brect=5.2694e-1 n_k=16 16E(n_k)=1.7953e1 ok=true
+m=0.05 n=32 E=5.3240e-1 z=2.6696e-1 e^2E-1=1.9003e0 2B-Brect=4.3160e-1 n_k=32 16E(n_k)=8.5184e0 ok=true
+m=0.05 n=36 E=4.4803e-1 z=2.1069e-1 e^2E-1=1.4499e0 2B-Brect=3.5466e-1 n_k=32 16E(n_k)=8.5184e0 ok=true
+m=0.05 n=40 E=3.7797e-1 z=1.6803e-1 e^2E-1=1.1296e0 2B-Brect=2.9213e-1 n_k=32 16E(n_k)=8.5184e0 ok=true
+m=0.05 ALL_OK=true

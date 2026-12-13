@@ -1,0 +1,8 @@
+tree-level SF twist curvature, symmetric family, beta=1, l=6 T=6 -> 3 3
+fine   c_l      = 108.000000000043   (analytic 3 l^3/T = 108)  rank 3455/4536
+Wilson c_W(l/2) = 108.000000000000   (eps'=2eps)  rank 188/243
+blocked c_eff   = 108.000000000181   (Schur: z-rank 3267/4293, y-rank 188/243)
+residual (c_eff - c_l)/c_l = 1.272e-12 ; (c_W - c_l)/c_l = -4.034e-13
+|M_eff - M_W|_F / |M_W|_F = 0.663284 ; |l_eff - l_W| = 5.087200
+on twist response y*: y*.(M_eff-M_W).y* = -2.158e1 ; (l_eff-l_W).y* = -2.158e1
+y* range: min -2.000000 max 2.000000

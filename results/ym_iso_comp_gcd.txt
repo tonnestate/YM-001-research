@@ -1,0 +1,5 @@
+deg W_small=24 deg W_large=192 deg gcd=0
+squarefree parts: deg gcd(W_s,W_s')=0 deg gcd(W_l,W_l')=0
+ord_(1+t): small 0 large 0
+ord_(1-t): small 0 large 0
+ord_(1+t^2): small 0 large 0

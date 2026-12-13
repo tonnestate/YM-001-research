@@ -1,0 +1,7 @@
+slice 3x3, n=5, K=23
+t^15: Delta_z = 12/1   (W_n coef 381, logW_n/vol coef 156/45)
+t^19: Delta_z = 360/1   (W_n coef 5805, logW_n/vol coef 1080/45)
+t^20: Delta_z = 18/1   (W_n coef 27549, logW_n/vol coef -15777/90)
+t^21: Delta_z = 600/1   (W_n coef 21135, logW_n/vol coef 9690/45)
+t^22: Delta_z = -90/1   (W_n coef 97695, logW_n/vol coef 24345/45)
+t^23: Delta_z = 9000/1   (W_n coef 76455, logW_n/vol coef -3420/45)

@@ -1,0 +1,6 @@
+panels   200: E = 3.361258556968  sigma^2 = 6.625e-5  Temple lower bound eps_11 >= 3.361167385016
+panels   400: E = 3.361258556968  sigma^2 = 6.625e-5  Temple lower bound eps_11 >= 3.361167385016
+panels   800: E = 3.361258556968  sigma^2 = 6.625e-5  Temple lower bound eps_11 >= 3.361167385016
+panels  1600: E = 3.361258556968  sigma^2 = 6.625e-5  Temple lower bound eps_11 >= 3.361167385016
+trial params p1,p2,p3,c,d = [0.29784393310547025, 0.10539398193359284, -0.008507156372070331, 0.6001119613647431, 0.0]
+needed for D49.2: eps_11 > 3.2130 (margin 0.1482)

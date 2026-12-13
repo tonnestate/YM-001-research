@@ -1,0 +1,10 @@
+|b|=0.5: first arg/(pi/2) with |rho1|>=1: NaN
+|b|=1: first arg/(pi/2) with |rho1|>=1: NaN
+|b|=1.5: first arg/(pi/2) with |rho1|>=1: 0.8493
+|b|=2: first arg/(pi/2) with |rho1|>=1: 0.6384
+|b|=2.5: first arg/(pi/2) with |rho1|>=1: 0.5978
+|b|=3: first arg/(pi/2) with |rho1|>=1: 0.6302
+|b|=4: first arg/(pi/2) with |rho1|>=1: NaN
+|b|=6: first arg/(pi/2) with |rho1|>=1: 0.7616
+|b|=10: first arg/(pi/2) with |rho1|>=1: NaN
+|b|=20: first arg/(pi/2) with |rho1|>=1: NaN

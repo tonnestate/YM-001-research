@@ -1,0 +1,12 @@
+slice 3x4, n=7, K=31
+t^21: Delta_z = 8/1   (W_n coef 4, logW_n/vol coef 4/84)
+t^25: Delta_z = 336/1   (W_n coef 168, logW_n/vol coef 168/84)
+t^27: Delta_z = 672/1   (W_n coef 672, logW_n/vol coef 336/84)
+t^28: Delta_z = 30/1   (W_n coef 19261320, logW_n/vol coef -1059225/84)
+t^29: Delta_z = 11760/1   (W_n coef 5880, logW_n/vol coef 5880/84)
+t^30: Delta_z = -168/1   (W_n coef 52797416, logW_n/vol coef 19177004/420)
+t^31: Delta_z = 36960/1   (W_n coef 33600, logW_n/vol coef 18480/84)
+
+real	10m28,646s
+user	10m25,610s
+sys	0m0,140s

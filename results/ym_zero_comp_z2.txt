@@ -1,0 +1,42 @@
+slice 2x2 n=2: deg W_n=24 deg W_2n=48 | deg gcd(W_n,W_2n)=0 | deg gcd(W_n,W_n')=0 deg gcd(W_2n,W_2n')=0
+  ord_(1+t) : W_n 0  W_2n 0
+  ord_(1-t) : W_n 0  W_2n 0
+  ord_(1+t^2) : W_n 0  W_2n 0
+  after removing (1+-t),(1+t^2): deg gcd(rest_n,rest_2n)=0 deg gcd(rest_n,rest_n')=0 deg gcd(rest_2n,rest_2n')=0
+slice 2x2 n=3: deg W_n=36 deg W_2n=72 | deg gcd(W_n,W_2n)=0 | deg gcd(W_n,W_n')=0 deg gcd(W_2n,W_2n')=0
+  ord_(1+t) : W_n 0  W_2n 0
+  ord_(1-t) : W_n 0  W_2n 0
+  ord_(1+t^2) : W_n 0  W_2n 0
+  after removing (1+-t),(1+t^2): deg gcd(rest_n,rest_2n)=0 deg gcd(rest_n,rest_n')=0 deg gcd(rest_2n,rest_2n')=0
+slice 2x2 n=4: deg W_n=48 deg W_2n=96 | deg gcd(W_n,W_2n)=0 | deg gcd(W_n,W_n')=0 deg gcd(W_2n,W_2n')=0
+  ord_(1+t) : W_n 0  W_2n 0
+  ord_(1-t) : W_n 0  W_2n 0
+  ord_(1+t^2) : W_n 0  W_2n 0
+  after removing (1+-t),(1+t^2): deg gcd(rest_n,rest_2n)=0 deg gcd(rest_n,rest_n')=0 deg gcd(rest_2n,rest_2n')=0
+slice 2x3 n=2: deg W_n=36 deg W_2n=72 | deg gcd(W_n,W_2n)=0 | deg gcd(W_n,W_n')=0 deg gcd(W_2n,W_2n')=0
+  ord_(1+t) : W_n 0  W_2n 0
+  ord_(1-t) : W_n 0  W_2n 0
+  ord_(1+t^2) : W_n 0  W_2n 0
+  after removing (1+-t),(1+t^2): deg gcd(rest_n,rest_2n)=0 deg gcd(rest_n,rest_n')=0 deg gcd(rest_2n,rest_2n')=0
+slice 3x3 n=1: deg W_n=27 deg W_2n=54 | deg gcd(W_n,W_2n)=2 | deg gcd(W_n,W_n')=6 deg gcd(W_2n,W_2n')=3
+  common factor g (deg 2): coeffs [1, 2, 1]
+  peel counts: W_n 4, W_2n 1
+  ord_(1+t) : W_n 7  W_2n 2
+  ord_(1-t) : W_n 0  W_2n 0
+  ord_(1+t^2) : W_n 0  W_2n 2
+  after removing (1+-t),(1+t^2): deg gcd(rest_n,rest_2n)=0 deg gcd(rest_n,rest_n')=0 deg gcd(rest_2n,rest_2n')=0
+  repeated factor of W_n (deg 6): [1, 6, 15, 20, 15, 6, 1]
+slice 3x3 n=2: deg W_n=54 deg W_2n=108 | deg gcd(W_n,W_2n)=2 | deg gcd(W_n,W_n')=3 deg gcd(W_2n,W_2n')=3
+  common factor g (deg 2): coeffs [1, 2, 1]
+  peel counts: W_n 1, W_2n 2
+  ord_(1+t) : W_n 2  W_2n 4
+  ord_(1-t) : W_n 0  W_2n 0
+  ord_(1+t^2) : W_n 2  W_2n 0
+  after removing (1+-t),(1+t^2): deg gcd(rest_n,rest_2n)=0 deg gcd(rest_n,rest_n')=0 deg gcd(rest_2n,rest_2n')=0
+  repeated factor of W_n (deg 3): [1, 1, 1, 1]
+slice 2x3 n=1: deg W_n=18 deg W_2n=36 | deg gcd(W_n,W_2n)=0 | deg gcd(W_n,W_n')=3 deg gcd(W_2n,W_2n')=0
+  ord_(1+t) : W_n 2  W_2n 0
+  ord_(1-t) : W_n 0  W_2n 0
+  ord_(1+t^2) : W_n 2  W_2n 0
+  after removing (1+-t),(1+t^2): deg gcd(rest_n,rest_2n)=0 deg gcd(rest_n,rest_n')=0 deg gcd(rest_2n,rest_2n')=0
+  repeated factor of W_n (deg 3): [1, 1, 1, 1]

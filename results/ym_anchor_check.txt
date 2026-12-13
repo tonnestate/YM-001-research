@@ -1,0 +1,20 @@
+beta=  0.5 rho1=0.123718 q=0.162278 n*(exact)=3 n*(bound)=3
+beta=    1 rho1=0.240194 q=0.302776 n*(exact)=3 n*(bound)=4
+beta=    2 rho1=0.433127 q=0.500000 n*(exact)=4 n*(bound)=5
+beta=    4 rho1=0.658047 q=0.693000 n*(exact)=6 n*(bound)=7
+beta=    8 rho1=0.819249 q=0.829926 n*(exact)=9 n*(bound)=9
+beta=   16 rho1=0.907815 q=0.910635 n*(exact)=13 n*(bound)=13
+beta=   32 rho1=0.953503 q=0.954223 n*(exact)=19 n*(bound)=19
+beta=   64 rho1=0.976656 q=0.976837 n*(exact)=27 n*(bound)=27
+P1=true P2=true
+n=        4 beta=  0.52 bound=1.873e-10
+n=       15 beta=  1.01 bound=4.495e-113
+n=       56 beta=  1.50 bound=0.000e0
+n=      212 beta=  1.99 bound=0.000e0
+n=      808 beta=  2.49 bound=0.000e0
+n=     3081 beta=  2.99 bound=0.000e0
+n=    11755 beta=  3.48 bound=0.000e0
+n=    44842 beta=  3.98 bound=0.000e0
+n=   171057 beta=  4.48 bound=0.000e0
+n=   652530 beta=  4.98 bound=0.000e0
+P4 bound monotone decreasing after step 0

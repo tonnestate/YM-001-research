@@ -1,0 +1,8 @@
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false m=80 ritz_min=0.393814 ritz_max=3.000000 K>=2.5393 cg_its=7451 check: theta=3.938137e-1 rayleigh=3.938137e-1 E(y)=1.0000e0 |y|2=3.8948e-1  
+l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=true m=80 ritz_min=0.588717 ritz_max=3.000000 K>=1.6986 cg_its=7681 check: theta=5.887170e-1 rayleigh=5.887170e-1 E(y)=1.0000e0 |y|2=4.2387e-1  
+l=4 n1=2 s=[1.0, 1.0, 1.0, 1.0] noc=false m=80 ritz_min=0.206764 ritz_max=3.000000 K>=4.8364 cg_its=9407 check: theta=2.067641e-1 rayleigh=2.067641e-1 E(y)=1.0000e0 |y|2=1.4611e0  
+l=4 n1=2 s=[1.0, 1.0, 1.0, 1.0] noc=true m=80 ritz_min=0.285572 ritz_max=3.000000 K>=3.5017 cg_its=7680 check: theta=2.855717e-1 rayleigh=2.855717e-1 E(y)=1.0000e0 |y|2=1.5229e0  
+l=4 n1=4 s=[1.0, 1.0, 1.0, 1.0] noc=false m=80 ritz_min=0.206764 ritz_max=3.000000 K>=4.8364 cg_its=11356 check: theta=2.067641e-1 rayleigh=2.067641e-1 E(y)=1.0000e0 |y|2=1.4611e0  
+l=4 n1=4 s=[1.0, 1.0, 1.0, 1.0] noc=true m=80 ritz_min=0.087109 ritz_max=3.000000 K>=11.4799 cg_its=7680 check: theta=8.710873e-2 rayleigh=8.710873e-2 E(y)=1.0000e0 |y|2=6.3840e0  
+l=4 n1=8 s=[1.0, 1.0, 1.0, 1.0] noc=false m=80 ritz_min=0.206764 ritz_max=3.000000 K>=4.8364 cg_its=14865 check: theta=2.067641e-1 rayleigh=2.067641e-1 E(y)=1.0000e0 |y|2=1.4611e0  
+l=4 n1=8 s=[1.0, 1.0, 1.0, 1.0] noc=true m=80 ritz_min=0.022904 ritz_max=3.000000 K>=43.6614 cg_its=7680 check: theta=2.290351e-2 rayleigh=2.290351e-2 E(y)=1.0000e0 |y|2=2.5839e1  

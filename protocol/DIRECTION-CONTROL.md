@@ -190,3 +190,6 @@ EQUIVALENCES (G2: no gain in strength): spectral moment certificate (T035 §2) �
 
 Every task has four separate roles: prover, refuter, verifier, and **relevance checker**. The relevance checker
 answers G1, G2, G5 and G6 against §3 and can stop a branch even when the mathematics is correct.
+
+## 6. Konsolidierung 2026-12-06 (T158, verbindlich bis zur nächsten Revision)
+Route R1-H (Hamilton): T152 Satz 62 → T084 §1/§5 Zwei-Skalen-Satz → offen nur K1 (Grob-Schrödinger-Unterkante der Marginale Q_*μ_Ω bei ℓ★Λ=O(1), Merge-Lemma M1), K1′ (Energiewinkel θ<1 grob/fein, G10), K2 (wechselwirkendes d*, OBL-8), K4 (Mannigfaltigkeitsversion von T13-P11.1), K5 (Kontinuum). R1-E (T104-Brücke) braucht punktweises IR-BE bei ℓ★ (OFFEN) + B2/B3 + C1/(V). DO-NOT-RE-ATTACK-Liste: T158 §2.

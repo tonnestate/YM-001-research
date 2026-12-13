@@ -1,0 +1,10 @@
+# Maxwell control: lowest-momentum p=2pi/L transverse channel. U(1): O=sum sin(th_12) e^{ipx_1} (B_3, single photon); SU(2): O=sum 1/2tr P_12 e^{ipx_1}. EMPIRICAL.
+run | L | free-photon prediction 2 sin(pi/L) | a*E_eff(t)=ln C(t)/C(t+1)
+SU2_b2.4_L6 | 6 | 1.0000 | 0:3.092(0.107) 1:noise 2:noise
+U1_b1.5_L6 | 6 | 1.0000 | 0:3.475(0.137) 1:noise 2:noise
+SU2_b2.4_L8 | 8 | 0.7654 | 0:3.012(0.062) 1:1.698(0.395) 2:noise 3:noise
+U1_b1.5_L8 | 8 | 0.7654 | 0:3.753(0.213) 1:noise 2:noise 3:noise
+SU2_b2.4_L10 | 10 | 0.6180 | 0:2.863(0.046) 1:1.739(0.323) 2:noise 3:noise 4:noise
+U1_b1.5_L10 | 10 | 0.6180 | 0:3.532(0.076) 1:noise 2:noise 3:noise 4:noise
+SU2_b2.4_L12 | 12 | 0.5176 | 0:2.894(0.061) 1:1.754(0.295) 2:noise 3:noise 4:noise 5:noise
+U1_b1.5_L12 | 12 | 0.5176 | 0:3.606(0.111) 1:noise 2:noise 3:noise 4:noise 5:noise

@@ -1,0 +1,11 @@
+l=  4 theta0=0.7854 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=7.99e-15 F1''=-2.78560785 R_exact=-0.23213399
+l=  6 theta0=0.5236 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=4.26e-14 F1''=-6.42786318 R_exact=-0.23806901
+l=  8 theta0=0.3927 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=1.71e-13 F1''=-11.57089548 R_exact=-0.24106032
+l= 12 theta0=0.2618 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=2.27e-13 F1''=-26.35685541 R_exact=-0.24404496
+l= 16 theta0=0.1963 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=9.09e-13 F1''=-47.14265924 R_exact=-0.24553468
+l= 24 theta0=0.1309 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=2.91e-11 F1''=-106.71417840 R_exact=-0.24702356
+l= 32 theta0=0.0982 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=2.91e-11 F1''=-190.28544193 R_exact=-0.24776750
+
+real	0m44,183s
+user	1m25,531s
+sys	0m0,129s

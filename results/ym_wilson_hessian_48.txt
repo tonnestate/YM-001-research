@@ -1,0 +1,1 @@
+l= 48 theta0=0.0654 grad_max=0.0e0 col3_cross=0.0e0 lambda_dep=1.28e-9 F1''=-3643.73577759 R_exact=-2.10864339

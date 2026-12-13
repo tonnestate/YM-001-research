@@ -1,0 +1,11 @@
+L=8 beta=8 hot t=0.800 <w_mix>=0.21962 sd=0.00390 chi=4V*var=0.2496 <w_layer>=0.82038
+L=8 beta=8 hot t=0.900 <w_mix>=0.25567 sd=0.00409 chi=4V*var=0.2736 <w_layer>=0.82068
+L=8 beta=8 hot t=1.000 <w_mix>=0.29286 sd=0.00406 chi=4V*var=0.2696 <w_layer>=0.82085
+L=8 beta=8 hot t=1.100 <w_mix>=0.33507 sd=0.00574 chi=4V*var=0.5389 <w_layer>=0.82142
+L=8 beta=8 hot t=1.200 <w_mix>=0.38592 sd=0.00696 chi=4V*var=0.7936 <w_layer>=0.82382
+L=8 beta=8 hot t=1.300 <w_mix>=0.44693 sd=0.00560 chi=4V*var=0.5131 <w_layer>=0.82683
+L=8 beta=8 hot t=1.400 <w_mix>=0.52067 sd=0.00497 chi=4V*var=0.4051 <w_layer>=0.83127
+L=8 beta=8 hot t=1.500 <w_mix>=0.57736 sd=0.00338 chi=4V*var=0.1875 <w_layer>=0.83641
+L=8 beta=8 hot t=1.600 <w_mix>=0.61174 sd=0.00351 chi=4V*var=0.2020 <w_layer>=0.83953
+L=8 beta=8 hot t=1.700 <w_mix>=0.63495 sd=0.00404 chi=4V*var=0.2674 <w_layer>=0.84185
+L=8 beta=8 hot t=1.800 <w_mix>=0.65668 sd=0.00382 chi=4V*var=0.2397 <w_layer>=0.84424

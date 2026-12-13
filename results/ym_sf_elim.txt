@@ -1,0 +1,4 @@
+ELIM l=8 beta=3 n/chain=3000 mean=-0.523 VarJ=379.57 VarJ/c=7.908 tau_int=2.36 (window 19) resid C(2k)/C(0): k=1:0.3275 k=2:0.1818 k=4:0.0658 k=8:0.0166 k=16:0.0080 k=32:0.0019
+ELIM l=8 beta=8 n/chain=3000 mean=-0.201 VarJ=1096.44 VarJ/c=22.843 tau_int=2.29 (window 19) resid C(2k)/C(0): k=1:0.3444 k=2:0.1721 k=4:0.0523 k=8:0.0191 k=16:0.0108 k=32:0.0021
+ELIM l=4 beta=3 n/chain=4000 mean=-0.000 VarJ=34.65 VarJ/c=2.888 tau_int=1.08 (window 8) resid C(2k)/C(0): k=1:0.1398 k=2:0.0318 k=4:-0.0059 k=8:0.0042 k=16:0.0086 k=32:0.0102
+ELIM l=4 beta=8 n/chain=4000 mean=-0.071 VarJ=94.42 VarJ/c=7.868 tau_int=1.06 (window 6) resid C(2k)/C(0): k=1:0.1386 k=2:0.0157 k=4:-0.0042 k=8:-0.0006 k=16:0.0033 k=32:-0.0062

@@ -1,0 +1,18 @@
+m=1 level 4->9: E=2.097237e0  start [naive shape0 2.097237e0 vs stable 2.097237e0]
+m=1 level 9->18: E=3.317069e-2  B2(E_prev)=inf  ok=true [naive shape0 3.317068e-2 vs stable 3.317069e-2]
+m=1 level 18->37: E=9.552566e-6  B2(E_prev)=4.9888e-1  ok=true
+m=1 level 37->75: E=2.857438e-13  B2(E_prev)=2.1904e-8  ok=true
+m=1 level 75->150: E=1.456151e-28  B2(E_prev)=1.9596e-23  ok=true
+m=1.5 level 5->10: E=2.591995e-1  start [naive shape0 2.591995e-1 vs stable 2.591995e-1]
+m=1.5 level 10->21: E=3.109005e-4  B2(E_prev)=inf  ok=true
+m=1.5 level 21->43: E=1.743303e-10  B2(E_prev)=2.3307e-5  ok=true
+m=1.5 level 43->86: E=4.069377e-23  B2(E_prev)=7.2939e-18  ok=true
+m=0.7 level 4->8: E=4.936159e0  start [naive shape0 4.936159e0 vs stable 4.936159e0]
+m=0.7 level 8->17: E=3.487191e-1  B2(E_prev)=inf  ok=true [naive shape0 3.487191e-1 vs stable 3.487191e-1]
+m=0.7 level 17->35: E=1.527667e-3  B2(E_prev)=inf  ok=true
+m=0.7 level 35->70: E=2.182936e-8  B2(E_prev)=5.7322e-4  ok=true
+m=0.7 level 70->140: E=2.162158e-18  B2(E_prev)=1.1437e-13  ok=true
+m=0.05 level 4->9: E=3.891461e1  start [naive shape0 3.891461e1 vs stable 3.891461e1]
+m=0.05 level 9->18: E=2.593163e1  B2(E_prev)=inf  ok=true [naive shape0 2.593163e1 vs stable 2.593163e1]
+m=0.05 level 18->37: E=1.542512e1  B2(E_prev)=inf  ok=true
+m=0.05 level 37->75: E=6.642567e0  B2(E_prev)=inf  ok=true

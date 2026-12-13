@@ -1,0 +1,47 @@
+m=1 n= 2 E=7.535717e-1 X=2.520657e-1 C=5.015060e-1 ok=true
+m=1 n= 8 E=4.865016e-3 X=1.252149e-3 C=3.612867e-3 ok=true
+m=1 n=14 E=2.776414e-5 X=6.958187e-6 C=2.080595e-5 ok=true
+m=1 n=20 E=1.368e-7 below f64 floor 1.6e-7: unresolved
+m=1 n=21 E=5.579e-8 below f64 floor 1.9e-7: unresolved
+m=1 n=22 E=2.268e-8 below f64 floor 2.3e-7: unresolved
+m=1 n=23 E=9.197e-9 below f64 floor 2.8e-7: unresolved
+m=1 n=24 E=3.717e-9 below f64 floor 3.3e-7: unresolved
+m=1 n=25 E=1.494e-9 below f64 floor 3.9e-7: unresolved
+m=1 n=26 E=5.850e-10 below f64 floor 4.6e-7: unresolved
+m=1 n=27 E=2.352e-10 below f64 floor 5.3e-7: unresolved
+m=1 n=28 E=8.242e-11 below f64 floor 6.1e-7: unresolved
+m=1 n=29 E=1.338e-11 below f64 floor 7.1e-7: unresolved
+m=1 n=30 E=-7.331e-12 below f64 floor 8.1e-7: unresolved
+m=1 n=31 E=-1.941e-11 below f64 floor 9.2e-7: unresolved
+m=1 n=32 E=-4.080e-11 below f64 floor 1.0e-6: unresolved
+m=1 n=33 E=-2.770e-11 below f64 floor 1.2e-6: unresolved
+m=1 n=34 E=-4.038e-11 below f64 floor 1.3e-6: unresolved
+m=1 n=35 E=-5.209e-11 below f64 floor 1.5e-6: unresolved
+m=1 n=36 E=-6.839e-12 below f64 floor 1.7e-6: unresolved
+m=1 n=37 E=-6.606e-11 below f64 floor 1.9e-6: unresolved
+m=1 n=38 E=-6.272e-11 below f64 floor 2.1e-6: unresolved
+m=1 n=39 E=-3.383e-11 below f64 floor 2.3e-6: unresolved
+m=1 n=40 E=-6.857e-11 below f64 floor 2.6e-6: unresolved
+m=1 min C/n^4=1.925e-12 ALL_OK=true
+m=0.5 n= 2 E=1.360696e0 X=5.809772e-1 C=7.797183e-1 ok=true
+m=0.5 n= 8 E=8.564214e-2 X=2.623191e-2 C=5.941023e-2 ok=true
+m=0.5 n=14 E=6.936070e-3 X=1.844010e-3 C=5.092060e-3 ok=true
+m=0.5 n=20 E=5.314587e-4 X=1.352297e-4 C=3.962290e-4 ok=true
+m=0.5 n=26 E=3.802605e-5 X=9.554612e-6 C=2.847144e-5 ok=true
+m=0.5 n=32 E=2.575345e-6 X=6.447800e-7 C=1.930565e-6 ok=true
+m=0.5 n=34 E=1.040e-6 below f64 floor 1.3e-6: unresolved
+m=0.5 n=35 E=6.594e-7 below f64 floor 1.5e-6: unresolved
+m=0.5 n=36 E=4.179e-7 below f64 floor 1.7e-6: unresolved
+m=0.5 n=37 E=2.645e-7 below f64 floor 1.9e-6: unresolved
+m=0.5 n=38 E=1.673e-7 below f64 floor 2.1e-6: unresolved
+m=0.5 n=39 E=1.057e-7 below f64 floor 2.3e-6: unresolved
+m=0.5 n=40 E=6.671e-8 below f64 floor 2.6e-6: unresolved
+m=0.5 min C/n^4=1.035e-12 ALL_OK=true
+m=0.2 n= 2 E=2.246545e0 X=1.235009e0 C=1.011537e0 ok=true
+m=0.2 n= 8 E=5.557605e-1 X=2.421545e-1 C=3.136060e-1 ok=true
+m=0.2 n=14 E=1.994367e-1 X=7.155990e-2 C=1.278768e-1 ok=true
+m=0.2 n=20 E=7.399919e-2 X=2.326379e-2 C=5.073539e-2 ok=true
+m=0.2 n=26 E=2.740328e-2 X=7.898160e-3 C=1.950512e-2 ok=true
+m=0.2 n=32 E=1.004442e-2 X=2.739564e-3 C=7.304856e-3 ok=true
+m=0.2 n=38 E=3.634813e-3 X=9.580654e-4 C=2.676747e-3 ok=true
+m=0.2 min C/n^4=7.451e-10 ALL_OK=true

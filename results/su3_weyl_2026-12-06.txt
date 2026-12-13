@@ -1,0 +1,8 @@
+|chi|^2        = +1.0000000000 +0.0000000000i (want 1)
+chi^2          = -0.0000000000 +0.0000000000i (want 0)
+chi^3          = +1.0000000000 +0.0000000000i (want 1)
+chi^2 chibar   = -0.0000000000 -0.0000000000i (want 0)
+1              = +1.0000000000 +0.0000000000i (want 1)
+lam=0.05: rho(switch)/rho(no switch) = 1.1500
+lam=0.1: rho(switch)/rho(no switch) = 1.3000
+lam=0.2: rho(switch)/rho(no switch) = 1.6000

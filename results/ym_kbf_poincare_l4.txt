@@ -1,0 +1,14 @@
+POINC l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=false rinv=4 m=8 lam_min=2.000000e0 lam_max=16.0000 P=0.5000 P/l^2=0.03125
+POINC l=4 n1=1 s=[1.0, 1.0, 1.0, 1.0] noc=true rinv=0 m=8 lam_min=2.000000e0 lam_max=16.0000 P=0.5000 P/l^2=0.03125
+POINC l=4 n1=2 s=[1.0, 1.0, 1.0, 1.0] noc=false rinv=7 m=300 lam_min=5.857864e-1 lam_max=16.0000 P=1.7071 P/l^2=0.10669
+POINC l=4 n1=2 s=[1.0, 1.0, 1.0, 1.0] noc=true rinv=0 m=300 lam_min=5.857864e-1 lam_max=16.0000 P=1.7071 P/l^2=0.10669
+POINC l=4 n1=4 s=[1.0, 1.0, 1.0, 1.0] noc=false rinv=13 m=300 lam_min=5.857864e-1 lam_max=16.0000 P=1.7071 P/l^2=0.10669
+POINC l=4 n1=4 s=[1.0, 1.0, 1.0, 1.0] noc=true rinv=0 m=300 lam_min=1.522409e-1 lam_max=16.0000 P=6.5685 P/l^2=0.41053
+POINC l=4 n1=8 s=[1.0, 1.0, 1.0, 1.0] noc=false rinv=25 m=300 lam_min=5.857864e-1 lam_max=16.0000 P=1.7071 P/l^2=0.10669
+POINC l=4 n1=8 s=[1.0, 1.0, 1.0, 1.0] noc=true rinv=0 m=300 lam_min=3.842944e-2 lam_max=16.0000 P=26.0217 P/l^2=1.62636
+POINC l=4 n1=1 s=[1.0, -1.0, 1.0, 1.0] noc=false rinv=3 m=15 lam_min=5.857864e-1 lam_max=15.4142 P=1.7071 P/l^2=0.10669
+POINC l=4 n1=1 s=[-1.0, -1.0, 1.0, 1.0] noc=false rinv=3 m=300 lam_min=1.171573e0 lam_max=14.8284 P=0.8536 P/l^2=0.05335
+POINC l=4 n1=1 s=[1.0, -1.0, -1.0, 1.0] noc=false rinv=3 m=300 lam_min=1.171573e0 lam_max=14.8284 P=0.8536 P/l^2=0.05335
+POINC l=4 n1=1 s=[-1.0, -1.0, -1.0, 1.0] noc=false rinv=3 m=300 lam_min=1.757359e0 lam_max=14.2426 P=0.5690 P/l^2=0.03556
+POINC l=4 n1=1 s=[1.0, -1.0, -1.0, -1.0] noc=false rinv=3 m=300 lam_min=1.757359e0 lam_max=14.2426 P=0.5690 P/l^2=0.03556
+POINC l=4 n1=1 s=[-1.0, -1.0, -1.0, -1.0] noc=false rinv=3 m=9 lam_min=2.343146e0 lam_max=13.6569 P=0.4268 P/l^2=0.02667

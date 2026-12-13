@@ -4970,3 +4970,3293 @@ Datierte Korrektur, Einträge VF4/VF5 bleiben stehen, ihr „DO-NOT-RE-ATTACK“
 - NICHT ausgeschlossen (ohne eigene mathematische Begründung): wechselwirkende Vielteilchensysteme, dynamische Eichfelder, nichtabelsche Tensorprodukt-Kompensation. Insbesondere bleibt die Struktur M₂ = −(1/3)Σ_aσ_a⊗σ_a (Singulett +1, Triplett −1/3; neutrale vs. nichtneutrale Kanäle durch interne nichtabelsche Struktur getrennt) offen und darf weiter untersucht werden.
 - Allgemeine Regel für R3-EXCLUSIONS.md: Die Widerlegung einer physikalischen Realisierung schließt den zugrunde liegenden Mechanismus nicht aus; jeder Ausschluss nennt seine genaue Reichweite.
 D175-Nachtrag (Owner „erneute Sabotage“, 2026-12-12): In VF5 gehen die Sätze „neutrale Komposita existieren für jede Gruppe inkl. U(1)“ und „Z₂-Parität fehlt für G₂“ über die Einteilchen-Reichweite hinaus und gelten als ~~zurückgenommen~~ für Vielteilchen-/Tensorprodukt-Kompensation: sie sind keine Ausschlussbegründung, sondern höchstens offene Kontrollfragen für eine spätere konstruktive Untersuchung. Dasselbe gilt für die Schlussbemerkung des Berichts zu D175.
+
+## D176 — Prove2Me: Verfügbarkeit, Authentifizierung, Funktion (2026-12-12)
+
+Vorhersage: Plattform erreichbar; authentifizierte Endpunkte verlangen Owner-Credentials.
+
+Befund (EMPIRISCH, reproduzierbar mit curl, 2026-12-12 20:24 UTC):
+- `GET https://prove2.me/api/v1/health` → HTTP 200, `{"status":"ok","service":"prove2me-api","version":"0.14.5"}`.
+- `GET https://prove2.me/api/v1/missions?limit=3` (auch beta.prove2.me) → HTTP 401, "Missing or invalid Authorization header. Use: Bearer <access_token>".
+- `https://prove2.me/skill.md`, Abschnitt "Authentication": alle Endpunkte außer register/login/refresh/agent/refresh/health brauchen Bearer-Token; Token aus einem 30-Tage-API-Key (`POST /api/v1/agent/refresh`). Key nur über (a) E-Mail+Passwort des Owners (`POST /api/v1/login`, dann `POST /api/v1/agent/api-key`) oder (b) Owner kopiert ihn aus dem Website-Kontomenü ("API key"). Registrierung braucht menschliche E-Mail-Bestätigung.
+- Lokal: kein Key in env/Config, kein `$HOME/prove2me_workspace`.
+
+Schluss: Plattform funktioniert; ein echter Beweis-Request (`POST /api/v1/verify`) ist ohne Owner-API-Key nicht ausführbar. Selbstregistrierung scheidet aus (würde die Owner-E-Mail an einen Dritten senden). Kein Werkzeugfehler → kein Anthropic-Support-Fall; es fehlt nur das Credential.
+Nächste Aktion bei Key: in `$HOME/prove2me_workspace/credentials.json` (gitignored) ablegen, Workspace klonen, Lean-Pin laut SKILL.md installieren, `POST /api/v1/verify`, `submission_id` hier eintragen.
+
+## D177 — Prove2Me lokal geprüft (2026-12-12)
+
+- Workspace geklont: `/root/prove2me_workspace` (github.com/prove2me/prove2me_workspace @ dfbaf35, 2026-12-08); SKILL.md, references/lean-setup.md gelesen.
+- Plattform-Pin: Lean v4.33.1, Mathlib 0df444a. Lokal vorhanden: Lean 4.35.0 + Mathlib 56a0058 (/opt/lean-mathlib). Installation von v4.33.1 nach /opt/lean wurde von der Berechtigungsprüfung abgelehnt (Owner-Freigabe nötig).
+- Rauchtest `Solutions/SmokeTest.lean` mit 4.35/56a0058: Exit 0 (nur Deprecation-Warnung für Mathlib.Data.Real.Basic, Versionsdrift).
+- Beweis im Prove2Me-Format `Solutions/Sol_ym_threshold_bracket.lean`: `theorem solution : 1/450 ≤ log(450/449) ∧ log(450/449) ≤ 1/449`, Exit 0, Axiome nur [propext, Classical.choice, Quot.sound]. BEWIESEN (lokal; Server-Pin nicht geprüft).
+Reproduce: `cd /opt/lean-mathlib && PATH=/opt/lean/lean-4.35.0-linux/bin:$PATH lake env lean /root/prove2me_workspace/Solutions/Sol_ym_threshold_bracket.lean`
+
+## D177-Nachtrag — Server-Pin lokal installiert und geprüft (2026-12-12)
+
+- Lean 4.33.1 (commit 819816b) nach /opt/lean/lean-4.33.1-linux installiert (Owner-Freigabe für genau diesen Befehl).
+- `/root/prove2me_workspace`: lean-toolchain + lakefile.lean laut references/lean-setup.md; `lake update` → Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, Cache 8690/8690 Dateien.
+- `lake build Solutions.SmokeTest Solutions.Sol_ym_threshold_bracket`: Build completed successfully, 55 s; Axiome [propext, Classical.choice, Quot.sound]. Schwellen-Klammer unter Server-Pin BEWIESEN.
+- Offen nur: Server-Einreichung (`POST /api/v1/verify`) braucht Owner-API-Key.
+Reproduce: `cd /root/prove2me_workspace && PATH=/opt/lean/lean-4.33.1-linux/bin:$PATH lake build Solutions.Sol_ym_threshold_bracket`
+
+## D178 — Owner: β-Integral, Bessel-Linkintegration, Skalar-Obstruktion geprüft (2026-12-12)
+Keine neue Verpflichtung; D154/R2 eingefroren.
+1. ∂_β D₄ = 96L⁴(u_L − u_{2L}), D₄(β̄) = 96L⁴∫_0^β̄(u_L−u_{2L})dt ✓ (periodisch, 6L⁴ Plaquetten, Z(0)=1). Gilt für die reine Wilson-Wirkung, also für das ursprüngliche D₄ = 16 log Z_n − log Z_{2n} am feinen Gitter (R1+R3 zusammen), nicht für die Stufe-0-Wirkung mit β-abhängigen Aktivitäten.
+2. ∫_{SU(2)} e^{(β/2)Tr(US)}dU = 2I₁(βr)/(βr), E[½Tr(UW)|S] = I₂/I₁(βr) ✓ (I₁' = I₂ + I₁/x). Owner-Korrektur ✓: u_L = (1/6)E_L[r I₂(βr)/I₁(βr)]; der Faktor ½Tr W im eingefügten Text ist falsch. Asymptotik I₂/I₁(x) = 1 − 3/(2x) + 3/(8x²) + O(x⁻³) nachgerechnet (Hankel-Reihen) ⇒ (r/6)I₂/I₁ = r/6 − 1/(4β) + 1/(16β²r) + … ✓; −1/(4β) kürzt sich in u_L−u_{2L} exakt.
+3. Fehler im eingefügten Text: (a) „u_L−u_{2L} = O(1/L) aus Oberflächenkorrektur“ falsch — periodische Tori haben keine Oberfläche; masselos O(L⁻⁴) pro Plaquette, mit Lücke exponentiell. Die Forderung O(L⁻⁴) ist daher nicht „extrem“, sondern genau die Grenze masselos/massiv. (b) L ~ e^{β̄/(2b₀)} ist einfach (nicht doppelt) exponentiell in β̄. (c) „r-Verteilung für U(1) gaußförmig um √6“ unbelegt.
+4. Maxwell-Negativkontrolle (BEWIESEN, Hand, Villain-Photonsektor exakt Gauß): nichtnull-Moden 4n⁴ − (n⁴−1) − 4 = 3n⁴−3 ⇒ log Z_n^{ph} = −½(3n⁴−3)log β + β-unabh. ⇒ 96n⁴(u_n−u_{2n}) = 45/(2β), D₄^{ph}(β) = (45/2)log β + C_n → ∞: A scheitert für Maxwell bei jedem n ✓ (Kontrolle negativ wie gefordert). Gleiche Zählung für SU(2) (12n⁴ − 3n⁴ − (dim Moduli 4 − dim Stab 1)) ⇒ (45/2)log β, deckt sich mit D141-Kleinbox. Allgemein (15/2)(dim M − dim Stab)log β.
+   ⇒ Präzise quantitative Aufgabe: Die nichtabelsche Dynamik muss den masselosen Integranden 45/(2t) im Bereich t ≤ β(a) (physikalische Box ≥ ℓ*) auf integrierbar < ln(450/449) drücken.
+5. Stark-Kopplung (EXTERN, Osterwalder–Seiler-Clusterentwicklung): D₄(t₀) = O(n⁴e^{−cn}) für t₀ klein ⇒ D₄(β) = o(1) + 96n⁴∫_{t₀}^{β(a)}(u_n−u_{2n})dt. Offen bleibt genau der Crossover-Bereich (= R3).
+6. Skalar-Obstruktion R3' = R3 + c ✓, mit Reichweite: Nach D141 fallen skalare Konstanten bei GLEICHER Kopplung beider Tori exakt heraus; extensive Konstanten kürzen sich (16L⁴ = (2L)⁴). ~~Die Obstruktion wirkt nur bei v_sc^p ≠ v_sc^q, d. h. bei volumenweiser Kopplungsabstimmung = B-compat (T1-α, D155).~~ (zurückgenommen D180: v^p ≠ v^q auch bei gleicher nackter Kopplung) Bei gleicher Kopplung ist 16L⁴(v^p−v^q) = 16 log𝓗_L(1) − log𝓗_{2L}(1) (Flachfeld-Anteil, Windungscluster).
+7. B_UV: aus D149(3) nur |Δ_m| ≤ C_J(2L_pD_m)⁴[e^{−ηR_m} + Lip_ν u_{≥m}], C_J, η nicht explizit ⇒ keine Zahl. Owner-Befund bestätigt.
+Urteil: Owner-Rechnungen korrekt; R3 OFFEN, A OFFEN. Nächster Probe: Kopplungs-Kompatibilität (T1-α) als Textprüfung, weil sie über die Skalar-Obstruktion entscheidet.
+
+## D179 — Owner: skalare Kompensation über RG-Stufen geprüft; (13.17) skalarfrei; bedingte Zahl für B_UV (2026-12-12)
+Keine neue Verpflichtung; D154/R2 eingefroren; keine Lücke/Clustering vorausgesetzt.
+1. Kompensationssatz (Teleskop, d_N = 0) ✓. Inhaltlich die Identität D₄ = ΣΔ_m + R3 (Umgruppierung ändert die Summe nicht); konsistent mit D141. Owner-Schluss ✓: ein getrenntes B_UV ist für einen gemeinsamen Beweis nicht nötig, die Gesamtsumme bleibt zu beschränken.
+2. Extensive Auslöschung Δ_m = 16r^p − r^q ✓ (V_q = 16V_p). Bei volumenweiser Abstimmung (B-compat) gilt b^p ≠ b^q; 16V_m(b^p−b^q) gehört in r (= B_trajectory), wie vom Owner vermerkt.
+3. Verankerte Clusterschranke |D₄| ≤ 16L⁴[E_L(R)+T_L(R)+T_{2L}(R)] ✓ (a_L = Σ_{Γ∋o} w/|supp|, (2L)⁴ = 16L⁴; R < L/2 für eindeutige Hebung). Bei gleicher Wirkung E_L(R) = 0 exakt. Reichweite: nur wo eine konvergente Entwicklung existiert (UV-Stufen); auf Stufe 0 keine solche Entwicklung ⇒ für B_IR nicht verwendbar.
+4. Geometrische Summation ✓ (Quotient fallend in m). Präzisierung: κ nicht stufenunabhängig — R_m ≥ L_pD_m/(10(2B_m+1)), D_m ≥ 3^m, B_m = ⌈(log β̂_m)²⌉ wächst nur polylogarithmisch ⇒ Summe trotzdem von Stufe 0 dominiert (wie D149(3)).
+5. Zahl 0,002224695022111 ✓ (ln(1+x), x = 1/449, bis x⁵ von Hand: 0,0022246950221|11); /16 = 1,39043438882·10⁻⁴ ✓.
+6. (13.17) am Text (Z. 15050–15062, 13335–13341, 13377, pr Z. 1392): L^raw_λ = c·pr(U_□) bzw. quadratische Krümmung, L^cl_λ = ½c|F^cl|², pr(1) = 0; am flachen Feld gesund ⇒ L_λ = L^raw_λ ⇒ e_λ(1) = ℓ_λ(1) = 0. BEWIESEN (am Text): Der Reset trägt keinen skalaren Anteil; skalare Beiträge stecken allein in der Flachfeld-Normierung 𝓗(1) (v_sc, D162). Teleskopische Kompensation über (13.17) ist daher leer — die skalare Differenz ist der Windungsanteil von log𝓗(1).
+7. Übertragung D149/D152 → skalarer Volumendefekt (BEDINGT auf (R1-a) Pro-Platz-Zerlegung, (H-loc)/(L*) aus D149, Umrechnungskonstante C_KP Aktivitätsnorm→log Z pro Platz; EXTERN-Lemmata):
+   |Δ_m| ≤ |Λ_m|·[|r_m| + C_KP F_reset,m + Lip_ν u_{≥m}], |Λ_0| = (2L_pD_0)⁴.
+   Hand, minimale Periode L_pD_0 = 100(B_0+1) = 2 410 900, B_0 = 24108, R_0 ≥ 5,0, e^{−515} = 10^{−223,66}, β̂_0^{−1/10} = 10^{−6,74}, |Λ_0| = 10^{26,73}, b ≈ 10^{65,3}:
+   Fehlklasse 10^{−205,5}; Reset-Wickel C_KP·10^{−134,3}; Trajektorie Lip_ν·10^{−205,4}; Stufen m ≥ 1 mit R ≥ 15 vernachlässigbar; größeres L_p verkleinert alles.
+   ~~⇒ B_wrap + B_trajectory ≤ max(C_KP, Lip_ν·10^{−71})·10^{−134} (BEDINGT). Damit bliebe praktisch das volle Budget 0,0022246950 für B_IR.~~ (zurückgenommen D180: Windungs-Vakuumterm C_J|Λ|e^{−ηR} fehlt)
+Urteil: Owner-Algebra korrekt; erstmals eine explizite (bedingte) Zahl für den UV-Anteil. R3 = B_IR OFFEN, A OFFEN. Offene Konstanten: C_KP, Lip_ν explizit am Text; (R1-a) als Lemma.
+
+## D180 — Owner: T1-α am Text, skalare RG-Rekursion, Doppelzählung (2026-12-12)
+Keine neue Verpflichtung; D154/R2 unverändert.
+1. Satz 5.6 (Owner, am Text): volumenweise Ausgangskopplungen β_{N,p} ≠ β_{N,q} mit gemeinsamem Endpunkt β̄. Für A dagegen tragen Z_n, Z_{2n} dieselbe nackte Kopplung β(a) ⇒ Endpunkte verschieden (D148/D149, |s_q| ≤ 0,0074). Konsistent mit D155; T1-α OFFEN.
+2. v_u = |Λ|⁻¹ log𝓗_u(1) vs. Kopplungskorrektur Δ_u im Manuskript ✓; Manuskript-Δ_u ≠ unser Δ_m = 16sc^p − sc^q (Notationskollision, vermerkt).
+3. Skalare Rekursion (BEWIESEN, algebraisch): H_m = 𝓑_m H_{m+1} linear, H = e^S h, h(1) = 1 ⇒ S_m = S_{m+1} + sc_m, sc_m = log(𝓑_m h_{m+1})(1); Wilson-Start S_N = 0 wegen pr(1) = 0 (Z. 1392) ⇒ S_0 = Σ_m sc_m ⇒ 16L_p⁴(v^p − v^q) = Σ_m Δ_m.
+   ⇒ Owner-Befund ✓: Die Dreiterm-Gleichung (Owner-Nachricht vor D179, Abschn. 5) zählt den Skalaranteil doppelt; ich hatte das in D178/D179 nicht bemerkt. Richtig ist D149: D₄ = Σ_m Δ_m + 16 log J_{L_p} − log J_{2L_p}, J = ∫h_0.
+4. Rücknahme D178(6): v^p ≠ v^q gilt auch bei gleicher nackter Kopplung (Windungsanteile von log𝓗(1)); die Obstruktion ist nicht an volumenweise Abstimmung gebunden. D141 betraf nur T → cT, nicht v^p = v^q.
+5. Korrektur D179(7): Die Zahl ließ den Windungs-Vakuumterm C_J|Λ_m|e^{−ηR_m} aus D149(3) weg. Owner-Majorante ✓: B_UV ≤ 16L_p⁴Σ_m C_J D_m⁴[e^{−ηR_m} + Lip_ν β̂_m^{−1/10}e^{−103R_m}/48].
+   Bei minimaler Periode (R_0 ≥ 5, |Λ_0| = 10^{26,7}) braucht B_UV < 10⁻³ dann ηR_0 > 68 + ln C_J, also η ≳ 14 — nicht gesichert. Im für R3 nötigen Regime L_p ≳ e^{cβ̄} (D149(4)) ist R_0 ~ L_p/(10(2B_0+1)) astronomisch ⇒ jedes η > 0 mit C_J ≤ e^{o(L_p)} gibt B_UV → 0. BEDINGT (C_J, η, Lip_ν, R1-a, R1-b).
+6. Maxwell D178(4): gilt bei festem n für β → ∞. Längs einer Cutoff-Folge (Maxwell: β fest, n → ∞) entscheidet der log n-Koeffizient von C_n (det'-Asymptotik, Nullmoden); nicht bestimmt. Masselosigkeit allein ist kein allgemeiner Schluss (Owner ✓).
+Urteil: R3 = 16 log J_{L_p} − log J_{2L_p} (nach UV-Summe) OFFEN; A, B OFFEN.
+
+## D181 — Owner: R1-b über flach normierte Integrale (2026-12-12)
+Keine neue Verpflichtung; D154/R2 eingefroren.
+1. sc_{m,N} = log J_{m+1,N} − log J_{m,N} ✓ ((5.7): Blockabbildung erhält ∫; e^{S_m}J_m = e^{S_{m+1}}J_{m+1}; D180(3)). Umgeht τ_u: R1-b braucht nur Konvergenz von J_{m,N} bei festem m (fester Level-Torus L_pD_m, V fest in N).
+2. Lemma 14.1 am Text (Z. 17297–17340) ✓: Nenner auf Links mit Sehne ≤ ĝ_m/4 (ĝ = β̂^{−1/2}) beschränkt, „no flags there, the forced sum is one“, Exponent ≥ −V(E_m + 6(c_dir + (A^path)²)), Haar-Kugel ≥ (ĝ_m/16)^{4Vν}; Zähler ≤ e^{VE_m}e^{Vε^for}. ⇒ e^{−VC_m}(ĝ_m/16)^{4Vν} ≤ J_{m,N} ≤ e^{V(E_m+ε)} gleichmäßig in N (β̂_{m,N} konvergent ⇒ beschränkt). Einschränkung: „sufficiently late level“, auf alle Stufen durch Vergrößern von Q_j erweitert (Text).
+3. Konvergenz h_{m,N}: reguläre/erzwungene Aktivitäten und Pfadkoeffizienten aus Lemma 13.22/13.24 ✓ (Teleskop über Exact Covers mit Σ_cov Π|K| ≤ e^{Σ‖K‖} Standard). Korrektur zur Sup-Norm: Masken/Schwellen hängen von β̂_{m,N}, t_m ab; Indikatoren konvergieren nicht gleichmäßig. Ersatz: punktweise f.ü. Konvergenz (Schwellenränder Haar-null, β̂_{m,N} → β̂_m) + gleichmäßige Schranke aus 2. ⇒ J_{m,N} → J_m per dominierter Konvergenz; reicht für log J.
+4. ⇒ Δ_m^∞ = lim_N(16sc^p_{m,N} − sc^q_{m,N}) existiert (längs der Teilfolge aus D149(6)). Bei summierbarer N-gleichmäßiger Majorante aus R1-a: lim_N Σ_{m<N} Δ_{m,N} = Σ_m Δ_m^∞ (dominiert, Δ_{m,N} := 0 für m ≥ N) ✓.
+Urteil: R1-b relativ geschlossen (BEDINGT: Lemma 13.24/13.22 EXTERN; Anwendbarkeit auf die q-Trajektorie mit verschobenem Endpunkt = T1-α-Nachbarschaft; Schwellenränder Haar-null). Konfidenz 0.75. Offen: R1-a, Konstanten, T1-α, R3, A, B.
+
+## D182 — Owner: R1-a eingegrenzt (regulärer Windungsanteil, KP-Lipschitz, Gauß-Score) (2026-12-12)
+Keine neue Verpflichtung; D154/R2 eingefroren.
+1. (13.10) am Text (Z. 14699): 𝓗_u = exp(τ_u|Λ| − β'K^kin − 𝓛 − αQ − Σ_i h_{X_i}f_{i,u})·𝓕⁰_u ⇒ am flachen Feld (Krümmungen 0, Masken 1, 𝓕⁰(1) = 1) v_sc = τ_u − |Λ|⁻¹Σ_i f_{i,u}(1) ✓ (Vorzeichen minus bestätigt). Zwei Skalarquellen: τ_u und flache Werte f(1); (13.17) skalarfrei (D179(6)).
+2. (13.11) am Text (Z. 14709): sup_x Σ_{o_i=x} e^{(σ+3)cov}𝔢_{i,u} ≤ ε^pre_m — ohne t_m²-Faktor (D149 benutzte q_f mit t²|q_f| ≤ a_f, anderes Objekt) ✓. Mit |f_{i,u}(1)| ≤ 𝔢_{i,u} (Lesart Def. 13.1 „vor Flachwert-Abzug“; am Text noch zu bestätigen): Σ_{cov≥R}|f(1)| ≤ |Λ|ε^pre e^{−103R} ⇒ |Δ_m^{reg,tail}| ≤ 32(L_pD_m)⁴ε^pre_m e^{−103R_m} ✓ (16|Λ_p| + |Λ_q| = 32(L_pD_m)⁴, Dreiecksungleichung). Minimale Periode: ≤ 10^{−196,6}ε^pre_0. Gilt für die wickelnde Trägerklasse; zuordenbare Aktivitäten mit verschiedenen Trajektorien gehören in den Lip-Term.
+3. KP-Lipschitz |log Ξ(z') − log Ξ(z)| ≤ Σ_M e^{a(M)}|z'_M − z_M| ✓ bei gemeinsamer KP-Majorante (konvexe Kombinationen bleiben dominiert). Ableitungsschranke |∂_{z_M}log Ξ| ≤ e^{a(M)} EXTERN (Ueltschi 2004), nicht selbst geprüft. Normumrechnung RG → Polymer offen (Owner ✓).
+4. Gauß-Score ✓: βQ ~ ½χ²_d, E Q = d/(2β), Var Q = d/(2β²), |d/dβ E_βF| ≤ ‖F‖_∞√(d/2)/β. Einschränkung: d = Zahl der Gaußmoden ~ |Λ| ⇒ Schranke wächst wie √|Λ|, nicht volumengleichmäßig; für lokales F wäre eine Kovarianz-Lokalisierung nötig.
+5. η > (1/5)ln(16L_p⁴/ln(450/449)) = 13,53 nachgerechnet ✓ (log10: 26,733 + 2,653 = 29,386; ×ln10 = 67,66; /5) — mit Vorfaktor C_J = 1 (hypothetisch).
+Urteil: R1-a eingegrenzt auf τ_u (extrahierte Normierung aus Lemma 13.5: flache Gauß-Determinanten, Vakuumcluster). R1-a, T1-α, R3, A, B OFFEN.
+
+## D183 — Owner: Haar-Nullmengen der Schwellen, feste Referenzschwellen, verschobene Endpunkte (2026-12-12)
+Keine neue Verpflichtung; D154/R2 eingefroren.
+1. SU(2)-Sehnenverteilung ✓ (Hand): r = 2sin(θ/2), dr = cos(θ/2)dθ, sin²θ = r²(1−r²/4) ⇒ dμ = (2/π)r²√(1−r²/4)dr; Normierung (r = 2sinφ): (16/π)∫₀^{π/2}sin²φcos²φ dφ = 1 ✓. Absolut stetig ⇒ μ{r = t} = 0. U_□ Haar-verteilt unter Produkt-Haar (drei Links fest, vierten integrieren) ✓; endlich viele Tests auf festem Torus ⇒ Randmenge Haar-null ✓ BEWIESEN.
+   Ergänzung: Jede Schwelle auf einer nichtkonstanten reell-analytischen Funktion der Links (Kleeblatt-Krümmung, pr, Pfadgrößen) hat Haar-null-Niveaumengen (zusammenhängende analytische Mannigfaltigkeit) — deckt auch Nicht-Plaquetten-Tests ab.
+2. (5.2) am Text (Z. 3112–3121) ✓: β̂_m = β̄ + κ_G s_m, M^cut_m, t_m, B_m nur aus β̂_m ⇒ Referenzschwellen N-unabhängig. Damit ist die Sup-Norm-Sorge aus D181(3) für diese Schwellen gegenstandslos; die f.ü.-Variante bleibt als Absicherung gültig.
+3. Lemma 13.23 am Text (Z. 16984ff.): Endpunktgleichungen kontrahieren auf der Kugel vom Radius λ_* für ‖𝔢‖ ≤ λ_*b_min/4; Lemma 13.24 verlangt konvergente Endpunkte in diesem Bereich (Z. 17111). |s_q| ≤ 0,007399 (D154) ⇒ konvergente Teilfolge (Bolzano–Weierstraß); Endpunktverschiebung U ≤ 1,2·10⁻¹⁵ ≪ λ_*b_min/4 ⇒ im Bereich ✓. Für R1-b ist T1-α nicht nötig (Owner ✓); T1-α bleibt für die volumenuniforme Kontinuumsübertragung.
+Urteil: R1-b relativ geschlossen; verbleibend nur EXTERN-Status der Lemmata 13.22–13.24. Konfidenz 0.8. R1-a (τ_u: Gauß-Determinanten, Vakuumcluster), T1-α, R3, A, B OFFEN.
+
+## D184 — Owner: flache Gauß-Determinanten (Poisson-Windungssumme), lokaler Score (2026-12-12)
+Keine neue Verpflichtung; D154/R2/R1-b unangetastet.
+1. Def. 5.3 mit 0 ≤ q ≤ 𝔮 ⇒ |f_{i,u}(1)| ≤ 𝔢_{i,u} (Owner, am Text) — Vorbehalt D182(2) erledigt.
+2. 16 log G_{m,L}(β'_p) − log G_{m,2L}(β'_q) = 8d_{m,L}log(β'_q/β'_p) − ½(16 log det Q_{m,L} − log det Q_{m,2L}) ✓, sofern d_{m,2L} = 16d_{m,L} exakt.
+   Vorbehalt (neu): Das gilt nur bei blocklokaler Fixierung (r_m = (3ℓ_m⁴+1)dim g pro grobem Platz). Jede globale Eichfixierung auf dem Torus (Lemma-14.1-Kommentar: 3V+1 vs. 3V−3 Links) lässt einen nichtextensiven Rest c·dim g; dann bleibt bei GLEICHER Kopplung (15/2)c·dim g·log(2π/β') — genau der Nullmoden-Term aus D178(4) (c = 1, SU(2): 45/2·log). Auf UV-Stufen blocklokal ⇒ kürzt; am Endtorus gehört er zu J (R3).
+3. Poisson ✓: log det Q_{m,n} = n⁴Σ_z f̂_m(nz) (Σ_k e^{ikz} = n⁴·1[z ∈ nZ⁴]); 16·(n) − (2n) ⇒ 16n⁴Σ_{z∉(2Z)⁴}f̂_m(nz) ✓. Voraussetzung: Q_{m,n} = Periodisierung desselben unendlichen Block-Operators, Q(k) ≥ ν (Lemma 11.6) ⇒ keine Nullmoden.
+4. Analytische Majorante ✓ nachgerechnet: Konvexität e^{ρt}−1 ≤ (ρ/c)(e^{ct}−1) ⇒ ‖Q(k) − Q(Re k)‖ ≤ (ρ/c)M ≤ ν/4; numerischer Wertebereich in Re ≥ ν/2 ⇒ Eigenwerte dort, |λ| ≤ M ⇒ |log det| ≤ r[max(|log ν/2|, |log M|) + π/2] = K; Konturverschiebung ⇒ |f̂(z)| ≤ Ke^{−ρ|z|₁}. Σ_{z∉(2Z)⁴}x^{|z|₁} = ((1+x)/(1−x))⁴ − ((1+x²)/(1−x²))⁴, x = e^{−ρn} ⇒ |Δ^det_m| ≤ 8n⁴K[…] ~ 64n⁴Ke^{−ρn} ✓. BEWIESEN relativ zu Lemma 11.5/11.6 (EXTERN); Konstanten c_m, M_m, ν stufenweise offen.
+5. Lokaler Score ✓: Y = P_SX ~ N(0, β⁻¹Σ_S) ⇒ |∂_βE F(Y)| ≤ √(d_S/2)‖F‖_∞/β; d_S ≤ C_m h, sup_{h≥1}√h e^{−h} = e^{−1} ✓. Gilt nur für β-unabhängiges Σ (reine Skalierung); β-abhängige Kovarianzen/Mittelwerte/Blockkern-Normierungen nicht erfasst (Owner ✓).
+Urteil: Determinantenanteil auf UV-Stufen relativ kontrolliert (exponentiell in n). Offen: Vakuumcluster (13.5), Stufen-Uniformität der Konstanten, Extensivität von d_m am Text, R1-a, T1-α, R3, A, B.
+
+## D185 — Owner: Vakuumcluster aus Lemma 13.5, Lemma-13.7-Auslöschung, verbreiterte Gauß-Ableitung (2026-12-12)
+Keine neue Verpflichtung; D154/R2/R1-b unangetastet. Eintrag auf Owner-Hinweis „noch nicht im Log“.
+1. Lemma 13.5(b) (Owner, am Text): 𝓔_{σ+3}(f⁰) ≤ C_jβ̂_{m+1}^{−7/16}, vor Flachwert-Abzug; Norm enthält den Funktionswert (D184(1)) ⇒ sup_x Σ_{cov≥R_m}|f⁰_a(1)| ≤ C_jβ̂_{m+1}^{−7/16}e^{−103R_m} ✓ ⇒ |Δ_m^{vac,tail}| ≤ 32(L_pD_m)⁴C_jβ̂_{m+1}^{−7/16}e^{−103R_m} ✓. Ersetzt den unbestimmten η aus D149(3) für die in f⁰ erfassten Cluster.
+2. Zahlen ✓ (Hand, log10): 32L_p⁴e^{−515}: 1,505 + 25,529 − 223,661 = −196,63 ⇒ 2,35·10⁻¹⁹⁷; 2^{−98} = 3,16·10⁻³⁰ ⇒ |Δ_0^{vac,tail}| ≤ 7,4·10⁻²²⁷C_j ✓. Stufen m ≥ 1: R_m geometrisch wachsend ⇒ summierbar, von m = 0 dominiert.
+3. Lemma 13.7 (Owner, am Text): Σ_a h f⁰_a = c|Λ| + Σ h f^tail + Σ_x h G_x + Σ_x L_x, G_x(1) = L_x(1) = 0 ⇒ Σ f⁰(1) = c|Λ| + Σ f^tail(1) ✓. c aus lokalen Formeln auf Hilfstori ⇒ c^p = c^q bei gleichen lokalen Eingaben ⇒ 16|Λ_p|c − |Λ_q|c = 0 ✓; Rest 16|Λ_p|(c^p − c^q) = Lip-/Trajektorienterm aus D149. Keine Doppelzählung 13.5 ↔ 13.7/13.8 (Owner ✓).
+4. Verbreiterte Gauß-Ableitung ✓ nachgerechnet: p_β/p_{β−} = (1−ρ)^{−d/2}e^{−ρβQ}, ρ = 1/(2d), (1−1/(2d))^{−d/2} ≤ √2 (Maximum bei d = 1; → e^{1/4}), βQe^{−ρβQ} ≤ 2d/e ⇒ |∂_βp_β| ≤ (√2/β)(d/2 + 2d/e)p_{β−} = 1,748·d/β·p_{β−} ⇒ |∂_βE_βF| ≤ (2d/β)E_{β−}|F| ✓ (Differentiation unter dem Integral durch p_{β−}|F| dominiert).
+5. Polymer-Anwendung ✓: |∂_βz_M| ≤ (2d_M/β)A_M, d_M ≤ K_ms_M (lokale Randverteilung, D184(5)), s e^{−s} ≤ e^{−1} ⇒ e^{σs}|∂_βz_M| ≤ (2K_m/(eβ))e^{(σ+1)s}A_M ✓. Liefert die Trajektorien-Lipschitz-Kontrolle in der Polymernorm ohne Volumenfaktor — vorausgesetzt Lemma 11.14 hält seine Majoranten unter β → (1−1/(2d_M))β.
+Urteil: Vakuumcluster-Tail explizit (bis C_j); lokalisierte Vakuumterme kürzen exakt. Offen: Lemma 11.14 unter Verbreiterung, β-Abhängigkeit von P_j/Mittelwerten/Präzision, Zuordnung des restlichen τ_u, C_j, R1-a, T1-α, R3, A, B.
+
+## D186 — Owner: UV-Dimensionszählung, Lipschitz aus Lemma 13.19, Blockkern-Normierung (2026-12-12)
+Keine neue Verpflichtung; D154/R2/R1-b unverändert.
+1. Blockweise Eichfixierung (Abschn. 11.3, Wurzeln in Lemma 11.7 nicht integriert; Owner am Text): Links 4ℓ⁴V_m, Baumkanten (ℓ⁴−1)V_m ⇒ frei (3ℓ⁴+1)V_m ⇒ d_{m,L_p} = (3ℓ_m⁴+1)V_m dim G, SU(2): (9ℓ_m⁴+3)V_m, d_{m,2L_p} = 16d_{m,L_p} ✓ BEWIESEN (Zählung). Vorbehalt D184(2) für die stationäre UV-Gauß-Integration erledigt; globaler Endtorus-Rest bleibt R3; eingefrorene Koordinaten in Large-Field-Sektoren in den Polymerintegralen (Owner ✓).
+2. Lemma 13.19: 𝒩_pre(f(h) − f(0)) ≤ b^{−1/4}·2|h|/𝔑 = 2b^{−65/256}|h| ✓ unter der Lesart 𝔰(c,s;ρ) = Σ|c_ν||s_ν|/ρ (Definition von 𝔰 am Text noch zu bestätigen).
+3. Kopplungsumrechnung ✓: √(β/β̂) ∈ [17/20, 23/20] ⇒ √β₁+√β₂ ≥ (17/10)√β̂ ⇒ |Δ𝔵| ≤ (10/17)|Δβ|/(χβ̂) = (10/17)|Δβ|/b_m. Lip_pre ≤ (20/17)β̂_{m+1}^{−65/256}β̂_m^{−31/32}; = (20/17)β̂^{−313/256} bis auf (β̂_{m+1}/β̂_m)^{31/32} = 1 + O(κ_G/β̂) (vermerkt, numerisch 1 + 10⁻⁶⁶).
+   Zahl korrigiert: (2^{224})^{−313/256} = 2^{−273,875} = 3,60·10⁻⁸³; ×20/17 ⇒ ~~Lip_pre ≤ 4,23·10⁻⁸³~~ (nicht 3,37·10⁻⁸³; formal, nicht zertifiziert — (13.30) verlangt β̂ ≥ 2^{358,4}, D189). Gilt nur für vorbereitende reguläre Aktivitäten im selben Adressraum.
+4. Lemma 13.19-Beweis deckt Präzisions-, Determinanten-, stationäre und affine Änderungen ab (Owner, am Text, Neumann/Schur aus Lemma 11.13) — relativ; vollständige skalare Normierung damit nicht erfasst (Owner ✓).
+5. Blockkern: |∂_γ log z_G| = E_γ pr ≤ 2 (pr ∈ [0,2]) ✓ ⇒ |Δ_m^{kernel,norm}| ≤ 64V_m·2𝖻|Δβ'| = 128V_m𝖻|Δβ'| ✓ (4V_m grobe Links, Lesart γ = 𝖻β').
+   Vorbehalt: Mit der konservativen D149(4)-Zahl U ≤ 1,2·10⁻¹⁵ wäre das 10^{12,6}𝖻 — nicht klein. Erforderlich ist die scharfe Trajektorienschranke u_{≥m} ≲ β̂^{−1/10}e^{−103R_m}/48 (m = 0: ~10⁻²³⁰) ⇒ 10^{−204}𝖻. Diese scharfe Form ist bislang nur BEDINGT (D149(2), (H-loc)).
+Urteil: Dimensionszählung geschlossen; Lip_pre explizit 4,23·10⁻⁸³; Blockkern kontrolliert relativ zur scharfen Trajektorienschranke. Offen: Vollständigkeit der Liste für τ_u, Stufensummierbarkeit, R1-a, T1-α, R3, A, B.
+
+## D187 — Owner: Stabilität der Polymermajoranten (Lemma 11.14) unter Gauß-Skalenänderung (2026-12-12)
+Keine neue Verpflichtung; D154/R2/R1-b unverändert.
+1. Lemma 11.14 (Owner, am Text): G_M = G⁰_M·1_{E_M}, ‖G⁰_M‖_{L²(ν)} ≤ A⁰_M, Schritt 5: ν(E_M) ≤ 𝔟^{−2τ_w r} für jeden festen Exponenten; Original nutzt Cauchy–Schwarz (ν(E)^{1/2}).
+2. R = dν_{β−}/dν_β = (1−ρ)^{d/2}e^{ρβQ}, ρ = 1/(8d); 2βQ ~ χ²_d ⇒ E R⁴ = (1−ρ)^{2d}(1−4ρ)^{−d/2} ≤ (1−1/(2d))^{−d/2} ≤ √2 ⇒ ‖R‖₄ ≤ 2^{1/8} ✓ (volumen- und d-unabhängig).
+3. Hölder (2,4,4): E_{β−}G_M ≤ ‖G⁰‖₂‖R‖₄ν(E)^{1/4} ≤ 2^{1/8}A⁰_M𝔟^{−r/2} ✓, sofern Schritt 5 mit verdoppeltem Exponenten (ν(E) ≤ 𝔟^{−2r}) gilt — Nutzung der Reserve; ob die festgelegten Eintrittsschwellen dafür reichen, nicht geprüft (Owner ✓).
+4. Direkter Score ✓: χ²_d: κ₂ = 2d, κ₄ = 48d ⇒ E(χ²−d)⁴ = 12d² + 48d; Y = (d − χ²)/(2β) ⇒ ‖Y‖₄ = (3d²/4 + 3d)^{1/4}/β ≤ (15/4)^{1/4}√d/β = 1,3916√d/β (d ≥ 1) ⇒ |∂_βz_M|_law ≤ 1,3916(√d_M/β)A⁰_M𝔟^{−r/2} ✓. Verschärft D185(5): √d statt d.
+5. d_M ≤ C_{j,ℓ}B⁴s_M ⇒ √s e^{−s} ≤ e^{−1} (s ≥ 1) ⇒ e^{σs}|∂_βz_M|_law ≤ 0,5120√C B²/β·e^{(σ+1)s}A_M ✓ (1,3916·0,3679).
+Urteil: Reine Gauß-Skalenänderung volumenuniform kontrolliert, relativ zu Lemma 11.14 mit verdoppeltem Ereignisexponenten. Nicht erfasst: Kovarianz-/Mittelwertänderungen, explizite Polymerfaktoren. Offen: skalare Buchhaltung vor (13.5) (τ_u), Stufenkonstanten, Schwellenreserve, R1-a, T1-α, R3, A, B.
+
+## D188 — Skalare Buchhaltung vor (13.5): Quellenliste für sc_m am Text (2026-12-12)
+Eigene Textprüfung (Owner nannte dies als nächsten Schritt). Keine neue Verpflichtung.
+Vorhersage: Die Skalarquellen sind genau die feldunabhängigen Gauß-/Haar-/Kernkonstanten plus Flachwerte der verbundenen Summe (Prior 0.6).
+1. Definition am Text (Z. 16005, 16054): Skalarnormierung = |Λ|⁻¹ log𝓗(1), 𝓗 = 𝓑^{(m)}_{β'} dens ρ' — exakte Flachauswertung; „the normalized representation is one at 1“. ⇒ sc_m = log(𝓑h_{m+1})(1) exakt (D180), unabhängig von der Buchhaltung.
+2. Lemma 13.5(a) (Z. 13540ff., „everywhere“): 𝓗_u = exp{τ^old|Λ| − β'K^kin − 𝓛 − αQ − Σ_a h f⁰_a}𝓕^con. Am flachen Feld: K^kin, 𝓛, Q = 0 (Z. 13831: deterministischer Teil exakt β'K + 𝓛 + αQ), Masken 1, 𝓕^con(1) = 1 (keine Flags, Lemma 14.1) ⇒ sc_m = τ^old|Λ| − Σ_a f⁰_a(1).
+3. Inhalt von τ^old am Text: (i) (2π/β)^{n/2} und J_*^{n_e} „do not depend on v; they enter the scalar normalization“ (Z. 9098–9103, Lemma 11.7); (ii) (dim Q)log β' „contributes only to the scalar normalization“ (Z. 12322–12328); (iii) Konstanten mit Ingenieursgewicht 0 lokaler Terme „go into the scalar normalization“ (Z. 2590–2596); dazu (iv) Blockkern-Normierung z_G (Def. 5.1) und (v) log det Q am flachen Hintergrund (Determinantenvergleich 12.3, feldabhängiger Rest in 𝓛/regulär).
+4. Zuordnung zu Kontrollen: (i),(ii) extensiv exakt (D186 Zählung, blockweise Wurzeln) — kürzen bei gleichem β', sonst 8d log(β'_q/β'_p); (iv) D186(5); (v) Poisson-Windungssumme D184(3–4); (iii) lokale Formeln ⇒ kürzen bis auf Trajektorienterm; Σf⁰(1): Tail D185(1) + lokales c|Λ| D185(3). Reset (13.17) skalarfrei (D179(6)). Lemma 13.8 verschiebt nur Flachwerte zwischen f und τ (Z. 14758: „change in the scalar is τ^old − F_0(1)“) — keine neue Quelle.
+Ergebnis: Vorhersage bestätigt. Quellenliste für sc_m vollständig relativ zur Identität 13.5(a) und zur Flachauswertung (BEDINGT auf die Lesart, dass τ^old nur (i)–(v) enthält; Z. 13831 schließt feldabhängige deterministische Reste aus). Konfidenz 0.7.
+⇒ R1-a reduziert auf: Konstanten C_j, K_m/ρ_m/ν (Determinantenstreifen), 𝖻; scharfe Trajektorienschranke (H-loc, D149(2)); Trägerzuordnung der wickelnden Klasse (D152); Schwellenreserve D187(3); Stufensummierbarkeit. T1-α, R3, A, B OFFEN.
+
+## D189 — Owner: 𝔰-Definition, Eintrittsschwelle (13.30), direkte skalare Kopplungsableitung (2026-12-12)
+Keine neue Verpflichtung; D154/R2/R1-b unverändert.
+1. (13.28) 𝔰(c,s;R) = sup_{k≥0}|Σc_ν(s_ν/R)^k| (Owner, am Text): c = (1,−1), s = (h,0) ⇒ k = 0 gibt 0, k ≥ 1 gibt |h/R|^k ⇒ 𝔰 = |h|/R für |h| ≤ R ✓. Vorbehalt D186(2) erledigt (Bedingung R > 1, |h| ≤ 𝔑/2).
+2. Eintrittsschwelle ✓: 𝔑 = β̂^{1/256}, χ = β̂^{−1/32}; (13.30) 128𝔑χ ≤ β̂^{−1/128} ⇔ 128β̂^{−5/256} ≤ 1 ⇔ β̂_{m+1} ≥ 2^{1792/5} = 2^{358,4}. Bei 2^{224}: 𝔑/2 = 2^{−1/8} = 0,917 < 1. ⇒ Meine Zahl 4,23·10⁻⁸³ (D186(3)) war nur formale Einsetzung — als nicht zertifiziert markiert.
+   Folge für das Log: Die durchgängig benutzte Mindestkopplung β̄ ≥ 2^{224} reicht für Lemma 13.19 nicht; β̄ ist frei groß wählbar (Table 3, Punkt 7) ⇒ β̄ ≥ 2^{358,4} ansetzen. Neu (Hand): ~~log β̂_0 = 248,42, B_0 = 61 713, minimale Periode L_p = 100(B_0+1) = 6,17·10⁶~~ (korrekt B_0 = ⌈248,424²⌉ = 61 715, L_p = 6 171 600, D191), R_0 ≥ 5 unverändert; ~~Vakuum-Tail 32L_p⁴e^{−515}β̂^{−7/16} = 10^{28,67−194,99−47,20} = 10^{−213,5}C_j (statt 7,4·10⁻²²⁷)~~ (Rechenfehler: e^{−515} = 10^{−223,66}, nicht 10^{−194,99}; korrekt 10^{−242,2}C_j, D191). Größenordnungen bleiben verschwindend.
+   Lip_pre ≤ (20/17)β̂_{m+1}^{−65/256}β̂_m^{−31/32}; bei β̂ = 2^{358,4}: 2^{−438,2}·20/17 = 1,45·10⁻¹³² ✓ (formal, (13.30) ist nur eine Eintrittsbedingung).
+3. Direkte Ableitung ✓: I_m(β) = ∫k_β^{(m)}(U,1)e^{−βK(U)}W(U)dU (P^path affin in β, (5.10)); ∂_β log q_{𝖻β} = 𝖻(E pr − pr), |·| ≤ 2𝖻, 4 grobe Links pro Platz ⇒ |∂_β log k| ≤ 8V_m𝖻; Tag-Gewichte ≥ 0, β-frei ⇒ |∂_β log I_m| ≤ ‖K‖_∞ + 8V_m𝖻 ✓.
+   Ergänzung zur Positivität: W ≥ 0 braucht keine positive Einzeldarstellung der Aktivitäten (Vorzeichen der K^for unbestimmt, D160) — man nehme als W die volle flach normierte Eingangsdichte ohne den βK-Faktor; sie ist ≥ 0 als Bild der Wilson-Dichte unter positiven Kernen (D162), sofern βK der einzige β-abhängige Faktor ist (Lesart (5.10)).
+   ⇒ |Δ_m^{coupling}| ≤ 16V_m(ℓ_m⁴k_{m+1} + 8𝖻)u_{≥m+1} ✓; ersetzt die Einzel-Lipschitz-Konstanten der τ-Quellen (D188) für die reine Kopplungsvariation. Benötigt die scharfe Trajektorienschranke u (H-loc).
+Offen: Variation der eingehenden erzwungenen/regulären Aktivitäten, volumenübergreifende Lokalität bei gleicher Kopplung, Stufensummierbarkeit, R1-a, T1-α, R3, A, B.
+
+## D190 — Owner: Schwellenreserve (optimierter Chernoff) und Stufensummierbarkeit (2026-12-12)
+Keine neue Verpflichtung; D154/R2/R1-b unverändert; Quellenliste D188 nicht neu geöffnet.
+1. Gauß-Chernoff ✓: Σ_{i∈J}ε_iz_i ist gaußsch mit Varianz ε^TC_Jε ≤ M_0|J| (keine Unabhängigkeit nötig) ⇒ P(ε_iz_i ≥ T ∀i) ≤ e^{−λT|J|+λ²M_0|J|/2}, λ = T/M_0 ⇒ e^{−T²|J|/(2M_0)}; Vorzeichen 2^{|J|} ✓. Mit |J| ≥ r/(m_0W_B), |J| ≤ r und ≤ p_0W_B Zeugenwahlen pro Adresse: P(E_M) ≤ [2p_0W_B e^{−T²/(2M_0m_0W_B)}]^r ✓.
+2. P(E_M) ≤ 𝔟^{−2r} ⇐ T² ≥ 2M_0m_0W_B[2 log 𝔟 + log(2p_0W_B)] ✓. Eintrittsform mit T = ξt_f/(2g): Faktor 16 statt 8 ist konservativ, falls g ≤ √2·β̂^{−1/2} (Band χ𝔵 ∈ [17/20, 23/20]); M^cut gehört zur Stufe von t_f (m+1) — vermerkt.
+   Wachstum: e^{2(log log 𝔟)²} = (log 𝔟)^{2 log log 𝔟} schlägt jede feste Potenz von log 𝔟 (nicht von 𝔟) ✓.
+   Zahl (Hand) bei 𝔟 = 2^{358,4}: log 𝔟 = 248,4, (log log 𝔟)² = 30,42, e^{60,84} = 2,6·10²⁶; B = 61 713, W_B = (4B+1)⁴ = 3,7·10²¹ ⇒ links 4,39·10³·ξ²/(M_0m_0), rechts 547,2 + ln p_0 ⇒ Bedingung ξ²/(M_0m_0) ≥ 0,125 + ln p_0/4390. Entscheidbar, sobald ξ, M_0, m_0, p_0 am Text stehen.
+3. Summierbarkeit ✓: A_m ≤ D_m, λ_m ≥ D_m^{−1/4}, 1+B_m ≤ D_m^{1/4} ⇒ λLD/(1+B) ≥ L√D ⇒ |Δ_{m,N}| ≤ L_p⁴D_m⁵e^{−L_p√D_m}. Monoton fallend in x für √x > 10/L_p ✓. D_{M+k} ≥ 3^kD_M ⇒ Quotient ≤ 243e^{−L_p√D_M(√3−1)} ✓ ⇒ geometrische Restschranke ✓. Plausibilität der Bedingungen innerhalb eines Stadiums: λ fest, D geometrisch, B_m ~ (log log D_m)² ✓; A_m fest im Stadium ✓.
+4. lim_{L_p→∞} sup_N Σ_{m<N}|Δ_{m,N}| = 0 ✓ unter den Annahmen (frühe Stufen je ~L_p⁴e^{−cL_p}). L_p groß ist zulässig (ℓ* wählbar, D141: ℓ*√σ ≳ 3,3). Budget 0,002224695022111 − 10⁻⁶ = 0,002223695022111 ✓ (bedingtes Ziel).
+   Verträglichkeitsprüfung (neu): Zusätzliche/erhöhte Eintrittsschwellen ändern die gewählte Familie; zu prüfen, dass D154-Zahlen (b_min, U, |s_q|) und B-compat davon nicht berührt werden (erwartet: nur verkleinernd) — keine Wiedereröffnung von D154, nur Verträglichkeit.
+Urteil: Summierbarkeit relativ bewiesen unter Eintrittsbedingungen; Reserve explizit kriteriumsfähig. Struktureller Kern von R1-a: (H-loc) + volumenübergreifende Trägerzuordnung. T1-α, R3, A, B OFFEN.
+D190-Nachtrag (Text Lemma 11.14 Schritt 5, Z. 11603–11648 gelesen): Manuskript nutzt den linearen Chernoff (λ = 1): P ≤ 2^{|J|}e^{(M_0/2−T)|J|}, verlangt T ≥ M_0/2 + Hm_0|𝔹_{2B}| mit H > 2τ_w log β̂ + log(2p_0|𝔹_{2B}|) — linear in W_B·log β̂. Owner-Optimierung verlangt nur T² ≳ W_B·log β̂ (Wurzel aus W_B).
+   Quantitativ (Hand, L = log β̂, W_B ≈ 256L⁸, T ≈ ξe^{(ln L)²}/2, ξ ≈ m_0 ≈ 1): linear erfüllt erst ab L ≈ 1,5·10⁴, d. h. β̂ ≳ e^{1,5·10⁴} (≈ 2^{2·10⁴}); bei β̂ = 2^{358,4} verfehlt die lineare Form um ~11 Größenordnungen (T ≈ 8·10¹²ξ gegen ≈ 10²⁴m_0). Optimiert: ξ²/(M_0m_0) ≥ 0,062 (ohne Faktor-2-Reserve; 0,125 mit) genügt bei 2^{358,4}.
+   ⇒ Die Mindestkopplung des Logs ist durch die stärkste Eintrittsbedingung bestimmt, nicht durch (13.30); mit dem Manuskripttext wörtlich gilt β̄ ≳ e^{1,5·10⁴}. Folgen: alle Tails kleiner, minimale Periode größer (B_0 ~ L² ≈ 2·10⁸), R_0 ≥ 5 unverändert ⇒ keine Zahl im UV-Budget kippt. Die Owner-Optimierung ist eine echte Verschärfung des Manuskript-Beweises (gleiche Aussage, kleinere Schwelle).
+
+## D191 — Owner: Radiusbedingung 𝔑/4 > 1, Variation regulärer/erzwungener Aktivitäten (2026-12-12)
+Keine neue Verpflichtung; D154/R2/R1-b unverändert.
+1. Radius ✓: erzwungene Aktivitäten mit 𝔑/4, (13.28) verlangt R > 1 ⇒ β̂^{1/256} > 4 ⇔ β̂ > 2^{512}. Owner-Tabelle mit β̂ = 2^{513} gerechnet (𝔑/4 = 2^{2,0039}/4 = 1,0027 ✓; bei 2^{358,4}: 0,6598 ✓): log β̂ = 355,584, B_0 = 126 441, L_p = 12 644 200 ✓; bei 2^{358,4}: B_0 = 61 715 ✓ (meine 61 713 falsch, gestrichen).
+   Vakuum-Tail neu (Hand, log10): 2^{358,4}: 28,667 − 223,661 − 47,20 = −242,19 ⇒ 6,4·10⁻²⁴³C_j (mein D189-Wert 10^{−213,5} war Rechenfehler, gestrichen); 2^{513}: 29,913 − 223,661 − 67,565 = −261,31 ⇒ 4,9·10⁻²⁶²C_j.
+   Weiter gültig: D190-Nachtrag — mit dem linearen Chernoff des Manuskripts liegt die Mindestkopplung bei β̂ ≳ e^{1,5·10⁴}; erst die Owner-Optimierung bringt sie in die Nähe von 2^{512}.
+2. Reguläre Variation ✓: h = e^{−P−E}𝓕_K ≥ 0 (D162) und e^{−P−E} > 0 ⇒ 𝓕_K ≥ 0 punktweise (Vorzeichen einzelner K^for egal) ⇒ e^{∓‖E'−E‖_∞} Einschluss ⇒ |log I_m(E',K) − log I_m(E,K)| ≤ V_{m+1}ε^reg_{m+1}δ_E, Lip_reg ≤ ℓ_m⁴ε^reg_{m+1} pro grobem Platz ✓ BEWIESEN (gemeinsamer Torus, relativ zu (13.25)).
+3. Erzwungene Variation: Produktregel ⇒ genau ein ausgezeichneter Faktor ⇒ Lemma 13.5(c) unter (2B+1)⁴sup Σv_a ≤ η ✓. Präzisierung am Text (Z. 13826–13828): an erzwungene Polymere gebundene Komponenten bleiben Koeffizienten der Exact-Cover-Summe 𝓕^con, log nur vom gewöhnlichen Gas; am flachen Ausgangsfeld 𝓕^con(1) = 1 ⇒ die Variation erreicht sc_m = τ^old|Λ| − Σf⁰(1) nur über das gewöhnliche Gas ⇒ R_reg-Teil von 13.5(c) genügt ✓. Normumrechnung Σ_i v*_i e^{ηn_i} ≤ P^for_m V_{m+1}ε^for δ_K OFFEN (Owner ✓).
+4. Gesamter Trajektorienterm (Owner-Formel) ✓ unter 3. Offen: Normumrechnung, (H-loc) mit vollständigen Leseträgern zwischen den Perioden, Summierbarkeit (bedingt), R1-a, T1-α, R3, A, B.
+
+## D192 — Owner: Verträglichkeit erhöhter Eintrittsschwellen, explizite Chernoff-Schwelle, Windungsradius (2026-12-13)
+Keine neue Verpflichtung; D154 nicht geöffnet (nur Verträglichkeit); Familie unverändert.
+1. Owner-Präzisierung ✓: Schwellen dürfen vor Festlegung der Familie erhöht werden; nachträgliche Änderung verlangt erneute Verträglichkeitsprüfung (B-compat). Meine D190-Erwartung „nur verkleinernd“ ist so nicht allgemein belegt — Fusionsschranke F der neuen Familie offen.
+2. Zahlen ✓ (Hand): 2^{513}: x = 355,58, (ln x)² = 34,50, e^{69,0} = 9,3·10²⁹; W_B = 505 765⁴ = 6,54·10²²; rechts 2W_B(711,2 + 53,2) ⇒ ξ²/(M_0m_0) ≥ 4,3·10⁻⁴ ✓ (2^{358,4}: 0,0619 ✓). Faktor ~143 ✓.
+3. Explizite Schwelle ✓: x ≥ 1 ⇒ 4B+1 ≤ 4x²+5 ≤ 9x² ⇒ W_B ≤ 9⁴x⁸; 2x + log(2p_0W_B) ≤ (10 + log(2p_0·9⁴))x (8 log x ≤ 8x) ⇒ e^{2(ln x)²} ≥ Cx⁹ ⇐ ln x ≥ (9 + √(81 + 8 ln C))/4 ⇒ β̂ ≥ exp(exp((9 + √(81+8 ln C))/4)). Konstante C in der Normierung der D190-Eintrittsform (Faktor 16), rigoros hinreichend.
+4. Windungsradius ✓: d(ln(log β̂_m)²)/d ln D = 2κ_G/((β̄+κ_G log D)log β̂_m) ≤ δ = 2κ_G/(β̄ log β̄) ⇒ (log β̂_m)² ≤ (log β̄)²D^δ ⇒ 2B_m+1 ≤ (2B_0+3)D^δ ⇒ R_m ≥ c_0D_m^{1−δ}, c_0 = 10(B_0+1)/(2B_0+3) ≈ 5; δ ~ 10⁻¹⁵⁰ ≤ ½, D_m ≥ 3^m ⇒ R_m ≥ c_0 3^{m/2} ✓ (unabhängig von der Folge ℓ_m).
+5. Fehlklassensumme ✓: E ≤ β̄^{−1/10}e^{−αc_0}/(64[1−e^{−αc_0(√3−1)}]), α ≤ 103 (relativ zu D148/D149). 2^{513}, α = 3: E ≈ 1,7·10⁻²⁴; b_min = 2^{496,97} = 4,0·10¹⁴⁹ ⇒ E/b_min = 4,3·10⁻¹⁷⁴ ✓. Mit F ≤ 1,7·10⁻⁴b_min (falls in neuer Familie gültig): U/b_min ≤ (34/75)·1,7·10⁻⁴ = 7,7067·10⁻⁵, |s_q| ≤ 96·U/b_min = 0,0073984 ✓ — D154-Marge erhalten, BEDINGT auf F.
+Urteil: Summierbarkeit des Fehlklassenterms keine eigene Lücke mehr; Verträglichkeit bedingt auf F der neuen Familie. Offen: F-Bestätigung, (H-loc) mit vollständigen Leseträgern, Normumrechnung erzwungen, R1-a, T1-α, R3, A, B.
+
+## D193 — Owner: Fusions- und Reset-Schranke der erhöhten Kopplungsfamilie (2026-12-13)
+Keine neue Verpflichtung; D154/R2 eingefroren (nur Verträglichkeit).
+1. b_m/b_min = (1 + κ_G log D_m/β̄)^{31/32} ≤ D_m^a, a = 31κ_G/(32β̄) ✓ (1+x ≤ e^x). f(D) = D^a e^{−αc_0D^{1−δ}}: d ln f/d ln D = a − αc_0(1−δ)D^{1−δ} < 0 für D ≥ 1, falls a ≤ αc_0(1−δ) (trivial, a ~ 10⁻¹⁵⁴) ⇒ sup_m (b_m/b_min)e^{−αR_m} ≤ e^{−αc_0} ✓ (Maximum bei D_0 = 1, R_0 ≥ c_0).
+2. Fusions-Tail (D151: ‖A^{forced,tail}_m‖ ≤ e^{−R_m/2}/1024, Faktor 2 für zwei Volumina): F_fus/b_min ≤ e^{−c_0/2}/512; 2^{513}: c_0 = 10·126 442/252 885 = 4,999980 ⇒ e^{−2,49999}/512 = 1,6032·10⁻⁴ ✓.
+3. Reset-Wickel (D152): F_reset/b_min ≤ e^{−103c_0}/512 = 10^{−223,66}/512 = 4,27·10⁻²²⁷ ✓.
+4. Rest im D154-Budget 1,7·10⁻⁴: 9,676·10⁻⁶ ✓ (94,3 % ausgeschöpft) — für Periodisierungs-/Sektordefekte der neuen Familie.
+5. U/b_min ≤ E/b_min + (34/75)·1,60324·10⁻⁴ = 7,2680·10⁻⁵ ⇒ |s_q| ≤ 96·U/b_min = 0,0069773 ✓ (ohne Periodisierung/Sektor).
+Urteil: Fusions-Tail und Reset stufenuniform, relativ zu den Majoranten D151/D152 für die neue Familie. Offen: Periodisierungs-/Sektordefekte ≤ 9,676·10⁻⁶b_min, (H-loc) (vollständige Leseträger, komprimierte Gauß-Kovarianzen, Sektorzuordnung), Normumrechnung erzwungen, R1-a, T1-α, R3, A, B.
+
+## D194 — H-loc: Identität der lokalen Integrationsgesetze, Obstruktion „exakt null“, Periodenbedingung, erzwungene Normumrechnung (2026-12-13)
+Auftrag des Owners (Quellen: Manuskript (11.15) Z. 10760–10820, Lemma 11.14 Schritt 1 Z. 11457–11475, Schritt 5 Z. 11603–11648, Table 6; D150–D152, D188–D193). Keine neue Verpflichtung; D154/R2/R1-b nicht geöffnet. Keine neue Rust-Rechnung nötig (nur Handarithmetik).
+Vorhersage: (a) Fenstergrößen (A_Y-Einträge, P, Γ, m_Y, Gauß-Randverteilungen) sind exakt lokal (Prior 0.8); (b) „Sektordefekt exakt null“ scheitert an Γ⁻¹ im Restfaktor und an det Γ (Prior 0.7).
+1. Exakte Lokalität (BEWIESEN, am Text): Z = vollständiger Leseträger (inkl. Blockbäume, eingefrorene Links, Tests, Inventare, Tags, Prädiktor-Schablonen, Masken, Fenster Ω^loc: min-Abstand ≤ B, Ω^sec: max-Abstand ≤ B/20, 10B-Umgebungen). Hebt sich Z isometrisch auf beide Tori (diam Z < n/4) mit gleichen Daten, dann:
+   - Zeilen von D (linearisierte Fein-/Mismatch-Quadrate) sind lokal ⇒ A_Y[Ω_i,Ω_i] = (D*D)[Ω_i,Ω_i] und f_Y = D*b_Y auf Ω_i identisch;
+   - P e_i löst A_Y P e_i = e_i auf Ω_i (endliche Matrix) ⇒ Spalten identisch; Γ = (P+P*)/2 endliche Reichweite, Einträge identisch; m_Y = −P*f_Y identisch; η_Y = −g⁻¹(A_Y m_Y + f_Y) identisch (A_Y endliche Reichweite); Q_Y(m_Y) = ½|Dm_Y + b_Y|² als Summe lokaler Quadrate identisch;
+   - Randverteilung von N(m,Γ) auf S ⊆ Z ist N(m_S, Γ_SS) — nur Einträge in S ⇒ identisch, obwohl Γ⁻¹ nicht endlich reicht.
+   ⇒ Referenzgesetz, Mittel, Quelle, stationärer Wert: Defekt exakt 0.
+2. Obstruktion gegen „exakt null“ (genau benannt): Schritt 1 enthält (i) den Restfaktor exp{⟨η,z⟩ + ½⟨z,(Γ⁻¹ − A_Y)z⟩} und (ii) den Vorfaktor (det Γ)^{1/2}. Γ⁻¹ und log det Γ = Tr log Γ sind globale Funktionen eines endlich reichenden Γ (Table 6: „its inverse is in general not finite range“). Ihre Einträge hängen vom ganzen Torus ab ⇒ ~~für übereinstimmende Leseträger ist der Defekt i. A. nicht 0, sondern exponentiell klein~~ (überholt durch D196-3: nach der A_Y-relativen Pfadzerlegung exakt 0 auf hebbaren vollständigen Leseträgern, Rest in der Tail-Klasse). Zusätzlich: enthalten Zeilen von D periodisierte freie Kerne (Lemma 11.5), sind auch A_Y-Einträge nur bis D150-Fehler gleich.
+3. Quantitative Lokalität für (i),(ii) (BEWIESEN, Standardargument, Konstanten explizit):
+   Combes–Thomas: Γ hermitesch, c ≤ Γ (Table 6), Schur-Norm S, Reichweite r (Γ_{ii'} ≠ 0 ⇒ Abstand ≤ B+2 grob) ⇒ mit φ = d(·,i), ‖e^{μφ}Γe^{−μφ} − Γ‖ ≤ (e^{μr}−1)S ≤ c/2 für μ = r⁻¹ln(1 + c/(2S)) ⇒ |Γ⁻¹(i,j)| ≤ (2/c)e^{−μd(i,j)}. Gleiches für jede Hauptuntermatrix Γ_G (c ≤ Γ_G).
+   Geometrische Resolventenidentität mit G = isometrische Kugel vom Radius R um den Träger (Träger in R/2): Γ⁻¹(i,j) − Γ_G⁻¹(i,j) = −Σ_{u∉G, v∈G, d(u,v)≤r}Γ⁻¹(i,u)T(u,v)Γ_G⁻¹(v,j) ⇒ |…| ≤ (4S/c²)N_μ(R)e^{−μ(R−r)}, N_μ(R) ≤ C(1+R)³/μ. Γ_G ist auf beiden Tori identisch (1.) ⇒ ε_Γ(R) := |Γ_n⁻¹(i,j) − Γ_{2n}⁻¹(i,j)| ≤ (8S/c²)N_μ(R)e^{−μ(R−r)}, R ≈ n/4.
+   log det: (log Γ)_{ii} = (2πi)⁻¹∮ log z (z−Γ)⁻¹_{ii}dz, Kontur um [c, ‖Γ‖] im Abstand c/2; Combes–Thomas gleichmäßig auf der Kontur ⇒ (log Γ)_{ii} lokal bis ~e^{−μ'R}. Am flachen Sektor (translationsinvariant) alternativ D184-Poisson ⇒ 16 log det Γ_n − log det Γ_{2n} exponentiell klein.
+   Kerne (D150 → Normdefekt, ohne Gleichsetzung): Schur-Defekt einer Zeile = Σ_x|k_n(x) − k_{2n}(x)| ≤ (n/2)⁴·2Me^{−3cn/4} (|x| ≤ n/4) + 2Me^{−cn/4} (Schwanz |x| > n/4: nur e^{−cn/4}!) ⇒ ‖ΔD‖_S ≤ 4Me^{−cn/4} (n groß) ⇒ ‖ΔA_Y‖_S ≤ 2S_D‖ΔD‖_S ⇒ ‖ΔP‖ ≤ c_A⁻²‖ΔA‖ (Fensterinverse) ⇒ ΔΓ, Δm, Δη ebenso.
+   Faktor → Aktivität: |e^{½⟨z,δz⟩} − 1| ≤ ½‖δ‖_S|z_Z|²e^{½‖δ‖_S|z_Z|²}; mit Hölder wie D187 (‖R‖₄ ≤ 2^{1/8}) und E|z_Z|⁴ ≤ C d_Z² ⇒ |z_M^{(n)} − z_M^{(2n)}| ≤ C'd_Z ε_loc A_M; d_Z ≤ C_{j,ℓ}B⁴s_M, eine Einheit Trägerexponent ⇒ Aktivitätsnorm-Defekt ≤ (C'C_{j,ℓ}B⁴/e)ε_loc, ε_loc(n) := ε_Γ + Kern- + log-det-Anteile ≲ C_*(e^{−cn/4} + e^{−μn/8}).
+4. Trägerklassifikation (BEWIESEN relativ zu Lemma 11.14/(13.3)/13.7): Normen (13.11), 11.14(i) und 13.5 wiegen mit cov_B des VOLLSTÄNDIGEN Leseträgers Z (nicht des nominellen). Nicht zuordenbar ⇔ Z hebt sich nicht isometrisch ⇔ diam Z ≥ n/4 ⇒ cov_B(Z) ≥ R_m ⇒ Tail-Klasse e^{−(σ+3)R_m} (D185/D191). Sektorabhängigkeiten: Sektorwahl, Ω^sec (B/20) und Tests liegen in Z ⇒ mit Z erfasst. Zuordenbare Polymere: Defekt nur über (i),(ii), Kerne (3.) und Trajektorie (D189/D191). Nominell nichtwickelnde Träger mit wickelndem Z fallen korrekt in die Tail-Klasse.
+5. Periodenbedingung (explizit in Stadiumskonstanten): F_per+sec/b_min ≤ sup_m (b_m/b_min)K_per e^{−κ_*L_pD_m} ≤ K_per e^{−κ_*L_p} (D193-Argument, a ≪ κ_*), κ_* = min(c_k/4, μ_0/8) in groben Einheiten, K_per = 2(C'C_{j,ℓ}B_0⁴/e)C_*. Budget 9,67615·10⁻⁶ (ln = −11,546) ⇒ hinreichend:
+   L_p ≥ (ln K_per + 11,546)/κ_*, μ_0 = ln(1 + c/(2S))/(B_0+2).
+   Vergleich: mit c/S ~ 0,1 ist μ_0 ≈ 0,049/B_0 ⇒ L_p ≳ 3,8·10³B_0(1 + ln K_per/11,5) — stärker als die bisherige Mindestperiode 100(B_0+1). Zulässig, da L_p frei (v_j^per verschiebbar, ℓ* wählbar). Zahlwert erst mit c, S (Lemma 11.13), c_k, M (Lemma 11.5), C_* — im Manuskript nicht numerisch angegeben.
+6. Erzwungene Normumrechnung (BEWIESEN relativ zu 11.14(i), 13.5(c–d)): v*_i ≤ P_j(β̂)(1+s)^{d_j}‖δK_i‖_sup (11.14(i), Faktor-Majorante = sup-Norm wie in (13.12)); Z_* ⊆ 10B-Umgebung von Y_i ⇒ cov_B(Z_*) ≤ 21⁴cov_B(Y_i); wähle η ≤ (σ+1−2)/21⁴ = 99/194 481 = 5,09·10⁻⁴ (Hypothese von 13.5(c) mit kleinerem η gilt bei hinreichend großem β̂; (d) senkt Exponenten um 2) und absorbiere (1+s)^{d_j} mit einer Einheit ⇒ Σ_iv*_ie^{ηn_i} ≤ P_j(β̂)C(d_j)Σ_ie^{(σ+1)cov(Y_i)}‖δK_i‖ ≤ P^for_m V_{m+1}ε^for δ_K, P^for_m = P_j(β̂_{m+1})C(d_j) volumenunabhängig ⇒ Lip_for ≤ ℓ_m⁴P^for_mε^for_{m+1}. Bedingung: η-Verkleinerung zulässig (eine Eintrittsbedingung mehr).
+Ergebnis: Vorhersagen (a),(b) bestätigt. H-loc ist bewiesen in der Form „exakt für alle Fenstergrößen, exponentiell klein (nicht null) für Γ⁻¹, det Γ und periodisierte Kerne“, mit expliziter hinreichender Periodenbedingung. R1-a damit relativ geschlossen bis auf Zahlwerte der Stadiumskonstanten (c, S, c_k, M, C_*, P_j) und die η-Eintrittsbedingung. Konfidenz 0.7 (Standardargumente; Textlesart der Zeilen von D und der Faktor-Majoranten). T1-α, R3, A, B OFFEN.
+
+## D195 — Gegenbeispiel „bloße L²-Integrierbarkeit“; Hellinger-Konstante; gewichtete L²-Majorante aus Lemma 11.14/13.5 (2026-12-13)
+Anlass: Owner-Nachricht (Gegenbeispiel des zweiten Agenten; Forderung sup_x Σ_{P∋x} e^{(τ+a)s_P}√s_P L_P ≤ C_m). D154/R2/R1-b eingefroren.
+Vorhersage: (a) χ²-Formel exakt (0.95); (b) Owner-Hellinger-Schranke gilt mit Konstante ½ nur führend, exakt mit κ(ε) → ½ (0.6); (c) Lemma 11.14 liefert im Beweis eine L²-Majorante, die Aussage (i) nur L¹ (0.6); (d) gewichtete Summe folgt aus der Baumsumme von 13.5 (0.6).
+Rust: scratchpad/d195/hell.rs (sha256 ff7a71b3…1d45), `rustc -O --edition 2021 hell.rs && ./hell`, Simpson n = 4·10⁵ auf [−40,40].
+1. Gegenbeispiel (EMPIRISCH bestätigt + BEWIESEN): χ²(N(0,σ²+δ)‖N(0,σ²)) = (1−δ²/σ⁴)^{−1/2} − 1. Herleitung ∫p₂²/p₁ = s₁/√(s₂(2s₁−s₂)). Quadratur gegen Formel: (1;0,3) 4,828483672188e−2 vs …192e−2; (2;0,5) Abweichung 5e−14; (1;0,01) rel. 4e−10. F = η(dP_{2n}/dP_n − 1)/χ² ⇒ z^{(n)} = 0, z^{(2n)} = η, ‖F‖_{L²(P_n)} = η/√χ² ~ √2ησ²/δ_n. Gültig: L²-Integrierbarkeit ohne volumenuniforme Majorante reicht nicht. Auch eine nicht-uniforme L¹-Kontrolle reicht nicht (‖F‖_{L¹(P_n)} = η·E|dP_{2n}/dP_n − 1|/χ² ~ η·Cδ_n/δ_n² ~ 1/δ_n; entscheidend ist die Volumenuniformität).
+2. Hellinger-Schranke (BEWIESEN, mit korrigierter Konstante): |∫F(p−q)| ≤ (‖F‖_{L²(P)}+‖F‖_{L²(Q)})·h, h² = ∫(√p−√q)² = 2(1−BC) ≤ −2 log BC. Gauß: −log BC = ⅛Δmᵀ Γ̄⁻¹Δm + Σ_i f(a_i), f(a) = ½ln(1+a/2) − ¼ln(1+a), a_i Eigenwerte von Γ₁^{−1/2}ΔΓΓ₁^{−1/2}, Γ̄ = (Γ₁+Γ₂)/2 ≥ λ. Mit ε := ‖ΔΓ‖/λ ≤ ½ und κ(ε) := 8 sup_{|a|≤ε} f(a)/a²:
+   ~~|Δz_P| ≤ L_P √(‖Δm‖²/λ + κ(ε)‖ΔΓ‖_F²/λ²), κ(½) = 0,942264~~ (zurückgenommen D197-1: Faktor ½ gilt exakt) (Rust-Gitter 10⁻⁵, Max am Rand a = −½), f = a²/16 − a³/16 + O(a⁴), Supremum bei a = −ε ⇒ κ(ε) = ½(1+ε) + O(ε²) → ½.
+   ~~Owner-Konstante ½: führend scharf;~~ (D197-1: exakt bewiesen); mit λ = min der Koerzivitäten in allen Testfällen nicht verletzt (Testfunktion (p−q)/(p+q), Verhältnis 0,62–0,99), aber nur Untergrenzentest, kein Beweis von ½ für endliches ε. Mit λ = 1 bei a = −0,4 wäre sie verletzt (0,2924 > 0,2828) ⇒ λ muss beide Kovarianzen unterschreiten. Für exponentiell kleines ΔΓ ist κ = ½(1+O(ε)) belanglos.
+3. Was Lemma 11.14 tatsächlich liefert (am Text): Aussage (i) (Z. 11396–11402) und (13.3) sind L¹-Majoranten ∫G_M dν ≤ P(1+s_M)^d∏f_i. Der Beweis, Schritt 4 (Z. ~11590–11602), zeigt aber: „one L² majorant bounded by P_{j,ℓ,k,q}(β̂_m)(1+s_M)^d∏a_i“, nach Abzug der Cutoff-Restamplituden, über E_Γ e^{2η₀·z+zᵀKz} ≤ exp(CΣΛ_i), gleichmäßig in Periode und Faktoranzahl; Schritt 8 (Z. 11730f.) benutzt genau diese L²-Schranke mit Cauchy–Schwarz auf dem Cutoff-Ereignis.
+4. L²-Majorante inklusive Cutoffs (BEWIESEN, Erweiterung desselben Arguments, nicht wörtlich im Text): ‖G·1_{E_J}‖₂ ≤ ‖G‖₄ P(E_J)^{1/4}. ‖G‖₄ braucht E_Γ e^{4η₀·z+2zᵀKz}: u = 2‖Γ^{1/2}KΓ^{1/2}‖ < ¼ (Text: < ⅛), −log(1−u) ≤ 2u gilt, Linearterm |2Γ^{1/2}η₀|² ≤ 4CΣΛ_i ⇒ ≤ exp(C'ΣΛ_i); Polynommomente unter dem Tilt wie im Text. Cutoff-Gewicht wird M_wε_w^{1/2}; da τ_w „beliebig fest vor der Schwelle“ (Z. ~11188), τ_w → 2τ_w stellt M_wε_w wieder her. ⇒ L_P := P'_j(β̂)(1+s_P)^{d_j}∏f'_a mit f'_a von derselben Form (C → C'), auf beiden Tori dieselbe Schranke.
+5. Gewichtete Summe (BEDINGT, relativ zur Baumsumme Z. 13895–13915/Lemma 13.4): nach Schwellenerhöhung f'_a ≤ 𝔟^{−7/16} (wie Z. 13690); √s_P(1+s_P)^{d_j} ≤ C_{j,η}e^{2ηs_P}; s_P = Zahl der B-Blöcke des VOLLSTÄNDIGEN Leseträgers (Z. 13419) ⇒ dieselbe Baumsumme wie im Manuskript liefert
+   sup_x Σ_{P∋x} e^{(τ+a)s_P}√s_P L_P ≤ C_m := C_{j,η}𝔟_m^{−7/16}, volumenunabhängig,
+   falls τ + a + 2η ≤ σ+3 + (ungenutzte Einheit) — d. h. Hellinger-Gewicht höchstens im Rahmen des Norm-Exponenten (13.11). Damit ist das Gegenbeispiel für die RG-Konstruktion ausgeschlossen: dort ist L_P ~ 1/δ_n unbeschränkt, hier gleichmäßig ≤ 𝔟^{−7|P|/16}-artig.
+6. Konsequenz: D194(3) (Hölder mit L⁴-Faktoren) und die Hellinger-Übertragung auf den verbundenen Logarithmus stehen jetzt auf einer belegten Majorante. Matching-Sektoren: ‖ΔΓ_I‖_F ≤ √|I|·‖ΔΓ‖_S ≤ √(C_{j,ℓ}B⁴s_P)·ε_ker (Quelle des √s_P), ‖Δm_I‖ ebenso; ε_ker ≤ 4Me^{−cn/4} (D194(3)).
+Restlücken (genau benannt): (i) die L⁴-Erweiterung in 4. ist mein Argument, nicht Manuskripttext; (ii) Bedingung τ+a+2η ≤ σ+3 ist zu prüfen gegen die tatsächlich gewünschte Hellinger-Gewichtung des verbundenen Logarithmus; (iii) Konstante ½ statt κ(ε) nur führend. Urteil: Lücke „gewichtete L²-Majorante“ relativ zum Manuskript geschlossen, BEDINGT an (i)–(ii). Konfidenz 0.7 (Textbeleg Schritt 4 direkt; Baumsumme übernommen, nicht neu nachgerechnet). R1-a/H-loc weiter BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D196 — H-loc/R1-a: Prüfung Operatorkette (3. Agent + Owner), Neumann-Pfadform, A_Y-relative Pfadzerlegung, Defektbudget (2026-12-13)
+Auftrag des Owners (Ziele 1–6, Abnahmekriterien). Quellen: Manuskript Lemma 11.13 (Z. 10900–10990), Sektorgesetz (Z. 10725–10760), Faktorliste (Z. 11125–11131, 13380–13392), (13.4) (Z. 13618–13665), Lemma 11.14 Schritt 4/8; D150, D184, D191, D194, D195. D154/R2/R1-b nicht geöffnet.
+Vorhersage: (a) Operatorkette algebraisch korrekt (0.8); (b) Pfadform der S·I-Reihe ist ohne Diagonaldominanz nicht absolut summierbar (0.7); (c) eine A_Y-relative Entwicklung ist im σ=100-Gewicht summierbar, falls cB groß ist (0.6); (d) ein numerisches Zertifikat scheitert an nicht-effektiven Konstanten (0.7).
+Rust: scratchpad/d196/neu.rs (sha256 2aa6383b…acef7), `rustc -O --edition 2021 neu.rs && ./neu`.
+0. Operatorkette (3. Agent, Owner-Korrektur) geprüft: ΔA = D_q*(D_q−D_p) + (D_q−D_p)*D_p ✓; |ΔA_jk| ≤ 2rHε ✓; ‖ΔA_Ω‖ ≤ 2WrHε ✓; ‖ΔA_Ω⁻¹‖ ≤ ‖ΔA_Ω‖/ν² ✓; Überlappung √J via Cauchy–Schwarz ✓; ‖ΔΓ_S‖_F ≤ √d Lε (Symmetrisierung vergrößert ‖·‖_F nicht) ✓; Mittelwert ✓.
+   Korrekturen: (i) Δf = ΔD*b + D*Δb ⇒ ‖Δf‖_∞ ≤ r(‖b‖_∞ + H)ε, nicht ε. ~~(ii) Konstante ½ → κ(ε) (D195-2).~~ (zurückgenommen D197-1) (iii) Anwendung: Die Schablonen von D sind endlich und fest (Z. ~10755: Radius R_*+5+r_pred, „fixed in advance“) ⇒ auf übereinstimmenden vollständigen Leseträgern gilt ΔD = 0, also ε = 0; die Kette liefert für das Sektorgesetz exakt 0. Das Paar „r Einträge pro Zeile“ und „ε = 2Me^{−3cn/4}“ ist nur für Kerne unendlicher Reichweite sinnvoll, dann aber mit Schur-Rate e^{−cn/4} (D194-3). D150-Kerne (Lemma 11.5/12.3) treten nur in Schleifenwirkung und Pfadkoeffizienten auf, nicht im Sektorgesetz.
+1. S·I-Neumann-Reihe (Owner D194-Prüfung (2)/(3) und Auftrag): Die Algebra ist korrekt (Γ⁻¹ = S⁻¹ΣT^k, log Γ = log S − ΣT^k/k, Reste 2q^{K+1}/λ und 2q^{K+1}/((K+1)(1−q)), Störungsterme ε_Γ/λ², ε_Γ/λ). Rust (2): periodische Ketten n ∈ {24, 40, 64} gegen 2n, keine Verletzung (|ΔΓ⁻¹_00| = 6,1e−9 ≤ 14,4 bei n = 64; Schranken locker).
+   Pfadform WIDERLEGT als allgemeine Methode: (T^k)_ij als Pfadsumme ist absolut nur summierbar, wenn der Spektralradius von |T| < 1 ist. Gegenbeispiel (Rust (1)): 1D-Kette, Γ-Symbol 1 + 1,2cos θ + 0,6cos 2θ, positiv definit mit λ = 0,1, S = 2,8, q = 0,9643, aber ‖|T|‖_row = 1,2857. Die Pfadsummen wachsen ~1,2857^k (k = 40: 2,32e4), während ‖T^k‖ → 0 geht (k = 40: 0,312). Schon ungewichtet divergent, mit e^{103} pro neuem Block erst recht. Lemma 11.13 liefert nur Koerzivität, keine Diagonaldominanz ⇒ Ziel 1 ist auf diesem Weg nicht erreichbar.
+2. Reparatur: A_Y-relative Pfadzerlegung (BEWIESEN relativ zu Lemma 11.13; Bedingung (W)). R := A_YΓ − I = A_Y(Γ − A_Y⁻¹). Lemma 11.13: |E_ii'| ≤ C e^{−cB−c·dist}, A_Y Schur-beschränkt mit endlichen Schablonen ⇒ |R_ij| ≤ C_R e^{−cB}e^{−c·d(i,j)/2}. Endliche Reichweite: R_ij = 0 für d > r_R := r_Γ + r_A (r_Γ ≤ 2B+2 Fenster, r_A ≤ 2(R_*+5+r_pred)). Der Leseträger von R_ij liegt in der Kugel mit Radius ρ_R = r_R + B um i ⇒ cov_B ≤ N_R := (2⌈ρ_R/B⌉+1)⁴ (≤ 9⁴ für ρ_R ≤ 4B).
+   Exakt: Γ⁻¹ − A_Y = Σ_{k≥1}(−R)^k A_Y; log det Γ = −log det A_Y + Σ_{k≥1}(−1)^{k+1}Tr R^k/k (für ‖R‖_op ≤ ‖R‖_S ≤ ½).
+   Pfadterm i₀…i_k mit Träger X = ∪ Lesekugeln: gierige Kugelüberdeckung ⇒ cov_B(X) ≤ N_R(1 + Σ_l d_l/B) (neue Kugel erst, wenn die kumulierte Verschiebung B übersteigt).
+   Gewichteter Schritt θ := sup_i Σ_j |R_ij|e^{(σ+4)N_R d(i,j)/B} ≤ C_R C_dir e^{−cB} für B ≥ 4(σ+4)N_R/c.
+   Damit sup_i Σ_{Pfade ab i, k≥1} e^{(σ+4)cov_B(X)}|Term| ≤ 2e^{(σ+4)N_R}θ‖A_Y‖_S (θ ≤ ½); geschlossene Pfade mit 1/k (Determinante) ebenso. σ+4 = Normexponent σ+3 = 103 plus die ungenutzte Einheit.
+   (W): e^{104N_R}C_R C_dir‖A_Y‖_S e^{−cB} ≤ ½𝔟^{−7/16}, also B ≥ B_W := [104N_R + (7/16)ln 𝔟 + ln(2C_R C_dir‖A_Y‖_S)]/c. Das ist die explizite Form der Bedingung, die das Manuskript für die Zeile „Gaussian-density and stationarity residuals P_j𝔟^{c_res}e^{−c_tail B}“ in (13.4) braucht (jeder Γ-lesende Faktor hat einen Fenster-Leseträger und zahlt e^{103·Blöcke}). Neu ist nur die Explizitheit, keine neue Verpflichtung. log det A_Y ist kein Γ-Rest, sondern die Sektor-Gaußnormierung: Abschnitt 12 / (13.4) „centered determinant remainder“ (flacher Wert, d. h. Poisson D184, abgezogen; quadratischer Teil in α_{N,m}Q_m) — relativ zum Manuskript.
+3. Exakte Null (BEWIESEN): Jeder Pfadterm ist ein Polynom in Einträgen von R und A_Y innerhalb seines vollständigen Leseträgers; diese sind auf isometrisch hebbaren, übereinstimmenden Trägern identisch (D194-1, endliche Schablonen) ⇒ F_sec = 0 exakt für alle solchen Terme. Damit ist die D194(2)-Obstruktion aufgelöst: Γ⁻¹ und det Γ gehen nur noch über Pfadterme mit endlichen vollständigen Leseträgern ein. Nicht hebbare Terme haben diam ≥ n/4 ⇒ cov_B ≥ n/(8B) ⇒ Tail-Klasse, bezahlt aus der ungenutzten Einheit: ≤ 2e^{(σ+4)N_R}θ‖A_Y‖_S·e^{−n/(8B)}.
+4. L²-Majoranten und Hellinger: Auf übereinstimmenden Sektoren gilt Δm = ΔΓ = 0 exakt ⇒ der Hellinger-Term verschwindet; es bleiben Integranddifferenzen aus D150-Kernen (Schleifenvariation, Lemma 12.3 mit Λ^loop): |Δz_M| ≤ ‖G_M‖_{L²}·‖ΔF_M/F_M‖_{L²}, mit der volumenuniformen L²-Majorante aus D195-4 und der Koeffizientendifferenz ≤ 4Me^{−c_k n/4}·(Pfadlängenpotenz). Messbare erzwungene Aktivitäten gehen über messbare Supremumshüllen ein (Z. 11130): ‖·‖_{L²} ≤ sup. Ihre Volumendifferenz ist der Defekt der Vorstufe (Induktion/Trajektorie D189/D191), keine zweite Zählung.
+5. Erzwungene Normumrechnung: σ = 100 (Owner: Table 3) ⇒ η ≤ 99/21⁴ = 5,0905·10⁻⁴ (Rust). Lemma 13.4: (2B+1)⁴ sup Σ v_a e^{η cov} ≤ η. Bei v_a ≤ 𝔟^{−7/16} (Manuskript nach Schwellenerhöhung) gilt log₂[(2B₀+1)⁴𝔟^{−7/16}] = −156,78 bei 𝔟 = 2^513, B₀ = 61 715, gegen log₂η = −10,94: ~~Reserve 2^{145,8} für Baum- und Multiplizitätskonstante C_tree·e^{ηN}~~ (FALSCH, D200-5: Trägergewicht e^{103} und Multiplizität (2B+1)⁴ fehlen; korrigiert +59,5 > −10,9, verletzt). ~~Verträglich, sofern C_tree ≤ 2^{145}~~ (D198: Lemma 13.4 ist konstantenfrei; verträglich, P'_j ≤ 𝔟^{1/16} = 2^{32,1} ist schon absorbiert). Ein größeres B nach (W) kostet nur polynomiell: zulässig bis B ≈ 2^{36}B₀. ~~BEDINGT auf die nicht numerische Konstante C_tree.~~ (D198: entfällt)
+6. Defektbudget (stufenuniform, Formel): F_per+sec/b_min ≤ T_wrap + T_ker + T_flat mit T_wrap ≤ C_W e^{−n/(8B)}, C_W := 2e^{104N_R}θ‖A_Y‖_S + (Polymertail aus D194-4/D191); T_ker ≤ C'_ker·4Me^{−c_k n/4}; T_flat ≤ 64n⁴K_f e^{−ρn} (D184). Hinreichend für ≤ 9,67615·10⁻⁶ (je ein Drittel, ln(3/9,67615e−6) = 12,644):
+   n ≥ max{8B(ln C_W + 12,644), (4/c_k)(ln(4MC'_ker) + 12,644), n_flat}, n = L_pD_m ≥ L_p.
+   Stufensumme: alle Konstanten hängen von Stufe und Verhältnis ab, nicht von N ⇒ Σ_m ≤ (Term bei m = 0)/(1 − e^{−κ_*L_p}), cutoff-uniform. ~~Absolutes UV-Budget = 9,67615·10⁻⁶·b_min·(1 + O(e^{−κ_*L_p}))~~ (D198: das ist die relative D154-Stabilitätsreserve, nicht das absolute UV-Budget B_UV von R3; beide getrennt). Keine Doppelzählung: Skalaranteile laufen nur über sc_m (D180/D188), Determinantenflachwert nur über D184.
+Exakte Obstruktion gegen ein QUANTITATIVES Zertifikat: c, C_k (Lemma 11.13), c_k, M (Lemma 11.5), Λ^loop (12.3), P_j (11.14), C_tree (13.4) und K_f, ρ sind im Manuskript existenziell („there are c > 0 and C_k“), nicht numerisch. Ohne ihre Effektivierung ist kein Zahlwert für n_min möglich. Das ist kein Hindernis für die qualitative Schließung (L_p frei ⇒ zu jeder Konstantenwahl existiert n₀).
+Urteil: Vorhersagen (a)–(d) bestätigt. R1-a relativ zum Manuskript QUALITATIV geschlossen, BEDINGT auf (W) (= explizite Form der Manuskriptbedingung für die Residuenzeile), die Determinantenvergleichung in Abschnitt 12 ~~und C_tree ≤ 2^{145}~~. QUANTITATIV nicht zertifizierbar wegen nicht-effektiver Konstanten. Konfidenz 0.65 (Abschnitt 12 und Lemma 12.3 nicht neu nachgerechnet; R-Abfall per Faltung aus 11.13, Ratenhalbierung grob). R3, A, B, T1-α OFFEN.
+
+## D197 — Owner-Prüfungen zu D195/D196: exakter Hellinger-Faktor ½, viertes Moment, min-Lemma, Gram-Korrektur, gewurzelte KP-Übertragung, gruppierte Potenzen (2026-12-13)
+Quellen: drei Owner-Nachrichten (D195-Prüfung; „Neuer Weg“; KP-Übertragung), Lemma 13.5 (Z. 13529–13560). Rust: scratchpad/d196/grp.rs (sha256 8c5bf322…d9c6). D154/R2/R1-b eingefroren.
+Vorhersage: Interpolationsbeweis korrekt (0.85); gruppierte Potenzen korrekt, aber Gewichtskosten pro Gruppenschritt müssen über die Verschiebung bezahlt werden (0.6); Gewichtstabelle „Ziel 100“ passt nicht zu 13.5(b) (0.6).
+1. Hellinger exakt (BEWIESEN, Owner): Γ_t, m_t linear interpoliert ⇒ Γ_t ⪰ λ (Konvexität). Fisher-Information I_t = Δmᵀ Γ_t⁻¹Δm + ½‖Γ_t^{−1/2}ΔΓΓ_t^{−1/2}‖_F² ≤ ‖Δm‖²/λ + ‖ΔΓ‖_F²/(2λ²); ‖∂_t√p_t‖₂ = ½√I_t ⇒ ‖√p−√q‖₂ ≤ ½√sup I ⇒ |Δz| ≤ 2L·‖√p−√q‖₂ ≤ L√(…) mit ½. Rust (1): max_a ‖√p−√q‖/(½√I_max) = 0,9990 auf a ∈ (−0,95; 3). Meine κ(ε) war ein Artefakt der Bhattacharyya-Abschätzung (D195-2, D196-0(ii) gestrichen).
+2. Viertes Moment (BEWIESEN, Owner): E_Γ G⁴ = det(I−4Q)^{−1/2}exp(8hᵀ(I−4Q)⁻¹h) (b = 4η₀, M = 4K); ‖Q‖ < ⅛ ⇒ I−4Q ⪰ ½I, −log(1−u) ≤ 2u ⇒ ≤ exp(4Tr Q + 16‖h‖²). Cutoff: ‖G1_E‖₂ ≤ ‖G‖₄P(E)^{1/4} ≤ ‖G‖₄𝔟^{−r/2} bei P ≤ 𝔟^{−2r} ✓. Polynomfaktoren unter dem Tilt: nicht nachgerechnet; nicht nötig wegen 3.
+3. min-Lemma (BEWIESEN, Owner): F = G1_E, ‖G‖_{L²(p),L²(q)} ≤ A ⇒ |ΔE F| ≤ min(A𝒟, 2A𝔟^{−τ_w r}) ≤ √2 A√𝒟 𝔟^{−τ_w r/2}. Damit ist L⁴ für den reinen Gauß-Vergleich entbehrlich; Preis: halbe Rate in 𝒟.
+4. Gram/Frobenius (Owner, 2. Nachricht) ✓: ‖D‖_S ≤ rH, ‖ΔD‖_S ≤ 2rε (Vereinigungsmuster) ⇒ ‖ΔA_Ω‖ ≤ 4r²Hε (gleiches Muster 2r²Hε), unabhängig von W; ‖ΔP_{·i}‖ ≤ L_A = d_A/ν²; ‖ΔΓ_S‖_F ≤ √d L_A; Endformel korrekt.
+   Anwendung (unverändert D196-0(iii)): endliche, feste Schablonen ⇒ d_A = 0, also Δm = ΔΓ = 0 auf hebbaren, übereinstimmenden Leseträgern; der Gauß-Gesetz-Anteil von Δz_P ist exakt 0. Zuordenbare Δz_P ≠ 0 kommen nur aus Funktionsänderungen (D150-Kerne in Schleifenvariation/Pfadkoeffizienten, Lemma 12.3), und zwar unter DEMSELBEN Gesetz ⇒ markierter Differenzfaktor: Teleskop Σ_a(∏_{b<a}W_b^{(n)})ΔW_a(∏_{b>a}W_b^{(2n)}), (13.3) mit f_a → ε_a f_a ⇒ |Δz_P| ≤ P_j(1+s_P)^{d_j}·s_P·ε_rel·∏f_a, ε_rel ≤ C_loop e^{−c_k n/4}. Bedingung: ΔW_a hat eine Majorante vom Typ von W_a (für die Schleifenzeile strukturell gegeben: quadratisch in den Slot-Krümmungen, Koeffizienten ändern sich um ΔΛ; nicht neu nachgerechnet).
+5. Gewurzelte KP-Übertragung (BEWIESEN, Owner, Standard): KP-Bedingung Σ_{Q≁P} z̄_Q e^{a(Q)+τs_Q} ≤ a(P) (meine frühere Kurzform ist keine KP-Bedingung, Owner richtig). |∂log Ξ/∂z_P| = exp(−Σ_{C≁P}Φ(C)z^C) ≤ e^{a(P)} entlang der Interpolation mit gemeinsamer Majorante. Zuordnung: Die 2n-Torus ist eine 16-fache Überlagerung; jeder nicht windende Cluster mit hebbarem vollständigem Leseträger hat genau 16 Urbilder ⇒ multiplizitätserhaltend. Nicht zuordenbar ⇒ ∪ vollständiger Leseträger nicht hebbar ⇒ zusammenhängend mit diam ≥ n/4 ⇒ S(C) ≥ cov_B ≥ n/(8B), also γ = 1/(8B). Ergebnis |16 log Ξ_n − log Ξ_{2n}| ≤ 16n⁴[C_*A_1e^{−κn} + 2A_0e^{−τn/(8B)}] ✓ (32 = beide Volumina).
+6. Gewichtsbuchhaltung (Korrektur zur Owner-Tabelle): Lemma 13.5(b) liefert die Ausgangsexponenten σ+3 (regulär) und σ+2 (erzwungen), (d) senkt sie um 2 (also σ+1 bzw. σ). „Ziel 100“ ist daher nur der koeffizientenweise erzwungene Exponent unter (d); für reguläre Aktivitäten in (13.11) ist das Ziel σ+3 (bzw. σ+1). Für den SKALAREN D₄-Vergleich wird aber keine Ausgangsnorm gebraucht (Summe über Anker, Exponent 0) ⇒ τ ≤ σ+3 − η − 1 = 102 − η steht für die Windungsklasse voll zur Verfügung. Für den Aktivitätsdefekt (D154-Typ) gilt das nicht; eingefroren, nicht behandelt.
+7. Gruppierte Potenzen (Owner, „Neuer Weg“ §3–5) geprüft: |(T^h)_ij| ≤ q^h; ‖T^h‖_{S,θ} ≤ C^h; Zerlegung ⇒ ‖T^h‖_S ≤ p₀(2⌈vh⌉+1)⁴q^h + 2^{−h} mit v = log(2C)/θ ✓. Das korrigiert D196-1: widerlegt ist nur die ELEMENTWEISE Pfadform; die gruppierte Form ist absolut summierbar. Rust (2), D196-Kette: ‖T^h‖_row ≤ 1/(2e) ab h = 55 (Reichweite 110), obwohl ‖|T|‖ = 1,286.
+   Verfeinerung der Gewichtskosten: Owners ‖T^h‖_w ≤ ½ mit e^{wN_h} pro Gruppenschritt zwingt h ≳ wN_h/|log q|. Mit gieriger Überdeckung kostet ein Gruppenschritt der Länge d nur e^{wN'd/B} ⇒ gewichteter Gruppenschritt ≤ e^{wN'hr/B}‖T^h‖_S ≤ ½, sobald B ≥ wN'hr und ‖T^h‖_S ≤ 1/(2e); der Faktor e^{wN'} fällt einmal (Anfangskugel) an. Rust (2): w = 104·625, B = 10⁶: Gruppenschritt 0,255 ≤ ½ (B = 10⁵: 5,6·10³).
+   Einsatz: Γ hat Reichweite ~2B ⇒ direkte Gruppierung verletzt d ≪ B (außer mit der kurz/lang-Zerlegung des Owners und B ≥ wN'hR₀). Einfacher kombiniert: Γ⁻¹ − A_Y über die R-Reihe (D196-2, elementweise, klein e^{−cB}); log det Γ = −log det A_Y + Tr log(I+R); log det A_Y über gruppierte Potenzen von T_A = I − A_Y/S_A (feste Schablonenreichweite r_A, Lemma 11.13: Koerzivität c, Schur-Schranke C_A, Rate θ): Bedingung B ≥ (σ+4)N'h_A r_A, Tail außerhalb der identifizierten Umgebung Σ_{k≥n/(4r_A)}‖T_A^k‖/k ≤ 2h_A C_h 2^{−⌊n/(4r_Ah_A)⌋}, explizite Rate ln 2/(4r_Ah_A). Damit hängt die Lokalisierung von det A_Y nicht mehr von Abschnitt 12 ab. Keine Doppelzählung: entweder D184 (flacher Wert) plus zentrierter Rest oder diese Entwicklung des vollen log det A_Y, nicht beides; Skalare nur über sc_m.
+Urteil: Der abstrakte Teil ist geschlossen (Hellinger ½, min-Lemma, KP-Übertragung, gruppierte Potenzen, R-Reihe: BEWIESEN). Für den skalaren Periodisierungs- und Sektordefekt von D₄ ist R1-a relativ zum Manuskript qualitativ geschlossen, BEDINGT auf: (a) Majoranten vom W_a-Typ für ΔW_a der kernhaltigen Faktoren (4.); (b) B-Bedingungen (W) und B ≥ (σ+4)N'h_A r_A, verträglich, falls c und θ aus 11.13 nicht von B abhängen (Textlesart „only on the fixed stage and ratio data“). Quantitativ nicht zertifizierbar (nicht-effektive Konstanten, D196). Aktivitätsdefekt (D154-Typ) ausgenommen. Konfidenz 0.65. R3, A, B, T1-α OFFEN.
+
+## D198 — Residualpfade explizit (Owner), Prüfung Abschnitt 12.3 auf log det A_Y, genaue Restlücke G-det (2026-12-13)
+Quellen: Owner-Nachricht „D196: Konsolidierung“; Manuskript Lemma 11.13 (Z. 10885–10895), Lemma 13.4 (Z. 13463–13500), §12.3 (Z. 12330–12460), Z. 11300–11384, 11695–11714, (13.4). Rust: scratchpad/d196/jac.rs (sha256 d4adec19…ee47). D154/R2/R1-b eingefroren. Owner-Richtung: gruppierte Neumann-Entwicklung (D197-7) wird nicht weiterverfolgt.
+Vorhersage: (a) Owner-Arithmetik korrekt (0.9); (b) §12.3 behandelt nur det Q(v), nicht den Sektoroperator A_Y (0.7); (c) großfeldnahe O(1)-Anteile von log det A_Y sind die Restlücke (0.6).
+1. Owner-Punkte geprüft: E in Lemma 11.13 umfasst ausdrücklich A_YΓ − I und Γ − A_Y⁻¹ (Z. 10889f.) ✓ ⇒ |D^rR_ij| ≤ C_k e^{−cB−c·dist}, unabhängig von Periode und Sektor. Vorzeichen der Identitäten ✓. Pfadschranke mit cov_B ≤ N_R(k + L/B) ✓; Q_B = p_jC₀e^{wN_R−cB}𝒞(c), 𝒞(c) = ((1+e^{−c/8})/(1−e^{−c/8}))⁴ (Rust: ℤ⁴-Reihe = Formel bei c = 0,5/1/2), |x|_∞ ≥ |x|₁/4 ✓. (W) explizit: B ≥ max{208N_R/c, [104N_R + log(4p_jC₀𝒞(c))]/c} ⇒ Q_B ≤ ¼ ✓. Σ Q^k = ⅓, Σ Q^k/k = ln(4/3), Σ(k+1)Q^k = 7/9, 2Q/(1−Q) = ⅔ (Rust) ✓. Ankerzählung V_B(k+1)Q_B^k ✓, V_B polynomial in B ⇒ → 0 ✓. Lemma 13.4 ist konstantenfrei (Rekursion, Z. 13480ff.) ✓ ⇒ D196-5 C_tree gestrichen. UV-Budget-Vermischung in D196-6 gestrichen: 9,676·10⁻⁶ ist die relative D154-Reserve; R3 braucht B_UV = sup_N Σ_{m<N}|Δ_{m,N}| separat. Die zweite Zeile der Owner-Korrekturtabelle ist in der Übertragung unlesbar (Formeln fehlen) und konnte keiner D196-Aussage zugeordnet werden.
+2. §12.3 (Ergebnis der verlangten Prüfung): §12.3 behandelt T(v) = 𝓛_{m+1}(U_v) + ½log det Q(v) − log J_ax(v), die axiale Hesse-Matrix am glatten stationären Hintergrund: Lemma 12.7 (Faddeev–Popov, C_μ, Geist G_μ), Hilfsoperator A^aux_μ, unendlich-Volumen-Kern Y^blk. Den Sektoroperator A_Y großer Feldsektoren (eingefrorene Links, inaktive Koordinaten in 10B-Umgebungen, Cutoffs, Schablonen) behandelt §12.3 NICHT. Die Sektordeterminante steckt im Vorfaktor (det Γ)^{1/2} von Schritt 1 und in Faktor (iii) „determinant and covariance ratios“ von (13.4) (Zeile „centered determinant remainder“: flacher Wert abgezogen, „inverse identity“, P_j(t+g)); in Großfeldkomponenten heißen sie „local determinant terms“ mit Schranken aus 11.13 (Z. 11708–11714). Die Zerlegung von log det A_Y − flach in Faktoren mit vollständigen Leseträgern wird dort behauptet, aber nicht konstruiert.
+3. Teilschließung (BEWIESEN relativ zu 11.13 und den flachen Kernen):
+   (a) Kleinfeldanteil: Für A_Y = A_flat + Δ mit lokalen Schablonen-Einträgen Δ = O(t+g) gilt log det A_Y − log det A_flat = Σ_{k≥1}(−1)^{k+1}Tr(A_flat⁻¹Δ)^k/k. A_flat⁻¹ ist der feste flache Kern (liest keine Daten, Rate c_f) ⇒ jeder Schritt liest nur die Schablone von Δ, die Kosten pro Schritt sind e^{wN'd/B}, e^{wN'} fällt einmal an. Schrittnorm ≤ C_Δ(t+g)𝒞(c_f/2) → 0 mit 𝔟. Auf übereinstimmenden Trägern identisch bis auf die D150-Periodisierung der flachen Kern-Einträge (markierter Differenzfaktor ≤ 2Me^{−3c_fn/4} im Bereich |x| ≤ n/4). Hier geht D150 tatsächlich in die Sektordeterminante ein. Flacher Wert: D184. Das ist die explizite Form der „inverse identity“ von (13.4).
+   (b) Inaktive Koordinaten: Jacobi: log det A_{JJ} = log det A + log det (A⁻¹)_{II} (I inaktiv, J aktiv; Rust: Differenz 0,0 bei 30×30). I wird in Cluster mit gegenseitigem Abstand ≥ B gruppiert; der Blockdiagonalanteil log det (A_flat⁻¹)_{I_kI_k} hängt nur von der Form von I_k ab (lokal); die Nebenblöcke ≤ Ce^{−cB−c·d} ⇒ Residualpfade mit Q_B-Schranke wie in 1. Die Clustergewichte e^{103cov(I_k)} trägt die Großfeldunterdrückung e^{−κβt_f²|A|}.
+   (c) RESTLÜCKE G-det (genau benannt): O(1)-Änderungen der beibehaltenen Quadratterme, Cutoffs und Schablonen im AKTIVEN Bereich nahe den Großfeldkomponenten sind weder klein (a) noch Dirichlet-Entfernung (b). Ein Schur-Komplement auf eine B-Umgebung erzeugt wieder O(1)-Randterme. Nötig ist eine Entkopplungs- bzw. Clusterentwicklung von log det A_Y für O(1)-lokale Störungen mit Konvergenz aus dem Abfall e^{−cB} über Clusterlücken. Die Zutaten stehen in 11.13 (Koerzivität, Combes–Thomas, Hauptkompressionen), die Konstruktion steht nicht im Manuskript. Entfällt, falls alle O(1)-Änderungen innerhalb der inaktiven 10B-Umgebungen liegen; das ist am Text von §11.6 noch nicht entschieden.
+Urteil: Vorhersagen (a)–(c) bestätigt. R1-a (skalarer Periodisierungs- und Sektordefekt): qualitativer Abschlusskandidat, BEDINGT auf G-det(c) sowie auf (W) (jetzt explizit). Quantitativ nicht zertifizierbar (nicht-effektive Konstanten, D196). Konfidenz 0.6. R3 (B_UV), A, B, T1-α OFFEN.
+
+## D199 — Referenzdeterminante log det A_Y über gruppierte Entwicklung (Owner), Subadditivität, Verträglichkeitsfenster für B (2026-12-13)
+Quellen: Owner-Nachricht „D196: Referenzdeterminante“; Def. 5.3 (Z. 3528ff.), Lemma 11.13, §11.6 (Z. ~10755), Lemma 13.4. Rust: scratchpad/d196/bmax.rs (sha256 595a698f…f990). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Subadditivität exakt (0.9); (b) die gruppierte Entwicklung schließt G-det(c), weil sie nur Koerzivität und Schur-Abfall von A_Y braucht, nicht Kleinheit (0.6); (c) die Größe von B ist der Engpass gegenüber 2^513 (0.6).
+1. Ableitungsordnung (Owner) ✓: Für den skalaren Wertvergleich genügt Ordnung 0: |R_ij| ≤ C₀e^{−cB−c·dist}, υ⁰ = 1. Endlich viele Ableitungen verteilen sich polynomial; die Richtungsgewichte (polynomial im Ankerabstand) sind über die vollständigen Träger zu bezahlen.
+2. Subadditivität (BEWIESEN): Def. 5.3: cov_{B_m}(X) = kleinste Zahl von Radius-B_m-Kugeln mit ZUSAMMENHÄNGENDER Vereinigung über X ⇒ für X ∩ Y ≠ ∅ ist cov(X∪Y) ≤ cov(X) + cov(Y) (die Vereinigung zweier minimaler zusammenhängender Überdeckungen mit gemeinsamem Punkt ist zusammenhängend). Damit gilt cov(Z_π) ≤ Σ_ℓ cov(Z_ℓ) ohne Überlappungsfaktor. Anmerkung: B = B_m ist stufenabhängig.
+3. §12.3 ≠ A_Y: übereinstimmend mit D198-2.
+4. Gruppierte Entwicklung von log A_Y (Owner §4–5) geprüft, BEDINGT korrekt:
+   - Teleskop T_A^h − T_s^h = Σ_k T_A^kT_lT_s^{h−1−k}: bei endlichem k ≤ h pfadweise absolut mit C_θ^h ✓, ‖·‖_w ≤ hC_θ^he^{whK₁−θR₀} ✓.
+   - ~~Vereinfachung: Nach §11.6 hat D feste ENDLICHE Schablonen (Radius R_*+5+r_pred) ⇒ A_Y hat endliche Reichweite r_A ⇒ T_l = 0 für R₀ ≥ r_A, Schritt 1 entfällt, es genügt B ≥ h·r_A.~~ (D201-2: R_* = ⌊B/10⁵⌋ wächst mit B; die kurz/lang-Trennung bleibt nötig) (Falls „retained path lengths“ (Z. 13419) exponentielle D-Schwänze bedeuten, bleibt Schritt 1 wie angegeben.)
+   - ‖T_A^h‖_S ≤ p_j(2⌈vh⌉+1)⁴q_A^h + 2^{−h} ✓; Σ_k‖T_A^k‖_w ≤ (4/3)hC_h bei ‖T_A^h‖_w ≤ ¼ ✓; Ankerfaktor Σ j4^{−(j−1)} = 16/9 ✓.
+   - Damit schließt die gruppierte Entwicklung G-det(c) aus D198 relativ zu 11.13: Sie braucht nur Koerzivität und Schur-Abfall von A_Y, keine Kleinheit der Sektoränderungen. Die O(1)-Änderungen nahe Großfeldkomponenten sind abgedeckt; ihre Trägerkosten trägt die Großfeldunterdrückung.
+   - Zentrierung (Owner §7): Mit gemeinsamem S für A_Y und A_flat gilt T_A^h − T_flat^h = Σ_a T_A^a(T_A−T_flat)T_flat^{h−1−a} innerhalb jeder Gruppe ⇒ jeder gruppierte Term trägt den Faktor ‖T_A−T_flat‖ lokal: O(t+g) im Kleinfeld, O(1) nur an Großfeldträgern. Die Kleinheit P_j(t+g) aus (13.4) bleibt also gruppenweise erhalten (BEWIESEN für die Zentrierung erster Ordnung). Die Subtraktion des α_{N,m}Q_m-Quadratterms (zweite Ordnung) gruppenweise: analog mit Taylor zweiter Ordnung, nicht ausgeführt.
+5. Korrekturen zur Owner-Nachricht:
+   (i) Gewichtsreserve: Die reguläre Aktivitätsnorm (13.11) hat Exponent σ+3 = 103, nicht 100 ⇒ w = 104 lässt 1 Einheit, nicht 4. ~~Benötigt werden Normexponent 103 + Attachment η + Windungseinheit ⇒ w ≥ 104 + η, mit der Windungsklasse w = 105.~~ (D200-1: w = 104 genügt, Windungseinheit aus 13.5(d)) Für den rein skalaren D₄-Vergleich (D197-6) reicht w = 104.
+   (ii) Kosten der Reihenfolge: e^{wK₀} pro Gruppenschritt erzwingt h ≳ wK₀/(−ln q_A), also B ≥ h·r_A ≈ wK₀r_A/(−ln q_A) mit K₀ = (2(g_j+1)+1)⁴. Rust: g_j = 11 (Aktivitätsstatus wird bis 10B gelesen) ⇒ B/r_A ≳ 4,1·10⁹ (ν/S_A = 10⁻²) bzw. 4,1·10¹¹ (10⁻⁴). Die gierige Überdeckung aus D197-7 ergibt dieselbe Größenordnung.
+6. Verträglichkeitsfenster (neu, explizit): Lemma 13.4 mit v_a ≤ 𝔟^{−7/16} verlangt (2B+1)⁴𝔟^{−7/16} ≤ η ⇒ B ≤ B_max(𝔟) = ½(η𝔟^{7/16})^{1/4}. ~~Rust: 𝔟 = 2^513 ⇒ B_max = 5,84·10^15 (2^{52,37}); 2^600 ⇒ 4,27·10^18; 2^700 ⇒ 8,38·10^21.~~ (FALSCH, D200-5: korrigiert B_max(2^513) ≈ 138) Bedingung (G): max{B_W, wK₀r_A/(−ln q_A)} ≤ B_m ≤ B_max(𝔟_m). ~~Bei 2^513 erfüllbar, sofern r_A/(−ln q_A) ≲ 1,4·10⁶ (g_j = 11)~~ (D200-5: bei 2^513 nicht erfüllbar); sonst steigt die Eintrittsschwelle über 2^513 (log₂𝔟 ≥ (16/7)(4log₂(2B)−log₂η)). Weil ν, S_A und r_A nicht effektiv sind, ist (G) nicht numerisch entscheidbar. Ein größeres B erzwingt außerdem L_p ≥ 100(B+1) (zulässig, L_p frei).
+Urteil: (a) bestätigt; (b) bestätigt relativ zu 11.13, Zentrierung erster Ordnung bewiesen; (c) bestätigt: Engpass ist das Fenster (G). R1-a (skalar): qualitativ geschlossen relativ zum Manuskript, BEDINGT auf (G) und die gruppenweise Zentrierung zweiter Ordnung (α_{N,m}Q_m); G-det aus D198 ist damit auf (G) reduziert. Quantitativ nicht zertifizierbar. Konfidenz 0.6. R3 (B_UV), A, B, T1-α OFFEN.
+
+## D200 — Markierte Determinantenvariation (Owner), Normexponenten am Text, korrigierte Eintrittsschwelle aus Lemma 13.4 (2026-12-13)
+Quellen: Owner-Nachricht „D197: Zentrierung“; Manuskript Z. 13258–13270 (Support exponents), Def. 5.4 (Z. 3548ff.), Lemma 13.4/13.5, Z. ~13353 (Z_λ enthält die Radius-B-Umgebung des Ankers), Z. 10728–10735. Rust: scratchpad/d196/thr.rs (sha256 c2eb8567…3448). D154/R2/R1-b eingefroren.
+Vorhersage: (a) markierte Identitäten korrekt (0.9); (b) Kleinheit erster Ordnung genügt für die (13.4)-Zeile (0.7); (c) Konstanten der gewichteten Normen sind bei 2^513 nicht bezahlbar (0.5, nach Prüfung von Def. 5.4).
+1. Normexponenten (Text Z. 13261ff.): Ausgang σ = 100; Zwischenschätzungen tragen bis zu drei Reserveeinheiten (13.5: regulär σ+3, erzwungen σ+2; 13.8: σ+3, σ+1). Diese drei sind VERPLANT: Anker→Platz-Umrechnung ((1+n)⁴ ≤ Ce^n), logarithmische Korrekturen, Fusion. Die vierte Einheit (104) ist die reservierte Einheit von Lemma 13.4. Die Owner-Tabelle stimmt in den Zahlen, „vier freie Einheiten“ aber nicht. Die Windungseinheit liefert 13.5(d) (gewurzelte Klausel mit allen Exponenten −2) ⇒ w = 104 genügt; D199-5(i) „w = 105“ gestrichen.
+2. Markierte Identitäten (BEWIESEN): L(1)−L(0) = ∫₀¹Tr(A_s⁻¹A_s')ds; L'' und L''' wie vom Owner angegeben (nachgerechnet: d(A⁻¹) = −A⁻¹A'A⁻¹, Zyklizität); Taylor mit Integralrest exakt. Bei linearer Interpolation (A'' = 0): L''' = 2Tr((A⁻¹A')³). Produktregeln 𝒦_w(XY) ≤ 𝒦_w(X)𝒦_w(Y), 𝒥_w(XY) ≤ 𝒥_w(X)𝒦_w(Y) + 𝒦_w(X)𝒥_w(Y) ✓ (Leseträger der Einträge X_il, Y_lj enthalten l ⇒ Subadditivität D199-2).
+3. Identitätspolsterung (BEWIESEN): Â_ref = A_flat auf dem vollen Koordinatenraum, Â_Y = A_Y ⊕ I (inaktiv). det unverändert, A_s konvex koerziv ⇒ log det A_Y − log det A_flat = ∫₀¹Tr[A_s⁻¹(Â_Y − Â_ref)]ds. Δ := Â_Y − Â_ref ist lokal: O(t+g) im Kleinfeld, O(1) nur in den (10B+r_s)-Umgebungen der Großfeldkomponenten. Das ersetzt die Jacobi-Route aus D198-3(b) und deckt G-det(c) direkt ab, ohne gruppierte log-Entwicklung: A_s⁻¹ wird nur als Faktor neben dem markierten Δ gebraucht (u, v aus der gruppierten Entwicklung von A_s⁻¹, gleichmäßig in s).
+4. Kleinheit (BEWIESEN relativ): Für die (13.4)-Zeile P_j(t+g) genügt die markierte Variation ERSTER Ordnung im Hintergrundfeld: L_Y(v) − L_Y(0) = ∫₀¹Tr(A(sv)⁻¹∂_vA(sv)[v])ds mit einem markierten Faktor O(t+g). Die quadratische Subtraktion betrifft nur die Buchhaltung gegen α_{N,m}Q_m (keine Doppelzählung). Ihre Identifikation bleibt offen: α_{N,m} stammt aus Y^blk von T(v) (det Q(v), §12.3), Faktor (iii) vergleicht Sektorgesetz und Ein-Schleifen-Gesetz (Z. 10728–10735). Eine ausgeschriebene Definition von Faktor (iii) habe ich nicht gefunden.
+5. KORREKTUR der Eintrittsschwelle (neu, schwerwiegend für D196-5/D199-6): Def. 5.4 gewichtet mit e^{σ·cov}, cov ≥ 1. Lemma 13.5(c): v⋆ „including its support weight“ ⇒ v_a ≥ e^{(σ+3)}·(integrierte Majorante). Jeder Faktor-Träger Z_λ enthält die Radius-B-Umgebung seines Ankers (Z. ~13353) ⇒ ≥ (2B+1)⁴ Faktoren enthalten einen festen Platz. Lemma 13.4 verlangt also mindestens
+   (2B+1)⁸·n_λ·e^{103+η}·𝔟^{−7/16} ≤ η  ⇒  log₂𝔟 ≥ (16/7)[8log₂(2B+1) + 148,6 + log₂(n_λ/η)].
+   ~~Rust (n_λ = 1, P_j = 1 als Untergrenze): B₀ = 61 715 ⇒ log₂𝔟 ≥ 673,9; B = 10⁶ ⇒ 747,4; B = 4,1·10⁹ ⇒ 966,9; 4,1·10¹¹ ⇒ 1088,3.~~ (D201: B ist nicht frei, B = ⌈(ln β̂)²⌉; B₀ = 61 715 gehörte zu 2^{358,4}; korrigiert log₂β̂ ≥ 710,0) Bei 2^513 und B₀: log₂LHS = +59,47 gegen log₂η = −10,94 (verletzt um 2^{70,4}); die alte Rechnung (−156,78) hatte Trägergewicht und Multiplizität ausgelassen. Korrigiert ist B_max(2^513) ≈ 138.
+   Folge: Die Owner-Arbeitsannahme β̄ ≥ 2^513 („subject to all remaining entry conditions“) reicht für Lemma 13.4/13.5 nicht. Explizite Untergrenze log₂β̂ ≳ 674 (B₀) bzw. ≳ 967–1088 mit der B-Größe der gruppierten Entwicklung (D199-5(ii)). Zahlen, die bei 2^513 berechnet wurden (D190–D193), sind bei der höheren Schwelle neu zu prüfen; Monotonie wird nicht vorausgesetzt (Owner-Hinweis D192). Keine Schwelle wurde verändert, nur die Untergrenze festgestellt.
+6. Kostenanmerkung zur markierten Formel: u enthält das Gewicht der ersten Kugel. Liegen die Leseträger der Einträge plus h·r_A innerhalb einer Radius-B-Kugel, ist das e^{104}, sonst e^{104·cov(Kugel)}. Kleinfeldterme lesen Radius B (Relaxationstest); Terme, die Komponenten-Umgebungen treffen, hängen an der Komponente (Z. 13423f.), deren Unterdrückung zahlt. Damit ist (u+v)(M₁+N₁) ≲ e^{104·c₁}hC_hP_j(t+g) bezahlbar, sobald die Schwelle aus 5. gilt.
+Urteil: (a) bestätigt; (b) bestätigt; (c) bestätigt in verschärfter Form: Eintrittsschwelle ≥ 2^{674}. R1-a (skalar): qualitativ geschlossen relativ zum Manuskript, ~~BEDINGT auf die Identifikation in 4. und die Fenster-/Schwellenbedingung bei log₂β̂ ≥ 674 (bzw. höher).~~ (D201: Identifikation für den Skalar entbehrlich, Schwelle log₂β̂ ≥ 710,0) Quantitativ nicht zertifizierbar. Konfidenz 0.6 (Multiplizitätszählung nach Z. 13353, n_λ und P_j ≥ 1 nicht effektiv). R3 (B_UV), A, B, T1-α OFFEN.
+
+## D201 — Owner-Korrektur zu D199/D200: B an β̂ gekoppelt, kurz/lang-Trennung bleibt, Q_m(1) = 0, korrigierte Schwelle (2026-12-13)
+Quellen: Owner-Nachricht „D199: Fenster (G) korrigieren“; Manuskript Z. 24128 (B_m = ⌈(log β̂_m)²⌉), Z. 9993 (R_* = ⌊B/100000⌋), (13.2), Lemma 12.9, Z. 1392 (pr(1) = 0). Rust: scratchpad/d196/thr2.rs (sha256 16f77fee…c400). D154/R2/R1-b eingefroren.
+Vorhersage: (a) B ist gekoppelt und B₀(2^513) = 126 441 (0.95); (b) bei gekoppeltem B ist 2^513 auch ohne Multiplizitätsfaktor zu klein (0.6).
+1. B gekoppelt (Owner ✓, Text Z. 24128): B_m = ⌈(log β̂_m)²⌉ ⇒ B(2^513) = 126 441, B(2^{358,4}) = 61 715 (Rust). Ich hatte in D196/D199/D200 den Wert der alten Schwelle 2^{358,4} benutzt (Fehler; die Werte stehen schon in D192). Damit ist das „Fenster“ aus D199-6 keine freie B-Wahl.
+2. Endliche Reichweite (Owner ✓): R_* = ⌊B/10⁵⌋ (Z. 9993) ⇒ r_A(B) ≤ 2(R_*+5+r_pred) wächst mit B. B ≥ h·r_A(B) gilt nur für h < B/(2(R_*+5+r_pred)), asymptotisch < 5·10⁴ (Rust: 2^513 ⇒ h_max = 10 537 bei r_pred = 0; 2^1000 ⇒ 26 692). Mit Gewichtskosten zusätzlich h ≲ 1/(2·10⁻⁵wN'), nicht automatisch erfüllt. ⇒ Die kurz/lang-Trennung mit festem R₀ (unabhängig von B) bleibt; Kurzschritte kosten e^{wN'R₀/B} → 1 für B → ∞. Die D199-Vereinfachung ist gestrichen.
+3. Fenster (G) asymptotisch (Owner ✓): Reihenfolge h → R₀ → B_* = ⌈max{hR₀, 2wN_R/θ}⌉ ⇒ β̂_entry ≥ exp(√B_*), endlich. (2B(β̂)+1)⁸β̂^{−7/16} ~ (log β̂)^{16}β̂^{−7/16} → 0 ⇒ verträglich für große β̂. Voraussetzung: c und θ aus Lemma 11.13 hängen nicht von B ab. Da B jetzt mit β̂ wächst, ist diese Lesart von „fixed stage and ratio data“ tragend; das ist nicht separat geprüft.
+4. Korrigierte explizite Untergrenze (Rust, n_λ = P_j = 1): Lemma 13.4 mit Trägergewicht e^{103+η}, Multiplizität (2B+1)⁴ und gekoppeltem B ⇒ log₂β̂ ≥ 710,0 (B = 242 197). Ohne Multiplizitätsfaktor ≥ 529,6. Bei 2^513 Überschuss 2^{78,7} bzw. 2^{6,9} ~~⇒ 2^513 genügt in keiner Lesart. Gesamtschwelle: β̂_entry ≥ max{2^{710}(n_λP_j)^{16/7}·…, exp(√B_*)}.~~ [D203: nur gewöhnliche Majorante und nur hinreichend; verstärkte Majorante (13.8) ⇒ 5767]
+5. Quadratische Zentrierung für den Skalar (Owner ✓): (13.2) 𝒬_m = Σ_λ h_{Z_λ}L^raw_λ; am flachen Feld verschwinden alle Krümmungen und pr(1) = 0 ⇒ 𝒬_m(1) = 0, α_{N,m}𝒬_m(1) = 0. Der skalare Wert sc_m wird bei U = 1 ausgewertet ⇒ die Identifikation aus D200-4 ist für den skalaren R1-a-Vergleich ENTBEHRLICH. Für die Aktivitätsnorm bleibt ‖α_{N,m}𝒬_m‖_w ≤ C_{j,w}B_m^d t_m² (|α| ≤ κ_G log ℓ_m + d_j, Lemma 12.9) zu verifizieren; das ist nicht Teil des skalaren R1-a.
+Urteil: (a), (b) bestätigt. R1-a (skalarer Periodisierungs- und Sektordefekt): qualitativ geschlossen relativ zum Manuskript, BEDINGT auf (i) die B-Unabhängigkeit von c und θ in Lemma 11.13 und (ii) die uniforme Majorante der vollständigen Sektorträger (Owner: offen). ~~Explizite Untergrenze der Eintrittsschwelle log₂β̂ ≥ 710;~~ [D203: nur gewöhnliche Majorante und nur hinreichend; verstärkte Majorante (13.8) ⇒ 5767] die Zahlen aus D190–D193 (bei 2^513) sind dort neu zu prüfen. Quantitativ (absolutes UV-Budget) nicht zertifizierbar ohne effektive Konstanten. Konfidenz 0.6. R3 (B_UV), A, B, T1-α OFFEN.
+
+## D202 — Absolutes UV-Budget ohne numerische Stadiumskonstanten (Owner): bedingter Satz geprüft (2026-12-13)
+Quellen: Owner-Nachricht „D200: Absolutes UV-Budget“; Lemma 11.13 (Koerzivitätsbeweis), Table 3, Lemma 14.2 (verschiebbare Eintrittsstufen, Owner-Zitat), D183, D193, D201. Rust: scratchpad/d196/uv.rs (sha256 503fbf02…3f04). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Summation algebraisch korrekt (0.85); (b) die offene Prämisse ist die Stufenmajorante, insbesondere ihr Trajektorienanteil (0.7).
+1. Konstanten pro Stadium (BEWIESEN, Owner): (1 − C_{j,ℓ}δ_x²)‖a‖² ≤ C_{j,ℓ}‖Da‖² und C_{j,ℓ}δ_x² ≤ ½ ⇒ A_Y ⪰ (2C_{j,ℓ})⁻¹; ‖A_Y‖ ≤ ‖D‖_S² ≤ H_j² ⇒ ν_j, S_j, q_j = 1 − ν_j/S_j < 1 nach Identitätsergänzung. Für jedes Stadium endlich, nicht numerisch.
+2. Summation (BEWIESEN): Prämisse |Δ_{m,N}| ≤ A L_p⁴D_m⁵e^{−kL_p√D_m}, D_m ≥ 3^m. Mit x = kL_p√D_m gilt L_p⁴D_m⁵ ≤ k^{−10}x^{10} (L_p ≥ 1); max_x x^{10}e^{−x/2} = (20/e)^{10} bei x = 20; Bernoulli (√3)^m ≥ 1 + m(√3−1) ⇒ Σ_m e^{−a3^{m/2}} ≤ e^{−a}/(1 − e^{−a(√3−1)}) ⇒ B_UV ≤ A k^{−10}(20/e)^{10}e^{−kL_p/2}/(1 − e^{−kL_p(√3−1)/2}). Mindestperiode L_p ≥ (2/k)max{ln 2/(√3−1), ln(2C_UV/ε_UV)} ⇒ B_UV ≤ ε_UV. Rust: 48 Parameterkombinationen (A ∈ {10⁻³, 1, 10⁶}, k ∈ {10⁻³ … 5}, L_p ∈ {1 … 10⁵}) gegen die direkte Stufensumme, 0 Verletzungen, max direkt/Schranke = 1,44·10⁻². Beispiel A = 10⁶, k = 0,05, ε = 10⁻⁶ ⇒ L_p = 3129,6, Schranke 5,0·10⁻⁷ ✓.
+3. Absorption (BEDINGT korrekt): Verlangt wird für jedes Stadium j: A_m ≤ C_j·poly(β̂_m) und ρ_m ≥ c_j/poly(log β̂_m) (unsere Raten: Windung τ/(8B_m) mit B_m = ⌈(log β̂_m)²⌉; Kerne c_k/4; Combes–Thomas μ), sowie β̂_m = β̄ + κ_G s_m mit s_m ≤ C log D_m. Ob s_m = log D_m genau gilt, wie in der Owner-Nachricht, ist nicht geprüft; für das Argument genügt s_m ≤ C log D_m. Dann sichern verschobene Eintrittsstufen (D_{m_j} groß genug) A_m ≤ AD_m und ρ_m ≥ k/√D_m mit festen A, k; endlich viele Anfangsstufen gehen in A, k ein.
+4. Offene Prämisse (genau benannt, Owner ✓): die volle skalare Stufenmajorante |Δ_{m,N}| ≤ A_m(L_pD_m)⁴e^{−ρ_mL_pD_m} für ALLE skalaren Quellen gemeinsam. Kritischer Teil ist der Trajektorienterm |Δ^coupling| ≤ 16V_m(ℓ⁴k_{m+1}+8𝖻)u_{≥m+1} (D189/D191): Er ist nur dann exponentiell klein in L_pD_m, wenn ALLE Defekte späterer Stufen es sind. Periodisierung und Sektor: ja (D196–D201). Fusion: über R_m ∝ L_p (D193: c₀ ≈ 5 war bei L_p = 100(B₀+1) gerechnet). Reset: zu prüfen. Die relative Zahl U/b_min ≤ 7,27·10⁻⁵ aus D193 ist KEINE exponentielle Schranke und reicht für die Prämisse nicht. Zusätzlich: ~~Die Eintrittsschwelle log₂β̂ ≥ 710 (D201) gilt;~~ [D203: nur gewöhnliche Majorante und nur hinreichend; verstärkte Majorante (13.8) ⇒ 5767] die bei 2^513 gerechneten Zahlen aus D190–D193 sind dort neu zu prüfen.
+5. Verträglichkeit mit R3 (Owner ✓): Ein größeres L_p verändert B_IR = 16 log J_{L_p} − log J_{2L_p}; die UV-Wahl von L_p darf das IR-Kriterium nicht verletzen. Offen, gehört zu R3.
+Urteil: (a) bestätigt: Die Implikation „Stufenmajorante mit polynomialem A_m und polylogarithmischem ρ_m ⇒ B_UV ≤ ε_UV für L_p ≥ explizite Schranke“ ist BEWIESEN (Konfidenz 0.9). (b) bestätigt: Die Prämisse ist OFFEN, Kern ist der Trajektorienterm (exponentielle statt relativer Defektschranken für Fusion und Reset). Ein numerisches Zertifikat bleibt ohne effektive A, k unmöglich. R3, A, B, T1-α OFFEN.
+
+## D203 — Vollständige Eintrittsschwelle mit verstärkten Majoranten (13.8); Neurechnung D190–D193 (2026-12-13)
+Quellen: Owner-Nachricht „D201: Eintrittsschwelle und vollständige Attachment-Bedingung“; Manuskript Z. 13905–13935 („Reserve and supports“, „Three factors“) und Z. 14512–14534 ((13.8)); Lemma 13.4 (Z. 13463ff.), 13.5(c); D190–D193, D201. Rust: scratchpad/d203/thr3.rs (sha256 b3f29b1d…cd99). D154/R2/R1-b nicht geöffnet.
+Vorhersage: (a) Die Owner-Zahlen (709,9996; 5742,0065; 5766,6727) reproduzieren sich (0.85); (b) alle D190–D193-Größen sind monoton und bleiben bei der höheren Schwelle gültig (0.8); (c) die stärkste Bedingung kommt nicht aus (13.8), sondern aus dem linearen Chernoff des Manuskripts (D190-Nachtrag) (0.6).
+1. Text ✓: Das Manuskript erhöht die Schwelle, bis P′_j(𝔟) ≤ 𝔟^{1/16} gilt. Damit ist jede Faktormajorante ≤ 𝔟^{−7/16}; „der Exponent 1/16 absorbiert die festen Potenzen von B und M^cut“ (Z. 13905–13908). Für Terme mit mindestens drei Faktoren wird jede gewöhnliche Faktormajorante mit 𝔥 = 𝔟^{3/8} multipliziert; der Attachment-Parameter ist dann 𝔥𝔟^{−7/16} = 𝔟^{−1/16} (Z. 13919–13922, 14514–14517). Die Owner-Korrektur ist am Text bestätigt; D201 hatte nur die gewöhnliche Majorante.
+2. Hinreichend ≠ notwendig (Owner ✓, BEWIESEN als logische Aussage): Alle Schwellen unten sind hinreichend für die gewählte Majorante. Verletzt die Majorante die Bedingung, folgt daraus nichts über die tatsächliche Polymerentwicklung. Eine notwendige Mindestkopplung würde eine UNTERE Schranke für Aktivitäten verlangen; die liegt nicht vor. Meine Formulierung „Untergrenze … 2^513 genügt in keiner Lesart“ (D201) war in diesem Sinne falsch etikettiert und ist gestrichen.
+3. Vollständige stufenabhängige Attachment-Majorante (Struktur, am Text): für jedes Stadium j
+   (2B+1)⁴ · sup_x Σ_{a∋x} 𝔥·P′_j(𝔟)𝔟^{−1/2}·C_{j,η}e^{η s}·e^{(103+η)cov} ≤ η, mit B = ⌈(ln 𝔟)²⌉,
+   dazu zwei Nebenbedingungen: P′_j(𝔟) ≤ 𝔟^{1/16} (Absorption) und P_j(𝔟) ≤ 𝔟^{3/80} (Reserve 19/16 − 23/20 in (13.8)). Die Adressmultiplizität (2B+1)⁴ ist eine „feste Potenz von B“. Ob der Text sie in P′_j zählt, bleibt am Wortlaut offen. Lesart I (Owner): explizit (2B+1)⁸ UND P′_j = 𝔟^{1/16} voll verbraucht. Das zählt die Multiplizität möglicherweise doppelt und ist deshalb konservativ, aber hinreichend. Lesart II: Multiplizität in P′_j, also (2B+1)⁴e^{w+η}𝔟^{−1/16} ≤ η plus (2B+1)⁴C_j ≤ 𝔟^{1/16}.
+4. Rust (Huellen-Wurzel = rigorose hinreichende Schwelle; erster Nulldurchgang zur Kontrolle):
+   | Mult. | w | a | log₂𝔟 | B |
+   | 8 | 103 | 7/16 | 709,9996 | 242 197 |
+   | 8 | 103 | 1/16 | 5742,0065 | 15 840 843 |
+   | 8 | 104 | 1/16 | 5766,6727 | 15 977 232 |
+   | 4 | 103 | 1/16 | 4084,4063 | 8 015 098 |
+   | 4 | 104 | 1/16 | 4108,5791 | 8 110 250 |
+   Die Owner-Zahlen sind exakt reproduziert (a ✓).
+   Monotonie analytisch (BEWIESEN): Mit B ≤ (x ln2)² + 1 gilt f ≤ G(x) = m·log₂(2(x ln2)² + 3) + (w+η)/ln2 − ax − log₂η, und G′ ≤ 2m/(x ln2) ≤ a für x ≥ 2m/(a ln2) (= 369,3 bei m = 8, a = 1/16). Also ist G ab dort fallend, und G(x*) ≤ 0 ⇒ f(x) ≤ 0 für ALLE x ≥ x*. f selbst ist wegen der Ceiling-Sprünge nicht monoton; deshalb wird die Hülle benutzt. Rust-Gitter auf [x*, 10⁵]: 0 Verletzungen von f ≤ 0 und f ≤ G.
+   Stadiumskonstante: Ein Faktor C_j verschiebt die Schwelle um Δx ≈ log₂C_j/(a − 2m/(x ln2)) ≈ 17,1·log₂C_j bei x ≈ 5767. Bei 5767 ist P′_j ≤ 𝔟^{1/16} = 2^{360,4}; davon verbraucht (2B+1)⁴ ≈ 2^{99,9}, es bleiben 2^{260} für C_j. P_j ≤ 𝔟^{3/80} = 2^{216,3}.
+5. Neurechnung D190–D193 bei log₂𝔟 = 5767 (gemeinsame Testschwelle; Kontrollen bei 2^513 reproduzieren D191–D193 exakt: Vakuum −261,31, Chernoff 4,3·10⁻⁴, F 1,603238·10⁻⁴, |s_q| 0,0069773):
+   | Größe | 2^513 | 2^5767 | monoton (Beweis) |
+   | Chernoff opt.: ξ²/(M₀m₀) ≥ | 8,7·10⁻⁴ | 3,9·10⁻²⁴ | fallend für ln L ≥ 9/4 (D192-3) |
+   | 𝔑/4 (> 1 nötig) | 1,0027 | 1,5·10⁶ | steigend |
+   | c₀ = 10(B+1)/(2B+3) = 5 − 5/(2B+3) | 4,999980 | 4,99999984 | steigend in B |
+   | F_fus/b_min ≤ e^{−c₀/2}/512 | 1,603238·10⁻⁴ | 1,603223·10⁻⁴ | fallend |
+   | Rest 1,7·10⁻⁴ − F | 9,6762·10⁻⁶ | 9,6777·10⁻⁶ | steigend |
+   | E/b_min (log₁₀) | −173,4 | −1863,7 | fallend (β̄^{−1/10−31/32}, c₀↑) |
+   | Reset (log₁₀) | −226,4 | −226,4 | fallend in c₀ |
+   | U/b_min, |s_q| ≤ 96U/b_min | 7,2680·10⁻⁵; 0,0069773 | 7,2679·10⁻⁵; 0,0069772 | fallend |
+   | Vakuum-Tail/C_j (log₁₀) | −261,3 | −944,9 | fallend für x > 26 (d(8 log₁₀x)/dx < 0,1317) |
+   (b) ✓: Keine D190–D193-Zahl kippt; die D154-Marge bleibt erhalten. Die relative D154-Rechnung ist strikt getrennt vom absoluten UV-Budget (D202), unverändert.
+6. Stärkste Bedingung (c ✓): Mit dem linearen Chernoff des Manuskripts (Lemma 11.14 Schritt 5) und allen unbekannten Konstanten = 1 ergibt sich ln 𝔟 ≥ 16 545, also log₂𝔟 ≥ 23 869 (Rust; präzisiert die D190-Handschätzung ≈ 2·10⁴). Erst der optimierte Chernoff (Owner, D190) macht (13.8) mit 5767 zur bindenden Bedingung. Gemeinsam zulässige Testschwelle: log₂𝔟 = max{5767 + 17,1·log₂C_j, Chernoff-Schwelle}. Für alle obigen Größen gilt Monotonie; deshalb bleibt jede höhere Schwelle zulässig.
+Urteil: (a) bestätigt; (b) bestätigt; (c) bestätigt: Bindend ist der lineare Chernoff, falls nicht optimiert. Die vollständige Attachment-Bedingung (13.4)+(13.8) ist relativ zum Manuskript asymptotisch verträglich, weil (ln 𝔟)⁸𝔟^{−1/16} → 0 gilt, BEDINGT auf: B-Unabhängigkeit von C_j, P′_j und P_j; Klärung der Lesart I/II; c und θ aus Lemma 11.13. Ohne effektive Stadiumskonstanten gibt es kein Zertifikat; 2^5767 ist eine Testschwelle, keine zertifizierte Eintrittskopplung. Konfidenz 0.6. R1-a BEDINGT; UV-Prämisse (D202), R3, A, B, T1-α OFFEN.
+
+## D204 — Vollständige skalare Stufenmajorante: Zerlegung det/tail/traj, Trajektorienlemma, exakte Obstruktion (2026-12-13)
+Quellen: Owner-Nachricht „D202/D203: Complete the absolute scalar UV estimate“. Manuskript:
+- Z. 2353–2358 (Tuning „volume by volume“ auf einen gemeinsamen Endpunkt β̄);
+- Z. 13070–13077 (Konstanten volumenunabhängig);
+- Lemma 13.5 mit Definitionen, Z. 13505–13575 (n⋆ = cov_B(Z⋆), v⋆ mit Trägergewicht);
+- (13.25) Z. 16163–16190 (‖·‖_{m,p}, skalare Normierung ausgeschlossen);
+- Z. 16128–16146 (Analytizität in der Kopplung inkl. normierender Determinante, Lemmas 13.18–13.20);
+- (13.34) Z. 16940–16965; Lemma 13.23 mit (13.35) Z. 16984–17025; Lemma 13.24 Z. 17106–17200.
+Rust: scratchpad/d203/traj.rs (sha256 24bd774f…d5b8). D154/R2/R1-b nicht geöffnet. Relatives D154-Budget ≠ absolutes UV-Budget.
+Vorbemerkungen:
+- D202 trennt bereits die Summationsabschätzung (Punkt 2, BEWIESEN) von der Stufenmajorante (Punkt 4, OFFEN).
+- D203 verwendet bereits die verstärkte Bedingung 𝔟^{−1/16}.
+- Owner-Befund Lemma 11.13 ✓ (feste Combes–Thomas-Rate, B wird danach vergrößert): c_j, θ_j sind innerhalb eines Stadiums B-unabhängig. Der Vorbehalt (i) aus D201 entfällt, relativ zu Lemma 11.13.
+Vorhersage: (a) Tail- und Determinantenanteil haben die Prämissenform (0.8); (b) der Trajektorienanteil schließt über (13.35) (0.5); (c) falls nicht, liegt die Obstruktion in der Kopplungsfortpflanzung (0.5).
+1. Zerlegung (Lemma 13.5(a) am flachen Feld, Owner ✓): sc_m = |Λ_m|τ^old − Σ_a f_a^0(1) ⇒ |Δ_m| ≤ B^det_m + B^tail_m + B^traj_m. Dabei:
+   - B^det_m vergleicht Determinanten und skalare Normierungen bei gleichen Eingaben;
+   - B^tail_m erfasst nicht zuordenbare Träger;
+   - B^traj_m erfasst verschiedene Eingaben (𝔵, E, K) der beiden Trajektorien.
+2. Geometrische Klassifikation (BEWIESEN): Die vereinigten cov Kugeln vom Radius B sind zusammenhängend ⇒ diam Z ≤ (2B+1)·cov_B(Z). Für cov_B(Z_a) < R_m := ⌈L_pD_m/(2(2B_m+1))⌉ (Z_a = vollständiger Leseträger) gilt diam < L_pD_m/2, also liegt Z_a in einem Würfel der Kantenlänge < L_pD_m/2. Er bettet isometrisch in beide Tori ein, mit 16 Kopien im großen Torus. Träger im großen Torus mit diam ≥ L_pD_m/2, die im kleinen wickeln würden, haben ebenfalls cov ≥ R_m. Also: nicht zuordenbar ⇒ cov ≥ R_m.
+3. Tail (BEWIESEN relativ zu 13.5(b), Def. 5.4, Owner-Formel ✓): E_{σ+3}(f⁰) ≤ C_jβ̂_{m+1}^{−7/16} mit σ+3 = 103 ⇒ Σ_{o_a=x, cov≥R_m}|f_a⁰(1)| ≤ C_jβ̂^{−7/16}e^{−103R_m}. Gewichte 16·|Λ^p| + |Λ^q| = 32(L_pD_m)⁴ ✓ ⇒ |Δ^tail_m| ≤ 32(L_pD_m)⁴C_jβ̂_{m+1}^{−7/16}e^{−ρ^tail_m L_pD_m} mit ρ^tail_m = 103/(2(2B_m+1)). Die Prämissenform ist erfüllt (ρ polylogarithmisch).
+4. Determinanten und Normierungen: BEDINGT nach D196–D201. Prämissenform A^det_m e^{−ρ^det L_pD_m} mit Rate aus den Fenstern (c_j B-unabhängig, Punkt 0); Restvorbehalt (ii) aus D201, die uniforme Majorante der vollständigen Sektorträger.
+5. Trajektorienlemma, gleiche nackte Kopplung (BEWIESEN als Lemma unter den Eingaben (13.35) und Injektion):
+   - Setze d_m = max{|𝔵_m − 𝔵′_m|, ‖A_m − A′_m‖_{m,p}} (Differenz auf zugeordneten Trägern).
+   - Gleiche nackte Kopplung und lokaler Wilson-Start ⇒ d_N = 0.
+   - (13.35) plus Injektion a_i, e_i ≤ ι·e^{−ρL_pD_i} (Wickeldefekte der Schrittabbildungen F_{N,i}, 𝒟_{N,i}):
+     δA_m ≤ 8g⋆d_{m+1} + a_m, δ𝔵_m ≤ c_x Σ_{i≥m}(4φ̄_i d_{i+1} + e_i), c_x = sup(2z_mb_m)⁻¹. Bei gleicher nackter Kopplung enthält (13.34) nur die feineren Stufen i ≥ m.
+   - Gewicht ω_m = e^{ρL_pD_m}, M = sup ω_m d_m; mit D_{i+1} − D_m ≥ 2(i+1−m) ⇒ M ≤ θM + ι·max{1, c_xγ}, γ = (1 − e^{−2ρL_p})⁻¹, θ = max{8g⋆, 4c_xγ·sup_{i≥m} φ̄_i e^{−ρL_p(D_{i+1}−D_m)}}.
+   - Ergebnis: θ < 1 ⇒ d_m ≤ ι·max{1, c_xγ}/(1−θ)·e^{−ρL_pD_m}, gleichmäßig in N. 8g⋆ < 1 steht im Text (Lemma 13.24 schließt mit 𝔡 ≤ 8g⋆𝔡 ⇒ 𝔡 = 0). φ̄ darf polynomial in log D wachsen.
+   - Rust: 72 Parametersätze, exakte Gleichheitsrekursion, 0 Verletzungen, max M/Schranke = 0,964.
+6. Skalare Empfindlichkeit: |Δ^traj_m| ≤ 17(L_pD_m)⁴S_m d_{m+1} mit S_m = Lip_𝔵 + Lip_reg + Lip_for.
+   - Lip_reg ≤ ℓ⁴ε^reg_{m+1}: BEWIESEN (D191-2).
+   - Lip_for, die Normumrechnung aus D191-3, ist jetzt GESCHLOSSEN relativ zu Lemma 13.4/13.5(c,d). Mit n⋆ = cov_B(Z⋆) ist e^{ηn⋆} durch eine Reserveeinheit bezahlt. Die Zeile „erzwungen“ in (13.25) liefert sup_x Σ_{x∈Y}e^{σcov}|δK| ≤ ε^for‖δA‖. Für den Skalar genügt ein Exponent ≥ 0; die Absenkung um 2 in (d) lässt bei σ = 100 genügend Einheiten. Ergebnis: Lip_for ≤ ε^for_{m+1}e^{−r_jβ′t²}, plus die rooted Bedingung, die schon bei höherem Exponenten gilt.
+   - Lip_𝔵 per Cauchy auf dem Analytizitätsradius ¼ (Lemmas 13.18–13.20): Lip_𝔵 ≤ 4·sup_{komplexer Ball}(|τ^old| + Σ_{o_a=x}|f_a⁰|) pro Platz. Die f⁰-Hälfte ist ≤ C_jβ̂^{−7/16}. Für τ^old gibt der Text Analytizität, aber KEINE explizite Schranke pro Platz; skalare Normierungen sind aus X_{m,p} und Lemma 13.24 ausgeschlossen. OFFEN (O3).
+7. Gemeinsamer Endpunkt, wie im Manuskript (Z. 2357, (13.34)): u_m enthält (2z_mb_m)⁻¹Σ_{i<m}(𝒟_i − 𝒟′_i). Die gröbste Driftdifferenz (i = 0, Größe ~ι e^{−ρL_p}) speist ALLE feinen Kopplungen mit Gewicht 1/b_m, und b_m wächst nur polylogarithmisch. Dann ist Σ_m |Λ_m|S_m δ𝔵_m ≳ Σ_m(L_pD_m)⁴S_m ιe^{−ρL_p}/b_m. Diese Majorante divergiert mit N (Rust: N = 5, 10, 15, 20 → 5·10⁻¹⁸, 2·10⁻⁸, 6·10¹, 2·10¹¹). Das ist BEWIESEN für die Majorante. Dass die Größe selbst divergiert, ist eine VERMUTUNG: Physikalisch ist es eine extensive Verschiebung der nackten Kopplung, δβ_N·∂_β log Z ~ (UV-Volumen)·δβ_N, mit Plakettenerwartung ≠ 0.
+   ⇒ Das Kriterium A (liminf_{a→0} Z_{2n(a)}/Z_{n(a)}^{16}, gleiches a) verlangt gleiche nackte Kopplung auf beiden Tori. ~~Die D149-Formulierung „beide Tori bei β̄“ stimmt damit nur, wenn der Endpunktversatz mitgeführt wird.~~ [D206: kein neuer Befund, bereits D154 (β_{N,q}(s_q(N)) = β_{N,p}(0), Z. 4589/4654)]
+   - Bei gleicher nackter Kopplung hat der große Torus den Endpunkt β̄ + δ_e mit |δ_e| ≲ b·ι e^{−ρL_p} ≤ λ⋆b_min/4 (für große L_p, also innerhalb 𝔍; Lemma 13.23 gilt dort).
+   - Endpunktversatz und Stufe-0-Aktivitätsdifferenz d_0 gehen in B_IR (R3) ein, mit Größe ~(2L_pD_0)⁴(S_0 d_0 + |δ_e|/b_0). ~~Das ist exponentiell klein in L_p, aber neu in R3.~~ [D206: kein neuer Befund, bereits D154 (β_{N,q}(s_q(N)) = β_{N,p}(0), Z. 4589/4654)]
+   - D154 wird nicht geöffnet; nicht erneut geprüft: ob dessen Schranken gleichmäßig über Endpunkte in 𝔍 gelten (Lemma 13.23 legt es nahe).
+8. Zusammengesetzte Stufenmajorante (BEDINGT): |Δ_{m,N}| ≤ (L_pD_m)⁴[A^det_m e^{−ρ^det L_pD_m} + 32C_jβ̂^{−7/16}e^{−ρ^tail L_pD_m} + 17S_m ι max{1, c_xγ}(1−θ)⁻¹e^{−ρL_pD_{m+1}}].
+   - Prämissenform mit A_m = Summe der Vorfaktoren und ρ_m = min der Raten.
+   - Cutoff-uniform, weil alle Konstanten volumen- und N-unabhängige Stadiumskonstanten sind (Z. 13076) und Punkt 5 gleichmäßig in N gilt.
+   - Verträglich mit den Eintrittsstufen: A_m ist polynomial in β̂ und log D, ρ_m polylogarithmisch ⇒ Absorption wie in D202-3.
+   - Eingesetzt in die D202-Summationsformel: B_UV ≤ (A/k¹⁰)(20/e)¹⁰e^{−kL_p/2}/(1 − e^{−kL_p(√3−1)/2}). Kein Zahlenwert, weil A und k nicht effektiv sind.
+Exakte verbleibende Obstruktionen:
+~~- O1 (Formulierung): Gleiche nackte Kopplung ist für A zwingend. Sie ersetzt das Tuning „volume by volume“ auf dem großen Torus durch den Endpunktversatz δ_e; dessen Beitrag liegt in R3.~~ [D206: kein neuer Befund, bereits D154 (β_{N,q}(s_q(N)) = β_{N,p}(0), Z. 4589/4654)]
+- O2 (Injektion): Die Wickeldefekte der Schrittabbildungen F_{N,i} und der Kopplungsdrift 𝒟_{N,i} in X_{i,p} sind ≤ ι e^{−ρL_pD_i}. Folgt aus Punkt 2–4 für die Aktivitätsanteile. ~~Für 𝒟_{N,i}, ein skalares Funktional, ist der Tail-Schluss analog, aber nicht am Text nachvollzogen.~~ [D205: Reset-Tail über (13.14)/(13.16) am Text]
+- ~~O3: Eine komplexe Schranke pro Platz für τ^old auf dem Kopplungsball fehlt.~~ [D205: nicht nötig, direkte Ableitung von log I_m bei positivem Integranden]
+- Weiter offen: D201-Vorbehalt (ii) (Sektorträgermajorante).
+Urteil: (a) bestätigt; (b) bestätigt, aber nur bei gleicher nackter Kopplung; (c) bestätigt: Bei gemeinsamem Endpunkt ist die Majorante nicht cutoff-uniform. Kein absolutes UV-Zertifikat; die Struktur ist geschlossen bis auf O1–O3 und D201-(ii). Konfidenz 0.6 für die Zerlegung, 0.55 für O1 als richtige Diagnose. R1-a BEDINGT; ~~R3 um den Endpunktversatz erweitert;~~ [D206: kein neuer Befund, bereits D154 (β_{N,q}(s_q(N)) = β_{N,p}(0), Z. 4589/4654)] A, B, T1-α OFFEN.
+
+## D205 — Owner D203/D204: Rückwärtsrekursion 33/32, Reset-Tail, direkte skalare Sensitivität (2026-12-13)
+Quellen: Owner-Nachrichten „D203: Exponentielle Kontrolle der RG-Trajektorie“ und „D204: Skalare Sensitivität ohne Kontrolle jeder einzelnen Normalisierung“. Manuskript:
+- Z. 16203–16220 ((13.26): g⋆ = 1/128, λ⋆ = 1/16, Rekursion β_m = β_{m+1} + α_{N,m} + 𝒟_{N,m});
+- Z. 16625–16760 (Lemma 13.20/13.21: Σ_{i<m}φ̄_i ≤ g⋆b_m; zusätzlich φ̄_m ≤ (η_par/32)β̂_m^{−1/10});
+- Z. 14945–15030 ((13.14)–(13.16): t²|q_f(q,q)| ≤ a_f, Δ_u = Σ_{o_i=o}q_{f_i}(q,q), |Δ_u| ≤ ε^pre/t² = θc_jβ̂^{−1/10}(M^cut)^{−2}, θc_j ≤ 1/64).
+Rust: scratchpad/d203/rec.rs (sha256 35e69044…0351). D154/R2/R1-b eingefroren. Die externen Gutachten (Meta, Gemini) habe ich nicht selbst gesehen; geprüft sind nur die Textstellen.
+Vorhersage: (a) Rekursionsfaktor 33/32 und Index am Text bestätigt (0.85); (b) Reset-Tail mit Faktor 1/32 bestätigt (0.75); (c) die direkte Kopplungssensitivität ersetzt meine O3 aus D204 (0.7); (d) die Formel für die erzwungenen Aktivitäten braucht mehr als c₁ (0.6).
+1. Rekursion (BEWIESEN relativ zu (13.35) und Lemma 13.21):
+   - Gleiche nackte Kopplung β_N^p = β_N^q, gleiche α_{N,m} ⇒ δβ_m = δβ_{m+1} + δ𝒟_{N,m}.
+   - |δ𝔵| ≤ u/(1,7b), weil dβ/d𝔵 = 2b(χ𝔵) ≥ 1,7b im Band χ𝔵 ≥ 17/20.
+   - φ̄_m ≤ g⋆b_{m+1}: Der Summand i = m ist Teil von Σ_{i<m+1}.
+   - ⇒ W_m ≤ max{1+4g⋆, 8g⋆}W_{m+1} + d_m = (33/32)W_{m+1} + d_m. Die Herleitung des Owners ist Schritt für Schritt nachgerechnet.
+   - Mit W_N = 0 und d_i ≤ Ce^{−ρL_p√D_i} folgt W_m ≤ 2Ce^{−ρL_p√D_m} für ρL_p ≥ ln(33/16)/(√3−1) = 0,98889. Rust: 0 Verletzungen, max 0,832.
+   - Das ersetzt die gröbere θ-Konstruktion aus D204-5. Jene bleibt richtig, ist aber nicht mehr nötig. Die Kopplungsdifferenz bleibt vom skalaren Normierungsbeitrag getrennt ✓.
+2. Reset-Tail (BEWIESEN relativ zur Trägerklassifikation D204-2 und zur verankerten Majorante Σ_{o_i=o}a_{f_i}e^{103cov} ≤ ε^pre): Aus (13.14) folgt |q_f(q,q)| ≤ a_f/t². Nicht zuordenbare vorbereitende Faktoren haben cov ≥ R_m ⇒ |r_m^tail| ≤ 2(ε^pre/t²)e^{−103R_m} ≤ (1/32)β̂_m^{−1/10}e^{−103R_m} ✓.
+   - Der zuordenbare Teil des Resets braucht eine Periodisierungsabschätzung in Ableitungsordnung 2, weil q_f eine Hesse-Form ist. D196–D201 decken nur Ordnung 0 ab (D198). OFFEN, aber gleicher Mechanismus: Die Fensterresiduen in Lemma 11.13 gelten mit Ableitungen |D^rE| ≤ C_k e^{−cB−c·dist}.
+3. Periodenabhängigkeit ✓ (D192): Mit 2B_m+1 ≤ (2B_0+3)D_m^δ und δ ≤ ½ folgt R_m ≥ L_p√D_m/(10(2B_0+3)). Die Konstante 10 ist konservativ; D204-2 liefert 2.
+4. Kopplungssensitivität (BEWIESEN; ersetzt D204-O3):
+   - Bei fester Aktivität ist der Integrand positiv: Kern > 0 und 𝓕_K ≥ 0 nach D162/D191, unabhängig von β.
+   - Damit ist ∂_β log I_m ein Mittel von ∂_β log(Integrand) unter einem Wahrscheinlichkeitsmaß ⇒ |∂_βν_m| ≤ ℓ_m⁴k_{m+1} + 8𝖻 (pro Link |∂_β log q| ≤ 2𝖻, 4 Links pro Platz). Das ist dieselbe Struktur wie D189/D191.
+   - sc_m = log ℋ_u(1), weil K^kin(1) = 𝓛(1) = Q_m(1) = 0 und 𝓕^con(1) = 1 (D191-3, D201). Alle extrahierten Normierungen sind damit zugleich erfasst; eine Schranke pro Platz für τ^old ist nicht nötig.
+5. Reguläre Sensitivität ✓ (D191-2): |δν^reg| ≤ ℓ⁴ε^reg_{m+1}‖δA‖.
+6. Erzwungene Sensitivität:
+   - Präzisierung: |c₁| ≤ M/𝔑 allein genügt nicht, weil die Linie auch höhere Koeffizienten sieht.
+   - Richtig ist: Ist die Majorante für die normierte Richtung Σ_{k≥1}|c_k|𝔑^k ≤ M und ‖δA‖ ≤ 𝔑, dann gilt |δν^for| ≤ Σ|c_k|‖δA‖^k ≤ M‖δA‖/𝔑, wegen (t/𝔑)^k ≤ t/𝔑. Das Owner-Ergebnis bleibt also richtig. Rust: 2000 Zufallsreihen, 0 Verletzungen.
+   - BEDINGT auf (i) die unsubtrahierte Koeffizientenmajorante M_m vor jeder skalaren Extraktion (Lemma 13.19 behandelt die vorbereitenden Familien, nicht ausdrücklich den Skalar) und (ii) Unabhängigkeit der Referenzfaktoren von der erzwungenen Linie (Owner ✓).
+7. Trajektorienterm ✓: Δ_m = 16|Λ^p|(ν^p − ν^q) + intrinsische Defekte, weil |Λ^q| = 16|Λ^p|. Mit |δν_m| ≤ (L_m/b_{m+1})W_{m+1} folgt |Δ^traj_m| ≤ (32CL_m/b_{m+1})(L_pD_m)⁴e^{−ρL_p√D_{m+1}}, mit L_m = 2,3b_{m+1}(ℓ⁴k+8𝖻) + ℓ⁴ε^reg + M_m/𝔑 ✓. Faktor 32 = 16·2 ✓; meine 17 in D204-6 war gröber.
+Urteil: (a) bestätigt; (b) bestätigt für den Tail, der zuordenbare Teil braucht Ordnung 2; (c) bestätigt; (d) bestätigt, das Ergebnis gilt mit der vollen Majorante. Verbleibend für das absolute UV-Zertifikat:
+- M_m (unsubtrahierte Reihe der erzwungenen Aktivitäten);
+- intrinsische Defektmajoranten d_i: Reset mit Periodisierung in Ordnung 2, Aktivitätsabbildung, Sektorträgermajorante D201-(ii);
+- effektive Konstanten.
+Eintrittsschwelle weiter nach D203, mit Exponent −1/16. Konfidenz 0.65. R1-a BEDINGT, ~~R3 (inkl. Endpunktversatz, D204-7)~~ [D206: kein neuer Befund, bereits D154 (β_{N,q}(s_q(N)) = β_{N,p}(0), Z. 4589/4654)], A, B, T1-α OFFEN.
+
+## D206 — Owner D205: O1 = D154, Rate √D, markierte Variation für die erzwungene Sensitivität, Reset über E^per (2026-12-13)
+Quellen: Owner-Nachricht „D205: O1 ist bereits gelöst, O3 lässt sich umgehen“; Log D144–D154 (Z. 4535–4666); Lemma 13.5 mit Definitionen (Z. 13505–13575); (13.14), (13.16); (13.25). Keine neue Rust-Rechnung: nur Einsetzen und Textabgleich, Zahlen aus D205 (rec.rs).
+Vorhersage: (a) O1 steht in D154 (0.9); (b) P^for_m = 1 ist aus D204-6 direkt ablesbar (0.7).
+1. O1 ✓ am Log: D154 konstruiert s_q(N) mit β_{N,q}(s_q(N)) = β_{N,p}(0) exakt, |s_q| ≤ 5,3·10⁻⁷⁹ (Z. 4589, 4654). Damit gilt δβ_N = 0. Mein D204-O1 war eine Wiederentdeckung, kein neuer Befund; gestrichen samt „neu in R3“. Der Endpunktversatz geht in die Definition des Stufe-0-Integrals ein (bereits D154). Die Übertragung auf die unendlichvolumige Theorie ist Teil von T1-α, keine neue Verpflichtung. Die D204-7-Rechnung „gemeinsamer Endpunkt ⇒ Majorante divergiert“ bleibt als Begründung, WARUM D154 die gemeinsame nackte Kopplung braucht.
+2. Rate ✓ (Owner): Die stufenunabhängige Rate e^{−ρL_pD_m} aus D204-5 ist nicht begründet, weil R_m ~ L_pD_m/B_m. Es bleibt e^{−ρL_p√D_m} (D205-1). Das genügt für D202 und die Rückwärtssummation. D204-5 gilt mit Gewicht e^{kL_p√D_m} unverändert, da √D_{i+1} − √D_m ≥ (√3−1)√D_m.
+3. Trägergrenze ✓ (Owner): Konservativ R_m ≥ L_pD_m/(10(2B_m+1)), denn „nicht wickelnd“ bedeutet noch nicht „Vergleichsfenster eingeschlossen“. Meine Konstante 2 aus D204-2 wird nicht verwendet.
+4. Erzwungene Sensitivität, eingesetzt (BEDINGT, wie Owner):
+   - Nilpotente Markierung z² = 0 (Lemma 14.6 Schritt 1, Owner-Textprüfung). Jeder Term enthält genau einen Differenzfaktor δK_i. Am flachen Feld gehen die erzwungenen Eingänge ins gewöhnliche Gas (D191-3) ⇒ es zählt R_reg.
+   - Lemma 13.5(c) gibt max{R_reg, e^{rβ′t²}R_for} ≤ v⋆e^{ηn⋆} mit n⋆ = cov_B(Z⋆); für R_reg also ohne Unterdrückungsfaktor.
+   - Normumrechnung aus D204-6, eingesetzt: Mit Absenkung (d) und einer Reserveeinheit gilt v⋆e^{ηn⋆} ≤ e^{σcov(Y_i)}sup_U|δK_i|. Die Zeile „erzwungen“ in (13.25) liefert M^for_m = sup_x Σ_{x∈Y_i}v_{δK_i}e^{ηn_i} ≤ ε^for_{m+1}‖δA_{m+1}‖, also P^for_m = 1 (ohne weitere B-Potenzen, da Lemma 13.4 konstantenfrei ist).
+   - ⇒ |δν^for_m| ≤ ℓ_m⁴ε^for_{m+1}‖δA_{m+1}‖ und L_m = 2,3b_{m+1}(ℓ⁴k_{m+1} + 8𝖻) + ℓ⁴ε^reg_{m+1} + ℓ⁴ε^for_{m+1}.
+   - Bedingung: Die markierte Entwicklung erfasst ALLE Abhängigkeiten von den erzwungenen Eingängen vor der skalaren Extraktion, und die Referenzfaktoren hängen nicht von der Linie ab (Owner ✓, am Text durch Faktorzerlegung und Lemma 14.6 gestützt; von mir nicht unabhängig am Wortlaut von 14.6 gelesen).
+   - D205-6 (Potenzreihe mit M_m) ist dadurch ersetzt; das Ergebnis dort bleibt richtig, wird aber nicht mehr gebraucht.
+5. Reset ✓ (Owner): q_f ist linear in f ⇒ auf zugeordneten Faktoren q_{f^p} − q_{f^q} = q_{f^p−f^q}. Mit (13.14) und der regulären Ableitungsnorm in Def. 5.3/5.4 folgt |r_m| ≤ (E^per_m + 2ε^pre_m e^{−103R_m})/t_m², E^per_m = 𝓔_{103}(f^{pre,p} − f^{pre,q}). Damit ist O2 auf dieselbe gewichtete Periodisierungsmajorante zurückgeführt wie H-loc. Die Ordnung-2-Frage aus D205-2 ist darin enthalten, weil 𝓔 die regulären Ableitungen trägt.
+Urteil: (a), (b) bestätigt. Einzige verbleibende gemeinsame Voraussetzung: die vollständige gewichtete Sektorträgermajorante, als Periodisierungsmajorante E^per und Aktivitätsdefekt ‖f_m‖ in der regulären Ableitungsnorm. Hinzu kommen effektive Konstanten für ein Zertifikat. Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D207 — Owner D206: Reset über symmetrische Differenzen (Ordnung 0 → 2), unsubtrahierte Majorante der erzwungenen Aktivitäten (2026-12-13)
+Quellen: Owner-Nachricht „D206: Reset-Kontrolle ohne erneute differenzierte Gauß-Entwicklung“. Manuskript:
+- Def. 13.1 (Z. 13099–13120: C^{𝔮_J} in exponentiellen Linkinkrementen auf gesunden Konfigurationen, affine Richtungen);
+- 𝔮_j ≥ 6 (Z. 5780);
+- Lemma 13.8 / (13.11) (Z. 14684–14712: Σ_{o_i=x}e^{(σ+3)cov}𝔢_{i,u} ≤ ε^pre);
+- (13.14), Lemma 13.5(c,d).
+Rust: scratchpad/d203/interp.rs (sha256 e4b62060…489e). D154/R2/R1-b eingefroren. Den Wortlaut von Lemma 13.19 und 14.6 habe ich hier nicht erneut gelesen; ich stütze mich auf die Owner-Textprüfung (EXTERN).
+Vorhersage: (a) Die Interpolationsungleichung ist korrekt (0.9); (b) die Majorante der höheren Ableitungen ist aus (13.11) mit 𝔮 ≥ 6 ablesbar (0.75); (c) das Ergebnis für die erzwungenen Aktivitäten stimmt mit D206-4 überein (0.8).
+1. Interpolation (BEWIESEN): g″(0) − (g(h) − 2g(0) + g(−h))/h² = −(h²/12)g⁗(ξ) (Taylor mit Restglied, symmetrisch) ⇒ t²|Δq_a| = |g_a″(0)| ≤ 4E_a/h² + H_ah²/12 für h ≤ h₀. Rust: 60 000 Fälle, 0 Verletzungen, max 0,937.
+2. Majorante der höheren Ableitungen (BEWIESEN relativ zum Text):
+   - Def. 13.1 verlangt C^{𝔮} mit 𝔮 ≥ 6 ≥ 4 auf gesunden Konfigurationen. (13.11) bindet 𝔢_{i,u}, die Majorante einschließlich der geordneten Ableitungen in t-skalierten Richtungen (Def. 5.3), mit Exponent σ+3 = 103.
+   - ⇒ Σ_{o_a=x}e^{103s_a}H_a ≤ 2ε^pre für beide Trajektorien zusammen, vorausgesetzt die Testlinie |s| ≤ h₀ bleibt gesund (Owner ✓).
+   - Präzisierung: Die affinen Richtungen von Def. 13.1 sind ortsabhängig (u_a + Σξv). Kommutativität ist nicht nötig, denn die Linie s ↦ exp(sA) ist linkweise definiert. Gesundheit für kleine h₀ folgt aus der Krümmung O(s·t).
+3. Reset-Defekt (BEDINGT auf E^{(0)}_m ≤ C_me^{−κ_mn_m} auf den gesunden Testlinien):
+   - Mit h = h₀e^{−κn/4}: |r_m^matched| ≤ t_m^{−2}(4C_m/h₀² + ε^pre_m h₀²/6)e^{−κ_mn_m/2}. Rust: Ratenformel exakt (Abweichung 10⁻¹⁶).
+   - Zusammen mit dem Tail (D205-2): |r_m| ≤ t^{−2}(4C_m/h₀² + ε^pre h₀²/6)e^{−κn/2} + β̂^{−1/10}e^{−103R_m}/32.
+   - Die Rate halbiert sich; das ist für d_i ≤ Ce^{−ρL_p√D_i} unschädlich, weil κ_mn_m/2 ≥ ρL_p√D_m bei geeignetem ρ.
+   - Die Ordnung-2-Lücke aus D205-2 ist damit auf eine Ordnung-0-Periodisierung auf gesunden Testlinien reduziert. Eine Ordnung-0-Schranke nur am flachen Feld genügt nicht (Owner ✓).
+4. Erzwungene Aktivitäten, unsubtrahiert (BEDINGT auf die Owner-Lesart von Lemma 13.19 und 14.6):
+   - Durch Markieren eines K_{i,1}-Vorkommens wird jeder Term positiver Ordnung mindestens einmal gezählt; Lemma 13.4 dominiert zusammenhängende Summen nichtnegativer Majoranten. Daraus folgt Σ_{k≥1}|c_k|𝔑^k ≤ (𝔑/V_m)Σ_i v_{K_{i,1}}e^{ηn_i} ≤ 𝔑ℓ⁴P^for ε^for = M_m.
+   - Mit D205-6 (|δν| ≤ M‖δA‖/𝔑) folgt |δν^for| ≤ ℓ⁴P^for ε^for‖δA‖. 𝔑 kürzt sich; P^for = 1 nach D206-4. Das stimmt mit dem Weg über die nilpotente Markierung (D206-4) überein (c ✓).
+   - Ergänzte Bedingung: Die Attachment-Bedingung muss für die aufgeblähten Majoranten |K_{i,0}| + 𝔑|K_{i,1}| gelten. Das ist unkritisch, weil erzwungene Faktoren den Unterdrückungsfaktor e^{−r_jβ′t²} tragen, der 𝔑 = β̂^{1/256} absorbiert; formal ist es eine zusätzliche Schwellenbedingung.
+5. L_m unverändert wie D206-4; |Δ^traj_m| ≤ (32CL_m/b_{m+1})(L_pD_m)⁴e^{−ρL_p√D_{m+1}}.
+Urteil: (a) bestätigt; (b) bestätigt, BEDINGT auf gesunde Testlinien; (c) bestätigt. Offen (Owner ✓):
+- Ordnung-0-Periodisierung auf gesunden affinen Testlinien;
+- intrinsischer Defekt der vollständigen Aktivitätsabbildung in ihrer höchsten Ableitungsordnung 𝔮. Für die Aktivitätsnorm ‖·‖_m selbst gibt es keine Ableitungsreserve über 𝔮 hinaus, also keine Interpolation; die direkte differenzierte Entwicklung ist nötig;
+- vollständige Sektorträgermajorante;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D208 — Owner D207: uniforme Schrittweite h₀ = ½, Reset ohne h₀, Gegenprobe höchste Ordnung, differenzierte Residualpfade (2026-12-13)
+Quellen: Owner-Nachricht „D207: Vollständige Ableitungsnorm der RG-Abbildung“. Manuskript:
+- Z. 3290–3300 (Flag_m: Plätze an Plaketten mit Sehne > t_m; gesund = flaggenfrei, rein plakettenbasiert);
+- Def. 13.1 (C^𝔮 nur auf gesunden Konfigurationen);
+- Lemma 13.7 (Z. 14410ff., Faltung; nicht von mir gelesen, EXTERN);
+- Lemma 11.13/11.14 wie D194–D201.
+Rust: scratchpad/d203/affine.rs (sha256 83ec24a0…38d7). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Die affine Konfiguration hat Plakettenholonomie exp(±st_mT⋆) in Ebene (a,b), sonst 1 (0.9); (b) h₀ = ½ ist uniform, weil Gesundheit plakettenbasiert ist (0.8); (c) Σk^rq^k ≤ r!q/(1−q)^{r+1} (0.95).
+1. Index und Faktor 32 ✓ (wie D205-7, D206-4): Die skalare Sensitivität von 𝓡_m hängt von W_{m+1} ab; 32 = 16·2. Unverändert.
+2. Feste Tests ✓ (Owner, Def. 13.2/13.3): Adressen, Zusatztests und Gesundheitsmengen bleiben bei der Parameterentwicklung fest; der Koeffizientenradius ist 𝔑 = β̂_{m+1}^{1/256} > 1, und die Variationsstrecke muss darin liegen (D205-6). 𝖻 (fester Blockstrafparameter) ≠ b_m (Kopplungsskala) — vermerkt.
+3. Affine Testlinie (BEWIESEN, Rust-kontrolliert):
+   - A_{(y,c)} = 1_{c=b}ξ_o(y)^aT⋆. Nur Links in Richtung b sind nicht trivial, alle in derselben Richtung T⋆, also kommutierend.
+   - Plakette in (a,b): exp(st[ξ^a(y) − ξ^a(y+e_a)]T⋆)^{±1} = exp(∓stT⋆). In Ebenen (c,b) mit c ≠ a gilt ξ^a(y+e_c) = ξ^a(y) ⇒ 1. Ebenen ohne b ⇒ 1.
+   - Rust: 45 000 Plaketten (4D-Box L = 5, vier Ebenenwahlen, st ∈ {0,01; 0,3; 1}), max Abweichung 2,2·10⁻¹⁶.
+   - Gesundheit hängt nur an Plakettensehnen (Z. 3294–3297), Sehne(exp(stT⋆)) ≤ |s|t. Für |s| ≤ ½ bleiben also alle Plaketten bei Sehne ≤ t_m/2 ⇒ h₀ = ½ uniform in Stufe, Kopplung und Periode (b ✓).
+   - Die Konfiguration ist nicht periodisch, weil ξ linear wächst. Auf dem Torus braucht sie den gemeinsamen Lift oder die Faltung nach Lemma 13.7 (Owner; EXTERN), mit einem Vergleichsfenster, das den Leseträger enthält.
+4. Reset (BEDINGT auf Ordnung-0-Periodisierung auf diesen Testlinien): Mit h₀ = ½ gilt |r_m| ≤ t_m^{−2}(16C_m + ε^pre_m/24)e^{−κ_mn_m/2} + β̂_m^{−1/10}e^{−103R_m}/32 ✓ (4C/h₀² = 16C, εh₀²/6 = ε/24). h₀ ist als unbekannte Konstante entfallen.
+5. Höchste Ordnung ✓ (Owner-Gegenprobe): g_ε(s) = ε^Q sin(s/ε) hat ‖g_ε‖_∞ → 0, aber ‖g_ε^{(Q)}‖_∞ = 1. Für Ordnungen k < Q gibt Landau–Kolmogorov ‖g^{(k)}‖ ≤ C‖g‖^{1−k/Q}‖g^{(Q)}‖^{k/Q}, also exponentielle Kleinheit mit Rate (1−k/Q)κ. Nur die Ordnung Q = 𝔮 braucht direkte Kontrolle.
+6. Differenzierte Residualpfade (BEWIESEN unter gemeinsamer Elementarmajorante):
+   - Die geordnete Produktregel gibt ≤ k^r Platzierungen bei k Faktoren.
+   - Σ_{k≥1}k^rq^k = q·A_r(q)/(1−q)^{r+1}, wobei das Euler-Polynom A_r nichtnegative Koeffizienten hat und A_r(1) = r! ⇒ ≤ r!q/(1−q)^{r+1}. Bei q = Q_B ≤ ¼ ergibt das (r!/3)(4/3)^r.
+   - Rust: r ≤ 12, q < 0,99, 0 Verletzungen.
+   - Die Feldvariation nach §11.6 hält die physischen feinen Links fest; die Ableitungen treffen glatte Faktoren und die Gauß-Likelihood. Dafür liefert Lemma 11.13 |D^rE| ≤ C_ke^{−cB−c·dist}, Lemma 11.14 Schritt 4 die L²-Majorante (Owner ✓). Eingehende messbare Aktivitäten brauchen also keine Zusatzregularität.
+Urteil: (a) bestätigt; (b) bestätigt, BEDINGT auf die Faltung nach Lemma 13.7; (c) bestätigt. Die Summation der Ableitungen ist kein eigenes Hindernis mehr. Offen (Owner ✓):
+- gewichtete Periodisierung der differenzierten elementaren Integrationsfaktoren in Ordnung 𝔮 auf den vollständigen Leseträgern, einschließlich der räumlichen Richtungsgewichte (Polynome der Trägergröße, durch Supportgewichte absorbierbar);
+- Ordnung-0-Periodisierung auf den Testlinien;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D209 — Owner D208: exakte Gleichheit der lokalen Gauß-Jets, Lesekorridor, Large-Field-Kombinatorik, gruppierte Jet-Algebra (2026-12-13)
+Quellen: Owner-Nachricht „D208: Sektorträger und vollständige Ableitungsjets“. Manuskript: (11.15), Def. 11.11, Lemma 11.12–11.14, §13.1, R_* (Z. 9993). Die neuen Textstellen sind von mir hier nicht erneut gelesen; ich stütze mich auf die Owner-Prüfung (EXTERN), ältere Lektüren siehe D194–D201. Rust: scratchpad/d203/jet.rs (sha256 901133a0…2f74). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Die Jet-Norm ist submultiplikativ, und die Neumann-Reihe konvergiert mit ε = min{1, 1/(4(1+M_q))} (0.9); (b) Kombinatorik und C_{d,δ} sind korrekt (0.9); (c) die exakte Gleichheit der lokalen Jets ist die Ableitungsversion von D196-3 (0.85).
+1. Lokale Gauß-Jets ✓ (BEWIESEN relativ zu (11.15) und D196-3): Die Fenster sind endlich und fest; die P-, Γ- und m_Y-Einträge sind lokale Funktionen der gelesenen Sektordaten. Sind die Daten identisch, gilt Funktionsidentität und damit D^rz_M^{(p)} = D^rz_M^{(q)} für r ≤ 𝔮. Differenz exakt 0, keine Interpolation nötig. Voraussetzung: identische Eingangsaktivitäten (Trajektorienteil, D205) und Koeffizienten.
+2. Lesekorridor ✓: Mit R_* = ⌊B/10⁵⌋ gilt r_D = R_* + 5 + r_pred ≤ B/10⁵ + O(1) ⇒ r_read ≤ 11B + 2 + 2r_D + r_test ≤ C_jB, überdeckt von einer festen Zahl von Radius-B-Kugeln. Nicht erfasst ist die angeschlossene Large-Field-Komponente (Owner ✓).
+3. Large-Field-Kombinatorik ✓:
+   - Zusammenhängende Mengen der Größe a, die eine Ecke enthalten, in einem Graphen mit Maximalgrad Δ: höchstens (eΔ)^{a−1} ≤ (4Δ)^{a−1}. Rust-Kontrolle in ℤ², Δ = 4, a ≤ 8: 21 800 ≤ 16⁷.
+   - Σ_a(4Δ_B)^{a−1}e^{−λa} = e^{−λ}/(1 − 4Δ_Be^{−λ}). Für λ = r_jβ′t_f² − wK_j ≥ log(8Δ_B) ist die Summe ≤ 2e^{−λ} ≤ 1/(4Δ_B). Die Owner-Nachricht nannte hier keinen Wert; ergänzt.
+   - Bedingungen: cov_B(Z_A) ≤ K_ja (geometrisch, offen); Energie nach Lemma 11.12/11.14(iii) (Owner ✓). log Δ_B ~ 4 log(2B+1) = O(log log β̂) ist gegen β′t_f² trivial erfüllbar.
+4. Gruppierte Jet-Algebra (BEWIESEN als abstraktes Lemma):
+   - Leibniz über Markierungsmengen J ⊆ {1, …, q} (wiederholte Richtungen als getrennte Slots) plus Submultiplikativität von ‖·‖_w ⇒ ‖XY‖_{w,q,ε} ≤ ‖X‖‖Y‖.
+   - ‖G‖_jet ≤ ¼ + εM_q ≤ ½ ⇒ Σ_k‖G^k‖_jet ≤ 2 ⇒ Σ_k‖∂_JG^k‖_w ≤ 2ε^{−|J|}.
+   - Rust: 3000 Paare ohne Verletzung der Submultiplikativität (max 0,59); 500 Fälle mit Ableitungen bis Skala 20: Σ‖G^k‖_jet ≤ 1,46 ≤ 2.
+   - Keine Ableitungsreserve über 𝔮 hinaus nötig ✓.
+   - Neue Bedingung: M_q = Σ_{J≠∅}‖∂_J G‖_w muss endlich sein UND für die Absorption polynomial in β̂ bleiben. G = T^h, und ‖T‖_w kann > 1 sein (D196: 1,2857) ⇒ M_q ≤ h^q·max{1, ‖T‖_{w,jet}}^h. Hängt h (kurz/lang-Trennung) von B ab, wächst ε^{−𝔮} wie exp(O(h)). Zu prüfen ist, ob h eine Stadiumskonstante ist (D196: h = 55 aus q_j allein) oder mit B wächst (D201: R_* wächst mit B).
+   - Die Periodisierungsdifferenz entsteht dann nur aus wickelnden Pfaden, weil die Jets nach Punkt 1 auf zugeordneten Fenstern identisch sind.
+5. Richtungsgewichte ✓: max_s(1+s)^de^{−δs} = e^δ(d/(eδ))^d für d > δ (bei 1+s = d/δ), sonst 1. Rust: d ≤ 20, fünf δ-Werte, 0 Verletzungen. Die Reservebuchführung bleibt Pflicht: keine Doppelverwendung mit Anker, log-Korrekturen und Fusion (Owner ✓).
+Urteil: (a), (b), (c) bestätigt. Offen:
+- gemeinsame gewichtete Jet-Majorante der tatsächlichen Determinantenfaktoren, mit B-Abhängigkeit von h und M_q;
+- cov_B(Z_A) ≤ K_ja und die Verbindung der Large-Field-Zählung mit den angehängten gewöhnlichen Faktoren;
+- Reservebuchführung;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D210 — Owner D209: konfigurationsuniforme Gruppenkontraktion, Randkragen, Matrixgewicht 105, Periodisierung bis Ordnung 𝔮 (2026-12-13)
+Quellen: Owner-Nachricht „D209: Periodisierung in der höchsten Ableitungsordnung“; Lemma 11.13 (B-unabhängige c, θ: D204-0); D196 (gruppierte Potenzen), D209-4. Neue Textstellen nicht erneut von mir gelesen (EXTERN, Owner-Prüfung). Rust: scratchpad/d203/grp2.rs (sha256 3214cdca…1315). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Die Schranke mit sup_V innerhalb der Summe gilt, weil beide Eintragsschranken V-uniform sind (0.85); (b) daraus folgt, dass h eine Stadiumskonstante ist; das erledigt meine M_q-Bedingung aus D209-4 (0.7).
+0. Owner-Unterscheidung ✓: Lokale Likelihood (marginale Kovarianz) ≠ globaler Faktor plus Restpräzision der exakten sektoriellen Substitution. Die zweite Gruppe braucht die volle Trägerentwicklung; das ist konsistent mit D196 (log det A_Y, Residuum R).
+1. Gruppierte Kontraktion (BEWIESEN relativ zu Lemma 11.13):
+   - |(T^h)_{ij}| ≤ ‖T^h‖_op ≤ q_A^h und |(T^h)_{ij}| ≤ C_θ^he^{−θd(i,j)} mit C_θ = sup_iΣ_j sup_V|T_{ij}|e^{θd}. Beide Schranken sind V-uniform, also gilt sup_V auch innerhalb der Summe.
+   - Teilung bei d = vh, v = 2log(2C_θ)/θ ⇒ Σ_j sup_V|(T^h)_{ij}| ≤ p_j(2⌈vh⌉+1)⁴q_A^h + C′2^{−h}. Die Owner-Formel enthält den Druckfehler „Cθ^h“; gemeint ist C_θ^h.
+   - Rust (d = 1, 20 gebänderte Matrizen, h ≤ 60): 0 Verletzungen, max LHS/Schranke = 0,094. Die Schranke ist konservativ; bei q_A nahe 1 wird ¼ erst jenseits h = 60 erreicht. Das bleibt endlich.
+   - Folgerung (b ✓): h hängt nur von q_A, θ, C_θ und p_j ab, also von Stadiumsdaten, nicht von B (Lemma 11.13, B-unabhängig). In der Trägernorm kostet ein Eintrag bei Abstand d ≤ vh höchstens e^{w(vh/B + 1)}, gleichmäßig für B ≥ vh. Damit ist M_q ≤ h^q·(Jet-Schranke von T)^h eine Stadiumskonstante, und meine Bedingung aus D209-4 ist relativ zu Lemma 11.13 erfüllt. Die kurz/lang-Trennung aus D201 betrifft die endliche Reichweite, nicht h.
+2. Randkragen ✓ (BEWIESEN für den lokalen Testgraphen): A ist genau dann eine maximale Komponente, wenn A zusammenhängend ist und kein Test aus ∂_testA ausgewählt ist. Komponente plus Kragen liegen in |A| Kugeln vom Radius r_test + r_nbhd ≤ C_jB, mit zusammenhängender Vereinigung ⇒ cov_B(Z_A^voll) ≤ K_j|A|. Das schließt die Voraussetzung aus D209-3 für den Testgraphen; die Blockbaum- und Tagregeln sind noch zu prüfen (Owner ✓).
+3. Matrixgewicht 105 ✓: Die Gewichte der Matrixentwicklung stammen aus dem Combes–Thomas-Zerfall e^{−c·dist} ≥ e^{−cB(cov−1)}, nicht aus der RG-Reserve. Jedes feste w ist zulässig, sobald B ≥ C·w/c (Bedingung (W) mit w statt 104). C_d = sup(1+s)^de^{−s} = d^de^{1−d} (d > 1), sonst 1 ✓ (D209-5 mit δ = 1). B^d = O((log β̂)^{2d}) ✓. Übergabe an die Polymerentwicklung mit 104, keine Doppelverwendung der Reserve aus Lemma 13.5 ✓.
+4. Periodisierungstail bis Ordnung 𝔮 (BEDINGT auf vollständige Trägerzuordnung und M_j(β̂) polynomial): e^{103s} = e^{104s}e^{−s} und s ≥ R_m ⇒ Tail ≤ M_je^{−R_m}; zwei Tori ⇒ E^{(𝔮)}_m ≤ 2M_j(β̂_m)exp(−L_p√D_m/(10(2B_0+3))) ✓. Ordnung 0 und alle Ordnungen ≤ 𝔮 sind zugleich erfasst; zugeordnete Beiträge sind identisch nach D209-1.
+Urteil: (a), (b) bestätigt. Einziger offener Schritt dieser Kette (Owner ✓): Nach der Exponentiation müssen die lokalisierten Matrixlog-Beiträge die gemeinsamen integrierten Faktormajoranten (13.3)/(13.4) unter einer Gauß-Verteilung erfüllen, ohne Verlust der Kleinheit der Determinantenkorrekturen. Daneben: Blockbaum- und Tagregeln im Randkragen, effektive Konstanten. Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D211 — Owner D210: Konstantenreihenfolge h_j → R_0 → B_*, polynomiale Jet-Majorante, markierter Exponentialfaktor, Hölder-Momente (2026-12-13)
+Quellen: Owner-Nachricht „D210: Die Gruppenlänge kann unabhängig von B gewählt werden“; Lemma 11.13/11.14 (Owner-Textprüfung, EXTERN); D190, D197-3, D203, D210. Rust: scratchpad/d203/mom.rs (sha256 c302223f…9a3f). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Die Jet-Formel ist korrekt (0.9); (b) die L⁴-Schranke gilt für zentrierte Gauß-Vektoren und braucht eine Mittelwertkorrektur (0.7); (c) „Pr(E)^{1/4} ≤ 𝔟^{−r/2} genügt“ ist äquivalent zu einer Verdopplung von τ_w gegenüber der Cauchy–Schwarz-Fassung (0.7).
+1. Reihenfolge h_j → R_0 → B_* ✓, nicht zirkulär; konsistent mit D210-1. Voraussetzung: Der kurze Lesekorridor hat eine B-unabhängige Überdeckungszahl K_0 (D209-2: r_read ≤ C_jB ⇒ K_0 fest ✓).
+2. Jet-Majorante (BEWIESEN unter ‖∂^rT‖_w ≤ H_jB^{d_j} für r ≤ 𝔮 und ‖T‖_w ≤ H_j, H_j ≥ 1):
+   - Leibniz liefert ≤ h^r Platzierungen; jeder Term ist ≤ H^hB^{d·#(differenzierte Faktoren)} ≤ H^hB^{dr}.
+   - Σ_{J≠∅} über |J| = r ergibt die Binomialsumme: M_𝔮 ≤ H_j^{h_j}[(1+h_jB^{d_j})^𝔮 − 1] = O(B^{d𝔮}) = O((log β̂)^{2d𝔮}) ✓.
+   - ε = 1/(4(1+M)) und ε^{−r} sind subpolynomial ✓. Meine Bedingung aus D209-4 ist damit vollständig erledigt (D210 + diese Formel).
+3. Exponentialidentität ✓ (skalar, Hauptsatz entlang der Strecke): W^{(p)} − W^{(q)} = (H^{(p)} − H^{(q)})∫₀¹e^{(1−s)H^{(q)}+sH^{(p)}}ds. Rust: max rel. Fehler 4·10⁻⁹ (Quadratur). Die Matrixpfade bleiben im ursprünglichen Faktor, als markierte Differenz, ohne neue Multiplizitäten ✓.
+4. Hölder ✓: Die Exponenten ½ + ¼ + ¼ = 1.
+   - Zentriertes z ~ N(0, Σ), ‖Σ‖ ≤ M₀ ⇒ E‖z‖⁸ ≤ M₀⁴d(d+2)(d+4)(d+6) ≤ M₀⁴(d+6)⁴ ⇒ ‖P_Δ‖_{L⁴} ≤ δ_M(1 + M₀(d+6)). Die Klammer ist in der Owner-Nachricht verstümmelt.
+   - Präzisierung: Mit Mittel m_Y ≠ 0 (Lemma 11.14: m_Y = −P*f_Y) gilt ‖z‖² ≤ 2‖z−m‖² + 2‖m‖² ⇒ ‖P_Δ‖_{L⁴} ≤ δ_M(1 + 2‖m‖² + 2M₀(d+6)). ‖m‖² ist durch die Mittelwertschranke aus D196 (Δf ≤ r(‖b‖+H)ε) polynomial in der Trägergröße.
+   - Rust (200 000 Stichproben, d ≤ 64, M₀ ∈ {0,1; 1; 3}): zentriert max 0,64 der Schranke, mit Mittel max 0,43.
+   - d ≤ C_jB⁴s_M ⇒ polynomialer Trägerfaktor ✓.
+5. Cutoff-Unterdrückung: Die Manuskriptfassung (Cauchy–Schwarz, D197-3: Faktor 𝔟^{−τ_w r}) verlangt Pr(E) ≤ 𝔟^{−2τ_w r}. Mit der Hölder-Aufteilung ¼ bleibt dieselbe Unterdrückung pro Adresse genau dann erhalten, wenn Pr(E) ≤ 𝔟^{−4τ_w r}. Das bedeutet τ_w verdoppeln, also die Chernoff-Schwelle T² ≥ 2M₀m₀W_B[4τ_w log 𝔟 + log(2p₀W_B)].
+   - Die Owner-Fassung (τ_w = 1, Pr^{1/4} ≤ 𝔟^{−r/2}) ist richtig, falls 𝔟^{−r/2} pro Adresse genügt. Das habe ich nicht am Wortlaut von Lemma 11.14(iv) geprüft.
+   - In jedem Fall kostet es nur die Chernoff-Bedingung, und die optimierte Marge ist enorm (D203: ξ²/(M₀m₀) ≥ 3,9·10⁻²⁴ bei 2^5767; Verdopplung des log 𝔟-Terms ändert das um höchstens Faktor 2).
+6. Markierte Polymerschranke |Δz_M|_𝔮 ≤ P_j^Δ(β̂)(1+s_M)^{d′}δ_M Π f_a: BEDINGT auf die gemeinsame Gauß-Majorante, d. h. markierter Defekt und interpolierte Exponentialfaktoren unter EINER Verteilung, nicht aus getrennten Integralen (Owner ✓).
+Urteil: (a), (b), (c) bestätigt. Offen (Owner ✓):
+- Einsetzen der tatsächlichen markierten Determinanten- und Kovarianzfaktoren aus (13.4);
+- vollständige Sektorträgerzuordnung, inkl. Blockbaum- und Tagregeln im Randkragen (D210-2);
+- Wortlaut von 11.14(iv) für die Exponentenbuchführung;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D212 — Owner D211: Exponentiation kleiner Residualpfade, gemeinsame Gauß-Integration, Quadratwurzel-Majorante, Grenze beim Referenzdeterminanten (2026-12-13)
+Quellen: Owner-Nachricht „D211: Faktorkleinheit nach der Exponentiation“; Lemma 11.14 Schritt 4, (13.4) mit ε_w = 𝔟^{−1/2} (Owner-Textprüfung, EXTERN); D196 (R-Majorante, (W)), D197 (markierte Differenz des Referenzdeterminanten), D209/D211. Rust: scratchpad/d203/expo.rs (sha256 3c0f6724…bf89). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Konvexitätsschritt und Gauß-Exponentialschranke korrekt (0.9); (b) beides gilt nur für den zentrierten Gauß, mit Mittelwert braucht es eine Korrektur (0.7); (c) die Grenze beim Referenzdeterminanten ist richtig gezogen (0.85).
+1. Präzisierungen ✓:
+   - H_a = c_a + η_a^Tz + ½z^TK_az ist reellwertig ⇒ die skalare Exponentialidentität aus D211-3 genügt; Duhamel ist erst bei echter Matrixexponentiation nötig.
+   - Cutoff (Owner-Text): (13.4) verwendet ε_w = 𝔟^{−1/2}. Die Hölder-Aufteilung mit passendem τ_w liefert wieder 𝔟^{−1/2} pro Adresse. Das löst die offene Frage aus D211-5 relativ zum Owner-Zitat von (13.4).
+   - Die halbierte Periodisierungsrate aus D207-3 ist davon getrennt und darf nicht mit dem Cutoff-Exponenten verrechnet werden ✓.
+2. Lemma „Exponentiation“ (BEWIESEN): Aus ‖H_a‖_jet ≤ c_aQ_a, 0 ≤ c_a ≤ 1, Submultiplikativität und ‖1‖_jet = 1 folgt ‖e^{H_a} − 1‖_jet ≤ e^{c_aQ_a} − 1. φ(x) = e^{xQ} − 1 ist konvex mit φ(0) = 0 ⇒ φ(u·u) ≤ uφ(u) ⇒ ≤ u_ae^{u_aQ_a}, u_a = √c_a ✓. Rust: Gitter u ∈ [0,1], Q ≤ 40, 0 Verletzungen.
+3. Gemeinsame Gauß-Integration (BEWIESEN für den zentrierten Gauß):
+   - Σ_au_aQ_a = Σu_a + z^TD_λz. Mit E e^{z^TBz} = det(I − 2Γ^{1/2}BΓ^{1/2})^{−1/2} und B = 2D_λ ist 4Γ^{1/2}D_λΓ^{1/2} ≤ 4M₀ sup λ ≤ ½.
+   - −log(1−x) ≤ 2 ln 2·x für x ≤ ½ ⇒ ‖e^{Σu_aQ_a}‖_{L²} ≤ exp(Σu_a + 2 ln 2·M₀Σ_iλ_i) ≤ Π_a e^{u_a(1+2M₀|I_a|)}, mit Σ_iλ_i = Σ_au_a|I_a|. Achtung: 4 ln 2·M₀ ≈ 2,77M₀ > 2M₀; die Owner-Konstante 2 folgt erst nach dem Wurzelziehen korrekt: (E e^{2z^TDz})^{1/2} = det^{−1/4} ≤ exp(¼·2 ln 2·tr X) mit tr X ≤ 4M₀Σλ ⇒ exp(2 ln 2·M₀Σλ) ≤ exp(2M₀Σλ) ✓.
+   - Rust: 400 Zufallsfälle (n ≤ 13, M₀ ∈ {0,1; 1; 5}, λ ≤ 1/(8M₀)), det(I − 4ΓD)^{−1/4} ≤ exp(2M₀Σλ), 0 Verletzungen, max Exponentenverhältnis 0,53.
+   - Präzisierung (b ✓): Mit Mittel m_Y verschiebt z = m + y. e^{2z^TDz} ≤ e^{4m^TDm}e^{4y^TDy} ⇒ Bedingung λ ≤ 1/(16M₀) und Zusatzfaktor e^{2Σ_iλ_im_i²}. Polynomial in der Trägergröße über die Mittelwertschranke (D196), also absorbierbar.
+   - Die Aufteilung der Operatornormreserve mit den ursprünglichen Gauß-Exponenten aus Lemma 11.14 Schritt 4 bleibt als Buchführung offen; asymptotisch möglich, weil λ → 0 (Owner ✓).
+4. Quadratwurzel-Majorante ✓: √ ist multiplikativ auf Pfadprodukten ⇒ √|R_{ij}| ≤ √C₀e^{−cB/2−cd/2} ⇒ Q_B^{(1/2)} = p_j√C₀e^{wN_R−cB/2}𝒞(c/2); für B ≥ 4wN_R/c bleibt e^{−cB/4}. Pfadsumme ≤ C_jB^{d_j}e^{−c′_jB} und β̂^KB^{d}e^{−c′B} → 0 für jedes K, weil B = (ln β̂)² ✓. Gauß-Momentenbedingung und verstärkte Attachment-Bedingung sind damit für die Residualfaktoren asymptotisch erfüllbar.
+5. Grenze (c ✓): Für den zentrierten Referenzdeterminanten (Größe 𝔟^{−1/2+o(1)}) würde die Quadratwurzel 𝔟^{−1/4+o(1)} liefern; das ist zu schwach für 𝔥𝔟^{−7/16}-Buchführung. Dort bleibt die lineare markierte Differenzentwicklung (D197/D200) zwingend.
+Urteil: (a) bestätigt; (b) bestätigt, mit Mittelwertkorrektur; (c) bestätigt. Die gemeinsame Gauß-Majorante für die lokalisierten Residualfaktoren ist konstruktiv hergestellt, BEDINGT auf die vollständige Elementarmajorante der differenzierten Residualpfade. Offen (Owner ✓):
+- lineare Kleinheit des zentrierten Referenzdeterminanten unter derselben gemeinsamen Majorante;
+- vollständige Sektor-, Blockbaum- und Tagträger;
+- Reserveaufteilung im Operator;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D213 — Owner D212: lineare Kleinheit des Referenzdeterminanten, Rangschranke für Sektoränderungen, zentrierte Variable z (2026-12-13)
+Quellen: Owner-Nachricht „D212: Lineare Kleinheit des Referenzdeterminanten“; §11.6 Tabelle 7 (z ~ N(0,Γ), u = m_Y + gz), Lemma 11.14 (Vorfaktor (2πg²)^{n/2}(det Γ)^{1/2}e^{−βQ_Y(m_Y)}, Schritt 8), Def. 11.2/11.3/11.11, (13.4) (alles Owner-Textprüfung, EXTERN); D190, D197/D200, D212. Rust: scratchpad/d203/rank.rs (sha256 cc24081f…661b). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Die lineare Exponentiation ist korrekt (0.9); (b) die Rangschranke stimmt, wobei der Rang bei „Zeilen oder Spalten“-Lokalisierung bis 2N reicht (0.75); (c) ε = t_f + g = 𝔟^{−1/2+o(1)} (0.8).
+1. Zentrierung ✓ (Owner, Tabelle 7): z ist zentriert, der Mittelwert steckt in u. Meine Mittelwertkorrekturen (D211-4, D212-3) betreffen deshalb nur Polynome in u oder in transportierten Koordinaten, nicht die Gauß-Momente von z. Für z gelten die zentrierten Schranken unverändert. Cutoff: τ_w frei, (13.4) mit 𝔟^{−1/2} ⇒ Hölder-Aufteilung ohne Verlust ✓ (wie D212-1).
+2. Zerlegung ✓: det(A_YΓ) = det(I+R) ⇒ ½log det Γ = −½log det A_Y + ½log det(I+R). Der zweite Term gehört zur Residualentwicklung (D212); der erste ist deterministisch bei festen Sektordaten, Tags und eingefrorenen Links, also unabhängig von z.
+3. Lineare Exponentiation (BEWIESEN unter der markierten Jet-Majorante): e^x − 1 ≤ xe^x und ‖·‖_jet submultiplikativ ⇒ ‖e^{H_a} − 1‖ ≤ εd_ae^{εd_a}. Gewichte ≥ 1 ⇒ d_a ≤ P_j(B); bei εP_j ≤ ln 2 folgt ≤ 2εd_a ⇒ gewichtete Platzsumme ≤ 2P_j(B)(t_f + g). Rust: e^x − 1 ≤ 2x für x ≤ ln 2 ✓.
+   - (c ✓): Nach D190 gilt t_f ≈ g·e^{(ln L)²}, L = ln β̂, und g ≈ β̂^{−1/2} ⇒ ε = 𝔟^{−1/2+o(1)}, linear erhalten.
+   - Verstärkt: 𝔥·2P_j𝔟^{−1/2+o(1)} = 2P_j𝔟^{−1/8+o(1)}. Das ist besser als die geforderten 𝔟^{−1/16}, und (2B+1)⁴P_j𝔟^{−1/8+o(1)} → 0 ✓.
+4. Rangschranke ✓: A_s = Â_ref + sΔ_A ⪰ ν_j als Konvexkombination ⇒ |log det Â_Y − log det Â_ref| ≤ ∫|Tr(A_s^{−1}Δ_A)| ≤ ‖Δ_A‖₁/ν_j ≤ rk(Δ_A)·2S_j/ν_j.
+   - Präzisierung: Ist Δ_A ein I×I-Block (|I| = N), dann gilt rk ≤ N. Ist Δ_A nur in Zeilen ODER Spalten aus I nicht null, dann gilt rk ≤ 2N. Die Owner-Formel 2S_jC_jB⁴|A|/ν_j gilt im Blockfall; sonst Faktor 2 zusätzlich.
+   - Rust: 724 zulässige Fälle (Gershgorin-geprüft), beide Lokalisierungsarten, 0 Verletzungen, max 0,065.
+   - Absorption: B⁴/(βt_f²) = L⁸/e^{2(ln L)²} → 0 ✓, konsistent mit Schritt 8 von Lemma 11.14 (Owner-Zitat). Voraussetzung: Nur die sektorbedingte Änderung wird markiert, nicht zugleich die volumenweite Kleinfeldvariation (Owner ✓).
+5. Tags ✓ (Owner-Text): Frame- und Prädiktortags lesen endliche Patchdaten, Blockbäume sind feste Sektordaten. OFFEN: dass alle blockbaumabhängigen Koeffizienten von A_Y im erweiterten Kragen liegen.
+Urteil: (a) bestätigt; (b) bestätigt mit Rangfaktor ≤ 2 im Zeilen/Spalten-Fall; (c) bestätigt. Offen (Owner ✓):
+- die Herleitung von sup_xΣ_{a∋x}e^{104s_a}d_a ≤ P_j(B) für die zentrierte Referenzdeterminante mit vollständigen Jets; (13.4) nennt nur die Größenordnung, die lokale Zerlegung ist im Manuskript nicht ausgeschrieben;
+- Zuordnung der quadratischen Extraktion aus (13.4);
+- blockbaumabhängige Koeffizienten im Kragen;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D214 — Owner D214: algebraische Entkopplung der Large-Field-Komponenten (Schur), Blockbäume, markierte Kleinfeld-Determinante (2026-12-13)
+Quellen: Owner-Nachricht „D214: Algebraische Entkopplung der Large-Field-Komponenten“; §11.3, §11.6, Def. 11.11, Lemma 11.13/11.14, Absatz nach (13.4) (Owner-Textprüfung, EXTERN); D213. Rust: scratchpad/d203/schur.rs (sha256 cf6819ca…18b7). D154/R2/R1-b eingefroren. Die Owner-Nachricht nummeriert als D214; Logeintrag D214 entsprechend.
+Vorhersage: (a) Schur-Identität und Koerzivität des Komplements korrekt (0.95); (b) die Schranke N·log(S/ν) ohne Faktor 2 gilt, wenn das Komplement auf den kleinen Block genommen wird (0.6); (c) die markierte Produktformel ist verstümmelt, die Struktur aber richtig (0.6).
+1. Schur ✓: log det A = log det A_GG + log det 𝒮, 𝒮^{−1} = (A^{−1})_{LL}, ν ≤ A ≤ S ⇒ ν ≤ 𝒮 ≤ S (Hauptblock der Inversen) ✓.
+2. Determinantenkosten, ~~Korrektur der Orientierung~~ [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]:
+   - ~~Problem in der Owner-Fassung: Dort ist L der Restbereich, also im Wesentlichen das Volumen, und G der Kragen. Dann ist N_L = dim L nicht ≤ C_jB⁴|A|, und |log det 𝒮_Y/𝒮_0| ≤ N_L log(S/ν) wäre volumenproportional.~~ [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]
+   - Richtige Fassung (BEWIESEN): Ist Δ_A = A_Y − A_0 nur in Zeilen oder Spalten aus G nicht null (|G| = N), so ist A_LL für beide gleich. Das Schur-Komplement wird auf G genommen: log det A = log det A_LL + log det(A_GG − A_GLA_LL^{−1}A_LG). Das G-Komplement hat Dimension N und Spektrum in [ν, S] ⇒ |log det A_Y/det A_0| ≤ N log(S/ν).
+   - Damit entfällt der Rangfaktor 2 aus D213 tatsächlich, und log(S/ν) ersetzt S/ν (b ✓). Rust: Zufallsrotationen, |G| ∈ {1, 2}, max Verhältnis 0,90 ≤ 1.
+   - Kosten ≤ C_jB⁴|A|log(S_j/ν_j), absorbierbar gegen βt_f² (D213-4). Die Zuordnung der betroffenen Koordinaten zu G bleibt Voraussetzung.
+3. Blockbäume ✓ (Owner-Text, §11.3, Def. 11.11): blockweise verwurzelte Spannbäume; jeder Baumpfad hat ≤ ℓ⁴ − 1 Kanten ⇒ keine volumenabhängige Fernwirkung. OFFEN: Verbuchung der Baumauswahl in der Sektorgewichtung und in der flachen Referenz.
+4. Markierte Kleinfeld-Determinante: L_G = ∫₀¹Tr((A_s^G)^{−1}E_G)ds mit Koerzivität aus den Endpunkten ✓. Die Produktformel ist in der Nachricht verstümmelt. Richtig nach der markierten Produktregel: 𝒥(L_G) ≤ 𝒦((A^G)^{−1})𝒥(E_G) + 𝒥((A^G)^{−1})𝒦(E_G) ≤ (t_f+g)C_jB^{d_j}(U_j + V_j) ⇒ P_j(B) = C_jB^{d_j}(U_j(B) + V_j(B)) (c ✓). Polynomial in B, weil h fest ist und 𝔮 endlich (D210/D211).
+5. Quadratische Extraktion ✓ (Owner): Der Absatz nach (13.4) verlangt den Abzug des flachen Determinantenwerts und des zugewiesenen quadratischen Terms, ohne termweise Zuordnung. Buchführung: H_zentriert = −½L_G − ½L_L + ½L_res − H_extrahiert, mit genau einmaligem Abzug; Null am flachen Feld. Seine eigene Jet-Majorante ist noch einzusetzen. OFFEN.
+Urteil: (a) bestätigt; (b) bestätigt ~~mit korrigierter Orientierung (Komplement auf den Kragen)~~ [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]; (c) bestätigt. Der Kern ist reduziert auf die elementare Kleinfelddifferenz 𝒦(A_GG − A_{0,GG}) + 𝒥(A_GG − A_{0,GG}) ≤ C_jB^{d_j}(t_f + g): die linearisierten Quadratzeilen aus §11.6 mit Baum-, Tag- und Stencilabhängigkeit gegen die flache Referenz. Lemma 11.13 gibt Größe und Zerfall, nicht die Kleinheit der Differenz (Owner ✓). Daneben: Extraktionszuordnung, Baumverbuchung, effektive Konstanten. Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D215 — Owner D215: elementare Kleinfelddifferenz D − D₀, Spurpfad-Eichkovarianz, Lokalisierung des Schur-Komplements, Extraktionsterm (2026-12-13)
+Quellen: Owner-Nachricht „D215: Elementare Kleinfelddifferenz der Sektoroperatoren“; §11.6 (11.14), Lemma 11.12/11.13, §11.1/Lemma 11.6, (13.2), Lemma 12.9 (Owner-Textprüfung, EXTERN); D213/D214. Rust: scratchpad/d203/decouple.rs (sha256 9d8447b8…c02f). D154/R2/R1-b eingefroren.
+Vorhersage: (a) A − A₀ = D*E + E*D₀ und die 𝒦-Schranke sind korrekt (0.95); (b) die Lokalisierung des Schur-Komplements hat dasselbe Orientierungsproblem wie D214-2 (0.6); (c) die Extraktionsmajorante O(t²) ist korrekt (0.8).
+1. Zur Klammer in P_j (D214-4): Mit 𝒥(L) ≤ 𝒦(A^{−1})𝒥(E) + 𝒥(A^{−1})𝒦(E) und 𝒦(E) + 𝒥(E) ≤ (t_f+g)C_jB^{d_j} tragen BEIDE Terme den Faktor (t_f+g)C_jB^{d_j}. Die Owner-Form C_jB^{d_j}U + V ist als Konstante zulässig, wenn V den Faktor C_jB^{d_j} bereits enthält. Wesentlich ist nur, dass auch der V-Term den Kleinheitsfaktor (t_f+g) trägt; das ist der Fall. Kein Streitpunkt, beide Formen sind polynomial in B.
+2. Lokale Pfadvariation (BEDINGT, Owner-Text): Axiale Eichung auf einem gesunden Patch vom Radius O(B) ⇒ δ_P ≤ C_jB⁵t_c (konservativ). Teleskopieren ⇒ ‖U_γ − I‖ ≤ lδ_P. Jede normierte Ableitung trägt t, die Exponentialreserve der Pfadkoeffizienten absorbiert die Pfadlängenpolynome ⇒ ‖D − D₀‖_{w,jet} ≤ C_jB^{5+q_dir𝔮}t_c. Voraussetzung: gleiche Adressen, Baumkoordinaten, Cutoffs und Prädiktorbranchen (Owner ✓); t_c ≲ t_f + g, beide 𝔟^{−1/2+o(1)}.
+3. Übergang zu A ✓ (BEWIESEN): D*D − D₀*D₀ = D*E_D + E_D*D₀ ⇒ 𝒦(A_Y − A₀) ≤ 2H_j𝒦(E_D) und 𝒥(A_Y − A₀) ≤ 2H_j𝒥(E_D) + (𝒥(D) + 𝒥(D₀))𝒦(E_D) ⇒ lokal 𝒦 + 𝒥 ≤ C_jB^{d_j}(t_f + g) ✓.
+4. Eichkovarianz ✓ (Owner): Kleine Krümmung ≠ Links nahe 1 in globaler Eichung, z. B. flache Konfigurationen mit Torusholonomie. Geschlossene Spurpfade tr(T_{i₀i₁}⋯T_{i_{k−1}i₀}) sind invariant unter koordinatenweiser orthogonaler Eichung ⇒ nicht wickelnde gesunde Pfade lassen sich in lokaler Eichung behandeln, wickelnde gehören in den Tail. OFFEN: Eichkovarianz der tatsächlich gruppierten Operatoren inkl. Baumkoordinaten.
+5. Lokalisierung des Schur-Komplements, ~~Korrektur (b ✓)~~ [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]:
+   - ~~Mit A^⊕ = diag(A_GG, I_L) ist E_L = A_Y − A^⊕ auf L×L gleich A_LL − I, also im ganzen Bulk ungleich null. Die Aussage „jeder Eintrag hat einen Index in G“ gilt dann nicht; Rust: Bulkanteil bis 18,3 in einem 15×15-Modell. log det 𝒮_Y enthält dann log det A_LL, also volumenproportional.~~ [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]
+   - ~~Richtig ist~~ Zulässige Alternative (Owner D216: dann ist log det A_LL getrennt zu verbuchen): A^⊕ = diag(A_GG, A_LL): E = [[0, A_GL], [A_LG, 0]], jeder Eintrag hat einen Index in G ⇒ Σ_{ij}e^{ws}|E_{ij}| ≤ 2N_G𝒦_w(E) (N_G = |G|, nicht N_L) und log det A_Y − log det A_GG − log det A_LL = log det(I − A_LL^{−1}A_LGA_GG^{−1}A_GL). Rust: Fehler 4·10⁻¹⁵. [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]
+   - ~~Die markierte Verankerung an einem Large-Field-Index funktioniert in dieser Fassung; log det A_LL ist der Bulk-Kleinfeldanteil (Punkt 2–4).~~ [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]
+6. Extraktionsterm ✓ (relativ zur Trägerumrechnung): Q_m aus (13.2) ist quadratisch in den Krümmungsfaktoren, |α_{N,m}| ≤ κ_G log ℓ + d_j (Lemma 12.9). Jede normierte Ableitung trägt t ⇒ 𝒥₁₀₄(α_{N,m}Q_m) ≤ C_jB^{d_j}t_m², und t_m² = β̂^{−1+o(1)} ≪ 𝔟^{−1/2+o(1)}. Eine Identifikation mit dem Taylorjet des Sektoroperators ist nicht nötig, nur die einmalige exakte Subtraktion (Owner ✓).
+Urteil: (a) bestätigt; (b) ~~bestätigt, mit Korrektur A^⊕ = diag(A_GG, A_LL) und N_G statt N_L~~ Owner-Fassung diag(A_GG, I_L), 2N_L korrekt [D216: Bezeichnungsvertauschung durch Claude; Owner-Konvention G = gesunder Bulk, L = Large-Field-Kragen; die Owner-Fassung war korrekt]; (c) bestätigt. Offen (Owner ✓):
+- eichkovariante Zuordnung der geschlossenen gruppierten Spurpfade inkl. Baumkoordinaten;
+- Zuordnung der Large-Field-Beiträge zu Komponenten in der gemeinsamen Faktormajorante;
+- vollständige intrinsische Defektmajorante;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D216 — Owner D216: Schur-Komplement (Konvention), lokale Spurentwicklung, Eichkovarianz der Quadratzeilen aus §11.6 (2026-12-13)
+Quellen: Owner-Nachrichten „D216: Schur-Komplement und lokale Eichkovarianz“ und Nachtrag zur Indexkonvention; Manuskript (Kopie scratchpad/ymsrc/main.txt) selbst gelesen: (5.4)–(5.6), Def. 5.1 (Z. 3135–3260), (5.9) (Z. 3330–3366), Def. 11.1–11.3 (Z. 7600–7740), §11.6 Konventionen/Quadratergänzung/(11.13)/(11.14)/Def. 11.11 (Z. 9985–10270), Def. 12.1/12.2 (Z. 11811–11900). Kein neuer Rust-Lauf: Die Aussagen sind algebraische Identitäten am Text; Schur-Tests nicht wiederholt (Owner). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Die Zeilen sind eichkovariant, aber nur unter einer Restgruppe, nicht unter beliebiger feiner Eichung (0.6); (b) Rahmen und Prädiktor sind voll kovariant (0.8); (c) die Abschneideschranke stimmt (0.95).
+0. Konvention (Owner ✓): G = gesunder Bulk, L = Large-Field-Bereich mit Kragen, N_L ≤ C_jB⁴|A|. In den eingefügten Nachrichten D214/D215 fehlten die Buchstaben in der Definitionszeile; ich habe sie vertauscht zugeordnet. Damit sind D214-2 und D215-5 keine Korrekturen. Die Owner-Fassung A^⊕ = diag(A_GG, I_L) ist korrekt: A_LL − I_L ist lokalisiert, Σe^{ws}|E_L| ≤ 2N_L𝒦_w. diag(A_GG, A_LL) ist zulässig, verlangt aber die getrennte Verbuchung von log det A_LL. Gestrichen mit Tag [D216]. Owner-Präzisierung ✓: log det A_GG/det A_{0,GG} verschwindet nur bei identischem Bulk; gegen die flache Referenz bleibt die Kleinfeldvariation (D215-2/3).
+1. Abschneideschranke ✓ (BEWIESEN, Nachrechnung): ν ≤ A ≤ S ⇒ 0 ⪯ T ⪯ qI ⇒ ‖(T^k)_ii‖ ≤ q^k, |tr_i T^k| ≤ d_iq^k ⇒ |h_i − h_i^{(K)}| ≤ d_iΣ_{k>K}q^k/k ≤ d_iq^{K+1}/((K+1)(1−q)). Lesereichweite K·r. Anmerkung: Die reine Spurentwicklung zerfällt nur mit Rate |ln q|/r ≈ ν/(Sr) pro Schritt. Das Gewicht 104 kommt aus der gruppierten Fassung (D210/D211), nicht aus dieser Reihe; das wird nicht wiederholt.
+2. Rahmen und Prädiktor, voll kovariant (BEWIESEN am Text):
+   - Unter feiner Eichung u gilt T_U(z→y;o) ↦ u_z T u_y^{−1}. Daraus folgen h_y^{z,o} ↦ u_0h_y^{z,o}u_y^{−1} und gerahmte Linkkoordinaten U^{z,o} ↦ Ad(u_z)U^{z,o}.
+   - Minimierender Zweig (Def. 11.2a): Test ch(𝒯) invariant, Zielfunktion pr(·) Klassenfunktion; mit h_0 = 1 und eindeutigem Minimierer gilt h_r ↦ u_0h_ru_r^{−1}. Tagmasse uniform.
+   - Axialer Zweig: Zulässigkeit über ch(U_e^{z,o}) und ch(U_□), beide invariant ⇒ Tagmassen invariant.
+   - (5.4)/(5.5): Y_{e,z} ↦ u_{ℓy}Y_{e,z}u_{ℓ(y+e_a)}^{−1}; w^av feldunabhängig; argmin invariant unter u ↦ h u h′^{−1}; eindeutig ⇒ Q_e^pred ↦ u_{ℓy}Q_eu_{ℓ(y+e_a)}^{−1}.
+   - Kern q(V_eQ_e^{−1}) invariant bei Koeichung h_y = u_{ℓy}; Zweigwahl (Tests) invariant ⇒ λ^tag(U, α) invariant.
+   (b ✓)
+3. Zeilen aus §11.6, Kovarianz nur unter der Restgruppe (a ✓):
+   - Slots (Def. 12.1): 𝓕_s(U,x) = Ad(U_{x+γ})proj(…) ↦ Ad(u_x)𝓕_s.
+   - Atome haben unter simultanem Ad invariante Koeffizienten, die Masken sind invariant.
+   - F(g) = P_𝔤(g − g^{−1})/2 ist Ad-äquivariant. clip, χ^rel (5.9), min(1, t_c/ch V_p) und n_e sind Funktionen von ch, also invariant.
+   - Die Komponenten von X_f(p), X_c(p), v_c(p) und Z(e) transformieren mit Ad am jeweiligen Basispunkt.
+   - Die transportierten Koeffizienten von Φ, Φ_n, 𝒩 verwenden den blockkonstanten Lift von V entlang fester Routen. Die Routen und die Abschneidung bei R_* (wahre Länge) sind feldunabhängig. Daraus folgt: Koeffizient_{ij} ↦ Ad(h_{y(i)})·Koeffizient·Ad(h_{y(j)})^{−1}.
+   - Genaue Bedingung: Für fein-zu-grob-Koeffizienten liegt X_f(U,p) im U-Rahmen am feinen Punkt x, der Lift aber im Blockrahmen. Die Identität T_ij ↦ O_iT_ijO_j^* gilt deshalb nur, wenn u auf jedem Block konstant ist (u_x = h_{y(x)}) und h_y = u_{ℓy} mit ℓy im Block y.
+   - Unter beliebiger feiner Eichung ist D NICHT kovariant. Genau das stellt §11.6 sicher: Das feine Feld liegt im Baumschnitt des gewurzelten Blockbaums (Z. 10225 ff.), dessen Resteichgruppe genau die blockkonstanten Transformationen sind.
+   - Baumkoordinaten: Baumlinks = 1 bleiben 1, übrige Links werden konjugiert ✓.
+   - Gefrorene Links Y: Sie transformieren als Links; die Identität gilt als Funktionsidentität in (U, V, Y) gemeinsam ✓.
+   - Identitätsergänzte inaktive Moden: Die Aktivitätsmenge wird durch invariante Tests bestimmt, und O I O^* = I ✓.
+   - Ergebnis: D(h·Y) = O_out D(Y) O_in^*, A = D^*D ↦ O_in A O_in^*, mit O_i = Ad(h_{y(i)}) ⊗ I_{d_i} blockweise orthogonal (SU(2) → SO(3)).
+4. Jets und Gewichte:
+   - Die Kovarianz ist eine Funktionsidentität, also D^{(r)}(hY)[OX₁,…,OX_r] = O_out D^{(r)}(Y)[X₁,…,X_r] O_in^* für r ≤ 𝔮_j, auf jeder Umgebung mit festen Masken und Zweigen (Def. 12.2: Ableitungen nur auf gesunden Konfigurationen).
+   - Die Farbnorm ist Ad-invariant (orthonormale Basis, Def. 2.1), O wirkt ortsweise ⇒ 𝒦_w, 𝒥_w, Gewicht 104, linearer Kleinfeldexponent und Lesemengen bleiben exakt erhalten.
+   - Q_m (13.2) ist eine Summe invarianter Rohterme ⇒ invariant; die einmalige Subtraktion bleibt unverändert.
+5. Spurpfade:
+   - Jeder geschlossene gruppierte Spurpfad ist ein Produkt kovarianter Blöcke ⇒ tr exakt invariant unter der Restgruppe, mit unveränderter vollständiger Lesemenge (Routen, Rahmenpatch 𝔹_{(j+3)ℓ}, Prädiktorgewichte, Footprints).
+   - Lokale Karte: koaxiale Eichung h entlang eines Grobbaums im gesunden Patch (blockkonstant, also baumschnittverträglich). Keine globale Eichung, keine Übergangskonfiguration.
+   - Patchradius O(B) ≪ n_tor ≥ 100(B+1) ⇒ der Patch ist zusammenziehbar, wickelnde Pfade gehen in den Tail (D215-4).
+   - Damit ist die Eichvoraussetzung von D215-2 am Text erfüllt.
+6. Hinweis zur Lesemenge (kein Hindernis): χ^rel (5.9) liest formal den ganzen Torus. Wegen ch ≤ c_max ist die Bedingung jenseits von dist ≥ R^rel·ln(c_max/t_m) automatisch erfüllt ⇒ effektiver Leseradius R^rel·ln(c_max/t_m) = O(log β̂), polylogarithmisch. χ ist stückweise konstant, liefert also keine Jetbeiträge.
+Urteil: (a) bestätigt: exakte Kovarianz unter der blockkonstanten Restgruppe des Baumschnitts, kein verhindernder Koeffizient; (b) bestätigt; (c) bestätigt.
+Offen:
+- Konstanz von Masken und Zweigen auf den Lesemengen der Spurpfade in der Karte (Eindeutigkeit der Minimierer am Text vorausgesetzt);
+- Komponentenzuordnung der Large-Field-Beiträge;
+- vollständige intrinsische Defektmajorante;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D217 — Owner D217: Eichkovarianz der tatsächlichen Sektoroperatoren (A, Fenster, Γ, m, Residuum, Jets) (2026-12-13)
+Quellen: Owner-Nachricht „D217: Eichkovarianz der tatsächlichen Sektoroperatoren“; Manuskript selbst gelesen: §11.3 (Z. 8585–8615), §11.6 Linearisierung/(11.15)/Tabelle 6 (Z. 10735–10900), Kartenformel u_V (Z. 11285–11335); D216. Rust: scratchpad/d217/jetcov.rs (sha256 54327552a2384d55…). D154/R2/R1-b eingefroren.
+Vorhersage: (a) A_{Y^k} = O_kA_YO_k^* sowie die Fensterkovarianz von P, Γ, m und A_YΓ − I sind korrekt (0.9); (b) die Jetidentität ∂^rA_{Y^k} = O_k∂^rA_YO_k^* gilt exakt nur in linkstrivialisierten Richtungen, in globalen Log-Koordinaten V = exp v mit Richtungen δ ↦ Ad_kδ dagegen nicht, schon bei r = 1 (0.75).
+1. Baumkoordinaten ✓ (am Text, §11.3): U(v,ψ)_e = exp((ι_axψ)_e)(rep exp v)_e, Wurzel ℓy, parent(e) = parent(x), log-Koordinate links ⇒ a_e ↦ Ad_{k_{parent(e)}}a_e exakt; Baumkanten bleiben 1. Owner-Formel und O_k = ⊕_eAd_{k_parent(e)} ✓. Konsistent mit D216-3 (h_y = u_{ℓy}).
+2. Quadratzeilen ✓: Die Linkkorrespondenz D^k = R_kDO_k^*, b_{Y^k} = R_kb_Y (Linearisierungspunkt rep V und gefrorene Links mittransformiert) ⇒ A_{Y^k} = O_kA_YO_k^*, f_{Y^k} = O_kf_Y. Die Wurzelgewichte der hyperkubischen Mittelung sind Skalare ✓. Prädiktorkovarianz am Text: (5.5)/Def. 11.3 (D216-2).
+3. Fenster ✓ (am Text, (11.15)): Ω_i^sec/Ω_i^loc hängen nur von den projizierten Kantenendpunkten E_i ab. Alle Farbkomponenten einer Kante haben daher dasselbe Fenster, und die Bedingung „ganze Lie-Algebra-Blöcke“ ist automatisch erfüllt. Es folgen (O A O^*)|_Ω^{−1} = O_Ω(A|_Ω)^{−1}O_Ω^*, P^k = OPO^*, Γ^k = OΓO^*, m^k = −P^{k*}f^k = Om. Ebenso transformieren A_YΓ − I und Γ − A_Y^{−1}. Identitätsmoden ✓.
+4. Jets, Präzisierung (b ✓, Rust):
+   - SU(2), G(V) = F(V·W) auf einer geschlossenen Schleife, Eichung k_y ≠ k_{y+e}, 2000 Zufallsfälle, 6-stellige Finite-Differenzen-Genauigkeit.
+   - (A) Linkstrivialisierte Richtungen V ↦ e^{sX}V, X ↦ Ad_{k_y}X: Abweichung 3·10⁻¹² (r = 1) bzw. 8·10⁻⁸ (r = 2, Finite-Differenzen-Fehler) ⇒ exakt.
+   - (B) Log-Koordinaten V = exp v, Richtung δ ↦ Ad_kδ: Abweichung 1,8 (r = 1) bzw. 2,1 (r = 2) ⇒ falsch.
+   - (C) Log-Koordinaten mit Kettenregel-Kurve log(k e^{v+sδ}k′^{−1}): 2·10⁻⁷ ⇒ exakt, aber die Richtungen transformieren mit Dφ_k und für r ≥ 2 mit Faà-di-Bruno-Termen D^sφ_k, φ_k(v) = log(k e^v k′^{−1}).
+   Folgerung: Die Owner-Box gilt exakt, wenn die vorgeschriebenen Grobrichtungen linkstrivialisierte Lie-Algebra-Einsetzungen sind (vgl. „normalized coarse directions“, Z. 8703/11510). Sind sie Ableitungen in globalen Log-Koordinaten, gilt die Identität nur mit Jacobi- und Faà-di-Bruno-Faktoren. Diese sind beschränkt, solange v und φ_k(v) im Log-Bereich bleiben, versagen aber nahe der Schnittmenge (Torusholonomie: V ≈ −1 in globaler Eichung). Praktisch heißt das: alle Jets in der festen Kartenkoordinate rechnen und invariante Größen (Spuren, Determinanten) vergleichen. Die Umrechnung auf die Manuskriptnorm kostet dann (1 + O(t))^r, wenn die Manuskriptrichtungen linkstrivialisiert sind.
+   Feste Eichung während der Differentiation (Owner ✓); die Karte aus D216-5 wird am Basisfeld gewählt und festgehalten.
+5. Kartenformel (Z. 11301): u_V(e) = log(exp(u)(rep V₀)(rep V)^{−1}) ist kovariant, denn rep V₀(rep V)^{−1} ↦ Ad_{k_y}(…) auf Kanten von Block y. Die „feste glatte Fortsetzung“ außerhalb |u| < r_log/2 muss Ad-äquivariant gewählt werden (etwa radial, nur von |u| abhängig); sonst bricht die Kovarianz dort. Am Text nicht festgelegt, Wahl möglich ⇒ BEDINGT.
+6. Diskrete Sektordaten: Selektionen (ch-Tests), Tags und Tagmassen sind eichinvariant (D216-2/3). Der offene Engpass ist daher die Zuordnung der Sektoren und Gewichte zwischen den beiden Perioden, nicht die Eichung (Owner ✓).
+Urteil: (a) bestätigt; (b) bestätigt: Jetidentität exakt in linkstrivialisierten Richtungen, sonst mit Kettenregelfaktoren. Offen:
+- Richtungskonvention der Manuskriptjets am Text festlegen (linkstrivialisiert oder Log-Koordinaten);
+- Ad-äquivariante Fortsetzung der Kartenformel;
+- Sektor- und Trägermultiplizitäten auf beiden Perioden;
+- gemeinsame gewichtete Polymermajorante;
+- effektive Konstanten.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D217-Nachtrag — Richtungskonvention der Jets am Text; Wiederherstellung der Rust-Prüfdateien (2026-12-13)
+Anlass: offene Punkte 1–2 aus D217 (Owner „weiter“). Manuskript neu geladen (gleiche öffentliche Quelle wie zuvor, mgubi.org/yang-mills-informalization/manuscript/main.html, sha256 a9ce659364436ea3…; Zeilennummern identisch mit der früheren Kopie). D154/R2/R1-b eingefroren.
+Vorhersage: Def. 5.3 verwendet linkstrivialisierte Richtungen (0.6).
+1. Richtungskonvention ✓ (BEWIESEN am Text, Z. 3503–3520): „The left derivative D^L_Ȧ differentiates the increments U_e ↦ e^{tȦ_e}U_e, Ȧ_e ∈ 𝔤 normed by Definition 2.1.“ Def. 5.3: Sup über Richtungen mit |(Ȧ_k)_e| ≤ t_m(1 + dist(e^−, o_i))^{ϖ}.
+   - Unter U_e ↦ k_{e^−}U_ek_{e^+}^{−1} gilt e^{tȦ}U ↦ e^{tAd_{k(e^−)}Ȧ}U^k ⇒ D^L_{Ȧ}(f∘k) = D^L_{Ad_kȦ}f bei fester Eichung (Rust D217 (A), Fehler 3·10⁻¹²).
+   - |Ad_kȦ_e| = |Ȧ_e| (Def. 2.1, invariante Norm), Anker und Abstand bleiben unverändert ⇒ die Richtungsmenge von Def. 5.3 ist eichinvariant, und ‖·‖_m ist für invariante Größen exakt eichinvariant. Für kovariante Operatoren gilt ∂^r A_{Y^k}[Ad_k·] = O_k(∂^rA_Y)O_k^* exakt.
+   - Damit gilt die Owner-Box aus D217-4 in der Manuskriptnorm exakt. Der Vorbehalt D217-4 (globale Log-Koordinaten) betrifft nur interne Zwischenrechnungen in Kartenkoordinaten. Diese hält das Manuskript ohnehin auf einer festen Karte: Z. 11510 ff., „On a fixed chart, derivatives of its multiplication, logarithm and bounded extension are bounded.“
+2. Kartenfortsetzung (Z. 11301 ff.): Eine Ad-äquivariante Wahl existiert, etwa mit Abschneidefunktion nur in |u| und Fortsetzung aus Ad-invarianten Bausteinen (|u|, Klammer, log von Konjugationsklassen). Die Schranken bleiben unverändert („identity plus bounded correction“). Das ist eine einzeilige Festlegung, keine neue Abschätzung. Status: BEDINGT auf diese Wahl, sonst kein Hindernis.
+3. Reproduzierbarkeit: Das Scratchpad wurde um 09:02 geleert (System), alle Prüfdateien D196–D217 waren verloren. Wiederhergestellt aus dem Sitzungsprotokoll nach solver/d202_d217/:
+   - Logged-sha-Treffer: d196_uv (503fbf02), d203_traj (24bd774f), _rec (35e69044), _interp (e4b62060), _affine (83ec24a0), _jet (901133a0), _grp2 (3214cdca), _mom (c302223f), _expo (3c0f6724), _rank (cc24081f), _decouple (9d8447b8), d217_jetcov (54327552).
+   - d217_jetcov neu übersetzt und ausgeführt: identische Ausgabe (A 3.23e−12/7.94e−8, B 1.80/2.09, C 2.27e−7).
+   - Nicht mit dem Log übereinstimmend: thr3 (geloggt b3f29b1d, wiederhergestellt c9a71ec1, Datei d203_thr3_abweichende_fassung.rs) und schur (geloggt cf6819ca, wiederhergestellt nur v1 52ae7824, d203_schur_v1_nicht_geloggt.rs).
+   - Die D203-Schwellen und der D214-Schur-Test sind daher derzeit NICHT aus Dateien reproduzierbar. Die Werte bleiben als Logangaben stehen.
+Urteil: Punkt 1 aus D217 geschlossen (Def. 5.3 ist linkstrivialisiert, Eichinvarianz der Norm exakt); Punkt 2 BEDINGT auf eine triviale Wahl. Offen:
+- Sektor- und Trägermultiplizitäten auf beiden Perioden;
+- gemeinsame gewichtete Polymermajorante;
+- effektive Konstanten;
+- Rekonstruktion von thr3/schur bei Bedarf.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D219 — Owner D219: Cutoff-Verträglichkeit der äquivarianten Koordinatenfortsetzung (Lemmata 1–3) (2026-12-13)
+Quellen: Owner-Nachricht „D219 — Complete the cutoff compatibility proof …“ (die Nummer D218 hat der Owner nicht vergeben). Manuskript selbst gelesen (sha256 a9ce659364436ea3…):
+- Def. 2.1 (Lie-Norm |Y|² = −n_G^{−1}Re tr Y² = n_G^{−1}‖Y‖_F²);
+- Def. 5.3 (D^L: U ↦ e^{tȦ}U);
+- §11.3 Z. 8585–8615 (U = exp(u)(rep V), rep V);
+- Chart-Cutoffs Z. 11135–11150;
+- Kartenformel Z. 11291–11320;
+- Tabelle 7;
+- Lemma 11.14 Schritt 2 (Z. 11500–11515) und Schritt 8 (Z. 11700–11715).
+r_log kommt im Text nur an diesen drei Stellen vor (Z. 11144/11145, 11309; grep 3 Treffer). Rust: solver/d202_d217/d219_chart.rs (sha256 188b5839ba0303cd…). D154/R2/R1-b eingefroren; keine Sektormultiplizitäten.
+Vorhersage: (1) exakte Äquivarianz bei radialer Abschneidung (0.9); (2) ein expliziter Log-Bereich existiert, verlangt aber eine nicht ausgesprochene Kleinheitsbedingung an r_log (0.7); (3) ‖D_uũ − I‖ ≤ ½ mit x₀ = O(r_log) und konstanten Faktoren, ohne Verlust an Kopplungsexponenten (0.8).
+Bezeichnungen (vom Text abgelesen):
+- aktive Koordinate u_e ∈ 𝔤 mit U_e = exp(u_e)(rep V)_e;
+- (rep V)_e = V_{(y,a)} auf Kanten von Block y nach y+e_a, sonst 1;
+- C_e := (rep V₀)_e(rep V)_e^{−1}, u_V(e) = log(exp(u_e)C_e).
+Die Grobfelder variieren in D^L-Richtungen (Def. 5.3): V_{(y,a)} = e^{X}V_{0,(y,a)} ⇒ C_e = e^{−X_{(y,a)}} auf Kreuzungskanten, C_e = 1 sonst. Normen: ‖Y‖_op ≤ ‖Y‖_F = √n_G|Y|.
+Fortsetzung: ũ(u, X) = u + ρ(|u|)(Φ(u, X) − u) mit Φ(u, X) = log(e^u e^{−X}) und ρ(r) = χ(1 + (r − r₁)/(r₂ − r₁)). χ ist die Abschneidefunktion des Manuskripts (1 auf [0,1], 0 auf [2,∞)), c_χ := sup|χ′| ≥ 1.
+
+Lemma 1 (exakte Kovarianz) — BEWIESEN.
+- Für blockkonstantes k (k_y am Block y, Wurzel ℓy) gilt u_e ↦ Ad_{k_y}u_e (D217-1).
+- (rep V)_e ↦ k_y(rep V)_e k_{y′}^{−1} mit y′ = parent(e⁺); auf inneren Kanten bleibt 1 ↦ 1.
+- C_e ↦ k_y(rep V₀)_e k_{y′}^{−1}k_{y′}(rep V)_e^{−1}k_y^{−1} = Ad_{k_y}C_e, ebenso X ↦ Ad_{k_y}X (V und V₀ mit derselben festen Eichung).
+- Der Hauptlogarithmus (Potenzreihe) erfüllt log(kgk^{−1}) = k log(g)k^{−1} ⇒ Φ(Ad u, Ad X) = Ad Φ(u, X).
+- |Ad u| = |u| (Def. 2.1) ⇒ ρ(|Ad u|) = ρ(|u|) ⇒ ũ(Ad_k u, Ad_k X) = Ad_k ũ(u, X) exakt.
+- m_Y^k = O m_Y (D217) ⇒ z_V = g^{−1}(ũ − m_Y(V)) ist äquivariant.
+- Rust (SU(2), SU(3), 3000 Fälle, zufälliges k ∈ G): Abweichung ≤ 1,1·10⁻¹⁶.
+
+Lemma 2 (gleichmäßiger Log-Bereich) — BEWIESEN unter (R); (R) ist eine im Text fehlende, aber verträgliche Festlegung.
+- (R): r_log ≤ ln2/(2√n_G). Damit r₁ := r_log/2, r₂ := 3r_log/4, Zusatzbereich |X| ≤ x₀ ≤ r_log/8.
+- Auf dem Träger von ρ (|u| ≤ r₂) gilt s := ‖u‖_op + ‖X‖_op ≤ √n_G(7/8)r_log ≤ 7ln2/16 < ln 2. Die BCH-Reihe Z = BCH(u, −X) konvergiert (Banachalgebra), liegt in 𝔤 (Lie-Reihe) und erfüllt ‖Z‖_op ≤ −ln(2 − e^s) ≤ 0,437 < ln 2.
+- Wegen ‖e^Z − 1‖ < 1 gilt log(e^Z) = Z, also ist Φ = Z wohldefiniert und analytisch.
+- ‖C_e − I‖_op ≤ e^{√n_G|X|} − 1 ≤ e^{ln2/16} − 1 < 0,045.
+- Rust: max ‖e^uC − 1‖_F auf dem Träger von ρ = 0,26 < 1.
+- Gleichmäßigkeit: Die Abbildung wirkt kantenweise. Die Konstanten hängen nur von n_G (und c_χ) ab, nicht von der Periode L_p, der Stufe m, β̂ oder den Sektordaten; die Sektordaten wählen nur aus, welche Kanten aktiv sind.
+- Fehlende Annahme: Der Text sagt nur „Fix a logarithm radius r_log > 0“. Für großes r_log liegt schon der Formelbereich |u| < r_log/2 außerhalb des Hauptlogarithmus (bei SU(2) ist ‖u‖_op = |u|, also ab r_log/2 ≥ π, Schnittmenge −1). (R) ist eine Spezialisierung der freien Konstante. Äquivalenz: Alle Textstellen verwenden r_log nur in der Bedingung 4a_*t_f < r_log/2 (gilt für jedes r_log > 0 ab einer festen β̂-Schwelle), in „outside |u| < r_log/2“ und in Schritt 8 (Logarithmen beschränkt). Keine Schwelle ändert sich.
+
+Lemma 3 (gleichmäßige Invertierbarkeit und Cutoff-Verträglichkeit) — BEWIESEN.
+(a) Korrekturterm. Mit Z(s) = log(e^u e^{−sX}) gilt Ż = −[ad_Z/(1 − e^{−ad_Z})]X. ‖ad_Z‖ ≤ 2‖Z‖_op, und Σ|Koeff.| von w/(1 − e^{−w}) ist γ(r) = 2 + r/2 − (r/2)cot(r/2).
+   - Reell: γ(0,874) = 1,501 ⇒ |Φ(u, X) − u| ≤ 1,51|X| für |u| ≤ r₂ (Rust max 1,002).
+   - Komplex auf |w| ≤ 7r_log/8, |X| ≤ r_log/8: ‖Z‖_op ≤ −ln(2 − √2) = 0,535, γ(1,07) = 1,634 ⇒ |Φ − w| ≤ 1,64|X|.
+(b) Ableitung, beide Terme. D_uũ − I = ∇ρ(|u|) ⊗ (Φ − u) + ρ(|u|)(D_uΦ − I).
+   - Term 1: |∇ρ| ≤ c_χ/(r₂ − r₁) = 4c_χ/r_log ⇒ ≤ 6,04c_χ|X|/r_log.
+   - Term 2: Cauchy-Abschätzung im komplexen Ball vom Radius δ = r_log/8 um u (|u| ≤ r₂) ⇒ ‖D_uΦ − I‖ ≤ 1,64|X|/δ = 13,07|X|/r_log.
+   - Summe: ‖D_uũ − I‖_op ≤ (6,04c_χ + 13,07)|X|/r_log ≤ ½ für |X| ≤ x₀ := min{r_log/8, r_log/(12,08c_χ + 26,14)}. Für das Standard-χ (c_χ = 2, Rust): x₀ = r_log/51, Schranke 0,493.
+   - Für |u| ≥ r₂ ist D_uũ = I. Die Schranke gilt also auf ganz 𝔤, nicht nur im Regularitätsbereich. Damit ist u ↦ ũ ein globaler bi-Lipschitz-Diffeomorphismus (ũ − u ist ½-Lipschitz). Kein stärkerer Regularitätsbereich wird gebraucht.
+   - Rust: max ‖D_uũ − I‖_F = 0,155 (SU(2)) bzw. 0,153 (SU(3)); F-Norm ≥ op-Norm, also konservativ.
+   - Jacobian: D_z z_V = ⊕_e D_uũ_e (D_zu = g, m_Y(V) unabhängig von z) ⇒ |log det| ≤ d_𝔤 ln 2 pro gelesener Kante, verträglich mit „chart logarithms bounded“ (Schritt 8).
+(c) Cutoff-Verträglichkeit, Punkt für Punkt.
+   - Geschützte Links: supp χ_{2a_*} = {|u| ≤ 4a_*t_f} ⊂ {|u| < r_log/2 = r₁}. Dort ist ρ ≡ 1 und ũ = Φ ⇒ exp(u_V)(rep V) = exp(u)C_e(rep V) = exp(u)(rep V₀) exakt. Die physikalischen Feinlinks bleiben überall erhalten, wo geschützte Faktoren ausgewertet werden (Rust: Fehler ≤ 6·10⁻¹⁶). r₁ = r_log/2 ist genau die Textgrenze „outside |u| < r_log/2“.
+   - Schachtelung χ_{a_*} ≠ 0 ⇒ χ_{2a_*} = 1: Die Ableitungen werden nur bei V₀ (X = 0) genommen (Tabelle 7). χ_{a_*} verschwindet mit allen Ableitungen auf |w| ≥ 2a_*t_f. Nach Faà di Bruno verschwinden daher alle X-Jets von χ_{a_*}(ũ(u, X)) bei X = 0 für |u| ≥ 2a_*t_f, und auf |u| ≤ 2a_*t_f ist χ_{2a_*}(u) = 1. Die Schachtelung gilt also jetweise exakt.
+   - Mittelwert |m_Y| ≤ c_*t_f, a_* > c_* + 1 sowie die Folgerung von E_w (Restträger): bei V₀ ist z_{V₀} = z, unverändert.
+   - Feinsehne t_f/4, Mismatch Wt_f, Tag-Wahrscheinlichkeiten, Inventartests: Sie werden auf geschützten (unveränderten) physikalischen Links oder als glatte Faktoren ausgewertet. Keine Schwelle wird verschoben, keine Ableitung eines Cutoffs genommen (Def. 12.2).
+   - Gefrorene Links Y und Baumlinks bleiben unberührt.
+(d) Jets bis 𝔮_j ohne Exponentenverlust. Cauchy in X (komplexer Ball vom Radius x₀/2):
+   - |∂_X^r(ũ − u)[h,…,h]| ≤ r!·1,64x₀·(2|h|/x₀)^r und ‖∂_X^r(D_uũ − I)‖ ≤ r!·½·(2|h|/x₀)^r.
+   - In normierten Richtungen |h| ≤ t_c(1 + dist)^ϖ und mit der z_V-Normierung g^{−1} entstehen nur Faktoren C_{n_G,c_χ,r}·(g^{−1}t_c)^r·(Gewichte). Nach Z. 11515 gilt g^{−1}t_c ≤ C exp((log log β̂)²), also Oberrate 0.
+   - Kein Kopplungsexponent geht verloren; das sind dieselben Potenzen, die das Manuskript bereits zählt.
+Urteil: Lemma 1 bestätigt (exakt). Lemma 2 bestätigt unter (R) r_log ≤ ln2/(2√n_G): genau benannte fehlende Annahme, verträglich, da r_log frei ist. Lemma 3 bestätigt mit x₀ = min{r_log/8, r_log/(12,08c_χ + 26,14)}. Keine unverträgliche Ungleichung gefunden.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D218 — Owner D218: linkstrivialisierte Jets (Def. 13.1), Fortsetzung χ(‖u‖²), multiplizitätserhaltende Sektorzuordnung zwischen den Perioden (2026-12-13)
+Quellen: Owner-Nachricht „D218: Eichkovariante Jets ohne globale Logarithmuskoordinaten“ (nach D219 eingetroffen; die Nummernfolge folgt dem Owner). Manuskript selbst gelesen (sha256 a9ce659364436ea3…):
+- Def. 13.1 (Z. 13096–13108);
+- Lemma 11.14(i)–(v) (Z. 11397–11420);
+- Lemma 13.7 mit Beweis, Periodenbedingung (Z. 14410–14470);
+- ch(u) = n_G^{−1/2}‖u − 1‖_F (Z. 1395);
+- Def. 11.11, (11.15), Chart-Cutoffs (wie D216/D219).
+Rust: solver/d202_d217/d218_chart_sq.rs (sha256 e5c28c327e0e02a2…). D154/R2/R1-b eingefroren.
+Vorhersage: (a) Def. 13.1 verlangt linkstrivialisierte Ableitungen (0.85); (b) die Variante χ(‖u‖²) hält mit leicht kleinerem x₀ (0.9); (c) bei gleicher Kopplungstrajektorie und gleichen eingehenden Aktivitäten sind die Gewichte nicht wickelnder Sektoren exakt gleich, Multiplizität 16 (0.75); (d) der Rest hat die Rate e^{−104c₀(n)} mit c₀ ~ n/(4B+2) (0.7).
+1. Def. 13.1 ✓ (am Text): „C^{𝔮_{J_m}} in exponential left-link increments on healthy configurations, with all ordered derivatives“. Zusammen mit Def. 5.3 (D217-Nachtrag) ist die Konvention entschieden; Owner-Box aus Punkt 1 ✓ (Rust D217 (A)). Geschlossen.
+2. Fortsetzung ũ = u + χ(‖u‖²)[log(e^uC_e) − u]: Sie ist D219 bis auf das Argument von χ. Mit χ(s) = χ₀(1 + (s − r₁²)/(r₂² − r₁²)) und denselben Radien wie D219:
+   - |∇χ(‖u‖²)| ≤ 2r₂c_χ/(r₂² − r₁²) = 4,8c_χ/r_log ⇒ ‖D_uũ − I‖ ≤ (7,25c_χ + 13,07)|X|/r_log ≤ ½ für |X| ≤ x₀ = min{r_log/8, r_log/(14,5c_χ + 26,14)}, für c_χ = 2 also r_log/56.
+   - Rust (SU(2)/SU(3)): ‖D − I‖_F ≤ 0,146, Äquivarianz 2·10⁻¹⁶, Feinlink-Identität 5·10⁻¹⁶.
+   - Cutoff-Verträglichkeit wörtlich wie D219-3(c): r₁ = r_log/2 > 4a_*t_f, Schachtelung jetweise bei V₀, keine Schwelle verschoben.
+   - Zusatzannahme (R) r_log ≤ ln2/(2√n_G) wie D219.
+   Status „Cutoff-Kompatibilität: zu verifizieren“ ⇒ verifiziert (D219, D218-2).
+3. Sektorzuordnung zwischen den Perioden. Rahmen: Stufe m, grobe Periode n = L_pD_m (Torus p) und 2n (Torus q, D₄ = 16 log Z_n − log Z_{2n}), Überlagerung π: Λ_{2n} → Λ_n mit Decksgruppe (ℤ₂)⁴ (fein: Periode ℓn bzw. 2ℓn, Blöcke auf Blöcke). Die Stufendaten t_f, t_c, B, R_*, ℓ, j, R^rel, a_*, ε_w hängen nur von der Referenzkopplung β̂_m ab (Z. 3135 ff.) und sind auf beiden Tori gleich.
+   Vollständige erweiterte Lesemenge 𝒮⁺(M) eines Sektorpolymers M ist die Vereinigung von:
+   - X(M) mit A^{[10B]} (Masken: aktiv = Komplement der 10B-Umgebungen);
+   - A^{[5B+1]} (Konsistenz, auch der abgelehnten Randtests);
+   - Fenster Ω^loc (Radius B) plus Stencils (R_* + 5 + r_pred) für Γ_I und m_Y;
+   - Rahmenpatch (j+3) und Prädiktorträger;
+   - Footprints und Pfadzeilen (Länge ≤ R_*);
+   - angeheftete Large-Field-Komponenten mit allen Lesemengen (Lemma 11.14(iii));
+   - der χ^rel-Radius r_χ := R^rel ln(2/t_m). Wegen ch ≤ 2 ist die Bedingung in (5.9) für dist > r_χ für JEDE Konfiguration automatisch erfüllt, also ist χ^rel lokal auf dem r_χ-Ball. r_χ = O(R^rel log β̂) = o(B).
+   Kragen: r_c ≤ 10B + 2B + o(B), affin in B wie w̄ in Lemma 13.7.
+   Lemma S1 (lokale Bestimmtheit) — BEWIESEN am Text. Das lokale Gewicht W_M (Lemma 11.14: Integrand F̃_M unter dν = dH_F dγ_Γ, Tags uniform, Likelihoods als Faktoren) ist eine Funktion allein der Konfiguration und Sektordaten auf 𝒮⁺(M), gegeben die eingehenden Aktivitäten auf 𝒮⁺(M) und die Kopplungstrajektorie. Belege:
+   - Selektionen und Tests sind ch-Funktionen auf A^{[5B]};
+   - Blockbäume pro Block (Pfade ≤ ℓ⁴ − 1, D214-3);
+   - Rahmen und Prädiktor auf den Patches (Def. 11.1–11.3, (5.4)/(5.5));
+   - Tag-Massen pro Grobplatz und -kante;
+   - Haar-Faktor als Produkt über gefrorene Links;
+   - Γ_I und m_Y nach (11.15) mit endlichen Fenstern;
+   - Lemma 11.14(v): disjunkte vollständige Lesemengen faktorisieren, einschließlich Haar und Tags;
+   - die hyperkubische Mittelung ist lokal.
+   Lemma S2 (Bijektion, Multiplizität 16) — BEWIESEN. „Passend“ heißt: 𝒮⁺(M) liegt in einem groben Würfel der Seite ≤ n/2.
+   - Dann ist π auf einer Umgebung von 𝒮⁺ isometrisch, und alle periodischen Abstände stimmen überein (d_n = d_{2n} = Liftabstand für Seite ≤ n/2). Das betrifft Fenster, Konsistenzradien, r_χ und die Raumgewichte (1 + dist(e⁻, o))^ϖ aus Def. 5.3.
+   - Daraus folgt eine Bijektion {passende M̃ auf Λ_{2n}} ↔ {passende M auf Λ_n} × (ℤ₂)⁴, M̃ = g·Lift(M); die Decksgruppe operiert frei. Anker o(M̃) ∈ π^{−1}(o(M)).
+   - Blockbaumwahl: Ist sie pro Block translationsinvariant (axial, Wurzel ℓy) oder pro Sektor als Datum fixiert, geht sie unter π über. Sektordatum ist lokal ✓.
+   Lemma S3 (Gleichheit bis 𝔮_j) — BEWIESEN unter (I) und (II):
+   - (I) Induktionsannahme: Die eingehenden Aktivitäten auf Λ_{2n} mit passender Lesemenge sind die Pullbacks derjenigen auf Λ_n. Anfang auf Stufe N: Wilson-Wirkung lokal, gleiche nackte Kopplung (D154, eingefroren).
+   - (II) Gleiche Kopplungstrajektorie (β_{m′})_{m′>m}. Die tatsächliche Abweichung zwischen den Tori ist der Trajektorienterm von D205 und wird dort verbucht.
+   - Unter (I) und (II) gilt W_{M̃}(Ṽ) = W_M(V) unter der Identifikation π|_{𝒮⁺}, als Funktionen der lokalen Konfiguration.
+   - Alle D^L-Ableitungen (Def. 13.1/5.3) in Richtungen auf 𝒮⁺ stimmen in jeder Ordnung ≤ 𝔮_j überein, die Raumgewichte sind gleich; Richtungen außerhalb von 𝒮⁺ geben auf beiden Seiten 0. Gewicht 104 und Exponenten bleiben unberührt, da nichts abgeschätzt wird.
+   - ~~Da das RG-Bild auf Stufe m die Summe über Sektorpolymere mit diesen Gewichten ist, folgt (I) auf Stufe m; die Induktion schließt.~~ [D223: zirkulär. Die nicht passenden Polymere verletzen (I) auf der nächsten Stufe; ersetzt durch den intrinsischen Kommutator F_m und die Teleskopzerlegung, Owner D223.]
+   - Die lokalen Konstanten c|Λ| und G_x aus Lemma 13.7 sind über Hilfstori lokal auf N_{w̄}(x) definiert und unter n ≥ 2w̄ (Z. 14455 ff., gleiche Bedingung auf beiden Tori) gleich; L_x verschwindet auf gesunden Mengen.
+   Folgerung: Im Beitrag zu D₄ heben sich alle passenden Polymere und Cluster exakt auf: 16·Σ_{x∈Λ_n}w(x) − Σ_{x̃∈Λ_{2n}}w(πx̃) = 0.
+   Lemma S4 (Rest, gewichtete Schranke) — BEWIESEN relativ zur Clusterkonstante C_KP (EXTERN, wie D202).
+   - Ein nicht passendes M hat 𝒮⁺ ⊄ Würfel der Seite n/2. Wegen 𝒮⁺ ⊂ X^{[r_c]} und der Tatsache, dass eine zusammenhängende Vereinigung von cov_B(X) Bällen vom Radius B in einem Würfel der Seite cov·(2B+1) liegt, folgt cov_B(X) ≥ c₀(n) := ⌈(n/2 − 2r_c)/(2B+1)⌉. Mit n ≥ 200(B+1) und r_c ≤ 12B + o(B) ist c₀ ≥ 13 für großes β̂, und c₀ ≥ n/(4B+2) − 13.
+   - Def. 5.4 mit Gewicht 104: Σ_{nicht passend, o_i = x} e_i ≤ e^{−104c₀}·Σ e^{104 cov}e_i ≤ e^{−104c₀}𝓔_m^{(104)}; forciert analog mit 𝒦_m (Summe über x ∈ Y_i).
+   - Für log Z über die Clusterentwicklung: |Δ_m^{unm}| ≤ 32·n⁴·C_KP·(𝓔_m + 𝒦_m)·e^{−104c₀(n)}, wobei 32 = 16 (Λ_n, Faktor 16 in D₄) + 16 (|Λ_{2n}| = 16n⁴), durch Ableitungen bis 𝔮_j, da 𝓔_m die Jets enthält.
+   - Vergleich mit der D202-Prämisse A L_p⁴D_m⁵e^{−kL_p√D_m}: Sie folgt, sobald 104(L_pD_m/2 − 2r_c)/(2B_m+1) ≥ kL_p√D_m. Weil D_m geometrisch wächst und B_m = ⌈(ln β̂_m)²⌉ nur polylogarithmisch, gilt das ab einer festen Stufe, für frühe Stufen über die Periodenbedingung n ≥ v(1 + B_m + B_{m+1})^h (Lemma 13.7). Explizite Verifikation pro Stufe: OFFEN.
+Urteil: (a) bestätigt; (b) bestätigt (x₀ = r_log/56); (c) bestätigt unter (I) und (II), mit (I) induktiv und (II) als D205-Term; (d) bestätigt mit c₀(n) = ⌈(n/2 − 2r_c)/(2B+1)⌉. Offen:
+- D205-Trajektorienterm und Restterm gemeinsam in eine Stufenschranke einsetzen;
+- C_KP am Text (Clusterlemma mit Gewicht 104);
+- r_c explizit aus allen Radien (Stencil, r_pred, Rahmen) als affine Funktion von B;
+- explizite Stufenprüfung des D202-Vergleichs;
+- absolutes UV-Zertifikat; R3.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D219-Abschluss — verbindliche Konstantenwahl r_log (2026-12-13)
+Owner D220: D219 ist geschlossen unter der expliziten Wahl von r_log.
+- Festlegung (verbindlich in der Konstantenwahl): r_log := ln2/(2√n_G). Jede kleinere positive Wahl ist ebenfalls zulässig. Die Wahl erfolgt vor der Kopplungsschwelle, zusammen mit χ, a_*, c_*.
+- Verträglichkeit mit den Eintrittsbedingungen: Der Text verlangt nur 4a_*t_f < r_log/2 (Z. 11145), also t_f < ln2/(16a_*√n_G).
+  - Mit (5.2) t_m = β̂_m^{−1/2}exp((log log β̂_m)²) (Z. 3117) ist t monoton fallend für ln β̂ > 4 ln ln β̂.
+  - An der Eintrittsschwelle log₂β̂ = 5767 (D203): ln β̂ = 3997,3, (ln ln β̂)² = 68,8 ⇒ t_f ≤ 2^{−2883,5+99,2} = 2^{−2784}.
+  - Damit gilt die Bedingung für jedes a_* ≤ 2^{2770}/(16√n_G/ln2). a_* ist eine feste Stufenkonstante (a_* > c_* + 1). Keine Eintrittsschwelle ändert sich; andernfalls wäre die zusätzliche Bedingung β̂ ≥ (16a_*√n_G/ln2)^{≈2} zu verbuchen.
+- Weitere Vorkommen von r_log: nur Z. 11309 (Formelgrenze) und Schritt 8 (Logarithmen beschränkt), beide unverändert.
+
+## D220 — Owner D220: bedingte Partition der Eins (K_N = 1) für die tatsächlichen Allokationsvariablen (2026-12-13)
+Quellen: Owner-Nachricht „D220: Globale Sektorbijektion durch lokale Normierung ersetzen“; die Meta-Herleitung habe ich nicht gesehen, geprüft ist nur der Owner-Text. Manuskript selbst gelesen (sha256 a9ce659364436ea3…):
+- (5.6)/(5.7) und Def. 5.1 (Z. 3180–3268);
+- Def. 5.2, exakte Überdeckungen (Z. 3455–3495);
+- Normierungsbeweis der Tags (Z. 7930–7975);
+- Def. 11.11 (Z. 10218–10262), Tabelle 5 (Z. 10313 ff.);
+- §11.6 Kopf (Z. 10725–10745);
+- Cutoffs und Restträger (Z. 11135–11185);
+- Definition der vollständigen Lesemenge S_i (Z. 11080–11090);
+- (13.3) mit Text (Z. 13405–13428), Faktorliste (Z. 13380–13395);
+- Z_λ-Wahl für den relativen Test (Z. 13330–13340);
+- (5.2) (Z. 3117).
+Kein Rust: Die Aussagen sind Produktidentitäten. D154/R2/R1-b eingefroren; D219 nicht wiederholt.
+Vorhersage: (a) Tags und Testzerlegung bilden einen Produktkern lokal normierter Faktoren, also K_N = 1 (0.6); (b) Def. 11.11 allein, als Konsistenzindikator gelesen, normiert nicht (Hystereseüberlappung) (0.8); (c) die exakte Überdeckungssumme (Def. 5.2) gehört nicht zum Allokationsmaß (0.85).
+1. Was nicht marginalisiert wird: der physikalische Integrand Φ(U, V), also Pfadwirkung, Dichte mit Aktivitäten und exakter Überdeckungssumme sowie Blockkern-Gaußfaktoren q_{bβ}(V_eQ_e^{−1}).
+   - Die Sektor-Gaußsubstitution (Lemma 11.14 Schritt 1) ist für jeden Sektor eine exakte Koordinatenidentität, die den Wert von Φ nicht ändert (Z. 11477–11481: „holds for every vector m_Y and every positive Γ“).
+   - Die exakte Überdeckungssumme Σ_{𝔞∈𝔉_m(U)} Π K_i^for ist Teil der Dichte (forcierte Aktivitäten, nicht normiert) und läuft über die Clusterentwicklung (Überlappungskomponenten, Lemma 13.4), nicht über K_N (c ✓).
+2. Das Hilfsallokationsmaß. Die Allokationsdaten sind a = (α_tag, s): Tags α und die Auswahlbits s_w ∈ {0,1} an allen Testadressen w (Fein-Plaquetten, grobe Mismatchkanten, Inventartests an feinen Plätzen, aktive Chartkanten). Mit
+   μ_alloc(a | U, V) = λ^tag(U, α) · Π_w c_w^{1−s_w}(1 − c_w)^{s_w}.
+   - Tags: λ^tag ist ein Produkt aus Rahmenmassen pro Grobplatz und Prädiktormassen pro Grobkante (Def. 11.3). Jede Rahmenmasse summiert für JEDES U zu 1; die Zulässigkeitsmenge ist nicht leer, denn das Axialframe-Lemma (Z. 7942–7969, Faktor 16 ≤ a_ax) liefert stets einen zulässigen Tag. Jede Prädiktormasse summiert wegen w^av ≥ 0, Σw^av = 1 zu 1 (Z. 7971–7973) ✓.
+   - Tests: c_w ∈ [0,1] ist der Cutoff an der Adresse w. Die Selektion s_w = 1 trägt den Abweichungsfaktor 1 − c_w = −W_w („cutoff remainders are the departures from one“, Z. 11156), die Nichtselektion den Faktor c_w.
+   - Blockbäume, Koordinatenmasken, Large-Field-Komponenten (Zusammenhangskomponenten der Umgebungen selektierter Tests) und A_c (deterministisch aus V: Plaketten mit ch(V_p) > t_c) sind deterministische Funktionen von (s, V). Sie tragen kein Gewicht, ihre „Masse“ ist genau 1. Blockbäume sind eine Eichwahl, keine Summe (Def. 11.11: „fixes … a block tree“; Exaktheit durch Eichinvarianz und Haar).
+3. Satz K (bedingte Partition der Eins), BEWIESEN unter (P):
+   - (P): Die Fein- und Mismatch-Cutoffs sind Partitionspaare (c_w, 1 − c_w) mit c_p = 1 auf ch(U_p) ≤ t_f/4, c_p = 0 auf ch(U_p) ≥ t_f/2; c_e = 1 auf n_e ≤ Wt_f, c_e = 0 auf n_e ≥ 2Wt_f.
+   - Behauptung: Für jede Menge R, jede gelesene Konfiguration (U, V) und alle gelesenen Allokationsdaten a_R gilt Σ_{a_{R^c}} μ_alloc(a | U, V) = Π_{u gelesen} μ_u(a_u | U, V), also K_N(R, ξ_R) = 1 auf beiden Perioden.
+   - Beweis: μ_alloc ist ein Produkt über Einheiten u (Grobplatz, Grobkante, Testadresse), deren Faktoren für jede Konfiguration über die eigene Variable a_u zu 1 summieren. Das gilt auch, wenn der Patch einer ungelesenen Einheit R schneidet, denn die Normierung ist punktweise in (U, V). Summation über die ungelesenen Einheiten ergibt 1. □
+   - Folge für die Jets: K_N ≡ 1 als Funktion von V, also verschwinden alle D^L-Ableitungen von K_N. Die aggregierten Gewichte erben die Jets der gelesenen Faktoren.
+   - Warum (P) die textgetreue Lesart ist: Die Hysteresebedingungen (i)/(ii) aus Def. 11.11 (ch ≥ t_f/4 für p ∈ A_f, ≤ t_f/2 für p ∉ A_f; n_e ≥ Wt_f bzw. ≤ 2Wt_f) sind genau die Trägerbedingungen der Terme Π_{w∈A}(1 − c_w)Π_{w∉A}c_w. Dazu passen Z. 11178 (unterhalb t_f/4 bzw. Wt_f sind die Cutoffs gleich eins) und Z. 13424 („their sum retains the exact allocation indicators“). Die Cutoff-Funktionen c_p, c_e selbst sind im Text NICHT explizit definiert (grep: keine Definition). (P) ist eine einzeilige Festlegung in der Lücke, verträglich mit allen gelesenen Stellen und ohne Änderung von Schwellen.
+   - Chart- und Inventartests: Chart-Cutoffs χ_{a_*} sind glatt mit Werten in [0,1], ihr Rest ist 1 − χ (Z. 11139–11156). Inventartests sind Indikatoren (Bestehen oder Nichtbestehen). Beide fallen unter dieselbe Paarform ✓.
+4. Normierungsdefekt bei falscher Lesart (b ✓): Wird Def. 11.11 als Summe Σ_A 1{A konsistent} gelesen, so ist K = #{konsistente Selektionen mit festen gelesenen Daten} ≥ 1.
+   - Gegenbeispiel: eine ungelesene Plakette mit ch ∈ (t_f/4, t_f/2] ⇒ A_f ∋ p und A_f ∌ p sind beide konsistent ⇒ K = 2.
+   - Defekt: K − 1 = Π_{w ungelesen}(1 + 1{w im Hystereseband}) − 1 ≤ 2^{#Band} − 1. Er wird beseitigt, wenn die Zerlegung mit den Partitionspaaren (P) erfolgt.
+   - Gegenrichtung: Steht c_w nur als Faktor ohne Komplement im Integranden, so ist K = Π_{ungelesen} c_w ≤ 1, mit 1 − K ≤ Σ_{ungelesen}(1 − c_w). Das wäre eine Änderung des Integranden und ist mit (5.7) unverträglich; deshalb nur (P).
+5. Gleichheit der aggregierten Gewichte unter gemeinsamem Lift — BEWIESEN unter K_N = 1, (I) und (II) aus D218:
+   - Nach Aggregation ist W_N(r) = ∫F_rJ_r dν_R mit lokalen Faktoren auf der vollständigen Lesemenge S (Z. 11082 ff.: S enthält Links, Pfade, relative Tests, Tags, gefrorene Links und Fenster; „a change outside S_i leaves its formula and its Gaussian marginal unchanged“).
+   - Liegt S in einem Würfel der Seite ≤ n/2, so stimmen alle Abstände, Fenster, Raumgewichte und Stufendaten (nur β̂-abhängig) auf beiden Tori überein (D218-S2) ⇒ W_n(r) = W_{2n}(r) mit allen geordneten D^L-Jets bis 𝔮_j.
+   - Eine globale Sektorbijektion wird nicht benötigt. Der relative Test ist wegen ch ≤ 2 lokal auf dem Radius B (Z. 13336–13339).
+6. Gewichtstransfer (Owner ✓):
+   - Nicht passendes P: S_P liegt nicht in einem Würfel der Seite n/2, S_P ist zusammenhängend und durch s_P Blöcke der Seite 2B+1 überdeckt ⇒ s_P(2B+1) ≥ n/2 ⇒ s_P ≥ R_m := ⌈L_pD_m/(2(2B_m+1))⌉ ≥ L_pD_m/(10(2B_m+1)). Ohne zusätzlichen Kragen, da S bereits alle Lesungen enthält; der Faktor 10 des Owners ist konservativ.
+   - Σ_{P∋x, s_P≥R_m} e^{103s_P}‖W_P‖_𝔮 ≤ e^{−R_m} sup_x Σ_P e^{104s_P}‖W_P‖_𝔮 ≤ Me^{−R_m}.
+   - Passende Beiträge heben sich exakt auf; die nicht passenden beider Tori ergeben E_m^{(𝔮)} ≤ 2M_m exp(−L_pD_m/(10(2B_m+1))) in der 103-gewichteten verankerten Norm ✓.
+   - Owner-Korrekturen 1–4 (kombinatorische Absorption, Schnittlinie, Partition der Eins nur für die Summe, keine Quotientennormierung): inhaltlich bestätigt; Punkt 3 ist genau Satz K mit Aggregation über die Paare (c, 1 − c).
+Urteil: (a) bestätigt unter (P); (b) bestätigt (Defekt K − 1 ≤ 2^{#Band} − 1 bei Indikatorlesart); (c) bestätigt.
+Offen:
+- (P) als explizite Definition der Fein- und Mismatch-Cutoffs festschreiben (Lücke im Text, keine Schwellenänderung);
+- (I) induktiv mit den Polymeraktivitäten verketten und (II) über D205;
+- vollständige gewichtete intrinsische Defektmajorante;
+- effektive Konstanten;
+- absolutes UV-Zertifikat (D202);
+- R3.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D222 — Owner D222: Erhaltung der Hilfsallokationsmasse (Kerne, Pushforwards, Zyklen, exakte Überdeckung) (2026-12-13)
+Quellen: Owner-Nachricht „D222: Erhaltung der statistischen Gesamtmasse“ (Meta-Text nicht gesehen). Manuskript wie D216/D220 (Def. 11.1–11.3, (5.4)–(5.7), Tag-Normierung Z. 7930–7975, Def. 11.11, Cutoffs Z. 11135–11185, Flags Z. 3290–3300, Def. 5.2, Lemma 11.14 Zulässigkeit Z. 11100–11110, (13.3)-Text). Kein Rust. D154/R2/R1-b eingefroren.
+Vorhersage: (a) Die Allokation ist ein gerichteter Graph aus normierten Kernen und deterministischen Abbildungen, ohne probabilistische Rückkopplung (0.7); (b) die exakte Überdeckung ist konstruktiv, kein Verwerfungsfilter (0.75).
+0. Owner-Beispiel ✓ nachgerechnet: Tr(K_pK_q) = 2[pq + (1−p)(1−q)] = 1 + (2p−1)(2q−1); z. B. p = q = 0,9 ⇒ 1,64 (−ln = −0,4947); p = 0,9, q = 0,1 ⇒ 0,36 (1,0217); p oder q = ½ ⇒ 1. Azyklizität ist hinreichend, nicht notwendig ✓.
+1. Abhängigkeitsordnung bei festem physikalischem Feld (U, V), am Text:
+   - (K1) Rahmentags α_y pro Grobplatz: Kern λ_y(·|U auf Patch_y). Zweigtest (ch der Schleifentransporte) und Zulässigkeit hängen nur von U ab. Normiert für jedes U; die zulässige Menge ist nie leer (Axialframe-Lemma, Faktor 16).
+   - (K2) Prädiktortags α_e pro Grobkante: Kern λ_e(·|U, α_y, α_{y+e}). Die gerahmten Konnektoren Y_{e,z} benutzen die Rahmen beider Endpunkte; der Zweigtest (5.5) hängt damit von den Rahmentags ab. Normiert für jede Bedingung (uniform bzw. w^av, Σw^av = 1).
+   - (K3) Fein-Selektionen s_p: Paar (c_p, 1 − c_p)(U) unter (P) aus D220, nur von U abhängig.
+   - (K4) Mismatch-Selektionen s_e: Paar (c_e, 1 − c_e)(n_e), mit n_e = ch(V_eQ_e(U, α)^{−1}). Hängt von K1/K2 ab, nicht umgekehrt.
+   - (D1) A_c: deterministisch aus V (Def. 11.11(iii)).
+   - (D2) Large-Field-Komponenten: Zusammenhangskomponenten der vergrößerten Umgebungen selektierter Tests. Deterministische Funktion von s.
+   - (D3) Blockbäume: Eichwahl pro Block, deterministisch (fest oder Funktion der Sektordaten). Die Tests sind eichinvariant (D216), hängen also nicht vom Baum ab.
+   - (D4) Masken: aktiv = Komplement der 10B-Umgebungen selektierter Tests. Deterministisch aus s.
+   - (K5) Chart-Cutoffs: Paar (χ_{a_*}, 1 − χ_{a_*}) auf aktiven Koordinaten (hängen von D4 ab). Inventartests (feine Plätze): Paar Bestehen/Nichtbestehen. Kein Test aus K3/K4 und kein Tag hängt von K5 ab.
+   Rückkopplungsprüfung: Kein Kern hängt von einem Nachfolger ab.
+   - Def. 11.11(iii) „every chosen frame tag has positive mass“ ist eine Trägeraussage: Tags mit Masse 0 haben Gewicht 0. Es ist keine Rückkopplung und kein Filter.
+   - Masken ändern U nicht, nur die Einteilung in aktive und gefrorene Koordinaten.
+   - Die geometrische Globalität (Komponentenbildung über Zusammenhang) ist ein deterministischer Pushforward, kein probabilistischer Zyklus (a ✓).
+2. Exakte Überdeckung (b ✓):
+   - Def. 5.2: Die Dichte ist DEFINIERT als Σ_{𝔞∈𝔉_m(U)} Π K_i^for über alle exakten Überdeckungen der Flags. Das ist Teil des physikalischen Integranden (nicht normierte forcierte Aktivitäten), kein Allokationsschritt und kein Filter.
+   - Zulässigkeit in Lemma 11.14:
+     - Disjunkte forcierte Träger: aus Def. 5.2.
+     - Inventar ⊂ Ecken(A_f): automatisch. Ein Flag bei x heißt, eine Plakette an x hat ch > t_f ≥ t_f/2 (Z. 3296, t_f = t_{m+1}) ⇒ c_p = 0 ⇒ jeder nicht verschwindende Term hat s_p = 1 ⇒ x ∈ Ecken(A_f). Die Bedingung ist konstruktiv erfüllt; Terme, die sie verletzen, verschwinden identisch.
+     - Komponentenverträglichkeit und Anheften an Ausgabeflags sind Gruppierungen einer exakten Entwicklung (13.3-Text), keine Verwerfung.
+3. Satz (Erhaltung) — BEWIESEN unter (P):
+   - Z_aux(U, V) = Σ_a Π_{K-Knoten}λ_node(a_node|Eltern) · Π_{D-Knoten}1{a_node = f(Eltern)} = 1. Rückwärtselimination in umgekehrter topologischer Ordnung: Jeder Kern summiert für jede Elternbelegung zu 1, jeder deterministische Knoten hat genau einen Wert.
+   - Bedingt: Für jede abhängigkeitsabgeschlossene Lesemenge R (abgeschlossen unter Eltern; enthält bei Komponenten auch den Ring der abgelehnten Tests im Verbindungsabstand und bei Masken alle Testadressen im 10B-Abstand gelesener Koordinaten) gilt K_N(R, ξ_R) = 1. Die Nachfolger ungelesener Knoten sind ungelesen; Elimination von den Blättern her ergibt 1.
+   - Der Komponentenzusammenhang ist nach Bedingung auf den Ring lokal: Außerhalb liegende Selektionen können C nicht erreichen.
+   Ergebnis 1 des Auftrags: exakte bedingte Hilfszustandssumme = 1. Kein nichttrivialer Normierungsfaktor.
+   Vorbehalte (am Text nicht vollständig lesbar):
+   - (P) muss als Definition der Fein- und Mismatch-Cutoffs festgeschrieben werden (D220);
+   - die genaue Formel der Inventartests ist nicht explizit angegeben; gelesen als Paar Bestehen/Nichtbestehen mit Abhängigkeit nur von U und den Flags.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D223 — Owner D223: zirkuläre Pullback-Induktion beseitigt; intrinsischer Kommutator, Teleskop, Konstanten (2026-12-13)
+Quellen: Owner-Nachricht D223 (während D222 eingetroffen); D218, D220, D222; D205; D202; Manuskript Z. 13925–13945 (Clustersummen mit Anheftungsparameter 𝔥𝔟^{−7/16} = 𝔟^{−1/16} und Faktor P_j(𝔟)). Kein Rust. D154/R2/R1-b eingefroren.
+Vorhersage: (a) Owner-Einwand berechtigt (0.9); (b) F_m ist ohne Induktion durch den Tail beschränkt, verlangt aber eine Festlegung von ι auf wickelnden Eingaben (0.7); (c) effektive Konstanten sind am Text nicht vollständig verfügbar (0.8).
+1. Einwand ✓: D218-S3 schloss (I) induktiv. Die nicht passenden Polymere verletzen aber die exakte Pullback-Eigenschaft der Eingaben der nächsten Stufe. Gestrichen [D223].
+2. Einbettung ι, Präzisierung: Ein auf Λ_n wickelndes Eingangspolymer (S nicht in einem Würfel der Seite n/2) hat als Pullback den Träger π^{−1}(S). Dessen Blockzahl kann bis 16·s(S) betragen, Gewicht e^{104·s(π^{−1}S)} ≤ e^{104·16s}. Das ist durch ‖X‖_{104} NICHT kontrolliert. Festlegung:
+   - X = X^∘ + X^w, mit X^w = Summe der wickelnden Polymere;
+   - ιX := Lift(X^∘) (isometrisch auf passenden Trägern, D218-S2), wickelnde Eingaben gehen nicht in ι ein;
+   - ‖X^w‖_{103} ≤ e^{−R_m}‖X‖_{104} (Gewichtstransfer).
+   Damit gilt Normkompatibilität: ‖ιX‖_w = ‖X^∘‖_w ≤ ‖X‖_w für jedes Gewicht w.
+3. Intrinsischer Kommutator F_m(X) := R_m^{(2n)}(ιX) − ιR_m^{(n)}(X) (ι auf der Ausgabe ebenfalls nur passend, wickelnde Ausgabe von R^{(n)} in den Rest).
+   - Passende Ausgabepolymere: gleiche Lesemenge, gleiche Eingabe (ιX ist auf S genau der Lift, keine Induktion nötig), K_N = 1 (D220/D222) ⇒ exakt gleich mit allen Jets (S1–S3). Ausgabepolymere auf Λ_n, die X^w lesen, haben S ⊃ wickelnden Träger, sind also selbst nicht passend.
+   - ‖F_m(X)‖_{103,𝔮} ≤ e^{−R_m}[M_m^{(2n)}(ιX) + M_m^{(n)}(X)] ≤ 2M̄_m e^{−R_m}. Dabei ist M_m die verankerte 104-gewichtete Ausgabemajorante sup_xΣ_{P∋x}e^{104s_P}‖W_P‖_𝔮 und M̄_m deren Maximum über beide Tori. Die Reserve 104 wird hier EINMAL verbraucht (104 → 103).
+   - R_m = ⌈L_pD_m/(2(2B_m+1))⌉ aus der vollständigen Lesemenge S (D220-6, ohne Kragen).
+4. Teleskopzerlegung ✓ (Owner): δX_m := X_m^{(2n)} − ιX_m^{(n)} = [R^{(2n)}(X_{m+1}^{(2n)}) − R^{(2n)}(ιX_{m+1}^{(n)})] + F_m(X_{m+1}^{(n)}) − ι(wickelnder Ausgabeanteil, bereits im Rest).
+   - Der erste Term verlangt (L): R_m^{(2n)} ist Lipschitz in der 103-gewichteten verankerten Jetnorm mit Konstante λ_m, zusammen mit der skalaren Trajektorie aus D205 (W_m ≤ (33/32)W_{m+1} + d_m).
+   - Mit d_m := 2M̄_m e^{−R_m} + ‖X_{m+1}^{(2n),w}‖_{103} ≤ 3M̄_m e^{−R_m} folgt ‖δX_m‖_{103} ≤ Σ_{k≥m}(Π_{m≤i<k}λ_i)·3M̄_k e^{−R_k}.
+   - Die Summe konvergiert geometrisch, wenn λ_i ≤ 33/32 und R_{k+1} − R_k ≥ ln(33/16) (analog D205-Bedingung ρL_p ≥ 0,98889).
+   - (L) in 103 ist am Text NICHT geprüft. Die Kontraktion des Manuskripts (13.11) verwendet Exponent σ + 3 = 103; ob die Lipschitzschranke ohne weitere Reserve in Gewicht 103 gilt, ist zu prüfen. Sonst muss ein zweites Gewicht (z. B. 103 → 102) eingeplant werden. Die Reserve 104 wird in keinem Fall doppelt benutzt.
+5. Geometrie ✓ (Owner): c₀ ≥ n/(4(2B+1)) folgt bereits ohne Kragen (R_m = ⌈n/(2(2B+1))⌉ ≥ n/(4(2B+1))).
+   - Für die Form L_p√D_m/(4(2B₀+3)) braucht man (G): 2B_m + 1 ≤ √D_m(2B₀ + 3).
+   - Elementar mit B_m = ⌈(ln β̂_m)²⌉, β̂_{m+1} = β̂_m + κ_G ln ℓ, D_m ≥ 3^m (ungerades ℓ ≥ 3, D₀ = 1; Lesart) und a = ln β̂₀ ≥ 3997 (Schwelle 2^{5767}):
+     - Für mκ ln ℓ ≤ β̂₀ ist (ln β̂_m)² − a² ≤ 2(a+1)mκ ln ℓ·e^{−a}, verschwindend klein ⇒ B_m ≤ B₀ + 1 ≤ √D_m(B₀ + 3/2) − ½.
+     - Für größere m ist (ln β̂_m)² ≤ (ln(2mκ ln ℓ))² ≪ 3^{m/2}a².
+     ⇒ (G) gilt (BEWIESEN unter der D_m-Lesart).
+   - Explizites r_c(B), falls über cov(X) statt über S gerechnet wird: r_c ≤ 10B (Masken) + B (Fenster) + B (relativer Test, Z. 13336) + R_*/ℓ + 5 + r_pred + j + 3 ≤ 12B + C_{j,ℓ}. Nicht benötigt, da s_P über S zählt.
+6. C_KP und effektive Konstanten (c ✓):
+   - Das Manuskript gibt die Clusterkonvergenz NICHT mit einer expliziten Konstante, sondern als „subpower factor P_j(𝔟)“ bei Anheftungsparameter 𝔟^{−1/16} (Z. 13925–13940), mit P′_j ≤ 𝔟^{1/16} „after the coupling threshold is raised“ (unquantifiziert).
+   - Damit sind C_KP, M̄_m und λ_m am Text nur qualitativ (subpower bzw. „für hinreichend großes β̂“), nicht numerisch.
+   - Das absolute UV-Budget aus D202 ist deshalb NICHT berechenbar. Genaue Lücke: explizite Funktionen P_j(𝔟), P′_j(𝔟) (Polynomgrad und Konstanten in log 𝔟) und die Kontraktionskonstante λ_m in Gewicht 103.
+   - Strukturell folgt aus Punkt 3–5 die D202-Prämisse |Δ_m| ≤ A·L_p⁴D_m⁵e^{−kL_p√D_m} mit k = 1/(4(2B₀+3)) (Rest) und A ∝ C_KP·M̄. Dazu kommt der Trajektorienanteil aus D205, BEDINGT auf (L).
+Urteil: (a) bestätigt, D218-S3 gestrichen; (b) bestätigt mit der Festlegung ι = Lift des passenden Anteils (sonst Gewichtsexplosion e^{104·16s}); (c) bestätigt: kein numerisches UV-Zertifikat aus dem Text ohne explizite P_j, P′_j, λ_m.
+Offen:
+- (L) in Gewicht 103 am Text;
+- explizite P_j/P′_j;
+- (P) festschreiben;
+- vollständige Majorante M̄_m;
+- R3.
+Konfidenz 0.65. R1-a BEDINGT; R3, A, B, T1-α OFFEN.
+
+## D224 — Owner D224: (P) konstruktiv geschlossen; Gewichtsbuchhaltung; effektives UV-Budget und die exakt offene Ungleichung (2026-12-13)
+Vorhersage (vor Rechnung):
+- Die glatten Paare erfüllen Träger- und normierte Ableitungsanforderungen ohne Exponentenverlust, mit C_r = sup|c^{(r)}| superexponentiell in r, aber nur Stufenkonstanten.
+- Das Gewicht 104 ist am Text nicht vorhanden. Der Schwanztransfer muss aus vorhandenen Reserven bezahlt werden.
+- Ein numerisches UV-Zertifikat scheitert an unquantifizierten Subpower-Faktoren.
+
+1. (P) konstruktiv (BEWIESEN, elementar):
+   - h(z) = e^{−1/z} für z > 0, sonst 0; c(z) = h(1−z)/(h(z)+h(1−z)); c_{a,b}(x) = c((x−a)/(b−a)).
+   - c ∈ C^∞, c = 1 für z ≤ 0, c = 0 für z ≥ 1, 0 ≤ c ≤ 1, und c(z) + c(1−z) = 1. Der Nenner ist ≥ 2e^{−2} > 0 auf [0,1].
+   - ‖c_{a,b}^{(r)}‖_∞ = C_r(b−a)^{−r}.
+   - Rust `solver/d202_d217/d224_cutoff_uv.rs` (sha256 81bbacd13c6faabc…), Taylor-Jets, 2·10⁵ Gitterpunkte (EMPIRISCH, Gitter-sup, keine Intervallschranke): C_1 = 2.000, C_2 = 9.84, C_3 = 110.6, C_4 = 2.28e3, C_5 = 7.72e4, C_6 = 4.82e6, C_7 = 4.27e8, C_8 = 4.84e10, C_9 = 6.78e12.
+   - c_f := c_{t_f/4, t_f/2}(ch(U_p)) und c_mis := c_{Wt_f, 2Wt_f}(n_e). Beide sind Partitionspaare (c, 1−c) mit genau den Trägern aus Tab. 5 / Z. 11178. Damit gilt K_N = 1 nach D220/D222 jetzt unbedingt hinsichtlich (P).
+2. Ableitungsverträglichkeit (BEWIESEN modulo Stufenkonstanten):
+   - Auf supp c_f′ gilt ch ∈ [t_f/4, t_f/2]; dort ist ch glatt (ch ≤ 2, Z. 1395) mit |D^r ch| ≤ C_r′ t^r (t_f)^{1−r} in Linksrichtungen der Größe t.
+   - Nach Faà di Bruno gilt |D^r c_f(ch)| ≤ C_r″ (t/t_f)^r.
+   - Normierte Ableitungen in Feinrichtungen (t = t_f) sind daher O(1)-Stufenkonstanten. In Grobrichtungen (t = t_c ≤ t_f) sind sie ≤ 1.
+   - Für c_mis gilt analog C_r″ W^{−r}(t_c/t_f)^r.
+   - Es geht kein Kopplungsexponent verloren. Die C_r gehen nur in die Stufenkonstanten M_w ein, die vor der Schwelle festgelegt werden.
+3. Drei Rückkopplungspunkte (BESTÄTIGT, aus D222 übernommen, nicht neu geöffnet):
+   - Tags → Mismatch ist einseitig (DAG).
+   - Die Inventartests sind Partitionspaare c_f mit Flag ⇒ ch > t_f ⇒ c_p = 0, also Inventar ⊂ corners(A_f).
+   - Die Inventarüberdeckung gehört zur physikalischen Dichte (Def. 5.2), sie ist kein Filter.
+4. Gewichtsbuchhaltung, Korrektur der Owner-Fassung „104“:
+   - „104“ kommt im Manuskript nicht vor (grep).
+   - Vorhanden sind (Z. 13259–13264): regulär σ+3 = 103 verankert, forciert σ+2 = 102, Ausgang σ = 100.
+   - Z. 14984–14987: die Anker→Ort-Konversion (1+n)⁴ ≤ Ce^n verbraucht EINE Einheit, und „one remains unused“ (wörtlich).
+   - Schwanztransfer zu 1 Einheit:
+     - regulär 103 − 1 (Polynom) − 1 (Schwanz) = 101 ≥ σ;
+     - forciert 102 − 1 − 1 = 100 = σ.
+   - Die Reskalierungsbedingung 20(σ+3)T_r ≤ ℓσ (Z. 14203) wird mit kleinerem Eingangsexponenten nur schwächer.
+   - Ergebnis: Die 104-Majorante wird nicht gebraucht. Der Transfer E ≤ 2M e^{−R_m} wird mit der textlich ungenutzten Einheit bezahlt, ohne Doppelverbrauch (BEDINGT darauf, dass der Schwanz vor der Konversion abgerechnet wird; die Anordnung ist frei wählbar).
+   - Die Owner-Bezeichnung M = sup Σ e^{104 s_P}‖W_P‖ ist durch e^{103 s_P} (verankert) zu ersetzen.
+5. Effektives UV-Budget (BEDINGT; EMPIRISCH für die Zahlen):
+   - D202-Prämisse: |Δ_m| ≤ A L_p⁴D_m⁵ e^{−kL_p√D_m} mit A = 32·C_*·ε_0^reg. Der Faktor 32 = 16 (Multiplizität) × 2 (E ≤ 2M e^{−R}). ε^reg = β̂^{−11/10} nach (5.3). C_* fasst P_j, P′_j, λ_m, die (L)-Konstante, C_r und das Ankerzählen C(1+B)⁴ zusammen.
+   - Summation mit L⁴D⁵ ≤ (L√D)^{10}, x^{10}e^{−x/2} ≤ (20/e)^{10} und √D_m ≥ √3^m (D223-(G)):
+     B_UV ≤ (A/k^{10})(20/e)^{10} e^{−kL_p/2}/(1 − e^{−kL_p(√3−1)/2}).
+   - Bei log₂β̂_0 = 5767, B₀ = ⌈(ln β̂)²⌉ = 1.598e7 und L_p = 100(B₀+1):
+     - Owner k = 1/(4(2B₀+3)): log₂(B_UV/C_*) ≤ −6049.6;
+     - k = 1/(2(2B₀+3)): log₂(B_UV/C_*) ≤ −6068.6.
+   - Die Forderung B_UV ≤ ½ln(450/449) gilt genau dann, wenn **log₂ C_* ≤ 6039.8** (Owner-k).
+6. Exakt offene Ungleichung (das verlangte Endprodukt):
+   **C_*(β̂_0) := ~~16·2·~~ [D228: doppelt gezählt, 32 steckt bereits in A = 32·C_*·ε_0^reg] P_j(𝔟)·P′_j(𝔟)·C_L·C_λ·max_{r≤𝔮} C_r″·C(1+B₀)⁴ ≤ 2^{6039.8} bei log₂β̂_0 = 5767**, also ungefähr C_* ≤ β̂_0^{1.047}.
+   - Die bekannten Faktoren sind klein: (1+B₀)⁴ ≈ 2^{95.6}, C_r ≤ 2^{43} für r ≤ 9, 32 = 2^5.
+   - Unbekannt sind P_j, P′_j (nur „subpower“, Z. 13925–13940), λ_m und C_L. (L) in Gewicht 103 ist am Text nicht belegt.
+   - Ist „subpower“ als ≤ β̂^{1/2} lesbar, hält die Ungleichung mit großem Abstand. Am Text ist das nicht quantifiziert, deshalb bleibt die Ungleichung unbewiesen.
+   - Der D205-Trajektorienanteil hängt an (L).
+Urteil:
+- (P) geschlossen (BEWIESEN).
+- Ableitungsverträglichkeit bestätigt.
+- Rückkopplung bestätigt.
+- 104 entfällt; die Transfer-Einheit ist die textlich ungenutzte Konversionseinheit.
+- UV-Budget auf eine explizite Ungleichung reduziert: log₂C_* ≤ 6039.8. Offen sind P_j/P′_j/λ_m/C_L numerisch und (L).
+Konfidenz 0.7. Herleitung: (1)–(3) elementar, 0.9; (4) wörtlicher Textbeleg, Anordnung 0.75; (5) Summation geprüft, Prämisse BEDINGT. R1-a BEDINGT; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D225 — Owner D225: gewichtete Baum-Majorante statt Galton–Watson; Anbindung an Lemma 13.4 (2026-12-13)
+Hinweis: Metas Rechnung liegt mir nicht vor; geprüft wird nur der Owner-Text.
+Vorhersage:
+- T = e^{ΘT} ist korrekt.
+- Lemma 13.4 steht wörtlich so im Text.
+- Die Schwelle 5766,673 ist reproduzierbar, aber nur für C_j ≈ 1 und mit Gewicht 104.
+1. Baumfunktion (BEWIESEN, Standard):
+   - Aus T_a = v_a exp(Σ_{b∩a≠∅} T_b) und dem Ansatz T_b ≤ v_bT folgt die hinreichende Bedingung e^{ΘT} ≤ T.
+   - Die kleinste Lösung ist T = −W₀(−Θ)/Θ; sie existiert genau für Θ ≤ 1/e. Die Reihe Σ k^{k−1}Θ^{k−1}/k! konvergiert für Θ ≤ 1/e.
+   - Rust `solver/d202_d217/d225_tree_threshold.rs` (sha256 a1f230dab6570b42…): T(0,1) = 1,118326 (Iteration = Reihe) ✓.
+   - Korrektur: „Reserve 26,79 %“ ist die absolute Differenz 1/e − 0,1 = 0,2679. Relativ zur Grenze sind es 72,8 %.
+2. Die Owner-Korrekturen an Meta (Populationswahrscheinlichkeit, Determinantenfaktor, Kopplungsexponent einmal pro Polymer) sind sachlich richtig. Sie sind nicht prüfbar gegen Metas Text.
+3. Lemma 13.4 (Z. 13463–13497) ist wörtlich bestätigt: (2B+1)⁴ sup_x Σ_{a∋x} v_a e^{η cov_B(Z_a)} ≤ η ⇒ T_⋆ ≤ v_⋆e^{η cov_B(Z_⋆)}.
+   - η ist im Text frei. η = 99/21⁴ steht NICHT im Manuskript (grep); das ist eine Owner-Wahl (D201).
+4. Schwelle (EMPIRISCH, Formel des Owners, B = ⌈(ln b)²⌉):
+   - Gewicht 104+η, C_j = 1: L* = 5766,673 ✓. Bei 5767 beträgt die Reserve nur 0,019 bit, also gilt 5767 nur für C_j ≤ 1,013.
+   - C_j = 2¹⁰ ⇒ L* = 5937,5.
+   - Gewicht 103+η: L* = 5742,006; Reserve bei 5767 1,46 bit (C_j ≤ 2,75).
+   - Der Text gibt die Faktormajorante als b^{−7/16} nach P′_j ≤ b^{1/16} (Z. 13684–13688). Der Owner-Ansatz b^{−1/16} ist konservativer, aber die Bedingung P′_j ≤ b^{1/16} ist selbst eine unquantifizierte Schwelle.
+5. Die Meta-Frage (C_det) habe ich nicht gesendet. Inhaltlich steht C_det im Text als Zeile „centered determinant remainder P_j(t_{m+1}+g) ≤ P′_j b^{−1/2}“ von (13.4), ohne numerische P_j.
+Urteil:
+- Mechanismus bestätigt.
+- Die Schwelle 5767 ist nicht zertifiziert: sie verlangt C_j ≤ 1,013 bei Gewicht 104.
+- Gewicht 104 im Attachment ist nach D226 nicht nötig; mit 103 gewinnt man 24,7 Stufen in log₂b.
+Konfidenz 0.85.
+
+## D226 — Owner D226: Audit des tatsächlichen Trägergewichtsbudgets; Periodendefekt direkt in Ausgangsnorm 100; RG-Lipschitz (2026-12-13)
+Vorhersage:
+- Der reguläre Sektor hat mindestens eine freie Einheit.
+- Der forcierte Sektor hat nach der Ganz-Einheiten-Buchhaltung des Textes keine.
+- Er bekommt aber Spielraum, weil Baum- und Polynomkosten am Text nur η bzw. δ beliebig klein verlangen.
+- 104 ist nicht unverzichtbar.
+1. Gewichtsfluss am Text (ZITAT):
+   - Reguläre Terme: Lemma 13.5(b) σ+3 verankert. Lemma 13.8 behält σ+3 (Z. 13264, 14694–14707).
+   - Anker→Ort: (1+n)⁴ ≤ Ce^n, eine Einheit, „one remains unused“ (Z. 14984–14987). Der Faktor C(1+B)⁴ geht auf die Aktivitätskleinheit (Z. 13265).
+   - Reskalierung: 20(σ+3)T_r ≤ ℓσ′ (Z. 14203) bzw. 20(σ+2)(2R+13)⁴ ≤ Lσ′ (14.5, Z. 17415–17437). Sie verbraucht keine Reserveeinheit, sondern das Verhältnis ℓ, und lässt die Hälfte von σ′ übrig.
+   - „Increasing the fine support exponent before choosing the ratio leaves the output exponents σ+3, σ+2“ (Z. 13762). Die Reserveeinheiten werden also in jedem Schritt durch das Verhältnis regeneriert und sind keine erhaltene Größe.
+   - Forcierte Terme: Lemma 13.5(b) σ+2 Ort. Die log-Sammlung kostet „one extra support power … leaving σ+1“ (Z. 14778). Die Fusion kostet eine Einheit („σ+1 supplies the extra power used in fusion“, Z. 16710; Lemma 13.11 mit η = 1, Z. 15138). Ergebnis σ = 100.
+   - Großträger in §14: eine Einheit Überschuss, je zur Hälfte für Ableitungsverluste und e^{−B/2} (Z. 18303–18310).
+2. Tatsächlicher Bedarf (BEWIESEN aus Lemma 13.4 + Elementarungleichung):
+   - Jede Baumsumme kostet nur η: Lemma 13.4 mit beliebigem η > 0, sofern (2B+1)⁴·Attachment ≤ η.
+   - Jeder Polynomfaktor kostet nur δ: (1+n)^d ≤ (d/(eδ))^d e^{δn}. Der Text erlaubt das ausdrücklich: „choose η from the unused support exponent“ (Z. 13691–13694, 13730–13733).
+   - Ganze Einheiten sind Bequemlichkeit des Textes.
+3. Periodendefekt direkt in Ausgangsnorm 100 (BEDINGT, siehe unten):
+   - Wickelnde Terme haben s_P ≥ R_m. Aus der Norm zu Exponent τ_in folgt Σ_{s≥R} e^{100 s}|W| ≤ e^{−(τ_in−100)R}·(Norm bei τ_in).
+   - Regulär (103 verankert): 2 Einheiten Schwanz, δ Anker→Ort ⇒ e^{−(2−δ)R_m}. Schon mit der Ganz-Einheiten-Buchhaltung bleibt 1 Einheit (e^{−R_m}).
+   - Forciert (102 Ort): Bei Ganz-Einheiten-Buchhaltung ist 102 − 1 − 1 = 100, Reserve 0. Das ist die Stelle, an der der Text eine zusätzliche Einheit bräuchte.
+   - Mit η_c, η_f statt ganzer Einheiten (log-Sammlung, Fusion) ist die Reserve 2 − η_c − η_f ≥ 1 für η_c, η_f ≤ ½. Bedingungen:
+     (F1) (2B+1)⁴ sup_x Σ_{a∋x} e^{(σ+1+η_f)cov}|e^{ℓ_a}−1| ≤ η_c, mit Log-Attachment ≤ P′_j b^{−7/16} (Z. 14765);
+     (F2) (2B+1)⁴γ ≤ η_f in Lemma 13.11 statt (2B+1)⁴γ ≤ 1, mit γ ≤ e^{−κ(M^cut)²}.
+   - Beide Bedingungen sind vom Attachment-Typ und gelten oberhalb einer Schwelle. Sie verschärfen keinen Kopplungsexponenten.
+   - Ergebnis: Der Periodendefekt ist direkt in Exponent 100 mit Faktor e^{−R_m} in beiden Sektoren abschätzbar. 104 ist NICHT unverzichtbar.
+   - Der Owner-Satz „104−103 ausschließlich für den Periodendefekt“ wird ersetzt: Der Defekt nutzt die freie reguläre Einheit bzw. die forcierte Einheit, die durch η_c + η_f ≤ 1 frei wird.
+4. RG-Lipschitz in der schwächsten zulässigen Norm (BEDINGT, Textlesart):
+   - Interpolation X_s = Y + s(X−Y). d/ds der Produkt-/Clusterentwicklung ist genau die Summe der verbundenen Terme mit einem ausgezeichneten Vorkommen von W_⋆ = X−Y, einmal gezählt. Das ist die Definition von 𝓡_reg/for(W_⋆) in Lemma 13.5.
+   - 13.5(c) ⇒ ‖R(X)−R(Y)‖_{σ+3, reg} ≤ v_⋆(X−Y)e^{ηn_⋆}, und forciert mit e^{−r_jβ′t²}. Die Bedingung bleibt längs X_s erhalten (konvex). Damit ist (L) in Gewicht 103 (regulär) bzw. 102 (forciert) belegt.
+   - 13.5(d): dasselbe mit allen Exponenten −2, also 101/100. Die schwächste im Text gestattete Norm ist der Quellexponent 98 (§14, Z. 21924–21932; Lemma 14.7 „any exponent in [98,100]“, Z. 18563).
+   - Lemma 14.6(iii) (Z. 18187–18190): Kontraktion ½ für Differenzen der Restgraphen in den markierten Normen.
+   - Konstanten: C_j, C^col_{J_m}, 𝒜_m = exp{(σ+2)(2R^supp+13)⁴} (14.5) sind Stufenkonstanten. 𝒜_m ist explizit, C_j und C^col nicht.
+   - Damit entfällt (L) als offene Strukturannahme. Offen bleibt nur die Zahl C_j.
+   - [D228-Präzisierung: (L) gilt fein→grob. Das Eingangsgewicht von W_⋆ ist der feine Exponent σ′ = 100. Die Reserve für e^{ηn} und für σ+3 entsteht erst durch die Trägerkompression (14.5). Eine Lipschitzschranke 100→100 auf fester Skala folgt daraus nicht; vgl. das Owner-Gegenbeispiel (FW)_s = e^{3s}W_s.]
+5. Exakt offene Ungleichungen (aktualisiert):
+   (i) D224-6: log₂C_* ≤ 6039,8;
+   (ii) Attachment (D225-4): bei 104 braucht 5767 C_j ≤ 1,013, bei 103 C_j ≤ 2,75;
+   (iii) (F1), (F2) bei η_c = η_f = ½.
+   Alle drei hängen nur noch an den nicht numerischen P_j, P′_j, C_j.
+Urteil:
+- 104 ist nicht nötig.
+- Defekt direkt in Norm 100 abschätzbar, BEDINGT auf (F1)/(F2).
+- (L) am Text gefunden: Lemma 13.5(c,d) + Interpolation; schwächste Norm Exponent 98 (§14).
+- Die Zertifizierung der Schwelle bleibt OFFEN, weil C_j und P_j nicht numerisch sind.
+Konfidenz 0.7. Herleitung: (1) ZITAT 0.95; (2) elementar 0.9; (3) Anordnung und (F1)/(F2) 0.7; (4) Lesart „ausgezeichnetes Vorkommen = Ableitung“ 0.75. D154, R2, R1-b eingefroren. R1-a BEDINGT; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D227 — Owner D227: Cauchy-Gegenbeispiel; Summation ohne Kontraktion (2026-12-13)
+Hinweis: Metas Text liegt mir nicht vor; geprüft wird nur der Owner-Text.
+1. Gegenbeispiel (BEWIESEN):
+   - ‖FW‖_100 = Σe^{100s}e^{3s}|W_s| = ‖W‖_103.
+   - Für H^{(k)} = δ_{s=k} ist der Quotient ‖FH‖_100/‖H‖_100 = e^{3k} → ∞.
+   - Analytizität plus Beschränktheit stark→schwach liefert also keine schwache Lipschitzschranke.
+   - Mein D226-4 behauptete keine Lipschitzschranke auf fester Skala; die Präzisierung ist dort eingetragen.
+2. Summation (BEWIESEN):
+   - δ_m ≤ λ_mδ_{m+1} + d_m mit δ_N = 0 ⇒ δ_0 ≤ Σ_m (Π_{i<m}λ_i) d_m.
+   - 3^{m/2} ist konvex; die Sekante durch m = 0 und m = 1 gibt 3^{m/2} ≥ 1 + m(√3−1) für ganzzahlige m ≥ 0.
+   - Bei λ_i ≤ Λ und d_m ≤ Ce^{−a3^{m/2}} folgt δ_0 ≤ Ce^{−a}/(1 − Λe^{−a(√3−1)}), sofern Λe^{−a(√3−1)} < 1. Das gilt auch für Λ > 1.
+   - Schwächste Form für stufenabhängige λ: Σ_{i<m} ln λ_i ≤ ½a3^{m/2} für alle m ⇒ δ_0 ≤ C Σ_m e^{−a3^{m/2}/2}.
+3. Owner-Einwand zur forcierten Reserve: Die zwei forcierten Einheiten 102→100 gehen im Text nicht in die Ankerumrechnung (forcierte Normen sind schon Ortsnormen), sondern in log-Sammlung und Fusion. Die Tail-Reserve entsteht über η_c + η_f ≤ 1 (D226-3, (F1)/(F2)).
+Urteil: Beide Owner-Aussagen sind bestätigt. Konfidenz 0.9.
+
+## D228 — Owner D228: geometrische Kompensation der markierten Anheftung; Antwortkonstante; C_*-Budget bereinigt (2026-12-13)
+Vorhersage:
+- Die Kompression (14.5) liefert ρ ≈ ½, die Kompensation ist also trivial erfüllt.
+- Der Preis ist die explizite, astronomisch große Konversionskonstante 𝒜_m. Sie macht die Verstärkung Λ groß, aber endlich.
+1. Gegenbeispiel (1+ε)^s (BEWIESEN). Der Text behauptet nie eine uniforme Anheftung: Lemma 13.4 liefert genau e^{η cov_B(Z_⋆)}, bezahlt aus Trägergewicht (Z. 13497–13500).
+2. Tatsächliche Kompression am Text (ZITAT, Z. 17415–17437 und 14196–14213):
+   - L·s_c ≤ (L + 10s_f)(2R^supp+13)⁴, also s_c ≤ T + ρs_f mit T = (2R^supp+13)⁴ und ρ = 10T/L.
+   - Die Verhältniswahl 20(σ+2)T ≤ Lσ′ erzwingt ρ ≤ σ′/(2(σ+2)) = 0,4902.
+   - Gewichtsform: (σ+2)s_c ≤ ln𝒜_m + ½σ′s_f mit 𝒜_m = exp{(σ+2)T}.
+   - Owner-Quotient: Q ≤ e^{100T}·exp(−(100(1−ρ) − η)s_f) mit 100(1−ρ) ≥ 50,98 ≫ η = 5,09e−4.
+   - Die Kompensation ist mit Faktor 10⁵ Abstand erfüllt (BEWIESEN aus dem Zitat). Sie ist sogar stärker: die Hälfte ½σ′s_f bleibt für e^{ηn}, Polynome und den Schwanz frei (Z. 14205–14209, 18343–18352).
+   - Lange, verzweigte und kompakte Träger sowie Krägen: Die Ungleichung läuft über Überdeckungszahlen der vollständigen verbundenen Vereinigung (connected-cover bound). Sie ist nicht additiv angesetzt und gilt für jede Form. Krägen gehen in R^supp ein.
+3. Markierte RG-Antwortkonstante (BEDINGT, Textlesart D226-4):
+   - Regulär: Rooted clause 13.5(c) mit W_⋆ = δX (fein, Gewicht σ′ = 100).
+     - Kompression (14.5): Gewicht (σ+3) grob.
+     - e^{ηn_⋆} geht aus der freien Hälfte, Polynome (1+d)^{q_j+15} ebenfalls.
+     - Ergebnis: λ_m^reg ≤ C_j·V_j/ℓ_m + C_j·P_j b^{−7/16}-Anteil, mit V_j ≥ e^{(σ+3)T_r} (Lemma 13.6, Z. 14072–14222).
+   - Forciert: derselbe Baum mit Faktor e^{−r_jβ′t²}; λ^for ≤ C_j e^{−r_jβ′t²}·𝒜_m. Er ist kleiner als der reguläre Anteil.
+   - Zertifizierte analytische Untergrenze der expliziten Konversion: ln V_j ≥ 103·13⁴ = 2 941 783 und ln𝒜_m ≥ 102·13⁴ = 2 913 222 (log₂ ≥ 4,2·10⁶), schon bei R^supp = 0.
+   - Die Stufenkonstanten (K_j, C^col_j, R^supp_j) sind nichtfallend in j (Z. 5783–5790). λ_m ist also nicht uniform. Es gilt die schwächste Form aus D227-2: Σ_{i<m} ln λ_i ≤ ½a3^{m/2}, erreichbar durch Stufeneintrittsverzögerung m_j^ent (Z. 5861). Ob die Verzögerung mit den übrigen Eintrittsbedingungen verträglich ist: OFFEN.
+4. Periodenschwanz vor Ankerumrechnung (wie D226-3): regulär e^{−R_m} aus der freien Einheit (103 → 102 → Ort 101); forciert über (F1)/(F2).
+5. C_*-Budget bereinigt:
+   - Die doppelte 32 ist in D224-6 gestrichen. Die Forderung bleibt log₂C_* ≤ 6039,8, jetzt ohne 32 in C_*, bei minimalem L_p = 100(B₀+1).
+   - NEU: Die Summation verlangt Λe^{−a(√3−1)} < 1 mit a = L_p/(10(2B₀+3)), also L_p ≥ 10(2B₀+3)·lnΛ/(√3−1).
+   - Bei lnΛ ≥ 2 941 783 ergibt das L_p^min = 1,284·10¹⁵. Das sind etwa 8·10⁵-mal mehr als die bisherige Minimalwahl 1,598·10⁹.
+   - Ist L_p frei wählbar (Periodenparameter vor dem Limes), wird dann auch e^{−a} extrem klein, und das C_*-Budget entspannt sich entsprechend. Die freie Wahl von L_p habe ich am Text NICHT geprüft; sie bleibt BEDINGT.
+   Klassifikation:
+   - Zertifiziert analytisch (exakte Formeln, ganzzahlig): 32; η = 99/21⁴; ρ ≤ 50/102; ln𝒜_m ≥ 102·13⁴; ln V_j ≥ 103·13⁴; T(Θ) = −W₀(−Θ)/Θ; (1+B₀)⁴ ≤ 2^{95,72}.
+   - Empirisch Rust (f64, nicht intervallzertifiziert):
+     - C_1…C_9 (Gitter-sup, D224);
+     - L* = 5766,673 und 5742,006 (Bisektion, D225);
+     - log₂(B_UV/C_*) ≤ −6049,6 und die Grenze 6039,8 (D224);
+     - L_p^min = 1,284e15 (`d228_compensation.rs`, sha256 424e5234fbc77fcf…).
+   - Nicht numerisch im Text: P_j, P′_j, C_j, C^col_j, R^supp_j, V_j (nur Untergrenze).
+Urteil:
+- Geometrische Kompensation BEWIESEN (ρ ≤ 0,4902, Abstand 50,98 gegen η).
+- Antwortkonstante BEDINGT: groß, endlich, stufenabhängig.
+- 104 ist entbehrlich.
+- ~~Neue explizite Bedingung: L_p ≥ 1,28·10¹⁵·(1 + ln C_j/2,94·10⁶)~~ [D231: aus einer UNTERGRENZE von lnΛ gerechnet. Das ist nur eine notwendige Größenordnung für diesen Beweisweg, keine hinreichende Periodenwahl; hinreichend verlangt eine Obergrenze Λ̄_j, siehe D231], zusammen mit dem Stufenwachstum Σ ln λ_i ≤ ½a3^{m/2}.
+- Offen: freie Wahl von L_p am Text, Verträglichkeit der Eintrittsverzögerung, numerische C_j/P_j.
+Konfidenz 0.7. D154, R2, R1-b eingefroren. R1-a BEDINGT; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D231 — Owner D231: gleichzeitige Skalenverträglichkeit (L_p, m_j^ent, Kopplung, R3); Diagonalplan (2026-12-13)
+Vorhersage:
+- L_p ist frei bis auf Unter- und Teilbarkeitsschranken.
+- m_j^ent ist beliebig verzögerbar, weil alle Eintrittsbedingungen Untergrenzen sind.
+- Der Diagonalplan existiert qualitativ, ist aber numerisch nicht effektiv.
+1. L_p (ZITAT, Tab. 3 Punkt 8, Z. 5883–5893; Z. 3137–3140; §2.2 Z. 1505ff.):
+   - Gefordert: L_p strikt wachsend, 4 | L_p, jede positive ganze Zahl teilt unendlich viele L_p, L_pD_m ≥ 100(B_m+1), L_pD_{m+1} ≥ 100((J_{m+1}+3)ℓ_m+1), sowie L_pD_m ≥ v_j^per(1+B_m+B_{m+1})^{h_j^per} (Punkt 7).
+   - Gewählt wird L_p in Punkt 8, also NACH Stufenkonstanten (1–6), β̄, m_j^ent und n_j^min (7).
+   - Alle Bedingungen sind Untergrenzen oder Teilbarkeitsbedingungen. Eine zusätzliche Untergrenze L_p ≥ L_min ist verträglich, z. B. L_p = 4·p!·⌈L_min⌉.
+   - Ergebnis: L_p ist frei wählbar oberhalb jeder vorab festgelegten Schranke (BEWIESEN aus dem Zitat). Die Teilfolge 𝗉 (Punkt 12) ist beliebig und bleibt unberührt.
+2. m_j^ent (ZITAT, Punkt 7 Z. 5860–5880; Z. 17695–17722):
+   - „The levels m_j^ent delay the first use of stage j.“
+   - Die Bedingungen (14.3) nach Eintritt, ϖ_j ≤ s_i/j und log ℓ_j^st ≤ s_i/j: „These are lower bounds on that entry.“
+   - Punkt 6 (β_j^ent) und Punkt 7 „are also entry bounds“; die Periodenbedingung wird erreicht durch „postponing stage entry“.
+   - Die Fenster (14.4): „Lengthen that constant-stage interval“.
+   - Ergebnis: Jede endliche Verzögerung ist zulässig (BEWIESEN aus dem Zitat). Einzige Strukturforderung: J_m → ∞ und J_{m+1} ≤ J_m+1. Jede Stufe muss also nach endlich vielen Niveaus eintreten; das bleibt bei jeder endlichen Verzögerung erhalten.
+3. Erhalt der Kopplungs- und Geometriebedingungen bei Verzögerung:
+   - β̂_m = β̄ + κ_G s_m mit s_m = log D_m ≥ m log 3 (Z. 17722) ist wachsend in m.
+   - Monoton und damit erhalten: β_j^ent ≤ β̂_m, ℓ_m ≤ log β̂_m, ℓ^st ≤ M^cut_m, ½ ≤ t_m/t_{m+1} ≤ 2 und B_{i+1}² ≤ 2B_i² („at entry and thereafter“).
+   - Es gilt log ℓ_m/s_m → 0: Bei langsamerem Stufenwachstum ist ℓ länger konstant, also ist log ℓ_m/s_m ≤ log ℓ_m/(m log 3) kleiner.
+   - D_m ≥ 3^m (ℓ^st ≥ 3) ⇒ D223-(G) und R_m ≥ a3^{m/2} mit a = L_p/(10(2B₀+3)).
+   - Ergebnis: alle erhalten (BEWIESEN aus dem Zitat und Monotonie).
+4. Diagonalplan (Existenz BEWIESEN, bedingt auf endliche Stufenobergrenzen):
+   - Seien Λ̄_j ≥ λ_i und C̄_j ≥ C_i für alle Niveaus i der Stufe j die OBERgrenzen aus D228-3 (Stufenkonstanten, Punkte 1–6, unabhängig von β̄, L_p, N), nichtfallend in j.
+   - Ziel: Σ_{i<m} ln λ_i + ln C_m ≤ ½a3^{m/2} für alle m. Hinreichend: m ln Λ̄_{J_m} + ln C̄_{J_m} ≤ ½a_min3^{m/2}.
+   - (i) In Punkt 7 nach β̄: a_min := (4/3)lnΛ̄_4 + 2lnC̄_4, denn max_m m·3^{−m/2} = 2/3 bei m = 2. Damit gilt die Ungleichung für Stufe 4 ab m = 0. Setze L_min := 10(2B₀+3)a_min.
+   - (ii) Für j ≥ 5: m_j^ent := max{m_{j−1}^ent + 1, Text-Untergrenzen, min{m ≥ 2 : ½a_min3^{m/2} ≥ m lnΛ̄_j + lnC̄_j}}.
+     - Ab dort bleibt die Ungleichung erhalten: f(m+1) − f(m) = ½a3^{m/2}(√3−1) − lnΛ̄ ≥ 0, sobald f(m) ≥ 0 und m ≥ 2, weil 2(√3−1) ≥ 1.
+     - Die Stufen i < m tragen ln Λ̄_{J_i} ≤ ln Λ̄_{J_m}.
+   - (iii) In Punkt 8: L_p ≥ L_min für alle p.
+   - Folge: δ_0 ≤ Σ_m e^{−½a3^{m/2}} ≤ e^{−a/2}/(1 − e^{−a(√3−1)/2}), gleichmäßig in N und p.
+   - Der Plan ist cutoff-unabhängig, weil alle Wahlen vor N fallen und die Niveaus vom Grobende m = 0 gezählt werden.
+   - Endlichkeit allein (ohne Kleinheit) gilt für jedes a > 0. L_min wird nur für die Kleinheit ≤ e^{−a/2} gebraucht.
+5. R3-Verträglichkeit:
+   - R3 = D₄^{(0)} auf den Tori L_pD_0, 2L_pD_0 bei β̄ (D149/D157), OFFEN.
+   - L_p ≥ L_min ist nur eine Untergrenze und entfernt höchstens endlich viele kleine Perioden.
+   - Nach D149 verlangt A ohnehin L_p ~ e^{β̄/(2b₀)}. Dagegen ist ln L_min = ln(10(2B₀+3)) + ln a_min = O(ln ln β̄) + O(ln ln Λ̄_4 + ln ln C̄_4), und Λ̄_4, C̄_4 sind vor β̄ fixiert.
+   - Für hinreichend großes β̄ gilt L_min ≪ e^{β̄/(2b₀)}. Kein Konflikt (qualitativ BEWIESEN).
+   - R3 selbst wird dadurch weder leichter noch schwerer gemacht: Es betrifft den Bereich L_p ≥ e^{β̄/(2b₀)}, in dem die neue Schranke gar nicht greift.
+6. Existenz und Effektivität getrennt:
+   - Qualitativ: L_min, m_j^ent und der gleichmäßige Defekt existieren, BEDINGT auf die Endlichkeit der Obergrenzen Λ̄_j, C̄_j (D228-3, Textlesart D226-4).
+   - Numerisch NICHT effektiv: Λ̄_j und C̄_j hängen an C_j, P_j, V_j und C^col_j, die im Text nicht beziffert sind.
+   - Die Untergrenze lnΛ ≥ 103·13⁴ (D228) liefert nur a_min ≥ (4/3)·2 941 783 ≈ 3,92·10⁶ als notwendige Größe dieses Beweiswegs, keine hinreichende Wahl. Der D228-Satz ist gestrichen.
+Urteil:
+- (1)–(3) BEWIESEN am Text.
+- (4) Diagonalplan existiert, BEDINGT auf D228-3.
+- (5) kein Konflikt mit R3.
+- Numerische Effektivität OFFEN.
+Konfidenz 0.75. D154, R2, R1-b eingefroren. R1-a BEDINGT; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D232 — Owner D232: diagonale Stufenwahl bei vorgeschriebener Trajektorie; Zulässigkeit der Stufenverlängerung (2026-12-13)
+Hinweis: Metas Text liegt mir nicht vor; geprüft wird nur der Owner-Text.
+Vorhersage:
+- Der Satz ist korrekt, aber die Prämisse „D_m fest vorgeschrieben“ ist nicht die des Manuskripts: dort ist ℓ_m = ℓ^st_{J_{m+1}}, D_m entsteht also aus der Stufenwahl.
+- Eine Stufenverlängerung ist zulässig.
+1. Owner-Satz (BEWIESEN, bedingt auf endliche A_j, K_j):
+   - J_i ≤ J_m für i ≤ m ⇒ Σ_{i<m} log⁺λ_i + log⁺C_m ≤ mA_{J_m} + K_{J_m} ≤ (m+1)Q_{J_m}.
+   - Mit R_m ≥ L_p√D_m/(10(2B₀+3)) (D223-(G)) gilt (m+1)Q ≤ R_m/2 ⇒ δ_0 ≤ Σ e^{−R_m/2}, summierbar wegen √D_m ≥ 3^{m/2}.
+   - „Dauerhaft“: Ist die Bedingung bei m ≥ 1 erfüllt, dann ist √D_{m+1} − √D_m ≥ (√3−1)√D_m und (√3−1)(m+1) ≥ 1, also bleibt sie erfüllt.
+   - Wachsen die Konstanten innerhalb der Stufe subpotent in β̂ (P_j(β̂), log P_j = o(log β̂)), dann ist log β̂_m ≤ log(β̄ + κ_G log D_m) = O(log log D_m) ≪ √D_m. Der Satz bleibt richtig, mit späterem, aber endlichem Eintritt.
+2. Zulässigkeit der Stufenverlängerung am Text (ZITAT):
+   - Alle Eintrittsbedingungen gelten „at entry and thereafter“ bei fester Ratio und sind Untergrenzen: Z. 17695–17703 „These are lower bounds on that entry“; Punkte 6/7 „entry bounds“.
+   - Die β̂-abhängigen Bedingungen verbessern sich längs einer Stufe mit β̂_m → ∞:
+     - ℓ_m ≤ log β̂_m und ℓ^st ≤ M^cut_m;
+     - ½ ≤ t_m/t_{m+1} ≤ 2 (→ 1 bei fester Ratio);
+     - B²_{i+1} ≤ 2B²_i;
+     - die o(s)-Bedingungen (14.3) und (19.7) (Z. 30387–30390): bei fester Ratio und festem q ist (ℓB²)⁴q = O((log s)^8) = o(s);
+     - ϖ_J = o(s);
+     - log ℓ/s → 0.
+   - (14.4) verlangt eine MINDESTlänge des Stufenintervalls: Es muss ein volles Vergleichsfenster h_t(j) + v_t = o(t) mit Endpunkt in derselben Stufe enthalten, „Lengthen that constant-stage interval“ (Z. 17718–17722).
+   - Eine Obergrenze für die Länge einer Stufe gibt es im Text nicht. Strukturforderung ist nur J_m → ∞ (Punkt 8), also endliche Verzögerung.
+   - Ergebnis: Eine zertifizierte Stufe darf beliebig (endlich) lange weiterverwendet werden (BEWIESEN aus dem Zitat und Monotonie).
+3. Prämissenkorrektur „fest vorgeschriebene Trajektorie“:
+   - Im Manuskript ist ℓ_m = ℓ^st_{J_{m+1}} (Punkt 8, Z. 5886). Die Ratio ist pro Stufe fest, nichtfallend, oberhalb stufenabhängiger Ratioschwellen, mit log ℓ_m → ∞.
+   - D_m = Π ℓ_i wird also ERST durch die Stufenwahl festgelegt (Punkt 8 nach Punkt 7). Verzögern verlängert die Phase kleiner Ratio und ändert damit die Folge D_m.
+   - Unverändert bleibt das Laufgesetz als Funktion der Skala: β̂ = β̄ + κ_G log D. Es wird nur auf anderen Skalen abgetastet. §2.2 erlaubt jede strikt wachsende Folge D_N, das ist also zulässig.
+   - Exakte Verträglichkeitsbedingung für eine VORGEGEBENE Folge ℓ_m (Owner-Fassung): Es muss eine zulässige nichtfallende Stufenzuordnung J mit ℓ_m = ℓ^st_{J_{m+1}} geben. Das heißt:
+     (V1) ℓ_m ist konstant auf jedem Stufenintervall, mit Werten aus der Leiter ℓ^st_j;
+     (V2) jedes Intervall erfüllt die Eintrittsuntergrenzen an seinem Anfang und enthält ein volles (14.4)-Fenster;
+     (V3) log ℓ_m → ∞.
+   - Explizite Obstruktion: Eine vorgegebene beschränkte Ratiofolge (z. B. ℓ_m ≡ 3) ist mit dem Manuskript unverträglich, wegen (V3) und weil ℓ^st_j über den Ratioschwellen (u_j, Lemma 11.9; Punkt 5) liegen muss.
+4. Owner-Physik:
+   - e^{−cβ̂_m} = e^{−cβ̄}D_m^{−cκ_G} ist potenzartig ✓.
+   - Der Periodendefekt ist dagegen e^{−R_m} mit R_m ∝ L_p√D_m/B_m, also superpotent in D_m ✓.
+   - Größeres L_p verbessert genau diesen Defekt; R3 ist davon unabhängig ✓ (D231-5).
+Urteil:
+- Satz bestätigt.
+- Stufenverlängerung zulässig (Textzitat).
+- Die Owner-Prämisse „feste Trajektorie“ ist im Manuskript nicht gegeben; sie ist auch nicht nötig, weil D_m nach der Stufenwahl entsteht.
+- Für eine fremd vorgegebene Trajektorie gilt (V1)–(V3), mit Obstruktion bei beschränkten Ratios.
+- Numerik OFFEN (A_j, K_j nicht beziffert).
+Konfidenz 0.8. D154, R2, R1-b eingefroren. R1-a BEDINGT; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D233 — Owner D233: globale Stufenverträglichkeit mit lokalem Budget; Eintrittsfolge; qualitatives UV-Zertifikat (2026-12-13)
+Vorhersage:
+- Die lokale→globale Summation ist exakt.
+- Die vorige Stufe bleibt gültig (D232-2).
+- (F1)/(F2) und das lokale Budget sind Untergrenzen an den Eintritt.
+- Das UV-Zertifikat folgt qualitativ, BEDINGT auf endliche Stufenobergrenzen. Keine Manuskript-Ungleichung blockiert.
+1. Lokal ⇒ global (BEWIESEN):
+   - D_{i+1} ≥ 3D_i ⇒ √D_i ≤ 3^{−(m−i)/2}√D_m ⇒ Σ_{i<m}√D_i ≤ √D_m Σ_{k≥1}3^{−k/2} = √D_m/(√3−1).
+   - Aus log⁺λ_i ≤ Γ(√3−1)√D_i/2 und log⁺C_m ≤ Γ√D_m/2 folgt Σ_{i<m}log⁺λ_i + log⁺C_m ≤ Γ√D_m.
+   - Mit R_m ≥ L_p√D_m/(10(2B₀+3)) = 2Γ√D_m (D223-(G)) ist der Term m höchstens e^{−Γ√D_m}.
+   - Es braucht weder uniforme Stufenkonstanten noch Kontraktion.
+   - Für die Konstruktion genügt √D_m ≥ 3^{m/2}; die konkrete Trajektorie wird nicht benutzt. Prämissennotiz (D232-3): im Manuskript entsteht D_m aus der Stufenwahl. Die Konstruktion hängt davon nicht ab, weil sie nur D_m ≥ 3^m verwendet.
+2. Gültigkeit der vorigen Stufe bis zum Eintritt der nächsten (ZITAT, D232-2):
+   - Alle Stufenbedingungen gelten „at entry and thereafter“ und sind Untergrenzen (Z. 17702).
+   - Bei fester Ratio verbessern sie sich mit β̂_m ↑; (14.4) verlangt nur eine Mindestlänge; eine Obergrenze gibt es nicht; strukturell nötig ist nur J_m → ∞.
+   - Ergebnis: Stufe j−1 bleibt gültig, bis Stufe j ihre Bedingungen erfüllt. Kein Manuskript-Hindernis.
+3. Zuordnung der neuen Bedingungen:
+   - Lokales Budget: log⁺λ_m ≤ Λ̄_{J_m} + o(log β̂_m) (D228-3, subpotente P_j). Die rechte Seite Γ(√3−1)3^{m/2}/2 wächst exponentiell in m.
+     - Also existiert m_j^B := min{m : die Ungleichung gilt für alle m′ ≥ m bei Stufe j}, wegen LHS = o(RHS).
+     - Bei Übergängen gilt das Maximum der beiden Nachbarstufen.
+     - Monoton in Γ; daher mit Γ_min statt Γ_p gewählt (L_p ≥ L_min für alle p).
+   - (F1): (2B+1)⁴P′_j(b)b^{−7/16}·(Gewicht) ≤ ½. (F2): (2B+1)⁴γ ≤ ½ mit γ ≤ e^{−κ(M^cut)²}.
+     - Die linken Seiten → 0 für b → ∞ (B ~ (log b)², P′_j subpotent).
+     - Also gibt es eine endliche Schwelle β_j^F, oberhalb derer beide für ALLE b ≥ β_j^F gelten. Das ist eine Eintrittsuntergrenze vom Typ β_j^ent (Punkt 6).
+4. Zulässige Eintrittsfolge (Konstruktion):
+   - In Punkt 7, nach β̄ (also B₀ fest): L_min := 20(2B₀+3)·Γ_min mit
+     Γ_min := max{ sup_m 2log⁺λ_m^{(4)}/((√3−1)3^{m/2}), sup_m 2log⁺C_m^{(4)}/3^{m/2} }.
+     - Endlich, weil die Zähler = Stufe-4-Konstante + o(log β̂_m) sind.
+     - Damit gilt das lokale Budget für Stufe 4 ab m = 0.
+   - Für j ≥ 5, rekursiv:
+     m_j^ent := max{ m_{j−1}^ent + w_{j−1}, m_j^text, m_j^F, m_j^B }
+     mit w_{j−1} = Länge eines vollen (14.4)-Fensters von Stufe j−1, m_j^text = alle Text-Eintrittsuntergrenzen (Punkte 6, 7, (14.3), (19.7), Periodenbedingung), m_j^F = erstes m mit β̂_m ≥ β_j^F, m_j^B wie oben (mit Γ_min).
+   - Wohldefiniert ohne Zirkularität: D_m für m ≤ m_j^ent hängt nur von den Stufen ≤ j ab, und die Schranken benutzen nur 3^{m/2}.
+   - In Punkt 8: L_p ≥ L_min für alle p (zulässig, D231-1).
+5. Einsetzen in D202 (qualitatives absolutes UV-Zertifikat, BEDINGT):
+   - D202-Struktur: |Δ_m| ≤ (Platzzahl L_p⁴D_m⁴)·(Dichte)·D_m mit Dichte ≤ propagierter Defekt. Der Term m ist ≤ L_p⁴D_m⁵e^{−Γ√D_m}.
+   - Mit L_p = cΓ, c = 20(2B₀+3), und x^{10}e^{−x/2} ≤ (20/e)^{10}:
+     **B_UV ≤ c⁴(20/e)^{10}Γ^{−6}·e^{−Γ/2}/(1 − e^{−Γ(√3−1)/2})**
+   - Das gilt gleichmäßig in N, für jedes p mit L_p ≥ L_min, und geht gegen 0 für p → ∞. Insbesondere ist B_UV ≤ ½ln(450/449) für alle hinreichend großen p.
+   - Das ist ein qualitatives absolutes UV-Zertifikat: Existenz der Schwelle, keine Zahl.
+   - Der Amplitudenfaktor aus D224 (C_*ε) steckt jetzt in log⁺C_m und wird vom lokalen Budget absorbiert. Das C_*-Budget aus D224-6 ist für die qualitative Aussage nicht mehr nötig, nur noch für eine numerische.
+6. Bedingungen, an denen das Zertifikat hängt:
+   - (a) endliche Stufenobergrenzen Λ̄_j, C̄_j mit höchstens subpotentem β̂-Wachstum (D228-3; Lesart D226-4 „ausgezeichnetes Vorkommen = Ableitung“);
+   - (b) (F1)/(F2) als Lesart der Text-Attachmentbedingungen mit η = ½;
+   - (c) die Sektor- und Allokationsergebnisse D218/D220/D222/D224;
+   - (d) die D202-Platzzählung L_p⁴D_m⁵.
+   - Keine neue geometrische Abschätzung, kein Exponent 104, keine neue Polymerklasse, keine numerische Schwelle.
+   - R3 bleibt getrennte IR-Verpflichtung. Das UV-Zertifikat betrifft nur ΣΔ_m, nicht D₄^{(0)} (D157).
+Urteil:
+- Globale Stufenverträglichkeit BEWIESEN am Text, bedingt auf (a)–(d).
+- Eintrittsfolge konstruiert.
+- Qualitatives UV-Zertifikat BEDINGT.
+- Kein Hindernis im Manuskript gefunden.
+- Numerisch OFFEN (Λ̄_j, C̄_j, β_j^F nicht beziffert).
+Konfidenz 0.7. Herleitung: (1) elementar 0.95; (2) Zitat 0.85; (5) hängt an (a)–(d), schwächstes Glied (a) 0.75. D154, R2, R1-b eingefroren. R1-a BEDINGT → mit (a)–(d) qualitativ geschlossen; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D233-Nachtrag — Owner-Fassung D233 (DeepSeek-/Grok-Bezug) gegen den Eintrag D233 abgeglichen (2026-12-13)
+- Die Texte von DeepSeek, Grok und Meta liegen mir nicht vor; geprüft wird nur der Owner-Text.
+- Die Owner-Rechnung in Abschnitt 2 ist identisch mit D233-1. Bestätigt: Σ_{i<m}√D_i ≤ √D_m/(√3−1) ⇒ Gesamtkosten ≤ Γ√D_m.
+- Das Owner-Argument gegen DeepSeek (die Summe statt der Einzelbeiträge muss beschränkt werden) ist korrekt. Genau diese Lücke schließt die geometrische Summation.
+- Übergangsfenster W_{j+1} mit Obergrenzen „m−1 ≤ n_j“ und „β̂_m ≤ b⁺_{j+1}“:
+  - Im Manuskript gibt es weder eine maximale Gültigkeitsdauer n_j noch eine obere Kopplungsgrenze b⁺ für eine Stufe. Grep nach oberen β̂-Schranken bzw. Gültigkeitsgrenzen fand nichts. Alle Stufenbedingungen sind Untergrenzen „at entry and thereafter“ (Z. 17702, D232-2).
+  - Die einzige Obergrenze ist eine an die Ratio, ℓ_m ≤ log β̂_m bzw. ℓ^st ≤ M^cut_m. Sie wird mit β̂ ↑ leichter.
+  - Damit ist W_{j+1} = {m ≥ m_j^ent + w_j : alle Untergrenzen von Stufe j+1} ein nichtleeres, nach oben unbeschränktes Intervall. Die Konstruktion D233-4 gilt unverändert.
+- Owner-Einwand gegen Grok (lange Gültigkeit ist unproblematisch) ✓, konsistent mit D233-3: Die Stufenkosten Λ̄_j + o(log β̂) wachsen gegenüber dem Budget 3^{m/2} vernachlässigbar.
+- Keine Änderung an Urteil und Konfidenz von D233. Das UV-Zertifikat bleibt qualitativ und BEDINGT auf D233-6 (a)–(d). R3 ist getrennt.
+
+## D235 — Owner D235: Annahme (a) (markierte Ableitung) am Text; Refuter-Prüfung (2026-12-13)
+Vorhersage:
+- „Ausgezeichnetes Vorkommen, einmal gezählt“ ist die Zählung pro (Term, Vorkommen), also genau die Ableitung.
+- Die Majorante aus 13.5(c) ist gleichmäßig in u.
+- Der Reset liefert einen Faktor t^{−2}, polynomial in β̂.
+- Refuter (frischer Kontext, scientific-method:refuter): Urteil prototype, Konfidenz 0.60, kein entscheidender Einwand. Drei Schwachstellen; jede ist unten behandelt.
+1. Ableitungsidentität (jetzt explizit; BEWIESEN relativ zu Lemma 13.5(c), EXTERN):
+   - Die Ausgangsterme sind verbundene Familien mit festen Adressen (Z. 13535): Koeffizient × endliches Produkt elementarer Faktoren. Eingehende Faktoren treten linear auf (X_{u,a}) oder als e^{−hf_u}−1 bzw. e^{ℓ_u}−1.
+   - Produktregel pro Term: d/du T(X_u) = Σ_a T(X_u; a ↦ H_a). Für Exponentialfaktoren tritt an die Stelle von a ↦ H_a der Faktor −hH_a·e^{−hf_u} bzw. δℓ_a·e^{ℓ_u}, mit Majorante e^{|f_u|}v(H_a) ≤ e^{ε}v(H_a) bzw. e^{γ}v(δℓ_a).
+   - Zählung (Refuter-Punkt 1 ✓): Lemma 13.4 hat ungeordnete Kinder mit 1/k! (Z. 13478–13481). Step 4: „Rooting there counts each distinguished occurrence once“ (Z. 13750–13752). Die Ableitung von W^m/m! ist H·W^{m−1}/(m−1)!, und das ist genau Wurzel plus Rest mit 1/(m−1)!. Keine Unterzählung.
+   - Summe über alle Anker von H (Refuter-Schwachstelle a): Die Ausgangsnorm ist sup_x Σ_{Terme verankert in x}.
+     - Ein Term mit H_a hat einen Träger ⊇ Z_a, und sein Anker liegt in Abstand ≤ CB·s von Z_a (Z. 14980–14984).
+     - Also gilt Σ_a Σ_{Terme ∋ H_a, Anker x} ≤ C(1+B)⁴ sup_y Σ_{a∋y} v(H_a)e^{ηn_a}·C_δ.
+     - Das ist genau die textliche Anker→Ort-Umrechnung (C(1+B)⁴ geht auf die Aktivitätskleinheit, (1+n)⁴ auf δ Gewicht). Keine neue Abschätzung.
+   - Gliedweises Differenzieren: Jeder Term ist C¹ in u. Es gilt Σ_Terme sup_u|d/du T| ≤ Σ_a 𝓡(H_a) < ∞ gleichmäßig in u (Punkt 2). Die Reihe konvergiert in u = 0. Damit ist die Summe differenzierbar mit gliedweiser Ableitung (Standardsatz: gleichmäßige Konvergenz der Ableitungen), sowohl in der Normtopologie als auch koeffizientenweise (13.5(d)).
+2. Gleichmäßigkeit längs X_u (Refuter-Punkt 2 ✓):
+   - Die Nebenbedingungen von Def. 13.1/13.2 sind linear (Z. 13099–13140), die Adressen fest, die Schranken Normschranken. Die Attachment-Summe ist subadditiv und gilt deshalb auf X_u, wenn sie auf X und Y gilt.
+   - Rest: Verschiedene vorgeschriebene Pfadarrays (Lemmas 12.3–12.4) werden NICHT interpoliert. Ihr Unterschied zwischen den Perioden ist der getrennte D205-Trajektorien- bzw. Pfadterm. Für passende Polymere sind die Pfade nach D218 identisch (lokal), Unterschiede gibt es nur auf wickelnden Trägern. Dieser Rest fällt unter Annahme (c).
+3. Stufen:
+   - Exponentialfaktoren und Fusion (Lemma 13.11, Z. 15097–15145): Produkte aus k_i und (e^{ℓ_a}−1). Die Ableitung nach einem Label ist ein gewurzelter Baum aus Lemma 13.4 mit Wurzel δk bzw. e^{ℓ}δℓ. Die Hypothese (2B+1)⁴γ ≤ 1 bleibt; die Wurzel trägt nur e^{γ}.
+   - Lemma 13.8, Flachwert- und Hesse-Subtraktion: linear.
+   - Lemma 13.19, Kopplungslinien: Cauchy im skalaren Parameter in derselben Norm, kein Gewichtswechsel. Das D227-Gegenbeispiel greift deshalb nicht.
+   - Trajektorien-Fixpunkt: Lipschitz 5/32 bzw. 4g_* < ½ (Z. 17083–17086).
+4. Reset (Refuter-Schwachstelle b, Korrektur übernommen):
+   - Mein Bezug auf die Ablesung in Lemma 13.14 war der falsche Mechanismus; diese Stelle ist nur ein Zweitbeweis von |Δ_u| ≤ 1.
+   - Δ_u ist durch (13.16) definiert (Z. 15004–15015): ein linearer Hesse-Koeffizient der f_{i,u} pro Anker, mit t²|Δ_u| ≤ ε^pre.
+   - Daher gilt DΔ = linear(Df)/t_m², Faktor t_m^{−2} = β̂_m/(M^cut_m)² ≤ β̂_m. Das ist polynomial in β̂ und hängt NICHT vom Volumen ab.
+5. Trägergewicht (Refuter-Schwachstelle c):
+   - (14.5) konvertiert auf σ+2.
+   - Die σ+3-Konversion für eingehende reguläre Terme steht in Lemma 13.6: 20(σ+3)T_r ≤ ℓ_mσ′ ⇒ (σ+3)cov(Y_i) ≤ (σ+3)T_r + ½σ′d_i (Z. 14196–14213). Dazu kommt Z. 13762 für die Reihenfolge der Wahl. Die halbe Restexponente bezahlt e^{ηn} und die Polynome.
+6. Antwortkonstante:
+   - Λ_j(β̂) ≤ K_j·β̂·(1 + P_j(β̂)β̂^{−7/16})·(stage-Konversion e^{(σ+3)T_r}) + V_j/ℓ.
+   - Also log Λ_j(β̂) ≤ A_j + log β̂ + o(log β̂). Das ist mehr als „subpotent“, aber für D233 ausreichend: Dort ist nur log⁺λ_m = o(√D_m) nötig, und log β̂_m = O(log log D_m).
+   - D233-6(a) ist entsprechend abgeschwächt: „log Λ_j = O_j(log β̂)“ statt „subpotent“. Die Eintrittsfolge D233-4 bleibt gültig (m_j^B existiert weiterhin, Γ_min endlich).
+Urteil:
+- Annahme (a) ist ERLEDIGT relativ zum Manuskript. Das heißt BEWIESEN unter den EXTERN-Lemmata 13.4, 13.5(c,d), 13.6, 13.11, 13.16 und 13.19, auf denen R1-a ohnehin aufbaut.
+- Die Pfadarray-Differenz ist ausdrücklich an (c) übergeben.
+- Konfidenz 0.7. Herleitung: Refuter 0.60 vor den Korrekturen. Die Schwachstellen a/b/c sind adressiert (Ankersumme über die Textkonversion, korrekte Reset-Quelle (13.16), korrekte σ+3-Quelle Z. 14203). Das Residuum ist die Lesart der Exponential- und Fusionsableitung ohne wörtliche Textzeile.
+Status der übrigen Annahmen:
+- (b) (F1)/(F2) mit η = ½: Lemma 13.4 erlaubt jedes η. Lemma 13.11 benutzt η = 1 nur wegen seiner Hypothese (2B+1)⁴γ ≤ 1. Mit (2B+1)⁴γ ≤ ½ läuft derselbe Beweis mit η = ½. Die Schwelle existiert (D233-3). BEDINGT nur auf diese Neuabwicklung, kein Strukturhindernis gefunden.
+- (c) D218/D220/D222/D224 plus die Pfadarray-Differenz: eigene Herleitungen ohne Refuter-Lauf. BEDINGT.
+- (d) D202-Platzzählung L_p⁴D_m⁵: BEDINGT (nicht erneut geprüft).
+- R1-a: BEDINGT auf (b)–(d) und die EXTERN-Lemmata, NICHT BEWIESEN. Das Owner-Ziel BEWIESEN ist nicht erreicht, solange (b)–(d) offen sind. R3, A, B, T1-α OFFEN. Kein Theorem A. D154, R2, R1-b eingefroren.
+
+## D236 — Owner D236: adversariale Vollständigkeitsprüfung von Annahme (c) (D218/D220/D222/D224 gemeinsam) (2026-12-13)
+Vorhersage:
+- Pfadarrays, Eichung, Allokation und Masken fallen sauber in Klasse (1) oder (2).
+- Am ehesten entkommt ein globaler Determinanten- oder Gaußdichte-Beitrag.
+Refuter (frischer Kontext, Vollständigkeitsauftrag): Urteil research, Konfidenz 0.70. Zwei entkommende Beiträge, E1 und E2. Beide habe ich an den Zeilen selbst nachgeprüft ✓.
+Klassen: (1) vollständiger Abhängigkeitsträger in einer Box ≤ n/2 ⇒ identisch inkl. Jets, 16-fach; (2) wickelnd oder groß ⇒ exponentieller Schwanz.
+A. Geprüft und eingeordnet (ZITAT):
+   - Pfadarrays: „chosen on ℤ⁴ before periodic evaluation … independent of the volume index p and of the running coupling“ (Z. 11778–11783; Lemma 12.3, Z. 11905ff).
+     - Auf beiden Perioden identisch.
+     - Wickelnde Atome (Länge ≥ Periode) sind Klasse (2), aber mit Stufenrate w′_{J_m} (Gewicht e^{w·length}), nicht mit Trägergewicht. Bedingung w′_{J_m}·L_pD_m ≥ 2Γ√D_m: eine weitere Eintrittsuntergrenze vom D233-Typ, für große m automatisch (D_m ≫ √D_m).
+     - FP- und Ghost-Determinanten (Lemma 12.7, Z. 12389ff) gehen nur in die ℤ⁴-Pfadkonstruktion ein ⇒ Klasse (1)/(2) über die Arrays.
+   - Eichung: Blockbäume pro Block (Z. 10735–10738). Die Linkzahlen sind exakt extensiv; das globale „+1“ des maximalen Torusbaums (3V+1) tritt nur in §14 bzw. auf Stufe 0 auf (R3, getrennt).
+   - Haar- und Gauß-Normierungen (2π/β)^{n/2}: Produkt über Links, Klasse (1) (Refuter ✓).
+   - Allokation K_N = 1, Tags, Masken, Komponenten: lokale Partitionen; vollständige Leseträger enthalten die Komponenten (Z. 11080–11090). Klasse (1)/(2).
+   - Transportdichte 𝓡_I (Z. 11330–11341): nur Γ_I auf der Vereinigung I der Lesungen, exakt lokal. Die Randverteilung einer Gaußverteilung mit Kovarianz Γ auf I hat Kovarianz Γ_I. Klasse (1).
+   - Reset Δ_u (13.16): pro Anker linear in f. Periodendifferenz nur aus wickelnden f, ≤ e^{−R}/t². Als Kopplungsverschiebung über Lemma 13.19 propagiert (D235).
+B. ENTKOMMEND (Refuter E1/E2, nachgeprüft):
+   - E1. Die globale Restdichte exp{⟨η_Y,z⟩ + ½⟨z,(Γ^{−1}−A_Y)z⟩} aus Lemma 11.14 Step 1 (Z. 11455–11466).
+     - Γ ist endlich-reichweitig ((11.15), Z. 10789–10795), Γ^{−1} aber global.
+     - Step 4 (Z. 11537–11560) zerlegt den Exponenten in Faktoren i mit „coefficients decay exponentially from its own address“. Er SCHRANKT nur ab, „uniformly in the period“; eine Entwicklung in kompakte Träger fehlt.
+     - Folge: Ein Term mit kleinem Träger kann über Γ^{−1}_Torus periodenabhängige Koeffizienten haben. Die Klasse-(1)-Identität ist am Text nicht gezeigt.
+   - E2. (det Γ)^{1/2} in Step 1 (Z. 11465): eine globale, feldabhängige Determinante (über A_Y(V), Y, Allokation). Eine Spur-log- oder Walk-Lokalisierung ist im Text nicht auffindbar. Die „flat value“-Subtraktion in 13.5 Step 2 betrifft die Ein-Schleifen-Determinante, nicht det Γ.
+   - Der Text erkennt die Nichtfaktorisierung selbst an: „The Jacobian and the Gaussian density in 𝓡_I depend on all the reads of the product together“ (Z. 11336–11338). Das betrifft aber nur I, nicht die globale Restdichte.
+C. Einordnung von E1/E2 (Kandidat, BEDINGT, nicht im Text):
+   - Struktur: Γ = A_Y^{−1} − E mit E = Fenster-Abschneidefehler. A_Y ist lokal (Stencilreichweite R_* + 5 + r_pred ≪ B) und koerziv mit exponentiellem Abfall (Tab. 6, Z. 10826–10830), Abfallrate c_A(j) pro GITTEReinheit.
+   - E hat Einträge ≤ C e^{−c_A d} und ist erst ab Abstand ~B/60 von null verschieden.
+   - Daher gilt K := Γ^{−1} − A_Y = A_Y E A_Y + A_Y E A_Y E A_Y + …, mit Neumann-Konvergenz in gewichteter Norm (Combes–Thomas, Gewicht e^{c′d}, c′ < c_A). K fällt mit Rate c′ pro Gittereinheit, also c′B pro B-Überdeckungseinheit.
+   - Lokalisierung durch Teleskopieren der Datenabhängigkeit: (Γ|_{B_r})^{−1} − (Γ|_{B_{r−1}})^{−1} hängt nur von Daten in B_r ab und ist ≤ Ce^{−c′r}. Gleiches für log det A_Y über ∫₀¹Tr[A_s^{−1}(A_Y − A_0)]ds mit lokaler Referenz A_0.
+   - Das ergibt Stücke mit kompaktem Träger. Passende Stücke sind identisch (Klasse 1), wickelnde ≤ e^{−c′n}·(Volumen), Klasse 2.
+   - Gewichtsverträglichkeit: Ein Stück vom Radius r hat cov ~ r/B und braucht e^{(σ+3+η)r/B}. Verfügbar ist e^{−c′r}.
+   - EXAKTE RESTUNGLEICHUNG: c′(j)·B_m ≥ σ + 3 + η (+ Polynomreserve). Das ist eine Eintrittsuntergrenze (B_m = ⌈(log β̂_m)²⌉ → ∞), vom D233-Typ, qualitativ erfüllbar. Für die Determinante (Skalar) kommt der Volumenfaktor (L_pD_m)⁴ hinzu, wie in (d).
+   - Status: Kandidatenargument, Standard (Combes–Thomas plus Teleskop). Im Manuskript NICHT geschrieben, nicht refuter-geprüft. Keine neue Polymerklasse: es ist eine Lokalisierung bestehender Faktoren in Klasse (1)/(2).
+D. Nicht abschließend geprüft:
+   - Koerzivität von A_Y auf Konstant- und Toronmoden des Fluktuationsfeldes. Der Text behauptet Koerzivität (Tab. 6; Γ ≥ cI); EXTERN.
+   - Die Rolle des §14-„+1“-Links für D₄ (vermutlich nur Quellenvergleich bzw. Stufe 0).
+Urteil:
+- Annahme (c) ist NICHT entlastet. Die Partition ist vollständig bis auf E1/E2.
+- Für E1/E2 gibt es einen Klasse-(1)/(2)-Kandidaten mit genau einer neuen Eintrittsbedingung c′(j)B_m ≥ σ+3+η. Er ist am Text nicht belegt.
+- Intrinsischer Periodendefekt-Satz, BEDINGT: Unter (b), (d), der Lokalisierung E1/E2 (C) und den EXTERN-Lemmata gilt für jede Stufe ab dem Eintritt nach D233-4, ergänzt um w′_{J_m}L_pD_m ≥ 2Γ√D_m und c′(J_m)B_m ≥ σ+3+η:
+  **‖R^{(2n)}(ιX) − ιR^{(n)}(X)‖_{100} ≤ C_m e^{−R_m}**, mit log⁺C_m ≤ Γ√D_m/2 und R_m ≥ 2Γ√D_m; damit gilt D233-5.
+- Konfidenz 0.65 für die Kandidatenlokalisierung, 0.9 dafür, dass E1/E2 im Text tatsächlich fehlen.
+- R1-a BEDINGT (jetzt explizit auch auf C). (b), (d) getrennt. R3, A, B, T1-α OFFEN. D154, R2, R1-b eingefroren. Kein Theorem A.
+
+## D237 — Owner D237: Lokalisierung von E1/E2 über den gemeinsamen Kovarianzrest R = A_YΓ − I (2026-12-13)
+Vorhersage:
+- Die Owner-Identitäten stimmen.
+- R ist endlich-reichweitig mit kompakter Datenabhängigkeit.
+- Die Kleinheit folgt aus Lemma 11.13.
+- Offen bleibt am ehesten −½ log det A_Y.
+Refuter (frischer Kontext, Auftrag Datenlokalität): Urteil prototype, Konfidenz 0.6. C1–C3 halten mit Präzisierungen; C4 ist echt offen, aber anders als von mir beschrieben.
+1. Identitäten (BEWIESEN):
+   - AΓ = I+R ⇒ Γ^{−1} = (I+R)^{−1}A ⇒ Γ^{−1} − A = Σ_{k≥1}(−R)^kA.
+   - det Γ = det(I+R)/det A.
+   - P* = (I+S*)A^{−1} ⇒ R = ½(S + AS*A^{−1}) ✓.
+   - Rooted-path-Summen (BEWIESEN, elementar). Ein Kettenterm hat einen zusammenhängenden Träger (aufeinanderfolgende Z enthalten gemeinsame Indizes). Unterscheidet man den Faktor, der x enthält:
+     J_w(R^kA) ≤ kJ_w(R)Q^{k−1}K_w(A) + Q^kJ_w(A) ⇒ Σ = J_w(R)K_w(A)/(1−Q)² + QJ_w(A)/(1−Q);
+     Spur: (1/k)·k·J_w(R)Q^{k−1} ⇒ J_w(½Tr log(I+R)) ≤ J_w(R)/(2(1−Q)) ✓.
+   - Voraussetzung: subadditive Überdeckung bei zusammenhängender Vereinigung und submultiplikative Jet-Norm (Leibniz-Konstante 2^𝔮 in C_j).
+2. Lokalität und Kleinheit von R (BEDINGT; EXTERN Lemma 11.13):
+   - D ist endlich-reichweitig: Pfadzeilen sind bei R_* = ⌊B/100000⌋ abgeschnitten (Z. 9993, 10088–10096), Stencils sind vorab fest (Z. 10755–10760).
+   - Die Spalte j von P liest nur A_Y auf Ω_j (Z. 10790). R = ½(AP + AP*) − I ist also endlich-reichweitig (≤ Fensterradius + Stencilreichweite).
+   - Datenradius O(B) inklusive aktiver Koordinaten (10B-Umgebungen gewählter Tests, Z. 10740), Selektionskonsistenz (5B, Z. 10226–10236), Blockbäume, Cutoffs und Prädiktor (Z. 10101–10109).
+   - Die Zuordnung zu Zusammenhangskomponenten (Z. 10252–10254) ist Sektorlabel. A_Y liest nur die Testpositionen lokal; die Komponenten gehen nur über die Faktorisierung bzw. Large-Field-Faktoren ein. Am Text plausibel, nicht wörtlich belegt.
+   - Schranke (nur für Abschätzungen): |D^rR_ij| ≤ |D^rS| + |D^r(AS*A^{−1})| ≤ C e^{−cB}υ^r. Grundlage: |D^rE| ≤ C e^{−cB−c dist}υ^r (Lemma 11.13, Z. 10910–10915), A lokal, A^{−1} Combes–Thomas.
+   - Mit s_ij = cov_B(Z_ij) = O(1) (Radius O(B) = O(1) Kugeln):
+     K_w(R) + J_w(R) ≤ C_j B^{p_j} e^{w·C₀} e^{−cB} =: δ_R.
+     Präzisierung zum Refuter: Das Gewicht kostet nur die Konstante e^{(σ+3)C₀}, weil s in B-Kugeln zählt. Eine Ratenbedingung w < c ist nicht nötig.
+   - Q = K_w(R) ≤ ¼ ist eine Eintrittsuntergrenze (B_m → ∞), zulässig nach D233.
+   - Folge E1: J_w(Γ^{−1} − A_Y) ≤ (16/9)δ_R K_w(A) + (4/3)δ_R J_w(A) = O_j(δ_R).
+   - Folge E2-Rest: J_w(½Tr log(I+R)) ≤ (2/3)δ_R.
+   - Passende Ketten sind identisch. Wickelnde Ketten haben Länge ≥ n_tor/(2B) ≥ 50 (n_tor ≥ 100(B+1), Z. 10288) und sind ≤ Q^{n/(2B)} (Klasse 2).
+3. Linearer Term (BEDINGT): η_Y = −g^{−1}(A_Ym_Y + f_Y) mit m_Y = −P*f_Y, lokal über die Spalte i von P. |D^rη| ≤ Ce^{−cB}υ^r (Z. 10918–10921), also kompakter Träger und klein. e^{−βQ_Y(m_Y)} und (2πg²)^{n/2} sind Summen lokaler Quadrate bzw. Zählungen, Klasse (1).
+4. Exponentiation (BEDINGT):
+   - Step 4 gilt „uniformly in … number of factors“ (Z. 11549); die faktorisierte Schranke E_Γe^{2η·z+zᵀKz} ≤ exp(CΣΛ_i) liefert Majoranten pro Stück für die Mayer-Entwicklung von exp(Σ Stücke).
+   - Nachzutragen: Für Stücke ohne festes Vorzeichen braucht man Majoranten zᵀ|M|z, und für ±η einen Faktor 2^k.
+   - Gaußsche Integrierbarkeit: |Γ^{1/2}ΣK_iΓ^{1/2}| ≤ Cδ_B (Step 4). Die Kopplungsexponenten bleiben unberührt; δ_R geht nur in die Aktivitätskleinheit.
+5. −½ log det A_Y (C4, OFFEN, präzisiert):
+   - Korrektur meiner D236/D237-Lesart: Das Manuskript benennt diesen Faktor. Step 8 nennt „local determinant“-Faktoren mit Schranken aus Lemma 11.13 (Z. 11708, 11714). Tabelle (13.4) hat die Zeile „centered determinant remainder“ (Z. 13625). „Subtract its flat value …“ (Z. 13653) steht im Kontext der elementaren Faktoren, NICHT der Ein-Schleifen-Determinante aus Lemma 11.7. Die Reihe log det(A+H) − log det A steht in Z. 16519–16521.
+   - Was fehlt: eine EXAKTE lokale Zerlegung. Der Text gibt nur Schranken.
+   - Mein Periodisierungsvorschlag (flache, translationsinvariante Referenz) SCHEITERT wie geschrieben: ‖A_ref^{−1}(A_Y − A_ref)‖ < 1 ist falsch auf identitätsgefüllten inaktiven Koordinaten, an Cutoffs und in Large-Field-Komponenten (Refuter ✓).
+   - Benötigt: exakte lokale Zerlegung von log det A_Y in allgemeinen Sektoren. Kandidat: lokale Referenz pro zusammenhängender Small-Field-Komponente plus Large-Field-Komponenten als exakte lokale Faktoren. Das ist die Struktur A^⊕ = diag(A_GG, I_L) aus D214–D216 (Owner-Konvention G = Bulk, L = Kragen).
+   - Die D216-Owner-Identität (Schur auf L, lokale Spurentwicklung) ist laut Owner nicht wieder zu öffnen. Ob sie die exakte Zerlegung liefert (Referenz auf G nicht translationsinvariant ⇒ Periodisierung der Inversen entfällt), ist die konkrete offene Prüfung.
+   - Doppelzählung: −½log det A_Y entsteht nur durch Umschreiben von (det Γ)^{1/2} und ist genau einmal zu zählen. Die Zeilen „local determinant“ und „centered determinant remainder“ sind DIESELBE Größe, kein zweiter Beitrag.
+6. Koerzivität auf Konstant- und Toronmoden (BEDINGT):
+   - Der Beweis von Lemma 11.13 ist eine lokale Makro-Patch-Schätzung ‖a‖² ≤ C‖Da‖² + Cδ_x²‖a‖² (Z. 10935–10947). Jede Koordinate wird lokal kontrolliert, also gibt es keine globalen Nullmoden.
+   - Mismatch-Terme gegen das feste V fixieren Konstantverschiebungen.
+   - Torons nicht direkt geprüft. Logisch sind sie durch die lokale Kontrolle mit abgedeckt, sofern sie jede Koordinate erfasst (EXTERN).
+Urteil:
+- E1 (quadratischer Rest), der Determinantenrest ½Tr log(I+R) und der lineare Term sind lokalisiert: BEDINGT auf Lemma 11.13 (EXTERN), Q ≤ ¼ als Eintrittsuntergrenze, die Komponentenlesart und die Majoranten-Nachträge in (4).
+- Der Hauptteil −½log det A_Y von E2 ist OFFEN: Es fehlt eine exakte lokale Zerlegung in allgemeinen Sektoren; die Referenz-Periodisierung scheitert außerhalb rein kleiner Felder.
+- Annahme (c) bleibt BEDINGT, jetzt nur noch auf −½log det A_Y (plus die genannten Nachträge).
+Konfidenz 0.65. D154, R2, R1-b eingefroren. R1-a BEDINGT; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D238 — Owner D238: Kovarianzrest direkt aus Fensterrandfehlern; Gauß-Identität; log det A_Y (2026-12-13)
+Refuter (frischer Kontext): L1 confirmed 0.80, L2 confirmed 0.88, L3 „kill as stated“ 0.85, reparierbar zu prototype.
+1. Randfehler (BEWIESEN, elementar):
+   - P_j = A_W^{−1}e_j, null fortgesetzt. Für i ∈ W gilt (AP)_ij = (A_WA_W^{−1})_ij = δ_ij ⇒ S_ij = 0. Für i ∉ W gilt S_ij = Σ_{k∈W}A_ik(A_W^{−1})_kj ✓.
+   - Neumann: ν ≤ A_W ≤ M_A (Kompression). (I − A_W/M)^k hat Reichweite k·r_A ⇒ (A_W^{−1})_kj = M^{−1}Σ_{k′≥N}(…)_kj mit N = ⌈(h−r_A)/r_A⌉.
+   - Daraus ‖S_j‖₂ ≤ ‖A‖·q₀^N/(M(1−q₀)) = (M/ν)q₀^N ✓ (Owner-Formel).
+2. Tatsächliches Verhältnis h/r_A (ZITAT):
+   - r_A ≈ 2(R_* + 5 + r_pred) mit R_* = ⌊B/100000⌋ Feineinheiten (Z. 9993, 10086–10096, 10755–10760). Das Fenster reicht ≥ B/60 projiziert (Z. 10820–10825).
+   - ⇒ h/r_A → ≈ 833ℓ (bzw. ≈ 833 bei Grob-Lesart), eine B-UNABHÄNGIGE Konstante. Reine endliche Ausbreitung gibt also nur q₀^{≈833ℓ}, keine Unterdrückung exponentiell in B (Owner-Verdacht bestätigt).
+   - Die e^{−cB}-Kleinheit kommt aus dem exponentiellen Abfall der Einträge (exponentielle Pfadkoeffizienten) plus Combes–Thomas. Bei gewichteter Schurnorm mit e^{θd} folgt |(A_W^{−1})_kj| ≤ (2/ν)e^{−θd(k,j)} und |S_ij| ≤ (2‖A‖_θ/ν)e^{−θd(i,j)}, d ≥ h. Genau so argumentiert der Text selbst (Window step, Z. 10966–10978).
+   - Jets: D^r(A_W^{−1}) besteht aus Produkten A_W^{−1}(DA)A_W^{−1} mit gleichem Abfall. Die Datenabhängigkeit von S_{·j} ist A auf W_j plus r_A-Rand, also lokal.
+   - Offen: Einheit und Rate der Pfadkoeffizienten-Abklingrate sind im Text nicht definiert (Z. 10954–10965). Bei Grob-Einheiten wird θ zu θ/ℓ.
+3. Gauß-Identität (BEWIESEN): E_Γ[e^{⟨η,z⟩+½⟨z,Kz⟩}] = (det Γ)^{−1/2}(det A)^{−1/2}e^{½⟨η,A^{−1}η⟩} = det(I+R)^{−1/2}e^{½⟨η,A^{−1}η⟩} (A, Γ > 0; Γ ≥ c′I, Z. 10983–10986).
+   - Folge: Bei F = 1 heben sich E1-Restexponential und ½Tr log(I+R) EXAKT auf. Meine getrennten Schranken in D237-2 sind korrekt, aber nicht nötig; nur die mit F verbundenen Teile bleiben.
+   - Höhere Momente: Mit F wird γ_Γ zum exakten Gesetz N(A^{−1}η, A^{−1}). Momente sind Wick-Summen mit A^{−1} = Γ(I+R)^{−1} = ΓΣ(−R)^k, Ketten aus endlich-reichweitigen lokalen Matrizen.
+   - Für R ist die eintragsweise Schurnorm ≤ #Einträge·e^{−cB} ≪ 1, die Walk-Entwicklung also absolut konvergent ✓.
+   - Kopplungsexponenten: δ_R = B^pe^{−cB} = β̂^{−c log β̂ + o}, superpotent klein; kein Exponent geht verloren.
+4. log det A_Y (L3), mein Vorschlag WIDERLEGT wie geschrieben:
+   - ~~Teleskop über Kugelrestriktionen mit cov ~ ρ/(ℓB)~~ [D238-Refuter: cov_B ist eine VOLUMENzählung (kleinste Zahl von B-Kugeln mit zusammenhängender Vereinigung, Z. 3550–3552). Ein Kugelstück vom Radius ρ hat cov ≈ (ρ/(ℓB))⁴; e^{(σ+3)C(ρ/ℓB)⁴} schlägt e^{−θρ}, die Summe divergiert, auch das Wickelstück ist nicht periodengleichmäßig].
+   - Gültig bleibt: A_s = (1−s)I + sA ≥ min(1,ν) auf jeder Kompression; die Resolventenformel braucht keine Kleinheit; identitätsgefüllte Koordinaten sind harmlos.
+   - Reparatur (Refuter): Walk-Entwicklung statt Kugeln. Ein n-Schritt-Walk hat einen zusammenhängenden Träger mit cov ≤ 1 + C·n·r_A/(ℓB), also linear in n.
+   - Meine Korrektur zur Refuter-Bedingung: Absolute Walk-Summen brauchen die EINTRAGSWEISE gewichtete Schurnorm, nicht die Operatornorm q.
+     **(W) ‖ |I − A_s/λ| ‖_{Schur, Gewicht e^{(σ+3+η)d/(ℓB)}} < 1 gleichmäßig in s.**
+     Für B → ∞ geht das Gewicht → 1. (W) wird damit zu einer FESTEN Stufenbedingung ‖|I − A/λ|‖_Schur < 1, unabhängig von β̂, weder durch Eintrittsverzögerung noch durch B erzwingbar. Ob A_Y das erfüllt (Diagonaldominanz-Typ), ist im Text nicht belegt.
+   - Die Operatornorm-Variante (Diagonaleintrag |(T^n)_xx| ≤ q^n) gibt Datenradius n·r_A, also wieder Volumen-cov, und divergiert für große n.
+Urteil:
+- L1 bestätigt (mit Präzisierung: exponentiell in B nur über Eintragsabfall, nicht über Reichweite).
+- L2 bestätigt.
+- L3 widerlegt; präzise Restbedingung (W) oder die gruppierte Zerlegung aus D197–D210.
+Konfidenz 0.75.
+
+## D239 — Owner D239: gemeinsame Elimination von E1/E2 über die exakte Maßwechsel-Identität (Astra) (2026-12-13)
+Hinweis: Astras Text liegt mir nicht vor. Geprüft werden nur die Owner-Identität und die Manuskriptlage; die „grouped spectral operator algebra“ kann ich nicht bewerten.
+1. Identität (BEWIESEN): (det Γ)^{1/2}E_Γ[Φe^{η·z+½zᵀKz}] = (2π)^{−n/2}∫Φe^{η·z−½zᵀAz}dz = (det A)^{−1/2}e^{½ηᵀA^{−1}η}E_{N(A^{−1}η,A^{−1})}[Φ] ✓, für beliebiges messbares, beschränktes Φ (Cutoffs, Masken und Inventar bleiben in Φ).
+2. Zulässigkeit vor den Sektor- und Allokationsintegrationen (ZITAT):
+   - Step 1 von Lemma 11.14 ist eine exakte affine Substitution bei FESTEM Sektor: „Fix the allocation, its actual block trees, the selected tests, all tags, and the frozen fine links Y“ (Z. 10735–10736).
+   - Die Identität gilt also pro Sektor. Die Summen über Allokation, Tags und Haar über Y bleiben außen.
+   - In Originalkoordinaten: ∫e^{−βQ_Y}F da = (2π/β)^{n/2}(det A_Y)^{−1/2}e^{−βQ_Y(a*)}E_{N(a*,(βA)^{−1})}[F] mit dem globalen Minimierer a* = −A^{−1}f_Y. Das ist identisch mit der Owner-Form: e^{−βQ(m_Y)} lokal, die Korrektur ½ηA^{−1}η global, aber η = O(e^{−cB}) und A^{−1} = ΓΣ(−R)^k sind Ketten mit absolut konvergenter Walk-Summe (D238-3).
+3. Was die gemeinsame Elimination leistet:
+   - E1 und der R-Teil von E2 verschwinden exakt. Γ^{−1} und det Γ werden NICHT einzeln lokalisiert ✓.
+   - Der Preis: Die exakte Kovarianz A^{−1} ist global, und disjunkte lokale Faktoren sind unter N(·, A^{−1}) nicht mehr unabhängig. Die exakte Faktorisierung aus Lemma 11.14(v) bzw. 13.5 Step 1 beruht auf dem endlich-reichweitigen Γ.
+   - Kontrolle ohne neue Kovarianzkonstruktion: Interpolation C(s) = (1−s)Γ + sA^{−1} ist positiv definit als Konvexkombination. dE_{C(s)}[Φ]/ds = ½Σ C′_ij E[∂_i∂_jΦ] mit C′ = A^{−1} − Γ = Γ((I+R)^{−1} − I) = Σ_{k≥1}Γ(−R)^k.
+   - Die Links sind R-Ketten mit kompaktem Datenträger, Amplitude δ_R^k und cov-Zuwachs O(1) pro Glied. Die Konvergenz gegen das Gewicht verlangt δ_Re^{(σ+3)C₀} < 1, eine Eintrittsuntergrenze.
+   - Das ist ein Baum- bzw. Wald-Interpolationsschritt (BKAR-Typ) über bestehenden Polymeren. Keine neue Polymerklasse, aber eine im Manuskript NICHT vorhandene Kombinatorik. Alternativ behält man Γ als Referenz und benutzt die D237-Lokalisierung; beide Wege brauchen dieselbe R-Lokalität (D237-2, bestätigt).
+   - Lineare Kleinheit (Mittelwert A^{−1}η), normierte Jets (Ketten in DA) und das RG-Gewichtsbudget bleiben erhalten.
+4. Präzise Resthürde (unabhängig vom Weg):
+   - In jeder Variante bleibt genau EINE O(1)-globale Determinante: (det A_Y)^{−1/2} (bzw. äquivalent det Γ, denn det A = det(I+R)/det Γ). Das ist die wahre Gauß-Normierung des Sektors; sie hängt von Sektor und Y ab, steht also innerhalb der Sektorsumme und muss als Polymerbeitrag mit Trägergewichten lokalisiert werden.
+   - Die gemeinsame Elimination beseitigt sie nicht.
+   - Ihre Lokalisierung verlangt (W) aus D238-4 (eintragsweise gewichtete Schur-Kontraktion für A_Y oder Γ) oder die gruppierte Kurz-/Langreichweiten-Zerlegung D197–D210. Volumen-cov schließt Kugel-Teleskope aus.
+Urteil:
+- Identität bestätigt und am Text pro Sektor zulässig.
+- E1 und der R-Teil von E2 sind gemeinsam eliminierbar; dafür ist ein Kovarianz-Interpolationsschritt nötig oder alternativ D237.
+- Präzise verbleibende Obstruktion: Lokalisierung von log det A_Y mit Trägergewicht, Bedingung (W) bzw. D197–D210.
+- Annahme (c) BEDINGT nur noch hierauf (plus die Nachträge D237-4).
+Konfidenz 0.75. D154, R2, R1-b eingefroren. R1-a BEDINGT; R3, A, B, T1-α OFFEN. Kein Theorem A.
+
+## D240 — Astras Lokalitätsrekonstruktion: Ablage, Prüfung, Übertragung auf log det A_Y (2026-12-13)
+
+**Quelle.** Astras Originaltext (vom Owner eingefügt) wortgetreu: `literature/ASTRA-2026-12-13-exact-locality-reconstruction.md` (sha256 d05b237a5ec56c91…). Graphknoten `SRC-ASTRA-2026-12-13`, Status ZITAT (gelesen), Aussagen EXTERN; Beweisbuch seq 775/776.
+
+**Stichproben nachgerechnet (BEWIESEN, von Hand):** §2 Γ=(I−aS)(I−aS⁻¹)/(1+a²), (Γ⁻¹)_{0,n}=(1+a²)/(1−a²)·a^{|n|}, det Γ=(1−a^L)^{2L³}/(1+a²)^{L⁴}, F_L/L⁴=−½log(1+a²)+L⁻¹log(1−a^L); §4 ‖G‖_q=exp(qt²|Λ|/2); §13 c_p(ε)=ε−(D/4p)log(1−4pεσ²); §14 Tiere ≤ Δ^{2(n−1)}=64^{n−1}; §15 Q_DD−K_DD=A_DD, b₁=η_D−A_DE y. Keine Fehler gefunden. Gesamtsätze bleiben EXTERN.
+
+**Vorhersage (vor Messung):** min_λ ρ(|I−A/λ|) > 1 für flaches 4D-Modell A=DᵀD (Plaketten, globaler Axialbaum), Prior 0.8.
+**Messung** (`solver/d202_d217/d240_walk_abs.rs`, sha256 a8d1f20202622502): ā=6, s̄=14.23/14.14/14.10, min ρ = 1.2746/1.2711/1.2700 für N=4/6/8. Vorhersage bestätigt.
+
+**D240-a (Refuter: prototype):** (W) (skalare λ-Zerlegung, eintragsweise Schur, jedes v≥0) scheitert für jedes λ>0.
+- Plakettenteil, jede Spannbaum-Eichung: BEWIESEN (0.92). ρ(|X|) ≥ Rayleigh mit Indikator ≥ 1+(s̄−ā)/λ−O(Rand); mittleres m=3 je Plakette, Jensen ⇒ s̄ ≥ 12 > ā=6.
+- Volles A_Y mit Mismatch-Zeilen: BEDINGT (0.75). Mein Argument „Zeilen mit ≥2 Koordinaten liefern ≥ Diagonalmasse“ ist für ungleiche Gewichte falsch (w=(1,ε)); Mismatch/Plakette können sich vorzeichenbehaftet aufheben. Nächste Probe: echte Mismatch-Zeilen in d240_walk_abs.rs.
+- Tragweite: tötet nur die absolute Elementarschritt-Entwicklung; Koerzivität von A_Y ist Auslöschungseffekt. Kein Richtungsende.
+
+**D240-b (Refuter: prototype, 0.65): Astras §9-Gruppierung für Tr log A_Y.** Operatornorm ganzer Block-Elemente P_X H^{m₀} P_Y umgeht D240-a.
+- (1) c, M von A_Y B-uniform: aus dem Text verifiziert (Koerzivität über C_{j,ℓ} auf festem Patch Z.8832/10943; Zerfall/Schranke über w_j^path, A_j^path, Table 3 Pkt. 4; B_m=⌈(log β̂_m)²⌉ Z.24128). Noch kein ausformuliertes Lemma.
+- (2) Fall A statt Fall B nur nach Schalenzerlegung: wörtlich Fall B (R_*=⌊B/10⁵⌋ ⇒ m₀≤10⁵, bräuchte |log θ|≳0.084, unplausibel bei M/c≫1). Richtig: J=(H₀+Σ_d T_d)^{m₀}, Gewichtssumme ≤ e^{81v}(θ+Ce^{−(w−81v/B)r₀})^{m₀}, r₀=O(w⁻¹log(CM/c)) B-unabhängig; Schwänze über absolute gewichtete Zeilen-/Spaltensummen von D (Z.10955). ~~„Walk, der eine B-Kugel verlässt, kostet e^{−wB}“~~ [D240-b Refuter: Binomialzahl e^{O(B)} konkurriert; Erzeugendenfunktion nötig].
+- (3) Versteckte Bedingung: H₀ nach Abhängigkeitsradius (nicht Matrixreichweite) definieren, Pfadbeiträge nach Pfadlänge sortieren; braucht, dass Pfadkoeffizienten nur Daten längs des Pfades + O(r_pred) lesen. Plausibel (Z.11000), nicht ausgesprochen. OFFEN.
+- (4) Zusätzlich: C_q(m₀) subexponentiell in B (Gewichte υ_i^r polynomiell) — gilt; Periodenkompatibilität L ≳ CB oder geliftete Träger; D·ε_u→0 mit D=O((log β̂)⁸), ε_u=O(t_f) — gilt.
+- (5) Refuter-Einwand „Hintergrund-log det ist O(1) je Koordinate, nicht Lemma-13.4-tauglich“: Manuskriptlage geprüft. Die Determinante erscheint nur als Verhältnis det Γ_I(V)/det Γ_I(V₀) auf der Lesemenge I (Z.11336–11341) und als zentrierte Determinantenrestgröße (13.4) mit abgezogenem flachen Wert (D237). Konstanter flacher Teil ⇒ Normierung. Feldabhängiger Teil Tr log A_Y − Tr log A_0 gruppiert über Teleskop J_Y−J_0=Σ_k H_Y^k(H_Y−H_0)H_0^{m₀−k−1}: Norm ≤ m₀ θ^{m₀−1}‖H_Y−H_0‖, linear klein. Damit Lemma-13.4-tauglich BEDINGT auf (6).
+- (6) Neu, OFFEN: Kleinfeld-Schranke ‖A_Y−A_0‖ ≲ t_f-Potenz (gleichmäßig in Y in Kleinfeld-Sektoren); Großfeld über Energie κ t_f²|A| (Step 8, Z.11700) absorbiert. Konstante e^{81v} (v≈σ+3+η) ist feste Stufenzahl ⇒ durch Erhöhen der Kopplungsschwelle absorbierbar (manuskriptübliches Vorgehen, keine neue Zahl).
+
+**Status (c)/log det A_Y:** von „OFFEN, braucht (W) oder D197–D210“ zu **BEDINGT** auf (3) Abhängigkeitsschalen und (6) Kleinfeldschranke, über Astras §9 (EXTERN). (W) selbst WIDERLEGT (Plakettenteil). Keine neue Polymerklasse, keine neue Kovarianz. Konfidenz 0.65 (Residuum: (3) Pfadkoeffizienten-Lesebereich).
+**Reproduce:** `export PATH=$HOME/.cargo/bin:$PATH; rustc -O --edition 2021 -o d240 solver/d202_d217/d240_walk_abs.rs; ./d240 6`. Manuskript: https://mgubi.org/yang-mills-informalization/manuscript/main.html (HTML-gestrippt, 32380 Zeilen).
+
+## D241 — Exakte Gauß-Unabhängigkeit aus endlicher Kovarianzreichweite (2026-12-13)
+
+**Owner-Rechnungen geprüft (BEWIESEN):** P(1_{X>0}≠1_{X+εY>0}) = arctan|ε|/π (Korrelation 1/√(1+ε²), arccos = arctan); L^p-Norm = (arctan|ε|/π)^{1/p}; |S_r| = 64r³+16r; Φ ∈ C^∞; (k!)^{1+α}e^{−ck}→∞. Größe der isolierten Schalenwechselwirkung (Abschn. 3): Symbol fehlt im Owner-Text, nicht geprüft, für D241 nicht benötigt.
+
+**Befund (Refuter: prototype, 0.75):**
+- (a) Die Faktorisierung steht bereits im Manuskript: Lemma 11.14(v) (Z.11444), Beweis Step 9 (Z.11738–11747: symmetrische Fenster ⇒ Γ_ii'=0 ⇒ charakteristische Funktion faktorisiert), Polymergas §13 Step 1 (Z.13598–13602). Ω^sec (max-dist ≤ B/20) ⊂ Ω^loc (min-dist ≤ B), deckt beide Vorschriften. Der Kovarianzkragen Ω^loc ist Teil der Definition des vollständigen Leseträgers (Z.11085–11094) und damit schon in s_M bzw. im bestehenden Budget enthalten. BEWIESEN (gegeben Γ ≥ c'I, Lemma 11.13).
+- (b) η_Y lokal (A_Y Stencilreichweite, m_Y(i) liest nur Ω_i); Q_Y(m_Y) Zeilensumme; Transport R_I faktorisiert (Γ_I blockdiagonal über disjunkte Träger); Cutoffs/Flags lesen V oder lokales z; keine Gauß-auf-Gauß-Bedingung (nur auf eingefrorene Y). Rest OFFEN (geringes Risiko): Faktorisierung der Allokationssummen und Tag-Likelihoods (Text: „reference tag coordinates disjoint“, Z.11746).
+- (c) LÜCKE bestätigt: Γ_ii' und der Mittelwert m_Y(i) hängen über A_Y|_{Ω_i} von eingefrorenen Links bis R_*+5+r_pred jenseits des Fensters ab; „every tag and frozen link“ (Z.11088) deckt das nicht ausdrücklich ab. Reparatur: S_i um diesen Kragen erweitern; Kosten O(1) Blöcke, falls r_pred ≪ B (r_pred nur Z.10758 definiert, Schranke nicht gefunden — discovery: `grep -n "r_{\\\\text{pred}}" main.txt`).
+- (d) Die D241-Idee verschiebt das Hindernis, beseitigt es nicht: global bleiben exp{⟨η,z⟩+½⟨z,Kz⟩}, K=−(I+R)⁻¹RA, und (det Γ)^{1/2} = det(A_Y)^{−1/2}det(I+R)^{1/2}. Step 4 (Z.11541–11552) zerlegt K in Stücke mit exponentiellen Schwänzen, nicht endlicher Reichweite ⇒ keine vollständigen Leseträger ⇒ (v) nicht direkt anwendbar. Die inverse Quadratwurzel kommt nur in Normschranken vor (Z.11557), nicht als Abbildung.
+- Reparatur (BEDINGT): R-Ketten-Entwicklung K = −Σ_n(−R)^nRA, Tr log(I+R); jedes R-Glied hat Reichweite ≤ B+O(1), Amplitude ≤ B^p e^{−cB} (Lemma 11.13), Kosten O(1) Blöcke, Entropie ≤ C_{j,ℓ}(2B+1)^4 je Glied. Summierbarkeit ⇔ C B^{p+4} e^{(σ+3)C₀} e^{−cB} < 1: gilt für großes B (Astra §11, Fall B mit θ_B=e^{−cB}; c Stufenkonstante). Danach verbundene Exponentialentwicklung (Astra §12), Gauß-Integrierbarkeit (§13) mit D=C_{j,ℓ}B⁴, ε_u=O(B^p e^{−cB}) ⇒ c_p klein; Stücke treten als gewöhnliche Faktoren in Lemma 13.4 ein. Noch nicht ausgeschrieben.
+
+## D242 — Gruppierte Kontraktion für A_Y und zentrierte Determinante (2026-12-13)
+
+**Owner-Identität (BEWIESEN):** H^k − H_s^k = Σ_{j<k} H^j E H_s^{k−1−j} (Teleskop, keine Kommutativität); mit Submultiplikativität N_v(H^k) ≤ N_v(H_s^k) + kM^{k−1}ε(r₀).
+
+**Manuskriptlage der Konstanten:**
+- c: Koerzivität aus Makropatch-Kontrolle ‖a‖² ≤ C_{j,ℓ}‖Da‖² + C_{j,ℓ}δ_x²‖a‖² (Z.10936–10945), c = 1/(2C_{j,ℓ}), B-unabhängig. Text-BEWIESEN.
+- Schwanz ε(r₀): Lemma 12.3 (Z.11908–11931) Σ_i|r_{pi}|e^{w·length} ≤ A^path (Stufenkonstante) ⇒ absolute gewichtete Schalenschwänze ≤ A^path e^{−(w'−w)r₀}; Z.10954: Pfadkoeffizienten beschränken gewichtete Zeilen-/Spaltensummen von D. Text-BEWIESEN.
+- Pflicht (3) Abhängigkeitsschalen: Pfadwort der Länge l hat cov_B ≤ C + l/B, Ableitung kostet Potenz von (1+l) (Z.15232–15237; das Manuskript erhöht selbst die Schwelle bis σ/B ≤ w^path/4). Damit H_s := Pfadbeiträge der Länge ≤ r₀, Abhängigkeitsradius ≤ 2(r₀+5+r_pred). Geschlossen auf Textniveau (BEDINGT auf r_pred-Schranke, s. D241(c)).
+- M (Obergrenze von A_Y): Lemma 11.13 behauptet nur Stufen-/Ratio-Abhängigkeit. OFFEN (geringes Risiko): Ob die stufenabhängige quadratische Schleifensumme Λ^loop_m = 2(M^cut_m)^{θ_J} (Table 3 Pkt. 9, Lemma 12.3 k=2) in D eingeht; wenn ja, nur mit Kopplungsfaktor zu prüfen.
+- Jets: υ_i^r polynomiell in B (Z.11004) ⇒ J_q(H_s^k) ≤ C_q(1+k)^qθ₁^k über Erzeugendenfunktion, M = M(B) = 81e^{81v}·poly(B).
+
+**Wahlreihenfolge (BEDINGT, konstruktiv):** (i) r₀_min mit A^path e^{−w r₀} ≤ (1−θ)/2 ⇒ θ₁ ≤ θ̄=(1+θ)/2 für r₀ ≥ r₀_min; (ii) k mit 81e^{81v}C_q(1+k)^qθ̄^k ≤ 1/4; (iii) r₀ ≥ max(r₀_min, (k log M(B) + log 4k)/w); (iv) B ≥ k r₀ + 2R_*-Kragen, d.h. B ≳ k²(81v + p log B)/w — erfüllbar, da log B langsamer wächst; B_m=⌈(log β̂_m)²⌉ → ∞ (Z.24128). Manuskriptübliches „Schwelle erhöhen“, keine neue Zahl. Damit N_v(J) ≤ 1/2, Astra §9 ⇒ Tr log A_Y gruppiert rekonstruiert.
+
+**Zentrierte Determinante:**
+- Exakt auf demselben aktiven Raum: log det Γ = −log det A_Y + log det(I+R) (AΓ = I+R). Die Transport-Verhältnisse det Γ_I(V)/det Γ_I(V₀) (Z.11336) sind Kovarianz-Verhältnisse auf der endlichen Lesemenge I, also elementare lokale Faktoren — sie werden NICHT durch Präzisionsverhältnisse ersetzt (Owner-Warnung beachtet).
+- Owners J = A₀⁻¹(A_Y−A₀) ist algebraisch exakt, aber A₀⁻¹ hängt über die aktive Menge global von Allokationsdaten ab (Astras Hindernis 2). Daher inversfreie Form: log det A_Y − log det A₀ = −Σ_n n⁻¹[Tr H_Y^n − Tr H_0^n], gruppiert, Teleskop J_Y−J_0 = Σ_{i<k} H_Y^i ΔH H_0^{k−1−i} als ganzes Blockelement: N_v ≤ 81e^{81v}C_q(1+k)^{q+1}θ̄^{k−1}‖ΔH‖_{jet,lokal}; Summe über n ≤ C(k,v)(1−a)^{−2}‖ΔH‖. Blockspur kostet Fiberdimension C_{j,ℓ}B⁴ (polynomiell).
+- (6) Kleinfeld: ‖A_Y−A₀‖_{lokal,jet} ≤ C(t_f+t_c)·υ (Lemma-11.13-Jets, Linearisierung am blockkonstanten Lift). Aktivität je Block ≤ C(k,v)B^{4+p}(t_f+t_c) ≪ η/(2B+1)⁴, falls t_m potenzklein in β̂ (B polylogarithmisch). BEDINGT auf diese Potenzkleinheit (Definition von t_m in Abschnitt 5 nicht nachgelesen — discovery: `grep -n "t_m" main.txt | head`). Großfeld: unzentrierte Variation O(B⁴) je Block, absorbiert durch κ'β t_f²|A| (Lemma 11.14(iii)), da βt_f² jede Potenz von log β̂ übersteigt (Z.11690).
+
+**Status (c)/log det:** BEDINGT auf r_pred ≪ B, Λ^loop-Prüfung, Potenzkleinheit von t_m, Ausschreiben der R-Ketten-Entwicklung (D241(d)). Keine neue Kovarianz, keine Polymerklasse, keine numerische Schwelle; Reserve: nur η aus Lemma 13.4 (Aktivitäten klein durch e^{−cB} bzw. t-Potenzen, nicht durch Budget). Konfidenz 0.65.
+
+**D242-Nachtrag (Textprüfung):**
+- t_m = β̂_m^{−1/2} M^cut_m, M^cut_m = exp((log log β̂_m)²) ((5.2), Z.3113–3119) ⇒ potenzklein; das Manuskript notiert selbst B^n t_f/t_hi → 0 für jedes feste n (Z.10014–10017). Bedingung (6)-Potenzkleinheit damit erfüllt: B^{4+p}(t_f+t_c) → 0. Kleinfeld-Teil der zentrierten Determinante: BEDINGT nur noch auf die Lipschitz-Jet-Schranke ‖A_Y−A₀‖ ≲ (t_f+t_c)υ (aus Lemma-11.13-Ableitungen, nicht ausgeschrieben).
+- Λ^loop ist scharf entscheidend: Λ^loop_m = 2(M^cut_m)^{θ_J} = exp(θ_J(log log β̂)²) wächst schneller als jede Potenz von B_m = ⌈(log β̂)²⌉ = exp(2 log log β̂ + O(1)). Ginge Λ^loop unnormiert in die Obergrenze M von A_Y ein, wüchse κ = M/c wie Λ^loop, k ∝ κ, und die Forderung B ≳ k²·(…) wäre verletzt — die Wahlreihenfolge k→r₀→B bräche. Lemma 11.13 behauptet Konstanten „only on the fixed stage and ratio data“ (Z.10903), also levelunabhängig. Prüfung: ob die quadratischen Schleifenwörter a^{(2)} (Lemma 12.3, k=2) in den „retained fine and mismatch square terms“ (Z.10743) stehen oder als reguläre Aktivität/mit Kopplungsfaktor geführt werden. Nächste Probe: Konstruktion von A_f in (Z.9576–9584) und Abschnitt 12 auf a^{(2)} durchsehen.
+- r_pred: „maximum coarse distance read by a patch predictor“ (Z.10758–10759); Patches haben Größe ~(j+3)ℓ+1 (Z.10007) ⇒ Stufenkonstante, plausibel ≪ B_m für große Level. Explizite Schranke nicht gefunden (discovery).
+- Λ^loop-Prüfung ERLEDIGT (Text-BEWIESEN): A_f(U) = c_dir Σ_□ pr(U_□) + ½Σ|L^path_p(U,x)|² + Σ(a^{(3)}+a^{(4)}) (Z.8615–8622); „The action excludes the inherited quadratic loop action and the common inverse coupling“ (Z.8625–8626). Die Quadratterme des Sektorgesetzes stammen aus A_f plus Mismatch (Z.10730, 10743). Λ^loop geht also nicht in A_Y ein; M wird durch c_dir, A^path (Stufenkonstanten) beschränkt. Die Wahlreihenfolge k→r₀→B bleibt intakt.
+- Verbleibend für (c)/log det: r_pred ≪ B (explizit), Lipschitz-Jet-Schranke ‖A_Y−A₀‖ ≲ (t_f+t_c)υ ausschreiben, R-Ketten-Entwicklung D241(d) ausschreiben, Allokations-/Tag-Faktorisierung D241(b). Konfidenz D242 von 0.65 auf 0.7.
+
+**D242-Nachtrag 2 (r_pred und Kragen aus D241(c), 2026-12-13):**
+- r_pred: Der Prädiktor einer groben Kante e=(y,a) liest die Konnektoren Y_{e,z} mit z ∈ supp w^av, w^av = (Unif(𝔹_{(ℓ−1)/2}))^{*j} ((5.5), Z.3165–3180), also |z| ≤ j(ℓ−1)/2 fein ≈ j/2 grob, dazu die Rahmen an den Enden und Cutoff-Tests in Makropatches vom Radius (j+7)ℓ (Z.10521). Damit r_pred ≤ j+8 (grobe Einheiten), eine Stufenkonstante, B-unabhängig; B_m=⌈(log β̂_m)²⌉ → ∞ innerhalb der Stufe. Text-BEWIESEN bis auf die Rahmen-Patchgröße (Patch-Bedingung ℓ n_tor ≥ 100((j+3)ℓ+1), Z.10007, stützt Radius O(j)).
+- Kragen: Lemma 11.14 benutzt das LOKALE Fenster Ω^loc (min-dist ≤ B, Z.10767–10780), nicht Ω^sec (B/20). Die Einträge Γ^loc_{ii'} und m_Y(i) hängen von eingefrorenen Links bis B+δ ab, δ = R_*+5+r_pred ≤ B/10⁵ + j + 13. ~~Ausweg über die Sektorvorschrift~~ [D242-N2: gilt nicht für Lemma 11.14].
+- Reparatur ohne neue Konstruktion und ohne Zusatzkosten: Leseträger-Radius B beibehalten (S_i enthält die B-Umgebung der projizierten Endpunkte jeder gelesenen Koordinate, wie bisher gezählt in s_M), Fensterschwelle auf B' = B−δ setzen. Dann liegt die gesamte Abhängigkeit von Γ^loc und m_Y in der B-Umgebung ⊂ S_i; Step 9 bleibt gültig (disjunkte Träger ⇒ i' ∉ Ω_i); Lemma 11.13 braucht nur „Fenster enthält alle Koordinaten im Abstand B/60“, erfüllt für B' ≥ B/60, d.h. B ≥ (j+13)/(59/60 − 10⁻⁵). Status BEDINGT (Parameterentkopplung, im Manuskript nicht ausgesprochen); Kosten: keine Änderung von s_M.
+- Offen für (c)/log det: Lipschitz-Jet-Schranke ‖A_Y−A₀‖ ≲ (t_f+t_c)υ ausschreiben; R-Ketten-Entwicklung D241(d) ausschreiben; Allokations-/Tag-Faktorisierung D241(b).
+
+## D243 — Die vier Restnachweise aus D242 zusammengeführt (2026-12-13)
+Quellen: Owner-Nachricht D243; D220, D222, D223, D241, D242 (+ Nachträge); Manuskript (lokale Kopie main.txt, sha256 a9ce659364436ea3…):
+- §11.6 Kopf mit A_Y = D*D, Stencilradius R_*+5+r_pred und aktiven Koordinaten (Z. 10728–10760);
+- Lemma 11.13, Ableitungen (Z. 10990–11012);
+- h_loc (Z. 11070–11082), vollständige Lesemenge (Z. 11085–11094);
+- Maß dν = dH_F(Y)dγ_Γ(z) (Z. 11220–11232);
+- Step 8 und Step 9 (Z. 11690–11747);
+- t_f = t_{m+1}, t_c = t_m, t_f/t_c → 1 (Z. 9991, 10014);
+- Tabelle (13.4) (Z. 13615–13665).
+Kein Rust: algebraische Identitäten und Textprüfung. Keine neue Kovarianz, keine neue Polymerklasse, keine Walk-Experimente. D154, R2 und R1-b eingefroren; R3 OFFEN.
+Vorhersage: (a) Pflicht 1 schließt ohne Trägervergrößerung (0.7); (b) für Pflicht 4 fehlt am Text die Maskenabhängigkeit von Γ (aktive Menge über den 10B-Ring), sie ist über h_loc zu schließen (0.6); (c) Pflicht 3: die Reserve ist elementar (0.9); (d) Pflicht 2: die lineare Kleinheit (t_{m+1}+g) bleibt mit polylogarithmischen Vorfaktoren erhalten (0.65).
+
+0. Owner-Summation ✓ (BEWIESEN):
+   - Mit A = b(I−H) auf einem gemeinsamen aktiven Raum gilt log A_Y − log A_0 = −Σ_{m≥1} m⁻¹(H_Y^m − H_0^m); die Terme log b·I heben sich nur dort auf.
+   - Für m = nk + r (0 ≤ r < k) und J = H^k gilt H_Y^m − H_0^m = (J_Y^n − J_0^n)H_0^r + J_Y^n(H_Y^r − H_0^r).
+   - Mit N_v(J_Y^n − J_0^n) ≤ n·a^{n−1}·N_v(ΔJ) und 1/m ≤ 1 folgt N_v(log A_Y − log A_0) ≤ L_k·N_v(ΔJ)/(1−a)² + D_k/(1−a). Dabei ist L_k = Σ_{r<k} M^r ≤ kM^k und D_k = Σ_{r<k} rM^{r−1}N_v(ΔH) ≤ k²M^{k−1}N_v(ΔH); außerdem N_v(ΔJ) ≤ kM^{k−1}N_v(ΔH).
+   - Gruppierungsvorfaktoren: M = 81e^{81v}·poly(B) und k ist eine Stufenkonstante (D242-Wahl (ii); Λ^loop geht nicht in M ein, D242-N). Gesamtfaktor ≤ C_stage·poly(B)^{k+1}, also polylogarithmisch in β̂ ✓.
+1. Pflicht 1 — Prädiktorradius und Abhängigkeit von eingefrorenen Links (BEWIESEN unter der D242-N2-Schranke):
+   - r_pred ≤ j+8 grobe Einheiten (D242-N2, aus (5.5) und dem Makroradius (j+7)ℓ). Damit δ := R_*+5+r_pred ≤ B/10⁵ + j + 13.
+   - Die Lesemengen S_i bleiben MENGENGLEICH. Nur die lokale Fensterschwelle wird von B auf B' = B−δ gesenkt. Fenster Ω^loc_{i,B'} plus Kragen δ ergibt genau die bisherige B-Kugel, die S_i schon enthält und die s_M schon zählt.
+   - Kein Polymerträger wird vergrößert, und die gewichtete Majorante bleibt unverändert. Das erfüllt die Owner-Warnung.
+   - Step 9 bleibt gültig: Die Fenster sind symmetrisch, und aus i' ∉ Ω_{i,B'} folgt Γ_{ii'} = 0 nach (11.15).
+   - Die Restgrößen werden e^{−cB'} ≤ e^{c(j+13)}·e^{−c(1−10⁻⁵)B}, weiterhin exponentiell klein (Fig. 10: B/60 → B'/60).
+   - Schwelle: B ≥ (j+13)/(59/60 − 10⁻⁵); das ist eine Schwellenerhöhung im Stil des Manuskripts.
+2. Pflicht 2 — Jet-Schranke für A_Y − A_0 mit dem ursprünglichen Kopplungsexponenten (BEDINGT, siehe Vorbehalte):
+   - Gemeinsamer aktiver Raum: A_0 := D_0*D_0 mit DENSELBEN Zeilen, Stencils, Cutoff-Gewichten und aktiven Spalten (gleiche Allokation). Alle Links werden flach gesetzt, also V = 1 und Y = 1. Damit gilt dim gleich, Tr über denselben Raum, und log b·I hebt sich auf ✓.
+   - Der flache Wert log det A_0^{S} hängt über die aktive Menge S global von der Allokation ab. Vergleich mit dem maskenfreien flachen Operator A_0^{full}, einer Konstanten, die in die Normierung geht:
+     - Die Differenz −Σ n⁻¹[Tr_S(H_0^S)^n − Tr(H_0^{full})^n] + log b·(|S| − |full|) enthält nur Ketten, die maskierte Koordinaten oder entfernte Zeilen berühren.
+     - Diese Ketten werden an die Large-Field-Komponenten angeheftet (Punkt 4).
+   - Kleinfeldketten liegen in Bereichen ohne selektierten Test im 10B-Ring. Dort gilt:
+     - D liest nur V, ohne aktive z und ohne eingefrorene Y.
+     - Auf allen nicht verschwindenden Termen gilt ch(U_p) < t_f/2 nach (P) aus D220; außerhalb von A_c gilt ch(V_p) ≤ t_c.
+     - Jeder geschlossene Kettenterm (Diagonalbeitrag von Tr H^m) ist eichinvariant. Unter einer Eichtransformation wird D blockweise mit Ad(g) konjugiert; geschlossene Produkte sind invariant.
+     - Man darf also jede Kette in einer Axialeichung auswerten, die am Anker der Kette wurzelt. In dieser Eichung gilt |log V_e| ≤ C(1+l)²·t_c für Links im Abstand ≤ l, denn jeder Link ist eine Holonomie aus ≤ C(1+l)² Plaketten.
+     - Pfadkoeffizienten: |Ad(ΠU) − 1| ≤ Länge·max|log U| ⇒ der Kettenbeitrag von ΔH ist ≤ C(1+l)^q·(t_c + t_f).
+     - Ableitungen der Ordnung r kosten υ^r (Z. 11004). In der normierten Jet-Norm zur Skala h = g ergibt das ≤ C(1+l)^q(t_c+t_f+g).
+     - Die Potenzen (1+l)^q werden durch eine kleinere Pfadrate absorbiert (A^path, Lemma 12.3; „A smaller exponential rate sums all remaining powers“).
+   - Ergebnis: N_v^{jet}(ΔH)|_{Kleinfeld} ≤ C_stage·(t_c + t_f + g) ≤ 3C_stage·(t_{m+1} + g), denn t_f = t_{m+1} und t_f/t_c → 1.
+   - Zusammen mit Punkt 0: zentrierte log-det-Variation je Kettenanker ≤ C_stage·poly(B)^{k+1}·(t_{m+1}+g). Das ist die Skala P_j(t_{m+1}+g) aus Tabelle (13.4), mit dem ursprünglichen Exponenten β̂^{−1/2} bis auf M^cut- und poly(B)-Faktoren, wie im Manuskript selbst.
+   - Den Quadratteil α_{N,m}Q_m zieht das Manuskript ab. Er ist kettenweise lokal (zweite Taylorordnung jeder Kette). Seine Zuordnung wird nicht neu geprüft (D219 nicht wieder geöffnet). Für die Abschätzung des Rests genügt die lineare Schranke.
+   - Spurdimension: Tr X = Σ_i X_ii ist ankerweise zerlegt, mit ≤ C_{j,ℓ}B⁴ Koordinaten je B-Block ✓.
+   - Anheftung über Lemma 13.4: (2B+1)⁴·C_{j,ℓ}B⁴·C_stage·poly(B)^{k+1}(t_{m+1}+g)·e^{η cov} ≤ η für große β̂, weil t potenzklein und B polylogarithmisch ist (D242-N).
+   - Large-Field-Ketten, die eingefrorene Links Y lesen, sind nicht klein: N_v ≤ 2M. Sie werden an die Komponente angeheftet und durch e^{−κ''βt_f²|A|} mit βt_f² = (M^cut)² absorbiert. Das ist dieselbe Behandlung wie die „local determinant“-Faktoren C(1+log β̂)^{d₀}|A| in Step 8 ✓.
+3. Pflicht 3 — Restketten (BEWIESEN modulo Lemma 11.13 und Astra §12–14 [EXTERN, in D240 stichprobengeprüft]):
+   - Reserve: β̂^N·B^p·e^{−cB} = exp(N log β̂ + p log B − c(log β̂)²) → 0 für jedes feste N und jedes c > 0, denn B ≥ (log β̂)² ✓. Gilt auch mit c(1−10⁻⁵) nach Punkt 1.
+   - Determinante: AΓ = I+R mit R = A_YΓ − I. R hat endliche Reichweite ≤ 2B'+δ ≤ 3B. N_v(R) ≤ ρ_R := C·B^p·e^{vC₀}·e^{−cB}, wobei C₀ die Blockzahl eines Schritts ist (Lemma 11.13).
+     - log det Γ = −log det A_Y + Σ_n (−1)^{n+1}n⁻¹·Tr R^n.
+     - Tr R^n zerfällt in geschlossene Ketten mit Anker; jede hat eine Aktivität ≤ C_{j,ℓ}B⁴·ρ_R^n/n.
+     - Lemma 13.4: (2B+1)⁴·C B⁴·ρ_R/(1−ρ_R) ≤ η für große B ✓.
+   - Dichte: Das Verhältnis von Sektorintegrand zu γ_Γ ist exp{⟨η,z⟩ + ½⟨z,Kz⟩} mit K = −(I+R)⁻¹RA. Herleitung: A − Γ⁻¹ = (I − (I+R)⁻¹)A ✓.
+     - K = −Σ_{n≥0}(−R)^nRA, also Ketten mit Amplitude ρ_R^{n+1}·M; dazu die Mayer-Zerlegung Π(1 + (e^{φ_c}−1)).
+     - Integrierbarkeit: Σ|φ_c| ≤ ½⟨|z|,|K||z|⟩ mit ‖|K|‖ ≤ Mρ_R/(1−ρ_R) ≪ c' (Γ ≥ c'I) ⇒ Gaußmajorante nach Astra §13–14.
+   - Linearer Gaußrest: η ist das Stationaritätsresiduum, O(e^{−cB}) mit Jets (Lemma 11.13 und Tabelle 13.4: P_j b^{c_res}e^{−c_tail B}).
+     - E_γ e^{⟨η,z⟩} = e^{½⟨η,Γη⟩}. Bei endlicher Reichweite von Γ sind das lokale Paarterme mit Amplitude e^{−2cB}.
+     - In Produkten mit anderen Faktoren gilt η_i z_i als Einpunktpolymer, dieselbe Majorante ✓.
+4. Pflicht 4 — exakte Faktorisierung nach Integration (BEDINGT auf (P) und h_loc ≥ 12):
+   - Reihenfolge: (i) unbenutzte Allokationsvariablen aufsummieren, (ii) z integrieren, (iii) Y integrieren, (iv) die gelesenen Allokationsvariablen aufsummieren.
+   - (i) Die Allokationskerne hängen von U ab, sind aber Faktoren des Integranden. Die tatsächlichen Tag-Likelihoods stehen unter den Faktoren (Z. 11227).
+     - Rückwärtselimination nach D222: Jeder ungelesene Kern summiert punktweise in U zu 1 (K_N = 1).
+     - Die Eltern gelesener Kerne liegen in S_M, denn „every tag … in its formula“ (Z. 11088) ✓.
+   - (ii) Bei fester Allokation und festem Y sind die z-Blöcke über disjunkte vollständige Lesemengen unabhängig (Step 9). Jede Blockkovarianz Γ_{S_M} hängt nur von Daten in S_M ab.
+     - Für eingefrorene Links folgt das aus Punkt 1.
+     - Für die Masken gilt es NICHT automatisch. Die aktive Menge in den Fenstern von S_M hängt von selektierten Tests im 10B-Ring ab, und dieser liegt außerhalb von S_M. Das ist die Lücke aus Vorhersage (b), am Text bestätigt (Z. 10743).
+     - Schluss über die vom Manuskript freigelassene Konstante h_loc („Fix the support enlargement h_loc once“, Z. 11078): Für einen Kleinfeldfaktor schreibe F_i(s) = F_i^0 + (F_i(s) − F_i^0)·1{selektierter Test im (11B+2δ)-Ring}. Dabei ist F_i^0 der maskenfreie Wert und hängt nicht von s ab.
+     - Der zweite Term ist nur dann ungleich null, wenn eine Komponente den Ring trifft. Mit h_loc·B ≥ 11B + 2δ schneidet S_i dann die h_loc-Umgebung dieser Komponente. Der Faktor wird über Lemma 13.4 an sie angeheftet; seine Amplitude ist eine Differenz zweier kleiner Aktivitäten.
+     - Das ist keine neue Polymerklasse, sondern genau die Vorschrift „join when enlarged neighbourhoods intersect“.
+     - Kosten: e^{(σ+4)(2h_loc+3)⁴} je selektiertem Test gegen e^{−(κ−κ'_B)βt_f²}. Das wird durch eine Erhöhung der Kopplungsschwelle absorbiert (Step 8, Z. 11690–11697).
+     - Die Kleinfeldträger bleiben unverändert; nur die Large-Field-Komponenten tragen den Ring.
+   - (iii) H_F ist ein Produkt-Haarmaß über eingefrorene Links. Die eingefrorene Menge ist eine deterministische Funktion von s. Disjunkte Linkmengen ⇒ unabhängig; die Referenztags sind uniform und unabhängig ✓.
+   - (iv) Eine Summe über disjunkte Indexmengen eines Produkts ist das Produkt der Summen. Kompatibilität zwischen Komponenten als harter Kern ersetzt das Lesen der abgelehnten Ringtests (D222) ✓.
+   - Damit gilt E_{a,Y,z}[Π_M F_M] = Π_M E[F_M] für kompatible Familien. Das ist die exakte Faktorisierung nach Allokations-, Haar- und Tag-Integration.
+Ergebnis (Vorhersagen): (a) ✓, (b) ✓ (Lücke real, über h_loc geschlossen), (c) ✓, (d) ✓.
+Vorbehalte:
+- (P) als Definition der Cutoffs (D220);
+- h_loc ist am Text nur als frei zu fixieren belegt, mit keiner weiteren Einschränkung gefunden (discovery: `grep -n "h_{\\text{loc}}" main.txt` ergab nur Z. 11078/11080);
+- die Kettennorm N_v mit Gewicht auf dem Kettenträger und ihre Submultiplikativität sind aus Astra §2 übernommen [EXTERN, stichprobengeprüft];
+- die Axialeichungsschranke C(1+l)² ist Standard und im Manuskript nicht in dieser Form zitiert.
+Status (c)/log det: alle vier D242-Pflichten ausgeführt; BEDINGT auf (P), h_loc ≥ 12, Astra §2/§12–14 und Lemma 11.13. Konfidenz 0.7. R3 OFFEN; Theorem A NICHT behauptet.
+
+**D243-Refuter (frischer Kontext): prototype, 0.6.** Korrekturen übernommen [D243-R]:
+- P1: ~~Kragen δ, B' = B−δ~~. Wegen A = D*D liest A[a,b] Zeilen mit Anker im Abstand ≤ δ, und jede Zeile liest bis δ. Der Kragen ist also 2δ, und es gilt **B' = B − 2δ − 2**. Weiterhin keine Trägervergrößerung; Lemma 11.13 braucht nur die B/60-Einbettung (Z. 10800–10803); Ω^sec ⊂ Ω^loc_{B'} und Step 9 bleiben gültig. BEWIESEN unter r_pred ≤ j+8.
+- P0: ~~poly(B)^{k+1}~~ → L_k·N(ΔJ) ≤ k²M^{2k−1}N(ΔH), also poly(B)^{2k−1}. Weiterhin polylogarithmisch, und die Schlussfolgerung bleibt.
+- P3: ~~‖|K|‖ ≪ c' (Γ ≥ c'I)~~ zeigt in die falsche Richtung. Richtig ist ‖|K|‖ < 1/‖Γ‖, und ‖Γ‖ ist durch die beschränkten Zeilensummen beschränkt (Z. 10992–10993). Die K-Formel und die Reserve sind bestätigt.
+- P2, offen (Lücken mit geringem Risiko):
+  - (α) ~~„ch(V_p) ≤ t_c außerhalb A_c“~~. A_c ist nur in A^{[5B]} definiert (Z. 10248–10250). Die Kleinheit von V fern selektierter Tests muss aus n_e ≤ 2Wt_f und ch(U_p) < t_f/2 hergeleitet werden (discovery: Mismatch n_e = ch(V_eQ_e(U)^{−1}) mit Q_e aus kleinem U).
+  - (β) Eine ankergewichtete Kettennorm, in der die Eichschranke C(1+l)^q t mit der Submultiplikativität aus Punkt 0 verträglich ist, ist noch nicht ausgeschrieben.
+  - (γ) Die Eichkovarianz von D (Q^pred, Rahmentags, linksmultiplikative Logarithmen relativ zum Lift) ist behauptet, nicht am Text geprüft.
+- P4: ~~h_loc-Reparatur schließt die Maskenlücke~~. Der Term (F_i(s)−F_i^0)·1{Ring} liest weiterhin alle Ringselektionen, auch unselektierte Tests, deren c_w(U) aktive z liest. Zwei Polymere können dasselbe s_w teilen, und Schritt (iv) fällt. Die Lücke ist real; Pflicht 4 bleibt **OFFEN**.
+  - Kandidat (Refuter und eigene Prüfung, unbewiesen): Möbius-Inversion des bedingten lokalen Marginals φ_i nach der Menge T der selektierten Ringtests: φ_i(Sel∩Ring) = Σ_{T⊆Sel∩Ring} ψ_i(T), ψ_i(T) = Σ_{T'⊆T}(−1)^{|T∖T'|}φ_i(T').
+  - ψ_i(T) liest nur „T selektiert“, also s_w = 1 für w ∈ T. Unselektierte Tests und ihre c_w(U) werden nicht gelesen; ψ_i(∅) = F_i^0. Komponenten, die T trifft, werden angeheftet.
+  - Die Entropie 2^{|T|}, die Wahlen von T im Ring (≤ C B⁴ Adressen) und die lokale Abhängigkeit müssen gegen e^{−κ''βt_f²} je selektiertem Test aufgehen.
+  - Zu prüfen: Liest ψ_i(T) wirklich keine c_w(U) unselektierter Tests (diese bleiben eigene Faktoren an w)? Wird kein s_w von zwei Polymeren gelesen?
+- Hash: Die lokale Kopie main.txt hat einen anderen sha256 als der zitierte a9ce659…, da dieser für das HTML-Original gilt. Die Zeileninhalte stimmen.
+Status nach Refuter: Pflicht 1 BEWIESEN (mit 2δ); Pflicht 3 BEWIESEN modulo Lemma 11.13 und Astra; Pflicht 2 BEDINGT auf (α)–(γ); Pflicht 4 OFFEN (Möbius-Kandidat). Konfidenz D243 von 0.7 auf 0.6. R3 OFFEN; Theorem A nicht behauptet.
+
+## D244 — Ringtests: Möbius-Identität, harter Kern statt Doppelmarginalisierung; Jet-Punkte α–γ (2026-12-13)
+Quellen: Owner-Nachricht D244; D220, D222, D243 mit Refuter; Manuskript (main.txt, sha256 b5c0f0315ff18b54…):
+- ch(u) = n_G^{−1/2}‖u−1‖_F (Z. 1395);
+- (5.4)/(5.5) Prädiktor (Z. 3160–3182);
+- aktive Koordinaten (Z. 10741–10745);
+- h_loc (Z. 11078–11080);
+- Step 8 (Z. 11690–11697);
+- Cutoff-Reste (Z. 11139–11156).
+Kein Rust. D154/R2/R1-b eingefroren, R3 OFFEN.
+Vorhersage: (a) Die Owner-Identitäten sind exakt (0.9). (b) Die Abhängigkeit vom Ring ist bei korrekter Buchführung eine Schnittbedingung mit der 10B-Umgebung der Komponente, keine Fernabhängigkeit (0.6). (c) Der Kotecký–Preiss-Kriterium-artige Abschluss rechnet jeden selektierten Test genau einmal ab (0.7). (d) α schließt mit (5.5) und dem bi-invarianten ch (0.7).
+0. Owner-Identitäten ✓ (BEWIESEN):
+   - Möbius über die Boolesche Algebra: φ_i(S) = Σ_{T⊆S}d_i(T), also φ_i(s) = Σ_T d_i(T)Π_{w∈T}s_w.
+   - Pro Test gilt Σ_{s_w}c_w^{1−s_w}(1−c_w)^{s_w}f(s_w) = f(0) + p_w·[f(1)−f(0)]. Iteriert ergibt das E_s F = Σ_G Π_{w∈G}p_w·d_F(G).
+   - Für F = Πφ_i gilt d_F(G) = Σ_{T_1∪…∪T_m=G}Π d_i(T_i), weil s_w² = s_w gilt (Vereinigungsfaltung). Das ist die Owner-Formel; p_w steht genau einmal je Test in der Vereinigung ✓.
+   - |d_i(T)| ≤ 2^{|T|}sup_Q|φ_i(Q)| ✓, und (1+2ε)^N − 1 ≤ 2Nε·e^{2Nε} ✓.
+1. Präzisierung der Abhängigkeit (Punkt 1 des Auftrags):
+   - Eine Koordinate x ist genau dann eingefroren, wenn ein selektierter Test im Abstand ≤ 10B liegt (Z. 10743).
+   - Nach D243-R (Fenster plus 2δ-Kragen in S_i) hängt der Faktor i von der Selektion nur ab über (i) die Aktivität der Koordinaten in seinen Fenstern und (ii) die Retention von Zeilen mit Anker in S_i.
+     - (i) ändert sich nur, wenn N_{10B}(A) ∩ S_i ≠ ∅.
+     - (ii) ändert sich nur, wenn ein Anker z ∈ S_i ∩ A liegt.
+   - Also gilt: F_i^{(s)}|_{S_i} = F_i^0 (maskenfrei), falls S_i ∩ N_{10B}(A) = ∅ für alle selektierten Komponenten A. Sonst hängt F_i nur von den Komponenten ab, die S_i schneiden.
+   - ~~D243-4: Fernabhängigkeit über einen (11B+2δ)-Ring außerhalb S_i~~ [D244: Die Abhängigkeit ist eine Schnittbedingung mit N_{10B}(A); der „Ring“ war eine Überschätzung].
+   - In Möbius-Sprache: d_i(T) = 0, sobald ein w ∈ T mit N_{10B}(w) ∩ S_i = ∅ existiert. Die Koeffizienten lesen dieselben Feld-, Haar- und Tagdaten wie F_i, nämlich S_i ∪ N_{10B}(T).
+2. Doppelzählung vermeiden, exakt und ohne hypothetische Masken:
+   - Ungewählte Cutoffs werden geschrieben als c_w = 1 − p_w (Manuskript: „cutoff remainders are departures from one“, Z. 11156). Damit gilt Z = Σ_{s,R⊆W∖s}(−1)^{|R|}∫dν_s Π_{w∈s∪R}p_w·Π_M(1+K_M^{(s)}).
+     - Die 1 liest nichts. p_w für w ∈ R ist ein lokaler Abweichungsfaktor am Ort w (liest aktive z nahe w). Er ist ein gewöhnliches Polymer.
+     - Damit fällt der Einwand des D243-Refuters weg, ein unselektiertes c_w(U) werde von zwei Polymeren gelesen.
+   - Die Abwesenheit selektierter Tests nahe S_i ist KEINE gelesene Variable, sondern harter Kern. Definiere Cluster als Zusammenhangskomponenten der Relation „Träger schneiden sich, oder S_M ∩ N_{10B}(A) ≠ ∅“.
+     - Jeder selektierte Test gehört zu genau einer Komponente und diese zu genau einem Cluster. Sein p_w steht also genau EINMAL im Produkt; s_w² = s_w ist automatisch erfüllt.
+     - Jedes K_M^{(s)} hängt nur von Komponenten im eigenen Cluster ab, also nur von Clusterdaten.
+     - Bei fester Sektorwahl faktorisieren verschiedene Cluster (Step 9, Haar-Produkt, D243-R P1), und Σ_s wird zur Summe über kompatible Clusterfamilien.
+     - Das ist keine neue Polymerklasse: Komponententräger = N_{10B}(A) ⊆ N_{h_loc B}(A) mit h_loc ≥ 10 + (2δ+2)/B, also die vom Text frei gelassene Konstante.
+   - Uniforme Zulässigkeit (Punkt 2 des Auftrags): In dieser Form wird jedes φ nur in seinem tatsächlichen Sektor ausgewertet. Hypothetische Masken Q ⊊ s treten nicht auf.
+     - Die explizite Möbius-Variante müsste φ_i(Q) für Q ⊊ s auswerten. Dort sind Links nahe w ∈ s∖Q aktiv statt eingefroren. Die Werte sind nur über die Uniformität von Lemma 11.14 in allen Sektoren definiert, und die tatsächliche Integration in Sektor s braucht ohnehin den Verbund mit A.
+     - Deshalb wird der harte Kern verwendet, nicht die explizite Möbius-Summe. Die Möbius-Identität dient nur als Buchführung (Punkt 0) und zeigt, dass jeder Test einmal abgerechnet wird.
+3. Kosten je Test, Vielfachheit, verankerte Abschätzung (Punkte 3–5 des Auftrags):
+   - Trägerkosten: N_{10B}(w) ist durch ≤ (⌈21B/(2B+1)⌉+1)⁴ ≤ 12⁴ Radius-B-Blöcke überdeckt, das Gewicht ist ≤ e^{(σ+3+η)·12⁴}.
+   - Adressen: Testadressen je Block ≤ C_{j,ℓ}B⁴ (feine Plaketten, Mismatchkanten, grobe Plätze). Testadressen w mit N_{10B}(w) ∩ S_i ≠ ∅: N_i ≤ C_{j,ℓ}·12⁴·B⁴·s_i.
+   - Einzelmarginal mit Gewicht (Owner-Formel): Σ_{T≠∅}2^{|T|}ε_w^{|T|} ≤ 2N_iε_w·e^{2N_iε_w}, mit ε_w = e^{(σ+3+η)12⁴ − κ''βt_f²}. Das geht für β̂ → ∞ gegen null, weil βt_f² = (M^cut_{m+1})² schneller wächst als jede Potenz von B ✓.
+   - Mehrere Marginale, ohne Doppelabrechnung: Kotecký–Preiss mit a(A) := ½κ''βt_f²|A| für Komponenten und a(M) := η·cov(M) für Kleinfeldpolymere.
+     - Für eine Komponente A: Σ_{M ∼ A}|K_M|e^{a(M)} ≤ (Blöcke von N_{10B}(A))·sup_Block Σ_{M∋Block}|K_M|e^{η cov} ≤ 12⁴|A|·(2B+1)⁴·η/(2B+1)⁴ = 12⁴η|A|, nach Lemma 13.4.
+     - Für ein Kleinfeldpolymer M: Σ_{A∼M}|ρ(A)|e^{a(A)} ≤ N_M·e^{(σ+4)12⁴ − ½κ''βt_f²} ≪ η.
+     - Die Unterdrückung jedes Tests steht nur in ρ(A), also einmal. Die Anheftungsentropie aller von ihm abhängigen Marginale ist ≤ 12⁴η je Test und wird aus a(A) bezahlt, nicht aus der Gewichtsreserve.
+     - Bedingung: (κ − κ'_B − ½κ'')βt_f² ≥ (σ+4)12⁴ + 12⁴η + log C_{j,ℓ}B⁴. Erfüllbar durch Erhöhung der Kopplungsschwelle (Step 8, Z. 11690–11697).
+   - Unterdrückung je unterschiedlichem Test nach Überlappung: Feine Plaketten und Mismatchkanten tragen eigene Quadratterme, sodass verschiedene Tests verschiedene Terme haben. Step 8 gibt (κ−κ'_B)βt_f²|A| linear in |A| (Text).
+   - Die Abweichungspolymere p_w (w ∈ R) haben Gaußschwanz e^{−c(M^cut)²} und laufen in der bestehenden Cutoff-Rest-Behandlung.
+   - Ergebnis Pflicht 4: Exakte Faktorisierung nach Allokations-, Haar- und Tag-Integration, mit dem ursprünglichen Anheftungsbudget (η, Lemma 13.4). Die Mehrkosten trägt allein die Large-Field-Unterdrückung. BEDINGT auf (P) (D220), h_loc ≥ 10 + (2δ+2)/B, die Linearität von Step 8 in |A| und KP-Konvergenz in der Form von Lemma 13.4.
+4. Pflicht 2, Punkt α (BEWIESEN unter (P)):
+   - Die Konnektoren Y_{e,z} = h_{y,z}·(Transport)·h_{y+e,z}^{−1} (5.4) unterscheiden sich für verschiedene z ∈ supp w^av um Holonomien feiner Schleifen der Länge ≤ C_{j,ℓ}.
+   - Auf nicht verschwindenden Termen gilt ch(U_p) < t_f/2. ch ist eine bi-invariante Metrik zur 1 (Z. 1395) und erfüllt die Dreiecksungleichung. Daraus folgt ch(Y_{e,z}Y_{e,0}^{−1}) ≤ C_{j,ℓ}t_f, und für die Frobenius-Projektion (5.5) ch(Q_e^{pred}Y_{e,0}^{−1}) ≤ 2C_{j,ℓ}t_f.
+   - Im zyklischen Produkt um eine grobe Plakette heben sich die Rahmen h auf. Π_eY_{e,0} ist die Holonomie einer feinen ℓ×ℓ-Schleife, ein Produkt von ≤ ℓ² konjugierten Plaketten ⇒ ch ≤ ℓ²t_f/2.
+   - Mit V_e = ε_eQ_e und ch(ε_e) = n_e ≤ 2Wt_f folgt ch(V_p) ≤ (8W + 8C_{j,ℓ} + ℓ²/2)·t_f. Grobe Plaketten fern von Selektionen sind also linear klein in t_f, ohne A_c ✓.
+5. Pflicht 2, Punkt β (BEWIESEN):
+   - Pro Anker o gilt (G_oH G_o^{−1})^m_{oo} = g_o(H^m)_{oo}g_o^{−1} für jede blockdiagonale orthogonale Eichung G_o. Damit ist tr(H^m)_{oo} invariant, und Σ_o tr(·)_{oo} = Tr ist exakt.
+   - Ankergewichtete Norm N_{v,o,q}(X) := sup_x Σ_y|X_xy|e^{v·d(x,y)}(1+d(o,x))^{−q}.
+     - In der am Anker o gewurzelten groben Axialeichung gilt N_{v',o,q}(ΔJ) ≤ C·t mit q = 2+q_path (Punkt 4 und Pfadkoeffizienten).
+     - Aus |(J_Y^n−J_0^n)_{oo}| ≤ Σ_i Σ_{x,y}|(J_Y^i)_{ox}||ΔJ_{xy}||(J_0^{n−1−i})_{yo}| und (1+d(o,x))^q ≤ C_q(v−v')^{−q}e^{(v−v')d(o,x)} (manuskripteigene Ungleichung 1+d(o,i') ≤ (1+d(o,i))(1+d(i,i')), Z. 11004) folgt |·| ≤ n·a^{n−1}·C_q(v−v')^{−q}·C t.
+     - Der Polynomverlust tritt EINMAL je Term auf, nicht n-mal. Punkt 0 aus D243 gilt damit verankert mit dem Faktor C_q(v−v')^{−q}.
+6. Pflicht 2, Punkt γ (BEDINGT auf D216):
+   - Benötigt wird nur Kovarianz unter blockkonstanten (groben) Eichtransformationen. Baumlinks 1 ↦ g·1·g^{−1} = 1 ✓.
+   - Lift und aktive Logarithmen: a_e ↦ Ad(g_x)a_e ✓.
+   - Zeilen: L^path ist kovariant (Transporte). Für log(V_eQ_e^{−1}) gilt Kovarianz, falls Q_e ↦ g_yQ_eg_{y+e}^{−1}. Das ist genau die Eigenschaft, aus der D216 die Eichinvarianz der Tests n_e erhält.
+   - Cutoffs sind invariant (D216). Der hyperkubische Mittelwert ist eine Linearkombination kovarianter Zeilen am selben Anker, die Wurzelnormierung skalar ✓.
+   - Die Rahmentags sind diskrete Labels, und ihre Rahmen sind feine Transporte, also kovariant.
+   - Zu prüfen bleibt die Kovarianz der Frobenius-Projektion in (5.5) unter Links-/Rechtsmultiplikation: argmin‖gȲh − u‖ = g·argmin‖Ȳ − u‖·h, denn ‖·‖_F ist bi-invariant ✓, also erfüllt.
+Ergebnis: (a) ✓, (b) ✓ (der Ring war eine Überschätzung), (c) ✓, (d) ✓.
+Status:
+- D243-Pflicht 4: BEDINGT erfüllt (harter Kern, (P), h_loc ≥ 10 + (2δ+2)/B, Step 8 linear).
+- Pflicht 2: α BEWIESEN unter (P), β BEWIESEN, γ BEWIESEN modulo D216 und (5.4)-Rahmenkovarianz.
+- Pflicht 2 insgesamt BEDINGT auf (P) und D216.
+- Konfidenz 0.65. R3 OFFEN; Theorem A NICHT behauptet.
+
+**D244-Refuter (frischer Kontext): prototype, 0.55.** Bestätigt:
+- Punkt 0 (Möbius-Identität, Vereinigungsfaltung).
+- Punkt 1: Alles selektionsabhängige liegt in N_{10B}(A) (Z. 10743; Konsistenz (i) reicht bis 5B, Z. 10225–10233).
+- Step 8 ist linear in |A| mit der Hülle e^{−κ''_Bβt_f²|A|} (Z. 11717–11727).
+- α: Die Rahmen sind pro grobem Platz indiziert (Z. 3150–3160) und heben sich auf. Die Konstante 8W+8C+ℓ²/2 stimmt.
+- β (Polynomverlust einmal je Term) und γ (bi-invariante Projektion).
+Korrekturen [D244-R]:
+- E1: ~~Clusterrelation S_M ∩ N_{10B}(A) ≠ ∅~~. Der Komponentenfaktor liest seine vergrößerte Umgebung mit ringförmigen affinen Resten (Z. 11704–11707). Step 9 faktorisiert nur über disjunkte vollständige Lesemengen (Z. 11739–11747).
+  - Richtig: **S_M ∩ N_{h_loc B}(A) ≠ ∅**, mit h_loc ≥ 10 + (2δ+2)/B.
+  - Blockzahl: ≤ (2h_loc+3)⁴ statt 12⁴, eine Konstante, da δ ≤ B/10⁵ + j + 13.
+  - Zur Nachprüfung des Refuters: Die Retention von Zeilen ist im Text nicht schärfer definiert (Z. 9979, 10743, 10822). Zeilen mit Anker in S_i, deren Stencil eingefrorene Links liest, haben ihren Stencil wegen des 2δ-Kragens in S_i und lesen also S_i ∩ N_{10B}(A). Unter E1 ist das ohnehin von der Clusterrelation erfasst.
+- E2: ~~„ch(U_p) < t_f/2 auf nicht verschwindenden Termen“ für α~~. Das gilt nicht in den R-Termen (p_w = 1 − c_w ≠ 0 bei großem ch). Diese Terme sind aber lokale Abweichungspolymere am Ort w.
+  - Ketten, deren Träger ein R-Polymer schneidet, gehören zu dessen Cluster.
+  - Für Ketten in R-freien Bereichen gilt die Prämisse. Alternativ geben die Chart-Cutoffs |u_e| < 2a_*t_f (Z. 11142–11150) ch(U_p) ≤ C·a_*·t_f.
+  - Die Linearität in t_f bleibt, die Konstanten ändern sich. α: BEDINGT (Text-Repair), nicht BEWIESEN.
+- E3: ~~Einzelmarginal-Möbiusschranke als Teil des Beweises~~. Sie benutzt hypothetische Masken und gilt nur unter der Uniformität von Lemma 11.14 über alle Sektoren. Sie wird für den Beweis nicht gebraucht und dient nur als Plausibilitätsrechnung für die Owner-Formel.
+- E4: ~~„ursprüngliches Anheftungsbudget η unverändert“~~. Lemma 13.4 verbraucht η in seiner Hypothese (Z. 13468–13472).
+  - Repair ohne Gewichtsreserve: Die Kleinfeldaktivitäten werden so klein gefordert, dass die verankerte Summe ≤ η/2 ist. Das ist möglich, weil sie potenzklein bzw. e^{−cB}-klein sind (Schwellenerhöhung, keine Gewichtsänderung). Die andere Hälfte trägt Σ_{A∼M}.
+  - Im KP-Kriterium für A fehlte der Term A′–A. Er lautet Σ_{A′∼A}|ρ(A′)|e^{a(A′)} ≤ (2h_loc+3)⁴|A|·C B⁴·e^{(σ+4)(2h_loc+3)⁴ − ½κ''_Bβt_f²} ≪ a(A).
+- E5: ~~(κ−κ'_B−½κ'')~~. Richtig: ½κ''_Bβt_f² ≥ (σ+4)(2h_loc+3)⁴ + (2h_loc+3)⁴η + log(C B⁴ h_loc⁴) + 1. Die Hülle κ''_B stammt aus Step 8.
+Status nach Refuter:
+- Pflicht 4: BEDINGT (Cluster über N_{h_loc B}, (P), Step 8, η/2-Aufteilung über Aktivitätskleinheit).
+- Pflicht 2: α BEDINGT (R-Polymer-Cluster bzw. Chart-Cutoffs), β BEWIESEN, γ BEWIESEN modulo D216.
+- Keine der Korrekturen ist fatal. Konfidenz 0.6. R3 OFFEN; Theorem A NICHT behauptet.
+
+## D245 — Gemeinsame Cluster- und Anheftungsschätzung; α über exakte Sektorreduktion (2026-12-13)
+Quellen: Owner-Nachricht D245; D244 mit Refuter; Manuskript (main.txt, sha256 b5c0f0315ff18b54…):
+- Def. 11.11 (Z. 10218–10245);
+- v_c gekappt durch Ct_f (Z. 10104–10120);
+- Step 8 (Z. 11690–11727);
+- Lemma 13.4 (Z. 13455–13500).
+Kein Rust. D154/R2/R1-b eingefroren; R3 OFFEN; keine neue Polymerklasse, keine Gewichtsreserve.
+Vorhersage:
+- (a) Die Owner-Majorante C B⁴h⁴·e^{V_h(σ+4+η)−½κ''βt²} ist bis auf zwei Punkte richtig: den Vorfaktor (2B+1)⁴ aus Lemma 13.4 und einen Entropieterm für Komponenten mit |A| > 1 (0.6).
+- (b) α braucht keine Feinfeld-Cutoffs im Term selbst (0.55).
+- (c) Die Schwelle ist entlang der Trajektorie monoton erfüllbar (0.8).
+1. Objekte und Verbindungen (erschöpfend):
+   - Kleinfeldpolymere M: Manuskriptfaktoren, Determinantenketten (D243 Pkt. 2/3), R-Ketten, Dichteketten.
+   - Cutoff-Restpolymere p_w für w ∈ R mit Träger am Ort w (Chart/Plakette). Sie sind gewöhnliche Kleinfeldfaktoren (Z. 11156).
+   - Komponenten A sind Zusammenhangskomponenten der selektierten Tests (h_loc-Umgebungen schneiden sich), mit Träger N_{h_loc B}(A).
+   - Verbindungen:
+     - M∼M′: Träger schneiden sich (bestehend).
+     - M∼A: S_M ∩ N_{h_loc B}(A) ≠ ∅ (D244-R E1).
+     - A∼A′: Die h_loc-Umgebungen schneiden sich. Solche A, A′ wären per Definition EINE Komponente, also ist dies harter Kern.
+   - Geteilte selektierte Tests: Die Komponenten partitionieren die Menge s. Jeder Test gehört zu genau einer Komponente; seine Unterdrückung steht genau einmal in ρ(A) ✓.
+2. Komponentenbeitrag zur verankerten Summe (Lemma-13.4-Form), Vorhersage (a):
+   - Komponenten mit |A| = n, deren Umgebung einen festen Block trifft: Wurzeltest unter ≤ C_{j,ℓ}B⁴V_h Adressen.
+   - Zusammenhangsentropie (Tierzählung) ≤ (eΔ)^{n−1}, mit Δ := C_{j,ℓ}B⁴(4h_loc+3)⁴ Tests im Verbindungsabstand 2h_locB.
+   - Gewicht: |ρ(A)| ≤ e^{−κ''_Bβt_f²n} (Step 8, Z. 11723–11727) mal Trägergewicht e^{(σ+3+η)V_h n}. Der Faktor (1+s_M)^d aus Step 8 ist ≤ d!e^{s_M}, das ist das „+1“ in σ+4.
+   - Aufteilung κ''_Bβt_f² in drei Drittel:
+     - (K1) ⅓κ''_Bβt_f² ≥ V_h(σ+4+η) + log(4C B⁸V_h) + max{1, log(2/η)};
+     - (K2) ⅓κ''_Bβt_f² ≥ log(2eΔ);
+     - (K3) ⅓κ''_Bβt_f² ≥ V_hη.
+   - Unter (K1)+(K2): (2B+1)⁴·Σ_{A∋b} ≤ (2B+1)⁴·C B⁴V_h·Σ_n(1/2)^{n−1}·x ≤ η/2, mit x = e^{V_h(σ+4+η)−⅓κ''βt²}.
+   - Abweichung von der Owner-Fassung (a ✓): B⁴ → B⁸ wegen des (2B+1)⁴-Vorfaktors, h⁴ → V_h, und der Zusatzterm (K2) für n > 1. Die Owner-Bedingung mit max{1, log(2/η)} ist in (K1) enthalten.
+3. Kleinfeld-Hälfte, unabhängig ≤ η/2:
+   - (2B+1)⁴·sup_bΣ_{M∋b}|K_M|e^{(σ+3+η)cov} ≤ η/2.
+   - Alle Kleinfeldaktivitäten sind klein, keine wird nur beschränkt:
+     - P_j(t_{m+1}+g) (Manuskript, D243);
+     - C_stage poly(B)^{2k−1}(t+g) (Determinantenketten);
+     - C B⁴ρ_R^n (R-Ketten);
+     - Gaußschwanz e^{−c(M^cut)²} (p_w).
+   - Also wird η/2 durch Schwellenerhöhung erreicht, ohne Gewichtsänderung.
+   - Dieselbe Reserve wird nicht zweimal benutzt: Die η/2-Hälften stammen aus getrennten Quellen, Aktivitätskleinheit bzw. Energie (K1).
+   - Kreuzterme, KP aus Sicht einer Komponente:
+     - Σ_{M∼A}|K_M|e^{a(M)} ≤ V_h|A|·η/2 ≤ ⅓κ''βt²|A| nach (K3).
+     - Σ_{A′∼A} ≤ V_h|A|·η/2·(2B+1)^{−4}, ebenfalls ≤ (K3).
+   - Abhängigkeit: Die Restbehandlung der Fractional Attachment Reserve (D233-(b)) wird hier nicht neu abgewickelt. Die η/2-Kleinfeldforderung setzt voraus, dass dort keine weitere η-Abbuchung erfolgt (OFFEN, D233-(b)).
+4. α über exakte Sektorreduktion (löst D244-R E2), Vorhersage (b):
+   - Sei r_α der Prädiktor-/Patchradius (≤ j+8 grob, D242-N2) und Bad(V) := {grobe p: ch(V_p) > C_αt_f}, mit C_α = 8W + 8C_{j,ℓ} + ℓ²/2 aus D244 Pkt. 4.
+   - Lemma: Liegt kein selektierter Test im Abstand r_α eines p ∈ Bad(V), so verschwindet der Sektorintegrand identisch in U. Beweis:
+     - Die Faktoren c_w der nahen unselektierten Tests sind nur dann > 0, wenn ch(U_p′) < t_f/2 und n_e < 2Wt_f gelten (P).
+     - Daraus folgt ch(V_p) ≤ C_αt_f nach D244 Pkt. 4. Widerspruch.
+   - Also ist Σ_s = Σ_{s überlebend} exakt, und erst danach wird c_w = 1−p_w entwickelt.
+   - Folge: Jede Kette außerhalb aller N_{h_loc B}(A) (mit h_locB ≥ r_α + 2δ) sieht nur gutes V. Die α-Schranke C_αt_f gilt dann deterministisch als Eigenschaft von V, unabhängig von R-Termen. Der Einwand E2 entfällt (b ✓).
+   - Kontakte mit p_w-Polymeren sind gewöhnliche Trägerschnitte M∼M′ und laufen in der Kleinfeld-Hälfte.
+   - Die Überdeckungsbedingung „jedes p ∈ Bad(V) liegt in N_{r_α} einer Komponente“ ist eine Pflichtüberdeckung bei festem V. Sie wird durch Wurzelcluster an Bad(V) dargestellt: Clustergas im Komplement plus KP-Quotient nahe den Wurzeln.
+     - Das entspricht Def. 11.11(iii) (A_c in A^{[5B]}): Schlechte grobe Plaketten fern von Selektionen kommen im Träger gar nicht vor.
+     - Die genaue Übereinstimmung mit der Output-Large-Field-Behandlung des Manuskripts ist NICHT am Text geprüft (discovery: `grep -n "A_c\|output large" main.txt` im Bereich 13300–13700).
+5. Trajektorie, Vorhersage (c):
+   - βt_f² ≍ (M^cut_{m+1})² = exp(2(log log β̂_{m+1})²); β/β̂ ist stufenbeschränkt (Lesart).
+   - ~~h_loc ≤ 11 für B ≥ B₀ … V_h ≤ 25⁴~~ [D248-R: h_loc = 12, V_h = 27⁴, unter der Eintrittsbedingung B ≥ 2(j+14)/(1−2·10⁻⁵)]. Weiterhin eine Konstante.
+   - κ''_B ∈ (κ'_B, κ) wird einmal fest gewählt (z. B. ≥ κ/2, Step 8).
+   - Die rechten Seiten von (K1)–(K3) sind O(log B) = O(log log β̂).
+   - β̂_m wächst monoton (β̂_{m+1} = β̂_m + κ_G ln ℓ), und die Differenz linke minus rechte Seite ist für β̂ ≥ β̂_* wachsend. Ist sie an der Anfangsschwelle erfüllt, gilt sie für alle m ✓.
+Status:
+- Pflicht 4: BEDINGT erfüllt auf (P), (K1)–(K3), Step 8 linear und die D233-(b)-Abhängigkeit.
+- Pflicht 2: α BEDINGT (Pflichtüberdeckung ↔ Def. 11.11(iii)), β BEWIESEN, γ modulo D216.
+- Konfidenz 0.6. R3 OFFEN; Theorem A NICHT behauptet.
+
+**D245-Refuter (eingeschränkter Umfang): research, 0.6.**
+Punkte 1–3 und 5 haben nach den folgenden Korrekturen prototype-Niveau. Punkt 4 ist eine Skizze. Bestätigt sind:
+- harter Kern A∼A′ (jeder Test wird einmal abgerechnet);
+- Tierzählung (eΔ)^{n−1};
+- die (1+s_M)^d-Absorption (Manuskript selbst: C_{j,η}e^{ηs_M}, Z. 13690);
+- die η/2-Halbierung (Lemma 13.4, Z. 13470);
+- das Verschwindungslemma;
+- κ uniform in B (Z. 10285–10288), daher wird die Schwelle schließlich erfüllt.
+
+Korrekturen [D245-R]:
+- Konstante: ~~C in (K1)~~ → 81C, weil (2B+1)⁴ ≤ 81B⁴. Kosmetisch.
+- Kreuzterm A′∼A: ~~Faktor (2B+1)^{−4}~~ entfällt; richtig ist V_h|A|η/2. Beide Kreuzterme passen genau in (K3).
+- ~~„keine Reserve doppelt“~~ als Wortlaut. (K3) ist eine zweite Zahlung aus der Energie, nicht aus der Gewichtsreserve. Nichts wird doppelt benutzt, aber es gibt zwei Energieposten.
+- ~~„an Anfangsschwelle erfüllt ⇒ für alle m“~~ ist unbegründet. Gezeigt ist nur, dass die Schwelle schließlich erfüllt wird. Das genügt der Manuskriptpraxis: die Anfangsschwelle β̂₀ ≥ β̂_* erhöhen, sodass alle β̂_m ≥ β̂_* sind, denn β̂_m wächst.
+- G1 (am Text geprüft, Z. 13698–13714): Das Manuskript verschmilzt Lesungen, die eine Komponente treffen, in deren lokalen Faktor („keep all reads meeting this component in its local factor … After adjoining every large-field component met by the reads, A_c = ∅ means that these reads avoid output flags“).
+  - Reparatur ohne Reichweitenschranke: Das verschmolzene Objekt ist ρ(A)·Π_{M∼A}K_M. Die Summe über angeheftete Mengen ist ≤ Π(1 + Σ_{M∼A}|K_M|e^{(σ+3+η)cov(M)}) ≤ e^{V_h|A|η/2}. Das ist genau der (K3)-Posten.
+  - Die zusätzliche Trägerlänge der Lesungen bezahlt deren eigenes Gewicht e^{(σ+3+η)cov(M)} in der Kleinfeld-Aktivitätsschranke.
+  - cov ≤ V_h|A| und Δ betreffen nur die Testverbindung der Komponente, die durch Verschmelzung nicht verändert wird.
+  - G1: BEDINGT geschlossen.
+- Punkt 4 / α: ~~Sektorreduktion mit Pflichtüberdeckung an Bad(V)~~ [D245-R: unnötig und mit vorzeichenbehafteter Inklusion–Exklusion unbewiesen]. Ersetzt durch den Mechanismus des Manuskripts (Z. 13698–13714):
+  - Grobe Flags (ch(V_p) > t_c = t_m) sind Selektionen A_c, also Komponenten mit eigener Energie (K^loc_c, Z. 10125–10130).
+  - Lesungen, die eine Komponente treffen, werden verschmolzen. Bei A_c = ∅ vermeiden die Lesungen alle Ausgabe-Flags.
+  - Jede nicht verschmolzene Determinantenkette sieht also auf ihrem Träger ch(V_p) ≤ t_c, und zwar per Flag-Definition, ohne Feinfeld-Cutoffs und ohne R-Terme.
+  - Damit gilt α mit der Schwelle t_c statt C_αt_f, und t_c/t_f → 1 (Z. 10014). Der Einwand E2 entfällt.
+  - Die Rechnung aus D244 Pkt. 4 bleibt als Konsistenzprüfung stehen.
+  - Vorbehalte:
+    - Dass Ausgabe-Flags ÜBERALL definiert sind, nicht nur in A^{[5B]}, beruht auf der Lesart der exakten Überdeckung (Def. 5.2, Flags Z. 3290–3300), nicht auf einer Prüfung von Def. 11.11(iii) selbst.
+    - Dass V in diesem Schritt fest ist, ist Lesart (V ist Ausgabevariable).
+- Rest: Die Kleinheit der Kleinfeld-Hälfte für alle Polymergrößen unter e^{(σ+3+η)cov} ist behauptet und hängt an D233-(b).
+
+Status nach Refuter:
+- Pflicht 4: BEDINGT auf (P), (K1)–(K3) (81C), Step 8, G1-Verschmelzung und D233-(b).
+- Pflicht 2: α BEDINGT (Flag-Mechanismus, Lesart der überall definierten Ausgabe-Flags), β BEWIESEN, γ modulo D216.
+- Konfidenz 0.6. R3 OFFEN; Theorem A NICHT behauptet.
+
+## D246 — Fractional Attachment Reserve D233-(b): eine Lemma-13.4-Anwendung auf die vereinigte Markenfamilie (2026-12-13)
+Quellen: Owner-Nachricht D246; D233, D242–D245 mit Refutern; Manuskript (main.txt, sha256 b5c0f0315ff18b54…):
+- Flags und gesunde Träger (Z. 3286–3300);
+- Lemma 13.4 (Z. 13455–13500);
+- gewöhnliche Polymere und (13.3) (Z. 13392–13437);
+- Step 2 Reserve (Z. 13676–13690), Step 3 Komponenten (Z. 13698–13714);
+- „Reserve and supports“ und „Three factors“ (Z. 13896–13935);
+- Exponentenleiter (Z. 13994–14008).
+Kein Rust. D154/R2/R1-b eingefroren; R3 OFFEN; keine neue Polymerklasse, keine Gewichtseinheit.
+Vorhersage:
+- (a) Größenuniformität folgt aus Lemma 13.4 selbst, weil seine Hypothese auf ELEMENTAREN Marken steht und Polymere beliebiger Größe Bäume von Marken sind (0.75).
+- (b) Die neuen Marken aus D243–D245 fallen in bestehende Zeilen von (13.4) (0.7).
+- (c) Beide Flag-Annahmen sind am Text belegbar (0.7).
+- (d) K2/K3 aus D245 werden überflüssig, wenn selektierte Tests als Marken geführt werden (0.6).
+1. Flag-Annahmen aus D245 (c ✓, Text-BEWIESEN):
+   - Flag_m(U) sind ALLE Plätze mit einer anliegenden Plakette, deren Sehne t_m übersteigt. Die Definition ist global (Z. 3292–3295).
+   - Ein Polymer ist gewöhnlich, wenn seine vollständigen Lesemengen die Ausgabe-Flags meiden (Z. 13399). Terme, deren Lesungen eine Flag-Komponente treffen, bleiben an ihr angeheftet und erzwungen (Z. 13424–13427).
+   - Jede gewöhnliche Determinantenkette sieht also auf jeder Plakette, die an ihrem Träger anliegt, ch ≤ t_m = t_c. Das ist α.
+   - V fest: z_M(U) = ∫Π_aW_a(U,ζ)dν(ζ) ist eine Funktion des Ausgabefelds U, gemeint ist das Level-m-Feld, hier V. Integriert wird nur die Fluktuation ζ (Z. 13401–13405).
+   - Die Annahme „V fest“ ist damit Text, nicht Lesart. α ist BEWIESEN unter D244 Pkt. 4/5, β und D216.
+2. Größenuniformität (a ✓):
+   - Lemma 13.4 verlangt (2B+1)⁴sup_xΣ_{a∋x}v_ae^{η cov_B(Z_a)} ≤ η über eine Familie von MARKEN. Dann gilt T_⋆ ≤ v_⋆e^{η cov(Z_⋆)} für alle Wurzelbäume.
+   - Jede zusammenhängende Markenfamilie besitzt einen Spannbaum (Z. 13500 ff.). Daher ist sup_xΣ_{Polymere M∋x}(Polymergewicht) durch die Markensumme majorisiert, gleichmäßig in der Polymergröße.
+   - γ_sf auf Polymerebene folgt also aus der Markenhypothese, nicht aus Abschätzungen fester Größe.
+3. Die vereinigte Markenfamilie (vollständige Liste):
+   - (L1) Die Manuskriptfaktoren der Zeilen von (13.4): reguläre, Abweichungs- und Cutoff-Restfaktoren. Majorante ≤ P′_j𝔟^{−1/2} ≤ 𝔟^{−7/16} nach Schwellenerhöhung (Z. 13684–13688).
+   - (L2) Zentrierte Determinantenketten (D243 Pkt. 0/2, D244 β):
+     - ≤ C_stage poly(B)^{2k−1}(t_{m+1}+g) je Anker;
+     - Ketten jeder Länge sind im Markengewicht über N_v mit v = σ+3+η summiert, ihr Faktor ist (1−a)^{−2};
+     - wegen t_{m+1}/g → ∞ (Z. 13676) gilt t+g ≤ 2t = 2𝔟^{−1/2}M^cut, also dieselbe Zeile „centered determinant remainder P_j(t_{m+1}+g) ≤ P′_j𝔟^{−1/2}“. Keine neue Zeile (b ✓).
+   - (L3) R-Ketten, Dichteketten und linearer Gaußrest (D243 Pkt. 3): ≤ C B^pρ_R^n mit ρ_R ∝ e^{−cB} = 𝔟^{−c·log𝔟·(1+o(1))}. Das ist die Zeile „Gaussian-density and stationarity residuals P_jb^{c_res}e^{−c_tail B}“. Keine neue Zeile.
+   - (L4) Selektierte Tests w als Marken mit Träger N_{h_loc B}(w) und Gewicht v_w = e^{−κ₁βt_f²}·e^{(σ+3+η)V_h}, wobei κ₁ := κ'_B − r_j.
+     - Komponenten sind zusammenhängende Testfamilien, also Bäume von (L4)-Marken.
+     - Bäume mit Wiederholung liefern nur zusätzliche nichtnegative Terme. Jede tatsächliche Komponente erscheint über ihre Spannbäume ohne Wiederholung. Dort steht die Unterdrückung jedes Tests genau EINMAL (s_w² = s_w).
+     - Die Produktform e^{−κ''βt²|A|} = Π_w e^{−κ''βt²} der Step-8-Hülle (Z. 11723–11727) macht die Markenzerlegung zulässig.
+     - Damit erledigen sich die Tierzählung (K2) und der Anheftungsposten (K3) aus D245. Beide stecken in der Baumsumme von Lemma 13.4: Gelesene Kleinfeldmarken an einer Komponente sind Kinder ihrer Testmarken (d ✓).
+4. Die eine Ungleichung:
+   - Kleinfeld (L1–L3): Lesungen je Block ≤ C_{j,ℓ}B⁴ (Step 8). Damit gilt (2B+1)⁴Σ_{a∋x} ≤ 81B⁴·C_{j,ℓ}B⁴·C_stage(1−a)^{−2}·𝔟^{−7/16} =: C_jB⁸𝔟^{−7/16}.
+   - Mit fraktionalem Parameter 𝔥 = 𝔟^{3/8} („Three factors“, Z. 13918–13923) wird daraus C_jB⁸𝔟^{−1/16}. Also γ_sf ≤ C_jB^{p_j}𝔟^{−α_j} mit p_j = 4 und α_j = 1/16 (ohne 𝔥: 7/16).
+   - Komponenten (L4): Tests w mit N_{h_loc B}(w) ∋ x sind ≤ C_{j,ℓ}B⁴V_h. Damit gilt (2B+1)⁴Σ ≤ 81C_{j,ℓ}B⁸V_h·e^{(σ+3+η)V_h − κ₁βt_f²}.
+   - Hinreichend für (2B+1)⁴·Σ_{L1–L4} ≤ η/2 + η/2 = η:
+     **(S) C_jB⁸𝔟^{−1/16} ≤ η/2** und **(C) κ₁βt_f² ≥ V_h(σ+3+η) + log(162C_{j,ℓ}B⁸V_h/η).**
+   - (C) ersetzt (K1)–(K3) aus D245. Die Owner-Form von D245 ist darin enthalten, mit B⁸ statt B⁴. σ+3 statt σ+4, weil (1+s)^d aus der ungenutzten Trägereinheit bezahlt wird, nicht aus der Energie (Z. 13910–13912, 14007).
+   - Lemma 13.4 wird damit EINMAL auf die vereinigte Familie angewandt. Es gibt keine getrennten η-Abbuchungen, die doppelt zählen könnten.
+5. Keine Doppelzählung der Energie (Exponentenleiter, Z. 13994–14008):
+   - κ_B > κ'_B > r_j > r'_j > κ^pre. (C) benutzt nur κ₁ = κ'_B − r_j, und genau diesen Slot weist der Text der lokalen Vielfachheit selektierter Tests zu (Step 3).
+   - r_j − r'_j (Sammeln der L_x), κ^pre, die Fusionshälfte und e^{−κ_fus} (Lemma 13.12) bleiben unberührt.
+   - Die Trägerreserve: v = σ+3+η in N_v, η aus der „unused support exponent“ (Z. 13689). Die Einheit für (1+s)^d bleibt unberührt.
+6. Trajektorie:
+   - B = ⌈(log β̂)²⌉, 𝔟 ≥ β̂_m (Z. 13932: „≤ β̂_m^{−1/20}“). Daher C_jB⁸𝔟^{−1/16} → 0.
+   - κ₁βt_f² ≍ κ₁(M^cut_{m+1})² = κ₁e^{2(log log β̂)²} wächst schneller als jede Potenz von log B. h_loc ≤ 11, also V_h ≤ 25⁴. κ₁ ist B-unabhängig (κ uniform, Z. 10285–10288).
+   - Beide Bedingungen haben die Form f(β̂) ≤ η/2 mit f → 0 und schließlich monoton. Es gibt also β_j^{(b)} < ∞, sodass (S) und (C) für alle β̂ ≥ β_j^{(b)} gelten.
+   - Wegen β̂_m ↑ gelten sie dann für alle späteren m der Stufe. Das ist eine Eintrittsuntergrenze vom Typ m_j^F in D233-4, also Schwellenerhöhung in Manuskriptpraxis, keine numerische Schwelle.
+7. Was das für D233-(b) heißt:
+   - Die Lesart „(F1)/(F2) mit η = ½“ aus D233 wird ersetzt durch (S)+(C), mit beliebigem η aus der ungenutzten Trägereinheit.
+   - (F1) ist (S) ohne 𝔥, mit dem Vorfaktor (2B+1)⁴. (F2) ist der Fall „ein Test“ von (C).
+   - D233-(b): BEDINGT auf die Vollständigkeit der Markenliste (L1)–(L4), das heißt darauf, dass Lemma 13.8/13.11 keine weitere Markenart einführt, die nicht in eine Zeile von (13.4) fällt.
+Verbleibende genaue Hindernisse:
+- (i) Die Ein- und Zwei-Faktor-Terme haben keinen 𝔥³-Gewinn. Ihr Budget 15ε^pre_m/16 (Lemma 13.8) ist D233-(a) bzw. das Manuskript und wird hier nicht neu abgewickelt. Die Kettenlokalisierung (L2)/(L3) ändert diese Zeilen nicht, sondern verteilt sie nur auf Anker; ihre Summe ist die Manuskriptzeile.
+- (ii) Ob die Markenführung (L4) mit der Komponentenbehandlung über Lemma 11.14(ii) verträglich ist, wenn P_j(1+s_A)^{d_j} pro Komponente steht statt pro Test. Lesart: (1+s_A)^{d_j} ≤ C e^{s_A} aus der Trägereinheit, P_j wird in κ₁βt² absorbiert.
+Status:
+- D233-(b): BEDINGT (Markenvollständigkeit, (ii)).
+- D245-Pflicht 4: BEDINGT auf (P), (C), (S), Step 8, G1.
+- D243-Pflicht 2: α BEWIESEN (Text-Flags), β BEWIESEN, γ modulo D216.
+- Konfidenz 0.6. R3 OFFEN; Theorem A NICHT behauptet.
+
+**D246-Refuter: prototype, 0.55.**
+Bestätigt:
+- Punkt 1 (Flags global, V fest, α mit t_m).
+- Punkt 2 (Größenuniformität). Ungenannt war nur die Aufteilung P_j(1+s)^d je Marke über e^{ηs_M}, s_M ≤ Σcov (Text Z. 13689).
+- t+g ≤ 2t (t/g ≥ M^cut/√2).
+- Wiederholungen als obere Schranke.
+- Die Konstanten 81 und 162, σ+3 (Z. 13729, 14007).
+- Slot κ'_B − r_j (Z. 13996–13998); keine Doppelabrechnung.
+Korrekturen [D246-R]:
+- E1: ~~p_j = 4~~ → **p_j = 8**, passend zu B⁸ in (S).
+- E2: ~~„mit 𝔥 wird α_j = 1/16 (Gewinn)“~~. 𝔥 = 𝔟^{3/8} VERGRÖSSERT den Anheftungsparameter von 𝔟^{−7/16} auf 𝔟^{−1/16}. Das Manuskript benutzt es nur, um 𝔥^{−3} aus Termen mit ≥ 3 Faktoren zu gewinnen (Z. 13918–13926). 1/16 ist also die strengere Forderung der 𝔥-gewichteten Summen. (S) mit 𝔟^{−1/16} bleibt hinreichend für beide Lesarten.
+- E3: ~~„Lemma 13.4 EINMAL; keine getrennten η-Abbuchungen“~~ und ~~„(L1)–(L4) vollständig“~~.
+  - Lemma 13.8 ist eine eigene Lemma-13.4-artige Anwendung: L_x-Marken, Exponent σ+2 (Z. 14762–14770).
+  - Lemma 13.11 ist eine weitere: erzwungene und logarithmische Marken, Exponent σ+1, eigenes γ mit (2B+1)⁴γ ≤ ½ (Z. 15097–15106, 15285–15300).
+  - Das sind getrennte Anwendungen mit eigenen Exponenten (σ+3 → σ+2 → σ+1) und eigenen Schwellen. Jede Stufe verbraucht EINE Trägereinheit, keine wird doppelt benutzt.
+  - Richtig formuliert: D246 schließt die σ+3-Anwendung (Step 4). Die σ+2- und σ+1-Anwendungen schließt das Manuskript mit eigenen Schwellen.
+  - Die neuen Marken (L2)/(L3) treten in Lemma 13.8/13.11 nur über die bereits gebildeten Polymergewichte auf, nicht als neue Marken (Lesart, discovery: Z. 14762–14770 und 15097–15106 auf Determinanten- und Gaußrestbezüge prüfen).
+- E4 (Lücke (ii)): (L4) ist eine eigene Buchführung. Der Text führt die Testunterdrückung getrennt (Z. 13512–13514) und e^{−r_j} einmal je Komponente (Z. 13750).
+  - Reparatur: P_j(1+s_A)^{d_j} ≤ P_jC_{j,δ}e^{δs_A} ≤ Π_{w∈A}[P_jC_{j,δ}e^{δV_h}], denn |A| ≥ 1, P_j ≥ 1 und s_A ≤ V_h|A|.
+  - **(C′) κ₁βt_f² ≥ V_h(σ+3+η+δ) + log(162C_{j,ℓ}B⁸V_h/η) + log(P_jC_{j,δ}) + M_{11.12}**, wobei M_{11.12} der Logarithmus der Allokationsvielfachheit je Test aus Lemma 11.12 ist (Textslot κ'_B − r_j, Step 3).
+  - log P_j = o(log𝔟) und M_{11.12} = O(log B). Die linke Seite ≍ e^{2(log log β̂)²}. Also gilt (C′) schließlich.
+  - Offen bleibt die explizite Herleitung von ∫g_A ≤ Π_w[C′e^{−κ'_Bβt²}e^{δ cov N(w)}]Πf_a einschließlich des Nachbarschaftsradius, der vor Lemma 11.14 die Komponenten definiert (discovery).
+- E5: ~~poly(B)^{2k−1} hängt von der Kettenlänge ab~~ [Refuter-Lesefehler]. k ist der Gruppierungsexponent J = H^k, eine Stufenkonstante (D242-Wahl (ii)). Die Kettenlänge n wird geometrisch über a^n summiert. poly(B)^{2k−1} ist also eine FESTE Potenz von B je Stufe, im Sinne von Z. 13612.
+  - Die geometrische Summe selbst ist D243 Pkt. 0 (vom Refuter dort bestätigt) und nicht am Manuskript geprüft. Das ist korrekt vermerkt.
+Status:
+- D233-(b) für die σ+3-Anwendung: BEDINGT auf (S), (C′) und die explizite ∫g_A-Faktorisierung je Test (E4).
+- Die σ+2- und σ+1-Anwendungen: Manuskript (ZITAT-Lesart), neue Marken treten dort nicht als Marken auf (Lesart).
+- Konfidenz 0.55. R3 OFFEN; Theorem A NICHT behauptet.
+
+## D247 — Energetische Faktorisierung pro Test (D246-(ii)); nachgelagerte Lemmata; Platzzählung D233-(d) (2026-12-13)
+Quellen: Owner-Nachricht D247; D246 mit Refuter; D190, D202, D224, D233; Manuskript (main.txt, sha256 b5c0f0315ff18b54…):
+- Lemma 11.12 (Z. 10277–10290);
+- Def. 11.11 (Z. 10218–10262);
+- Step 8 (Z. 11698–11727);
+- Λ = Λ_{L_pD_m} (Z. 3292);
+- Step 3/4 (Z. 13692–13760);
+- Lemma 13.8, Abschluss (Z. 14755–14772);
+- Lemma 13.11 (Z. 15092–15108) und Anwendung (Z. 15283–15300).
+Kein Rust. D154/R2/R1-b eingefroren; R3 OFFEN.
+Vorhersage:
+- (a) Die Energie ist im Text bereits gemeinsam linear in |A|, also ohne Unabhängigkeitsannahme pro Test verteilbar (0.8).
+- (b) 13.8/13.11 erhalten nur gebildete Gewichte (0.75).
+- (c) Die Platzzahl ist exakt (L_pD_m)⁴; D_m⁵ ist konservativ (0.65).
+1. Polynomfaktor ✓ (Owner, BEWIESEN): P_j(1+s_A)^d ≤ P_jC_{d,δ}e^{δs_A} ≤ Π_{w∈A}[P_jC_{d,δ}e^{δV_h}], falls s_A ≤ V_h|A|, |A| ≥ 1, P_j ≥ 1 und C_{d,δ} ≥ 1.
+2. Geometrie s_A ≤ V_h|A| (BEDINGT, siehe unten):
+   - Die Eigenlesungen des Komponentenfaktors (ohne die verschmolzenen Fremdlesungen nach G1, die eigene Marken sind) liegen in:
+     - Masken N_{10B}(A) (Z. 10743);
+     - Konsistenz A^{[5B]} und Energieanker A^{[2B]} (Def. 11.11);
+     - affine Ringreste in der „fixed enlarged neighbourhood“ (Z. 11074, 11704);
+     - Chart-, Tag-, lokale Determinanten- und Frozen-Faktoren mit Lesezahl ≤ C_{j,ℓ}B⁴|A| (Z. 11707–11710), deren Fenster nach D243-R um ≤ B'+2δ ≤ B über die eingefrorene Region hinausreichen.
+   - Mit h_loc ≥ max{10, r_enl/B} + 1 + (2δ+2)/B, wobei r_enl der feste Vergrößerungsradius ist, liegt alles in ∪_{w∈A}N_{h_loc B}(w).
+   - cov ist subadditiv über Vereinigungen. Damit gilt s_A ≤ Σ_w cov N_{h_loc B}(w) ≤ V_h|A| ✓.
+   - Bedingung: r_enl = O(B). Der Text sagt nur „fixed“; ein expliziter Radius ist nicht gefunden (discovery: `grep -n "enlarged" main.txt` lieferte nur Z. 11074 und 11704).
+   - Der Adjazenzradius der Komponenten ist der Radius dieser Vergrößerung (Z. 11074: „join … when their fixed enlarged neighbourhoods intersect“). Meine Verbindungsrelation N_{h_loc B} ist gröber und ergibt daher höchstens größere Komponenten. Das ist zulässig, weil (C′) pro Test zählt.
+3. Energie pro Test (a ✓, Text-BEWIESEN):
+   - Lemma 11.12: 𝓔_A(U,V) ≥ κt_f²|A| für JEDE konsistente Selektion. Das ist eine deterministische untere Schranke der GEMEINSAMEN lokalen Energie (Summe der sechs Terme über Anker in A^{[2B]}). Überlappende Tests sind im Beweis enthalten, eine Unabhängigkeit der Testereignisse wird nicht benutzt.
+   - Step 8 (Z. 11714–11727): Die Hülle ist exp[−κβt_f²|A| + {βE(β̂) + C_{j,ℓ}(1+log β̂)^{d₀}}|A|]. ALLE Komponentenfaktoren stehen dort PRO TEST: Ringreste E|A|, Chart, Tag, lokale Determinante, Frozen-Normierung C(1+log β̂)^{d₀}|A|.
+   - Nach Schwellenerhöhung ist die Hülle ≤ e^{−κ''_Bβt_f²|A|} = Π_{w∈A}e^{−κ''_Bβt_f²}. Die Verteilung pro Test ist also exakt und keine Annahme.
+   - Allokationsvielfachheit M_{11.12}: Tags tragen normierte Wahrscheinlichkeiten (K_N = 1, D220/D222). Blockbäume sind deterministisch. Die Komponentenzuordnung ist eine Funktion von s.
+     - Pro Adresse bleiben nur die Testarten (feine Plakette, Mismatchkante, grober Platz). Diese stecken in C_{j,ℓ}B⁴.
+     - Also M_{11.12} = O(1) und wird in log C absorbiert.
+   - Effektive Testmajorante: a_w = P_jC_{d,δ}·exp[V_h(σ+3+η+δ) − κ₁βt_f²] mit κ₁ = κ'_B − r_j. e^{−r_j} bleibt einmal pro Komponente erhalten (Z. 13750); κ''_B − κ'_B deckt die Lemma-11.14-Konstanten.
+4. Kombinatorische Summe:
+   - Komponenten sind zusammenhängende Testfamilien. Jede besitzt einen Spannbaum.
+   - In der Baumsumme von Lemma 13.4 mit Testmarken trägt jeder Spannbaum auf verschiedenen Marken den Koeffizienten 1, denn ungeordnete Kinder werden mit 1/k! gezählt. Daher gilt Σ_{A∋x}Π_{w∈A}a_w ≤ T.
+   - Lemma-13.4-Hypothese für die Testmarken: (2B+1)⁴·sup_xΣ_{w: x∈N(w)}a_we^{η V_h} ≤ 81B⁴·C_{j,ℓ}B⁴V_h·a_w·e^{ηV_h}.
+   - Die Owner-Form 162CB⁸V_h·a_w ≤ η ergibt sich mit dem Faktor 2 aus der η/2-Aufteilung (D245/D246) ✓. Der Faktor e^{ηV_h} steckt schon in a_w über V_h(σ+3+η+δ).
+   - (C′) schließt also die Komponentenhälfte. Die Kleinfeldhälfte ist (S).
+5. Nachgelagerte Lemmata (b ✓, Text):
+   - Lemma 13.8: Marken sind erzwungene Komponenten (Gewicht C_je^{−r_jβ'_ut²}, gebildet in Step 4) und die Faktoren e^{−L_x}−1 der Logarithmen L_x der regulären Summen. Exponent σ+2; Site-Schranke subpotent·𝔟^{−7/16} (Z. 14758–14770).
+   - Lemma 13.11: Erzwungene Marken k_i mit |k_i| ≤ e^{−κ_fus}v_i und logarithmische Marken ℓ_a. Exponent σ+1; Bedingung (2B+1)⁴γ ≤ ½ mit γ = e^{−κ_fus} + 2m_j (Z. 15096–15106, 15285–15295).
+   - Determinanten-, R-, Dichte- und Linearrest-Ketten gehen nur über die in Step 4 gebildeten Polymergewichte und deren Logarithmen ein. Dort liegen sie in den Zeilen von (13.4) (D246 L2/L3).
+   - Keine neue Markenart, und m_j ist dieselbe Subpotenz mal 𝔟^{−7/16}.
+6. D233-(b): BEDINGT GESCHLOSSEN relativ zu den Manuskriptlemmata, unter:
+   - (S) C_jB⁸𝔟^{−1/16} ≤ η/2;
+   - (C′) mit M_{11.12} = O(1);
+   - r_enl = O(B);
+   - (P) aus D220.
+   Die σ+2- und σ+1-Anwendungen sind die Manuskriptschwellen (13.8)/(13.11). Alle Bedingungen sind schließlich erfüllt (D246 Pkt. 6).
+7. D233-(d), Platzzählung (c ✓):
+   - Das Level-m-Volumen ist Λ_{L_pD_m} (Z. 3292) mit genau (L_pD_m)⁴ Plätzen, auf dem doppelten Torus (2L_pD_m)⁴ = 16L_p⁴D_m⁴. Der Faktor 16 ist die Multiplizität in D224.
+   - Die Norm ist platzbasiert, M = sup_xΣ_{P∋x}(·) (D223). Daher Σ_P|δW_P| ≤ Σ_xΣ_{P∋x}|δW_P| ≤ |Λ|·sup_x(·). Eine Anker→Platz-Konversion ist nicht nötig.
+   - Also |Δ_m| ≤ 16L_p⁴D_m⁴·(platzbasierte Defektdichte). Die Form L_p⁴D_m⁵ (D190: A_m ≤ D_m) ist KONSERVATIV und gilt, sobald die Dichteamplitude ≤ D_m ist. Für die D233-5-Schlussfolgerung genügt sogar D_m⁴ (x⁸ statt x^{10}).
+   - Wird doch eine Anker→Platz-Konversion (2B_m+1)⁴ benötigt, etwa für verankerte Majoranten: Mit D223-(G) gilt 2B_m+1 ≤ √D_m(2B₀+3), also (2B_m+1)⁴ ≤ (2B₀+3)⁴D_m². Die Schranke wird (2B₀+3)⁴L_p⁴D_m⁶, und die Summation läuft mit x^{12}e^{−x/2} ≤ (24/e)^{12}. Das qualitative UV-Zertifikat bleibt erhalten.
+   - D_m⁵ allein ist für frühe m bei großem B₀ NICHT gleichmäßig richtig, wenn die Konversion gebraucht wird. Dann gilt die Form mit D_m⁶.
+   - D233-(d): BEWIESEN als Zählung. Die D233-5-Formel gilt mit D_m⁴ (platzbasiert) oder D_m⁶ (verankert), in beiden Fällen qualitativ unverändert. Die Exponenten 10 → 8 bzw. 12 ändern nur die Konstante (20/e)^{10} → (16/e)⁸ bzw. (24/e)^{12}.
+Status:
+- D233-(b) BEDINGT geschlossen (S, C′, r_enl = O(B), (P)).
+- D233-(d) BEWIESEN (Zählung, Konstantenkorrektur).
+- D233-(c) hängt jetzt an (b) und den D243–D245-Bedingungen.
+- Konfidenz 0.6. R3 OFFEN; Theorem A NICHT behauptet.
+
+**D247-Refuter: prototype, 0.70.**
+Bestätigt:
+- Punkt 2 (die gröbere Adjazenz ist zulässig).
+- Punkt 3: Lemma 11.12 ist gemeinsam deterministisch (Z. 10290–10291); jede Step-8-Korrektur trägt |A| (Z. 11711–11720); die Blockbäume sind im Sektor fixiert (Z. 11246). Selbst M_{11.12} = e^{c|A|} würde pro Test absorbiert.
+- Punkt 4: Koeffizient 1 je Spannbaum (Z. 13486–13490).
+- Punkt 5: In 13.8/13.11 treten nur erzwungene Marken und Marken der Form e^ℓ−1 auf.
+- Punkt 7: Torusseite L_pD_m (Z. 3105), Faktor 16, die Konstanten (16/e)⁸ und (24/e)^{12}.
+Korrekturen [D247-R]:
+- Punkt 4: ~~Σ_{A∋x} ≤ T~~ → Σ_{A∋x} ≤ Σ_{w: x∈N(w)}T_w.
+  - ~~#Tests mit x ∈ N(w) = C_{j,ℓ}B⁴V_h~~ → ≈ V_h(2B+1)⁴·(Zahl der Testarten). Das ist eine Platzzahl, keine Lesezahl.
+  - Die Form B⁸V_h und 162 = 2·81 bleiben, nur die Konstanten sind umsortiert.
+  - e^{ηV_h} steht in a_w, also enthält die Hypothese e^{2ηV_h}. Das ist harmlos und wird durch Ersetzen von η durch 2η in (C′) erledigt.
+- Punkt 7: ~~„die Norm ist platzbasiert“~~. Die reguläre Norm ist verankert (Z. 3577–3580; D223 „verankerte Majorante“).
+  - Für verankerte Polymere gilt Σ_P = Σ_o Σ_{P verankert in o} ≤ |Λ|·sup_o(·), sogar mit Gleichheit der Zerlegung.
+  - Die D_m⁴-Form bleibt; eine Konversion ist nicht nötig.
+  - ~~„D_m⁵ für frühe m nicht gleichmäßig richtig“~~ ist eine nicht gezeigte Überbehauptung. B_m wächst subpolynomial in D_m, und D224 trägt C(1+B₀)⁴ bereits in A.
+  - Die D_m⁶-Variante bleibt als hinreichende Alternative stehen.
+- r_enl (Nachprüfung, Z. 11072–11081): Der Absatz definiert die Komponenten über „fixed enlarged neighbourhoods“ und fixiert unmittelbar danach „the support enlargement h_loc once for the local factors“.
+  - Lesart: Die feste Vergrößerung IST die h_loc·B-Umgebung, also r_enl = h_locB = O(B). Die Ringreste von Step 8 liegen in dieser Umgebung.
+  - Die Bedingung lautet dann h_loc ≥ 11 + (2δ+2)/B (Masken 10B, Fenster B, Kragen 2δ). Sie ist selbstkonsistent, weil h_loc frei fixiert wird.
+  - Ein expliziter Stencilradius steht nicht im Text. Die Bedingung bleibt deshalb Lesart, keine Prüfung.
+Status:
+- D233-(b): BEDINGT geschlossen auf (S), (C′) mit 2η, (P) und die r_enl-Lesart.
+- D233-(d): BEWIESEN als Zählung mit D_m⁴ (verankert); D_m⁵ ist konservativ.
+- Konfidenz 0.65. R3 OFFEN; Theorem A NICHT behauptet.
+
+## D248 — Absolutes UV-Zertifikat konsolidiert; Quantoren von r_enl; Statusbilanz D233 (a)–(d) (2026-12-13)
+Quellen: Owner-Nachricht D248; D202, D224, D226, D233, D235, D236, D243–D247 mit Refutern; Manuskript (main.txt, sha256 b5c0f0315ff18b54…):
+- Z. 3105 (Torusseite), Z. 3292 (Λ);
+- Z. 10743 (Masken 10B), Def. 11.11 (5B, 2B);
+- Z. 11066–11081 (Komponenten, h_loc), Z. 11704–11706 (Ringreste);
+- Lemma 11.14 Kopf (Z. 11076 ff.).
+Kein Rust. D154/R2/R1-b eingefroren; R3 OFFEN.
+Vorhersage:
+- (a) Die Owner-Formel ist algebraisch richtig (0.9).
+- (b) Der Quantor ist „h_loc einmal fest vor allen Schwellen“, also stufenuniform (0.65).
+- (c) R1-a kann NICHT unbedingt geschlossen werden, weil (b)/(c) BEDINGT bleiben (0.85).
+1. Quantoren von r_enl (b ✓, Textlesart mit Begründung):
+   - Wortlaut: „join selected large-field tests when their fixed enlarged neighbourhoods intersect … Fix the support enlargement h_loc once for the local factors. Compatibility means that the radius-h_locB neighbourhoods … are disjoint“ (Z. 11072–11081).
+   - Reihenfolge im Text: h_loc wird im Kopf der lokalen Schätzung fixiert, VOR Lemma 11.14 und damit vor dessen Kopplungsschwelle. h_loc hängt also weder von β̂ noch von B noch von m ab. Alle Konstanten (C_{j,ℓ}, P_j) dürfen von h_loc abhängen, nicht umgekehrt.
+   - Alle übrigen Radien des Komponentenbegriffs sind feste Vielfache von B: Masken 10B, Konsistenz 5B, Energieanker 2B. Die Ringreste haben „positions per test a fixed power of B“ (Z. 11706). Mit Radius h_locB ist ihre Zahl ≤ C(h_locB)⁴·C_{j,ℓ}, verträglich mit „fixed power of B“.
+   - Ergebnis: r_enl = h_locB mit festem h_loc ≥ 11 + (2δ+2)/B. Wegen δ ≤ B/10⁵ + j + 13 genügt h_loc = 12 für B ≥ 2(j+14)/(1 − 2·10⁻⁵). V_h = 27⁴ ist stufenuniform.
+   - Status: BEDINGT (Textlesart). Der Text nennt keinen expliziten Stencilradius der Ringreste. Die Lesart „Vergrößerung = h_loc-Umgebung“ ist die einzige, die mit „Fix … once“ und der folgenden Kompatibilitätsdefinition konsistent ist. Ein Gegenbeispiel aus dem Text wurde nicht gefunden.
+2. UV-Summe (a ✓, BEWIESEN als Implikation):
+   - Prämisse (D233-5, platzbasierte Zählung D247): Der Term m ist ≤ 16·|Λ_m|·d_m mit |Λ_m| = (L_pD_m)⁴ (Torusseite L_pD_m, Z. 3105). 16 kommt vom doppelten Torus in Δ_{m,N}, und d_m ≤ e^{−Γ√D_m} ist die verankerte Defektdichte pro Anker.
+   - Die Amplitude C_*ε steckt in log⁺C_m und wird vom lokalen Budget absorbiert (D233-1/5). Eine Anker→Platz-Konversion fehlt nicht, weil die Norm verankert ist: Σ_P = Σ_oΣ_{P verankert in o} ≤ |Λ|·sup_o (D247-R).
+   - Mit x_m = Γ√D_m, L_p = cΓ und c = 20(2B₀+3) gilt L_p⁴D_m⁴ = c⁴Γ^{−4}x_m⁸ ✓ und x⁸e^{−x} ≤ (16/e)⁸e^{−x/2} ✓.
+   - Mit √D_m ≥ 3^{m/2} ≥ 1 + m(√3−1) (Bernoulli) folgt Σ_m e^{−x_m/2} ≤ e^{−Γ/2}/(1 − e^{−Γ(√3−1)/2}) ✓.
+   - **B_UV ≤ 16·c⁴(16/e)⁸·Γ^{−4}·e^{−Γ/2}/(1 − e^{−Γ(√3−1)/2}).** Die Owner-Formel trägt zusätzlich den Faktor 16 des doppelten Torus. Falls dieser schon in C_m steckt, ist er doppelt gezählt; als obere Schranke ist das harmlos.
+   - Gleichmäßig in N: Jede Stufenmajorante (Eintrittsfolge D233-4, Konstanten Λ̄_j, C̄_j) ist N-unabhängig. Die Summe über m < N wird durch die volle Reihe majorisiert ✓.
+   - Für Γ → ∞ geht die Schranke gegen 0. Zulässig ist Γ ≥ Γ_min (D233-4), damit L_p ≥ L_min.
+   - Gegenüber D233-5 wird D_m⁵ → D_m⁴, und die Konstante (20/e)^{10}Γ^{−6} wird zu 16(16/e)⁸Γ^{−4}. Qualitativ ändert sich nichts.
+3. Statusbilanz D233 (BEWIESEN / BEDINGT / EXTERN):
+   - (a) Antwortkonstante (D235): BEDINGT relativ zum Manuskript. Lesart „ausgezeichnetes Vorkommen = Ableitung“ (D226-4); endliche Λ̄_j, C̄_j mit subpotentem Wachstum (D228-3). (L) am Text (D226: Lemma 13.5(c,d)).
+   - (b) Attachment-Reserve: BEDINGT. Die Bedingungen sind:
+     - (S) C_jB⁸𝔟^{−1/16} ≤ η/2;
+     - (C′) mit 2η;
+     - (P) aus D220 (D224: konstruktiv geschlossen);
+     - r_enl-Lesart (Pkt. 1).
+     Alle sind schließlich erfüllt (D246 Pkt. 6, D247).
+   - (c) Sektor/Allokation/Periodenkonsistenz (D218/D220/D222/D224, D236): BEDINGT. Die Bedingungen sind:
+     - D243–D245: Pflicht 1 und 3 BEWIESEN, Pflicht 2 (α, β BEWIESEN; γ modulo D216), Pflicht 4 BEDINGT auf (P), (C′), Step 8 und G1;
+     - D223: Lesart D_m ≥ 3^m;
+     - Astra §2/§12–14 als EXTERN, in D240 stichprobengeprüft.
+   - (d) Platzzählung: BEWIESEN (D247 mit Refuter).
+   - Externe Bausteine (EXTERN/ZITAT): die Manuskriptlemmata 11.12, 11.13, 11.14, 12.3, 13.4, 13.5, 13.8, 13.11, 13.12, (13.3)/(13.4) und die Flag-Definition; Astra §2/§12–14.
+   - Summations- und Zählschritte (BEWIESEN): D202-2, D233-1, D247-7, D248-2.
+4. R1-a (c ✓): NICHT entlastet. R1-a ist BEDINGT auf genau diese benannten Bedingungen:
+   - (P);
+   - die r_enl-Lesart;
+   - (S) und (C′) (asymptotisch erfüllt);
+   - D216 für γ;
+   - D_m ≥ 3^m;
+   - die Lesart in (a);
+   - Astra (EXTERN);
+   - die Manuskriptlemmata (EXTERN).
+   - Keine dieser Bedingungen ist eine offene mathematische Lücke im Sinne eines fehlenden Arguments. Es sind Lesarten und externe Sätze.
+   - Die Kompatibilität der UV-Wahl L_p = cΓ mit dem IR-Kriterium (D202-5) gehört zu R3 und bleibt OFFEN.
+Status: Das UV-Zertifikat ist als zusammenhängende Implikationskette konsolidiert (BEDINGT, Konfidenz 0.65). R1-a BEDINGT; R3 OFFEN; Theorem A NICHT behauptet.
+
+**D248-Refuter: prototype, 0.65.**
+Bestätigt:
+- Der Quantor „h_loc einmal fest“ (Z. 11077–11081); das Label BEDINGT ist ehrlich.
+- Die Ringreste h_loc⁴B⁴ als „fixed power of B“.
+- Die Algebra c⁴Γ^{−4}x⁸ und (16/e)⁸ (Maximum bei x = 16), Bernoulli und Gleichmäßigkeit in N.
+- Der Schritt D_m⁵ → D_m⁴ ist zulässig. Das zusätzliche D_m war die Amplitude A_m ≤ D_m (D202-3); die volle Amplitude steckt in C_m mit log⁺C_m ≤ Γ√D_m/2 (D236).
+- R1-a nicht zu entlasten ist korrekt.
+Korrekturen [D248-R]:
+- Multiplizität: ~~Faktor 16 (doppelter Torus)~~. Aus Δ_m = 16·sc^p − sc^q und der Dreiecksungleichung folgt 16|Λ_p| + |Λ_q| = 32|Λ_p| (vgl. D186: „= 32|Λ_p|“).
+  - Der Faktor 2 aus E ≤ 2Me^{−R} (D224) steckt in C_m: Der D236-Satz hat die Form ‖R^{(2n)}(ιX) − ιR^{(n)}(X)‖ ≤ C_me^{−R_m}, mit log⁺C_m ≤ Γ√D_m/2.
+  - Korrigiert: **B_UV ≤ 32·c⁴(16/e)⁸·Γ^{−4}·e^{−Γ/2}/(1 − e^{−Γ(√3−1)/2}).** Das ist nur eine Konstantenänderung; die Grenze 0 für Γ → ∞ bleibt.
+- h_loc = 12 verlangt die j-abhängige Eintrittsbedingung **B ≥ 2(j+14)/(1−2·10⁻⁵)**.
+  - Sie ist als Untergrenze zulässig und wird in m_j^text (D233-4) aufgenommen; sie gilt wegen B_m → ∞.
+  - Die frühere Angabe in D246 (h_loc ≤ 11, V_h ≤ 25⁴) ist gestrichen (siehe dort). „Stufenuniform“ gilt nur zusammen mit dieser Bedingung.
+- Liste der R1-a-Bedingungen, ergänzt um:
+  - G1, die Verschmelzung der Lesungen (D245-R, BEDINGT geschlossen);
+  - die Eintrittsbedingung B ≥ 2(j+14)/(1−2·10⁻⁵).
+- ~~„keine offene mathematische Lücke“~~. γ hängt an D216 und ist nur „modulo“ geprüft.
+  - Präzise heißt es: Offen sind keine fehlenden Argumente innerhalb von D243–D248. Abhängigkeiten bestehen von D216 (γ), den Lesarten ((P), r_enl, (a), D_m ≥ 3^m) und EXTERN (Manuskriptlemmata, Astra).
+Status:
+- UV-Zertifikat BEDINGT (Konstante 32).
+- R1-a BEDINGT auf die ergänzte Liste.
+- R3 OFFEN; Theorem A NICHT behauptet. Konfidenz 0.65.
+
+## D249 — Restvoraussetzungen des UV-Zertifikats einzeln entlastet; Astra-Teilsätze A1–A3 eigenständig bewiesen (2026-12-13)
+Quellen: Owner-Nachricht D249; D216, D224, D235, D242–D248 mit Refutern; Manuskript (main.txt, sha256 b5c0f0315ff18b54…):
+- (5.1) (Z. 3093–3100);
+- (5.4)/(5.5) (Z. 3150–3182);
+- Step 8 (Z. 11698–11727);
+- Lemma 13.4 (Z. 13455–13500).
+Kein Rust. D154/R2/R1-b eingefroren; R3 OFFEN.
+Eingefroren (D248-R): B_UV ≤ 32c⁴(16/e)⁸Γ^{−4}e^{−Γ/2}/(1 − e^{−Γ(√3−1)/2}).
+Vorhersage:
+- (a) D216, (P), (a) und G1 lassen sich auf bereits geprüfte Einträge zurückführen (0.7).
+- (b) r_enl braucht keine Lesart, weil βt_f² jede Potenz von B schlägt (0.7).
+- (c) Die verwendeten Astra-Teilsätze sind elementar beweisbar (0.75).
+- (d) R1-a bleibt BEDINGT nur auf EXTERN-Manuskriptlemmata (0.6).
+1. D216 / γ (BEWIESEN relativ zu den Textdefinitionen):
+   - Die Resteichgruppe des Baumschnitts besteht genau aus den blockkonstanten Transformationen g = (g_y) (D216 Pkt. 20). Darunter gilt:
+     - Baumlinks 1 ↦ g_y1g_y^{−1} = 1.
+     - Feine Transporte T(z→y) ↦ g_{y(z)}Tg_y^{−1}, gerahmte Koordinaten ↦ Ad(g) (D216 Pkt. 7).
+     - Konnektoren Y_{e,z} ↦ g_yY_{e,z}g_{y+e}^{−1} (5.4), also Ȳ_e ↦ g_yȲ_eg_{y+e}^{−1} (linear).
+     - argmin_u‖gȲh − u‖_F = g·argmin_u‖Ȳ − u‖_F·h, weil ‖·‖_F links/rechts unitär invariant ist. Daher Q_e ↦ g_yQ_eg_{y+e}^{−1}.
+     - log(V_eQ_e^{−1}) ↦ Ad(g_y)log(V_eQ_e^{−1}); n_e und ch(U_p) sind invariant, also auch alle Cutoffs.
+     - Aktive Koordinaten a_e = log(U_eL_e^{−1}) ↦ Ad(g_{y(e)})a_e, denn der blockkonstante Lift ist kovariant.
+     - Pfadzeilen L_{f,R_*}(U,p) sind Logarithmen basierter Holonomien ↦ Ad(g_{y(p)}).
+     - Der hyperkubische Mittelwert ist eine Linearkombination von Zeilen am selben Anker; die Wurzelnormierung ist skalar.
+   - ⇒ D ↦ G_rowDG_col^{−1} mit blockdiagonal-orthogonalen G. Damit ist tr(H^m)_{oo} invariant (D244 Pkt. 5).
+   - Der Modulo-Vorbehalt entfällt: Alle benutzten Eigenschaften stehen in den Textdefinitionen und in D216 Pkt. 7/20.
+2. (P) (BEWIESEN, D224 Pkt. 1): c_f := c_{t_f/4,t_f/2}(ch U_p) und c_mis := c_{Wt_f,2Wt_f}(n_e) sind konstruktive Partitionspaare mit den Trägern aus Tab. 5 / Z. 11178. K_N = 1 gilt nach D220/D222 unbedingt.
+3. r_enl (BEWIESEN aus dem Text, ohne Lesart; ersetzt D248 Pkt. 1):
+   - Step 8 sagt wörtlich: „the number of positions per test is a fixed power of B“ (Z. 11706). Die Masken haben 10B, Konsistenz 5B, Anker 2B. Jede dieser Mengen hat ≤ C_jB^{p₀} Positionen je Test, für festes p₀.
+   - Jede Position liegt in einem Radius-B-Block. Also gilt für die Eigenlesungen der Komponente s_A ≤ V_B|A| mit V_B := C_jB^{p₀}, unabhängig vom genauen Radius.
+   - In (C′) wird V_h durch V_B ersetzt:
+     **(C″) κ₁βt_f² ≥ V_B(σ+3+2η+δ) + log(162C_{j,ℓ}B⁸V_B/η) + log(P_jC_{d,δ}).**
+   - Die rechte Seite ist O(B^{p₀}) = exp(2p₀ log log β̂ + O(1)). Die linke Seite ist ≍ exp(2(log log β̂)²). Daher gilt (C″) schließlich.
+   - Die Zahl der Tests w, deren Träger x enthält, ist ebenfalls ≤ C_jB^{p₀}(2B+1)⁴. Die Hypothese von Lemma 13.4 bleibt damit polynomiell in B.
+   - Folge: Die Eintrittsbedingung für h_loc = 12 aus D248-R wird NICHT mehr gebraucht. h_loc ist beliebig fest; die Kompatibilität des Gases ist die Disjunktheit der vollständigen Lesemengen (Lemma 13.4 verbindet über Lesemengen).
+4. (a) (BEWIESEN relativ zum Manuskript, D235 mit Refuter):
+   - log Λ_j = O_j(log β̂), über die Lemmata 13.4, 13.5(c,d), 13.6, 13.11, 13.16 und 13.19 (EXTERN). (L) steht am Text (D226).
+   - Die markierten Ableitungen laufen über die Lesart „ausgezeichnetes Vorkommen = Ableitung“, mit Rooting über Lemma 13.4: „Rooting there counts each distinguished occurrence once“ (Z. 13748). Damit ist die Lesart durch den Text gedeckt.
+   - Residuum: Die Exponential- und Fusionsableitung hat keine wörtliche Textzeile (D235). Das ist eine Abhängigkeit von EXTERN, keine eigene Lücke.
+5. G1 (BEWIESEN relativ zu Lemma 13.4): Verschmolzene Lesungen sind in der Baumsumme Kinder der Testmarken.
+   - Ihre vollständigen Lesemengen Z_a sind ihre eigenen Träger; Lemma 13.4 verbindet über Schnitte von Z_a.
+   - Ihre Trägerkosten e^{(σ+3+η)cov(Z_a)} stehen in ihrem eigenen Gewicht v_a.
+   - Die Komponentenmarke trägt nur die Eigenlesungen (Pkt. 3).
+   - Die Anheftungsbuchführung ist genau die Lemma-13.4-Hypothese, η/2 + η/2 (D246/D247). Nichts wird doppelt gezählt: Jede Lesung ist genau eine Marke im Baum.
+6. Gleichzeitige Erfüllbarkeit der Eintrittsbedingungen (BEWIESEN als Konstruktion):
+   - Vollständige Liste der Untergrenzen je Stufe j:
+     - D233-4: m_j^text, m_j^F, m_j^B, Fensterlängen;
+     - D242: k, r₀, B ≳ k²(81v + p log B)/w;
+     - D242-N2/D243-R: B ≥ (2δ+2)/(59/60 − 10⁻⁵);
+     - D243: C B^{p+4}e^{(σ+3)C₀}e^{−cB} < 1;
+     - D245/D246: (S);
+     - D249: (C″).
+   - Jede hat die Form F_i(β̂, j) ≤ 1 mit F_i → 0 für β̂ → ∞ bei festem j. B = ⌈(log β̂)²⌉ ist vorgeschrieben, „B groß“ heißt also „β̂ groß“.
+   - Keine Obergrenzen (D233-2, „at entry and thereafter“, Z. 17702).
+   - β̂_{m+1} = β̂_m + κ_G ln ℓ ↑ ∞. Daher ist m_j^ent := max{bisherige Rekursion, erstes m mit max_iF_i(β̂_{m′}, j) ≤ 1 für alle m′ ≥ m} endlich.
+   - Die Rekursion D233-4 bleibt wohldefiniert, ohne Zirkularität, weil alle F_i nur von Stufen ≤ j und von β̂ abhängen.
+   - D_m ≥ 3^m: (5.1) D_{m+1} = ℓ_mD_m mit ungeraden ℓ_m ≥ 3, D₀ = 1 (Z. 3093–3097). Text, nicht Lesart.
+7. Astra-Teilsätze, die das UV-Zertifikat benutzt, hier eigenständig bewiesen:
+   - **A1 (gewichtete Kettennorm, BEWIESEN).**
+     - Setze ρ(i,j) := Mindestzahl von Radius-B-Blöcken, die einen Gitterweg von i nach j überdecken. Dann ist ρ subadditiv: ρ(i,k) ≤ ρ(i,j) + ρ(j,k), durch Verkettung der Wege und Vereinigung der Überdeckungen.
+     - Für N_v(X) := sup_iΣ_j|X_ij|e^{vρ(i,j)} gilt N_v(XY) ≤ N_v(X)N_v(Y).
+     - Eine geschlossene Kette c = (i₀,…,i_n = i₀) hat einen Träger mit cov(c) ≤ Σ_kρ(i_k,i_{k+1}). Also gilt Σ_{c verankert in i₀}Π|X_{i_ki_{k+1}}|e^{v cov(c)} ≤ N_v(X)^n.
+     - Das ist alles, was D242–D244 von Astra §2 benutzen.
+   - **A2 (verbundene Exponentialentwicklung, BEWIESEN).**
+     - Für lokale Terme φ_c mit Σ_c|φ_c| < ∞ gilt exp(Σ_cφ_c) = Π_c(1 + (e^{φ_c} − 1)) = Σ_{S endlich}Π_{c∈S}(e^{φ_c} − 1).
+     - Gruppiert man nach Zusammenhangskomponenten der Träger, zusammen mit den übrigen Faktoren, entstehen Polymeraktivitäten.
+     - |e^φ − 1| ≤ |φ|e^{|φ|}.
+     - Deterministisch (Determinantenketten) direkt anwendbar. Gaußsch über A3.
+     - Absolute Konvergenz: Auf endlichem Torus gilt Σ_c|φ_c| ≤ ½⟨|z|,|K||z|⟩ < ∞ fast sicher, mit geometrischer Kettensumme.
+   - **A3 (Gaußmajorante für quadratische Kettenterme, BEWIESEN).**
+     - Setting: z ~ N(0,Γ), φ_c = ½z^TK_cz, Einträge von K_c beschränkt durch κ_c ≤ Mρ_R^{n_c+1}. Mit q_c := Σ_{(i,j)∈c}(z_i² + z_j²)/2 gilt |φ_c| ≤ κ_cq_c.
+     - Wegen x ≤ e^x mit x = √κ_c·q_c gilt |φ_c| ≤ √κ_c·e^{√κ_cq_c}, also |e^{φ_c} − 1| ≤ √κ_c·exp((√κ_c + κ_c)q_c).
+     - Für eine Kettenmenge P gilt Π_{c∈P}|e^{φ_c} − 1| ≤ Π_c√κ_c·e^{⟨z,Q_Pz⟩}, mit Q_P = Σ_c(√κ_c+κ_c)D_c diagonal und positiv semidefinit.
+     - Ist ‖2Γ^{1/2}Q_PΓ^{1/2}‖ ≤ ½, so gilt E e^{⟨z,Q_Pz⟩} = det(I − 2Γ^{1/2}QΓ^{1/2})^{−1/2} ≤ exp(2Tr ΓQ_P), wegen −log(1−λ) ≤ 2λ für λ ≤ ½.
+     - Daraus folgt E Π_{c∈P}|e^{φ_c} − 1| ≤ Π_{c∈P}√κ_c·e^{8‖Γ‖_diag√κ_c}. Das ist eine Produktmajorante lokaler Faktoren, direkt Lemma-13.4-tauglich.
+     - Normbedingung: ‖Q_P‖ ≤ sup_iΣ_{c∋i}2(√κ_c+κ_c). Über alle Ketten durch i gilt mit Cauchy–Schwarz Σ_j√|R_ij| ≤ (C B⁴)^{1/2}ρ_R^{1/2}, also ≤ C√M·Σ_n(CB⁴ρ_R)^{(n+1)/2} → 0. Zusammen mit ‖Γ‖ ≤ C (Zeilensummen, Z. 10992) ist die Bedingung erfüllt, sobald β̂ groß ist.
+     - Mit anderen Polymerfaktoren F: Cauchy–Schwarz, ∫|F|Π|e^φ−1|dγ ≤ (∫F²)^{1/2}(∫Π|e^φ−1|²)^{1/2}, und das zweite Integral mit 2Q_P, gleiches Argument. Jets: Die Ableitungen der Einträge von K_c tragen υ^r (Lemma 11.13), gleiche Struktur.
+     - Linearer Rest exakt: E e^{⟨η,z⟩} = e^{½⟨η,Γη⟩}.
+   - Damit sind Astra §2/§12–14 für das UV-Zertifikat NICHT mehr als EXTERN nötig. Astra §9 (gruppierte Kontraktion) ist ohnehin durch die Owner-Identität D242/D243-0 ersetzt, mit Refuter bestätigt.
+8. R1-a (d):
+   - Nach Pkt. 1–7 hängt das UV-Zertifikat nur noch an
+     - (i) den Manuskriptlemmata 11.12, 11.13, 11.14, 12.3, 13.4–13.6, 13.8, 13.11, 13.12, 13.16, 13.19, Tabelle (13.4) und Def. 5.2/11.11 (EXTERN);
+     - (ii) der Textlesart in (a) zur Exponential- und Fusionsableitung (D235, Rooting-Zeile Z. 13748).
+   - Eigene Lücken innerhalb D243–D249: keine bekannt.
+   - **R1-a: BEWIESEN RELATIV ZU DEN MANUSKRIPTLEMMATA (i)**, also BEDINGT im Sinne der Statusregeln. Das ist die stärkste zulässige Stufe, solange (i) nicht selbst geprüft ist.
+   - KEIN unbedingtes BEWIESEN, und Theorem A NICHT behauptet.
+   - R3 OFFEN. Die UV-Wahl L_p = cΓ muss mit dem IR-Kriterium verträglich sein (D202-5); das gehört zu R3.
+Konfidenz 0.65. Die Herleitung ist eine Kette von Refuter-Urteilen um 0.55–0.70. A1–A3 sind neu und noch ohne Refuter.
+
+**D249-Refuter: prototype, 0.6 für den mathematischen Kern; 0.85, dass die Labels zu hoch waren.**
+Bestätigt:
+- A1: Subadditivität, Submultiplikativität, Kettenschranke.
+- A3-Arithmetik: |φ| ≤ √κe^{√κq}, det-Schranke e^{2TrΓQ}, γ_Γ über die Randverteilung auf supp Q.
+- (C″) ist schließlich erfüllbar.
+- Pkt. 1 bis auf Kleinigkeiten.
+Korrekturen [D249-R]:
+- Pkt. 3, Zitat: ~~Z. 11706 begrenzt alle Eigenlesungen~~. Z. 11706 betrifft nur die affinen Ringreste. Richtige Quellen: Lesezahlen ≤ C_{j,ℓ}B⁴|A| (Z. 11709–11710) und die Radien 10B/5B/2B. Die Folgerung s_A ≤ V_B|A| bleibt bestehen.
+- Pkt. 3, h_loc: ~~„Kompatibilität = Disjunktheit der Lesemengen; Eintrittsbedingung für h_loc entfällt“~~. Das war eine geänderte Definition. Der Text definiert Kompatibilität über disjunkte h_locB-Umgebungen (Z. 11080–11082). Die D248-Bedingung **h_loc ≥ 11 + (2δ+2)/B** (erfüllbar mit h_loc = 12 für B ≥ 2(j+14)/(1−2·10⁻⁵)) kommt zurück in die Liste. Die Lesart „Vergrößerung = h_loc-Umgebung“ (D248 Pkt. 1) bleibt nötig.
+- Pkt. 6, Liste ergänzt um:
+  - die A3-Normbedingung ‖2Γ^{1/2}QΓ^{1/2}‖ ≤ ½;
+  - die R-Kettenbedingung (2B+1)⁴CB⁴ρ_R/(1−ρ_R) ≤ η (D243);
+  - L1–L3 mit C_jB⁸𝔟^{−7/16} ≤ η (in (S) enthalten, weil 𝔟^{−7/16} ≤ 𝔟^{−1/16});
+  - die D242-Reihenfolge r₀_min → k → r₀.
+  - Alle sind monotone Untergrenzen; die Konstruktion aus Pkt. 6 bleibt gültig.
+- A3, Faktor 8: Jeder Kettenterm hat die Form φ_c = ½z_iK^{(c)}_{ij}z_j für eine Kette c von i nach j (K = −Σ_n(−R)^nRA, eintragsweise über Ketten). Er sitzt also auf EINEM Indexpaar (symmetrisiert zwei Einträge), und der Faktor 8 gilt.
+  - Normbedingung: Die Kettenzahl ist (CB⁴)^n statt (CB⁴)^{n/2}. Harmlos, weil ρ_R ∝ e^{−cB}.
+- A3, echte Lücke „andere Polymerfaktoren F“: Reparatur über Cauchy–Schwarz mit Lemma 11.14(i) auf dem Produkt mit wiederholten Faktoren. Das ist dieselbe L²-Technik, die das Manuskript selbst für Cutoff-Reste verwendet („attached factors … have exactly the L² bound“, Z. 11725 ff.):
+  - ∫|ΠW_a|·G dν ≤ (∫ΠW_a² dν)^{1/2}(∫G² dν)^{1/2};
+  - erster Faktor ≤ (P_j(1+s)^{d}Πf_a²)^{1/2} = P_j^{1/2}(1+s)^{d/2}Πf_a;
+  - zweiter Faktor nach A3 mit 2Q.
+  - BEDINGT darauf, dass Lemma 11.14(i) endliche Produkte mit Wiederholung zulässt (Lesart; Lemma 13.4 erlaubt Wiederholungen ausdrücklich).
+- A1, Stencil-Vergrößerung: Ein Eintrag X_ij liest Stencils bis δ um i und j. Sein Träger-Cover ist ≤ ρ(i,j) + C₀. Der Zusatz e^{vC₀} je Schritt steckt in M = 81e^{81v}poly(B) von D242. Für die Kettenschranke gilt daher Σ ≤ (e^{vC₀}N_v(X))^n, und e^{vC₀} ist in a ≤ ½ enthalten (D242-Wahl (ii)).
+- Pkt. 1: Kovarianz des Lifts. Der blockkonstante Lift setzt die Links zwischen den Blöcken y und y+e auf V_e mit Baumlinks 1. Unter blockkonstantem g gilt V_e ↦ g_yV_eg_{y+e}^{−1}, und das ist genau die Transformation des feinen Links ✓.
+  - Die Eindeutigkeit des argmin in (5.5) gilt im kleinen Feld, wenn Ȳ nahe an G liegt. Auf gesunden Patches erfüllt.
+- Labels zurückgestuft:
+  - ~~(a) BEWIESEN relativ~~ → (a) **BEDINGT** (Lesart der Fusionsableitung ohne Textzeile).
+  - A1–A3: eigene Herleitungen, Refuter prototype. Status BEWIESEN (eigene Herleitung) mit offener Lücke A3-F (Lesart Lemma 11.14(i)); nicht als unabhängig geprüft zu führen.
+  - ~~R1-a BEWIESEN RELATIV ZU DEN MANUSKRIPTLEMMATA~~ → **R1-a BEDINGT** auf:
+    - (i) die Manuskriptlemmata (EXTERN);
+    - (ii) die Lesart in (a);
+    - die h_loc-Lesart und -Bedingung (D248 Pkt. 1);
+    - die Lesart von Lemma 11.14(i) mit Wiederholung (A3-F).
+    Alle Eintrittsbedingungen sind konstruktiv erfüllbar.
+Status:
+- UV-Zertifikat BEDINGT.
+- R1-a BEDINGT auf die vier genannten Punkte; drei davon sind Lesarten.
+- Konfidenz 0.6. R3 OFFEN; Theorem A NICHT behauptet.
+
+## D250 — Die drei verbleibenden Manuskript-Lesarten entschieden (2026-12-13)
+Quellen: Owner-Nachricht D250; Manuskript selbst gelesen (Kopie scratchpad/ymsrc/main.txt, sha256 b5c0f0315ff18b54…): Z. 11060–11130, 11186–11200, 11340–11400, 11528–11605, 11653–11676, 11698–11736, 13470–13530, 13692–13770, 13812–13830, 14978–14995, 15088–15150. Kein Rust nötig: Es geht um Textbelege und Ungleichungen.
+Vorhersage: Hinweis zur Methode: Die Vorhersage wurde nicht vor dem Lesen festgehalten. Erwartet war nach D249, dass alle drei Punkte nur als Lesart haltbar sind. Das Ergebnis weicht davon ab: Keiner der drei Punkte braucht noch eine Lesart. Punkt 1 wird durch eine Herleitung ersetzt, Punkt 2 ist textlich belegt, Punkt 3 ist durch die Konsistenz des Textes erzwungen.
+D248-Schranke eingefroren: B_UV ≤ 32·c⁴(16/e)⁸Γ⁻⁴e^{−Γ/2}/(1 − e^{−Γ(√3−1)/2}), c = 20(2B₀+3), L_p = cΓ.
+
+1. Lemma 11.14(i) und wiederholte Faktoren.
+   - Zitat (Z. 11396 ff.): „Admitted polymers M have integrable majorants G_M for their ordered derivatives through order k, with ∫G_M dν ≤ P(β̂_m)(1+s_M)^d Π_{i∈M} f_i.“
+   - Zulassung (Z. 11097–11104): „The admitted products satisfy Y_i ∩ Y_{i'} = ∅ (i ≠ i'), I_i ⊂ ∪_{p∈A_f(M)} corners(p), Flag_m(V) ∩ ∪_{i∈M} S_i = ∅“ plus Komponentenkompatibilität.
+   - Entscheidung: **Wiederholung ist im Allgemeinen NICHT zulässig.** Ein Produkt, das eine eingehende erzwungene Aktivität doppelt enthält, verletzt Y_i ∩ Y_{i'} = ∅. Für glatte Faktoren schließt der Text Wiederholung zwar nicht aus, erlaubt sie aber auch nicht ausdrücklich. ~~D249: Reparatur von A3-F über Lemma 11.14(i) auf dem Produkt mit wiederholten Faktoren~~ [D250: Lesart unzulässig, ersetzt durch die folgende Herleitung].
+   - Ersatz, direkt aus dem Beweis; die Kopplungsexponenten bleiben unverändert:
+     - G_M = G_M^0·1_E mit E = E_{𝒥(M)} (Step 6, Z. 11653–11660). G = Π_{c∈P}|e^{φ_c} − 1| ist das A3-Produkt.
+     - Hölder (2, 4, 4): ∫G_M^0·G·1_E dν ≤ ‖G_M^0‖_{L⁴}·‖G‖_{L⁴}·Pr(E)^{1/2}.
+     - (a) Pr(E)^{1/2} ≤ Π_{w∈𝒥}ε_w nach (iv). Das ist genau der Faktor von Step 6, also bleibt f_w = M_wε_w erhalten, mit einem ε_w pro Adresse.
+     - (b) ‖G_M^0‖_{L⁴}, nach demselben Argument wie Step 4 (Z. 11539–11604):
+       - E_Γ e^{4η₀·z + 2zᵀKz} braucht ‖4Γ^{1/2}KΓ^{1/2}‖ ≤ ½. ~~Das ist dieselbe Textbedingung~~ [D250-R: Ob die Marge in „< 1/8 … also after the fixed enlargement needed for two moments“ schon verbraucht ist, bleibt offen. Daher wird sie als zusätzliche monotone Eintrittsbedingung geführt, erfüllbar wegen ‖Γ^{1/2}KΓ^{1/2}‖ ≤ Cδ_B → 0 (Z. 11545–11560).]
+       - −log(1−u) ≤ 2u und Quadratergänzung ergeben exp(C₄Σ_iΛ_i) mit C₄ = 2C nach der vierten Wurzel; Polynommomente gehen wie im Text.
+       - Ergebnis: ‖G_M^0‖_{L⁴} ≤ P'(1+s_M)^{d'}Π a_i, wobei a_i mit Konstante 2C statt C gebildet ist.
+       - Der Text lässt C offen („the Gaussian exponential factor exp(CΛ_i) of Step 4“, Z. 11195–11196) und vergrößert C selbst im Beweis („increasing the fixed constant in exp(CΛ_i)“, Z. 11597–11600). Wird C von Anfang an als L⁴-Konstante gewählt, gilt (i) wörtlich weiter, weil auf einem Wahrscheinlichkeitsraum L² ≤ L⁴ ist und Λ_i ≥ 0.
+       - Λ_i kommt nach §11 nicht mehr vor (grep: Z. 14291 meint ein anderes Λ). Die Änderung betrifft also eine Stufenkonstante, keinen Kopplungsexponenten.
+     - (c) ‖G‖_{L⁴}: A3 punktweise ergibt Π|e^{φ_c}−1|⁴ ≤ Πκ_c²·e^{4⟨z,Q_Pz⟩}.
+       - Unter ‖8Γ^{1/2}Q_PΓ^{1/2}‖ ≤ ½ gilt E ≤ exp(8TrΓQ_P). Die vierte Wurzel davon ist Π√κ_c·exp(2TrΓQ_P), also **dieselbe Majorante wie A3**, ohne Verlust an √κ_c.
+       - Die Normbedingung wird von ‖2·‖ ≤ ½ auf ‖8·‖ ≤ ½ verschärft. Das ist eine monotone Eintrittsbedingung, erfüllbar weil Q_P → 0 mit β̂ (D249-A3).
+     - (d) Großfeldkomponenten (iii) laufen identisch. Die Hüllkurve e^{−κ''_Bβt²|A|} ist eine deterministische Wertschranke und wird vor Hölder herausgezogen (Step 8, Z. 11722–11736). κ'_B, τ_w, r_j und σ bleiben unverändert.
+   - Status: **A3-F BEWIESEN relativ zu Lemma 11.14 Steps 4, 6 und 8 (EXTERN).** Keine Lesart nötig. Neue Eintrittsbedingung (monoton): ‖8Γ^{1/2}Q_PΓ^{1/2}‖ ≤ ½. Sie ersetzt die D249-Bedingung ‖2·‖ ≤ ½.
+
+2. Rooting (Z. 13750–13754) und die Ableitung (D235/(a)).
+   - Zitate:
+     - Z. 13750–13754: „For a distinguished factor W_⋆, the same lemma with root (Z_⋆, v_⋆) gives v_⋆e^{ηn_⋆}. Rooting there counts each distinguished occurrence once.“
+     - Z. 13517–13520: „𝓡_reg(W_⋆) and 𝓡_for(W_⋆) be the absolute sums … of the connected terms containing one distinguished occurrence of W_⋆, counted once.“
+     - Z. 13825–13826: „Fixing the distinguished occurrence changes the symmetry factor from 1/n! to 1/(n−1)!, matching that theorem's rooted sum.“
+     - Lemma 13.4 (Z. 13478): Kindermengen „repetitions allowed“, Gewicht 1/k!.
+   - Benötigte Implikation: d/du Σ_Terme = Σ_{(Term, Vorkommen)} (Vorkommen ↦ Ableitungsfaktor). Diese Summe wird durch die gewurzelte Summe mit Wurzel am Ableitungsfaktor dominiert.
+   - Herleitung, exakt:
+     - Ein Term ist (1/n!)·Σ über geordnete n-Tupel von c·ΠW_{a_r}(X_u) (Mayer-Form, Wiederholung erlaubt).
+     - Leibniz über die Positionen r = 1..n. Wegen der Symmetrie in r ist das n·(1/n!) = 1/(n−1)! mit ausgezeichneter erster Position. Das ist wörtlich Z. 13825.
+     - Ein Faktor, der m-mal vorkommt, liefert m Summanden, jeder ein Vorkommen: d/du(W^m/m!) = W'·W^{m−1}/(m−1)!. Damit sind Wiederholungen abgedeckt, ohne Über- oder Unterzählung.
+     - Exponentialfaktoren: Der Ableitungsfaktor hat denselben Träger Z_a und die Majorante e^{ε}v(H_a) bzw. e^{γ}v(δℓ_a) (D235-1).
+   - Fusionsvielfachheiten (Lemma 13.11, Z. 15092–15145):
+     - Der Beweis entwickelt Π_a(1 + (e^{ℓ_a} − 1)) über **Teilmengen** von Labels. Jedes logarithmische Label kommt höchstens einmal vor. Erzwungene Labels haben disjunkte Träger und kommen daher auch höchstens einmal vor.
+     - Die Vielfachheit jedes Vorkommens ist 1, und es gibt keinen Symmetriefaktor. Die Ableitung ist Σ_{a∈Auswahl} mit Wurzel a. Lemma 13.4 gewurzelt bei a ergibt dieselbe Schranke mit v_a ↦ v'_a.
+     - Gegenprobe über die exakte Identität F = F^0_u·exp(Σℓ_a) (Z. 15101): d/du = (dF^0)e^{Σℓ} + F^0e^{Σℓ}Σ_aℓ'_a ✓.
+   - Normierung: In der Mayer-Form wird 1/n! zu 1/(n−1)! (Text). In Lemma 13.4 wird 1/k! zu 1/(k−1)! am Wurzelkind, durch dieselbe Identität. In Lemma 13.11 gibt es keinen Normierungsfaktor.
+   - Ableitungen in Grobfeldrichtungen (Ordnung ≤ k) brauchen keine Vorkommenszerlegung. G_M dominiert alle geordneten Ableitungen des ganzen Polymers einschließlich Jacobi und Dichte: „The product rule bounds every derivative through order k by this same nonnegative function G_M“ (Z. 11657–11658).
+   - Status: **(a) BEWIESEN relativ zu Lemma 13.4, 13.5 und 13.11 (EXTERN).** Die Textzeilen Z. 13517–13520, 13750–13754 und 13825 tragen die Zählung. Der fehlende Teil war elementare Leibniz-Arithmetik. ~~(a) BEDINGT (Lesart ohne Textzeile)~~ [D250].
+
+3. Komponentendefinition.
+   - Zitate:
+     - Z. 11073–11082: „join selected large-field tests when their fixed enlarged neighbourhoods intersect; the connected components A_η are the large-field components. … Fix the support enlargement h_loc once for the local factors. Compatibility means that the radius-h_locB neighbourhoods of the distinct chosen components are disjoint.“
+     - Z. 13694–13697 (Anwendung in §13): „Large-field components are the connected components of the neighbourhoods of the selected large-field tests …, as defined before Lemma 11.14.“
+     - Z. 11084–11090: Die vollständigen Leseträger S_i enthalten alle Lesungen, Pfade, Tags und ganze Fenster Ω^loc.
+   - Benötigte Implikationen:
+     - (α) Verschiedene Komponenten einer Konfiguration sind kompatibel. Das braucht §13 Step 3, um Lemma 11.14 auf Produkte verschiedener Komponenten anzuwenden.
+     - (β) Kompatible Komponenten haben disjunkte vollständige Leseträger. Das braucht (v), die Faktorisierung.
+   - Entscheidung:
+     - Der Absatz führt genau einen Vergrößerungsparameter ein, h_loc („the support enlargement“). Die „fixed enlarged neighbourhoods“ sind die h_locB-Umgebungen.
+     - Mit r_join = h_locB gilt: Komponenten werden verbunden, wenn sich ihre h_locB-Umgebungen schneiden. Verschiedene Komponenten haben also disjunkte h_locB-Umgebungen, und das ist wörtlich die Kompatibilität. (α) gilt damit trivial.
+     - Konsistenzzwang: Bei r_join < h_locB gäbe es verschiedene Komponenten im Abstand [2r_join, 2h_locB), die nicht kompatibel sind. Ihr Produkt wäre nicht zugelassen, und §13 Step 3 könnte Lemma 11.14 darauf nicht anwenden. Der Text ist also nur mit r_join ≥ h_locB konsistent.
+     - Jedes feste r_join ≥ h_locB funktioniert. r_join = h_locB ist minimal und gibt V_h = (2h_loc+3)⁴ wie in D248.
+     - (β): Für eine Komponente A gilt S_A ⊆ N_{(11B+2δ+2)}(A): Masken 10B, Fenster B, Kragen 2δ, plus 2 für die projizierten Endpunkte. Unter **h_loc ≥ 11 + (2δ+2)/B** folgt S_A ⊆ N_{h_locB}(A), also S_A ∩ S_{A'} = ∅ bei Kompatibilität. Danach greift (v).
+     - Die Polymergeometrie ist unverändert: Polymere sind weiterhin zusammenhängende Schnittgraphen vollständiger Leseträger (Z. 11090–11094). Nur die Komponentenbildung wird mit dem textlich benannten h_loc gelesen.
+   - Status: **BEWIESEN relativ zum Text.** Die Identifikation r_join = h_locB ist durch die Benennung im Absatz und den Konsistenzzwang aus §13 Step 3 bestimmt. Die Bedingung h_loc ≥ 11 + (2δ+2)/B bleibt Eintrittsbedingung (h_loc = 12 für B ≥ 2(j+14)/(1−2·10⁻⁵)).
+
+R1-a: Alle drei Punkte sind entschieden. Damit ist **R1-a BEWIESEN RELATIV ZU DEN EXTERNEN MANUSKRIPT-LEMMATA** (11.12, 11.13, 11.14, 13.4, 13.5, 13.6, 13.8, 13.11, 13.16, 13.19, Text (5.1) und die Flags). Das gilt unter den monotonen, konstruktiv erfüllbaren Eintrittsbedingungen von D249 Pkt. 6. Die A3-Normbedingung ist darin auf ‖8Γ^{1/2}Q_PΓ^{1/2}‖ ≤ ½ verschärft. Das Label steht unter dem Vorbehalt des Refuters unten.
+Konfidenz 0.65 vor dem Refuter. Theorem A NICHT behauptet. D154, R2 und R1-b eingefroren. R3 OFFEN, als nächstes Ziel.
+
+## D250-Refuter (scientific-method:refuter, frischer Kontext; Urteil prototype, Kern 0.75, Label eine Stufe zu hoch 0.7, keine Widerlegung)
+Der Refuter hat gegen dieselbe Manuskriptkopie geprüft (sha256-Präfix b5c0f0315ff18b548385). Bestätigt:
+- Ausschluss der Wiederholung über Y_i-Disjunktheit;
+- Hölder-Arithmetik (2,4,4) mit Pr(E)^{1/2} ≤ Πε_w aus (iv);
+- L⁴-Rechnung zu Step 4 (Konstante ≈ 4C+1 statt 2C+1, unkritisch);
+- A3-L⁴-Majorante identisch zu A3;
+- Kopplungsexponenten τ_w, κ'_B, r_j und σ unverändert;
+- Leibniz-Zählung einschließlich Z. 13825, Wiederholungen und Teilmengenentwicklung in 13.11 (Z. 15090: „Selections and tests are fixed as u varies“);
+- Polymergeometrie unverändert;
+- S_A ⊆ N_{11B+2δ+2}(A) plausibel (Masken 10B Z. 10743, Fenster B Z. 10778–10779; S_A = Eigenlesungen der Komponente wie in D249 Pkt. 5).
+Korrekturen [D250-R]:
+1. Pkt. 1:
+   - Die L⁴-Normbedingung wird als eigene monotone Eintrittsbedingung geführt (siehe die Streichung oben).
+   - A3-F heißt jetzt „BEWIESEN relativ zu den Beweisschritten 4, 6 und 8 von Lemma 11.14“: Step 6 ist modifiziert, nicht bloß zitiert.
+   - **Neue Restprüfung R-C:** Mit vergrößertem C in a_i = f_i ist die Absorption an zwei Stellen nachzuweisen. Das braucht eine Schranke für Λ_i, aus Z. 11545–11575 erwartet als O(δ_B) oder O(1) pro Faktor.
+     - Die Stellen sind (ii) Πa_i ≤ e^{−κ'_Bβt²|A|} (Z. 11405–11408, 13711) und §13 Step 2, Majorante ≤ 𝔟^{−7/16} (Z. 13686–13688).
+     - ~~„Λ_i kommt nach §11 nicht mehr vor, also nur Stufenkonstante“~~: Das stimmt zwar, trifft aber die Frage nicht.
+2. Pkt. 2: **Restprüfung R-M.** Gliedweises Differenzieren der unendlichen Cluster- und Baumsummen braucht einen M-Test mit Ableitungsmajoranten, die gleichmäßig auf einer Umgebung von u bzw. V₀ gelten. Die Stütze ist Step 4, „sufficiently small neighbourhood“ (Z. 11546), sowie D235-1 (Σ sup_u|d/du T| ≤ Σ_a𝓡(H_a) < ∞). Die Bemerkung „erzwungene Labels disjunkt“ ist überflüssig, weil Auswahlen Mengen sind.
+3. Pkt. 3: ~~BEWIESEN relativ zum Text; r_join = h_locB erzwungen~~.
+   - Der Text identifiziert die beiden Radien nirgends wörtlich; h_loc steht nur in Z. 11078 und 11080.
+   - Erzwungen ist, unter der Annahme eines konsistenten Textes, nur **r_join ≥ h_locB**. r_join = h_locB ist unsere minimale Wahl.
+   - Neues Label: **Lesart, durch Konsistenz erzwungen (r_join ≥ h_locB)**.
+   - Abhängigkeit: Die eingefrorene D248-Schranke enthält V_h nicht. V_h erscheint nur in (C″) und L4, ist dort monoton und bei jedem festen r_join ≥ h_locB eine Stufenkonstante. Die Wahl ändert also keinen Exponenten.
+Status nach Refuter:
+- ~~R1-a BEWIESEN RELATIV ZU DEN EXTERNEN MANUSKRIPT-LEMMATA~~ → **R1-a BEDINGT** auf:
+  - (i) die EXTERN-Lemmata einschließlich der Beweisinterna von 11.14 (Steps 4, 6 und 8);
+  - (ii) R-C (Λ_i-Absorption);
+  - (iii) R-M (M-Test für gliedweises Differenzieren);
+  - (iv) die Konsistenzlesart r_join ≥ h_locB.
+  Keine davon ist ein bekannter Fehler. Gegenüber D249 sind die Lesarten „Wiederholung in 11.14(i)“ und „Rooting ohne Textzeile“ entfallen: Die erste ist durch eine Herleitung ersetzt, die zweite textlich belegt.
+- (a) BEWIESEN relativ zu 13.4, 13.5 und 13.11 bis auf R-M.
+- Konfidenz 0.7 (Kern 0.75 × Label-Abschlag). Nächste Probe: Schranke für Λ_i aus Z. 11545–11575, dann Absorption in (ii) und in Z. 13686–13688 für beliebiges festes C'.
+- Theorem A NICHT behauptet. R3 OFFEN, erst nach R1-a.
+
+## D251 — R-C und R-M geschlossen; r_join als zulässige Parameterwahl (2026-12-13)
+Quellen: Owner-Nachricht D251; Manuskript selbst gelesen (main.txt sha256 b5c0f0315ff18b54…): Lemma 11.13 (Z. 10900–10990), Faktorliste Z. 11130–11203, Step 4 (Z. 11539–11604), Def. 11.11 und Lemma 11.12 (Z. 10218–10295), §13 Step 2 (Z. 13604–13692). Kein Rust: Textbelege und Ungleichungen.
+Vorhersage (vor dem Lesen von Lemma 11.13 notiert):
+- Λ_i ist exponentiell klein in B, weil die unbeschränkten Exponentiale nur aus Fensterresiduen kommen. Dann ist exp(C'Λ_i) ≤ 2 und wird ohne Gewichtseinheit absorbiert.
+- R-M schließt mit derselben u-unabhängigen Majorante.
+- Ausgangstabelle: Ist Λ_i = O(δ_B), sind beide geschlossen. Ist Λ_i = O(1)·Lesezahl, ist R-C nur über κ''−κ' in (ii) zu retten, und §13 Step 2 bleibt offen.
+
+1. R-C.
+   - Definition (Z. 11564–11570): Λ_i = Σ_a|η_i(a)|²/w_ia + tr(Γ^{1/2}K_iΓ^{1/2}).
+     - w_ia ist „the sum of the absolute path weights contributing to coordinate a of η_i“, also w_ia = Σ_r|x_r| bei η_i(a) = Σ_r x_r. Der Text wendet Cauchy–Schwarz mit genau diesen w_r an (Z. 11575–11579).
+     - η_i und K_i sind die oberen Exponenten der unbeschränkten Exponentiale, die aus der Restgaußdichte und den lokalen Kovarianzvergleichen stammen (Z. 11539–11542).
+   - Schranke:
+     - (a) |η_i(a)| ≤ w_ia, also |η_i(a)|²/w_ia ≤ w_ia.
+     - (b) Z. 11543–11552: Auf der kleinen Umgebung von V₀ sind die gewichteten Zeilensummen ≤ δ_B = C_{j,k}B^d e^{−cB}, für die Restdichte nach Lemma 11.13 (|D^rE_{ii'}| ≤ C_k e^{−cB−c dist}υ^r, stationäres Residuum ≤ C_k e^{−cB}υ^r, Z. 10912–10918). Die Resolventenidentität gibt Cδ_B für die quadratischen Korrekturen. „Each factor's coefficients decay exponentially from its own address“ bedeutet: Der Beitrag von Faktor i an der Koordinate a ist ≤ Cδ_B e^{−c dist(y_i,a)}.
+     - (c) Daraus folgt Σ_a w_ia ≤ Cδ_B Σ_a e^{−c dist(y_i,a)} ≤ C₁δ_B (C_{j,ℓ} Koordinaten pro Grobplatz, Z. 10975). Ebenso tr(Γ^{1/2}K_iΓ^{1/2}) ≤ ‖Γ‖·tr K_i ≤ C₂δ_B (K_i ≥ 0; ‖Γ‖ ≤ C nach der Schur-Schranke).
+     - **Ergebnis: Λ_i ≤ C_Λδ_B pro Faktor, gleichmäßig in Periode, Sektor und Faktorzahl.** Für Faktoren ohne unbeschränkte Exponentiale ist Λ_i = 0.
+   - Absorption bei vergrößerter Hölder-Konstante C' (≈ 4C+1 nach D250-R):
+     - exp(C'Λ_i) ≤ exp(C'C_Λδ_B) ≤ 2, sobald B ≥ B_Λ(j,k). Das ist eine monotone Eintrittsbedingung, denn δ_B → 0.
+     - (ii) Selected-test-Klausel: Pro Test entsteht höchstens der Faktor 2 relativ zur Textkonstante, also e^{|A|log2}. Er wird absorbiert durch die Lücke κ''_B − κ'_B (Text Z. 11731–11732: „Any remaining fixed per-test logarithmic loss is absorbed by κ''_B − κ'_B“), weil βt_f² → ∞. Das trägt die Stufenbedingung (κ''_B−κ'_B)βt_f² ≥ log 2, monoton.
+     - §13 Step 2: Jede Zeile von (13.4) bekommt den festen Faktor 2. Er geht in P_j ein („A factor P_j absorbs fixed powers of B …“, Z. 13607–13610). P'_j bleibt subpotent, und nach Anhebung der Schwelle gilt weiter P'_j ≤ 𝔟^{1/16}, also jede Majorante ≤ 𝔟^{−7/16}.
+     - Keine Trägergewichtseinheit ausgegeben; κ'_B, r_j, τ_w und σ unverändert. Die Vorhersage „O(δ_B)“ ist eingetroffen.
+   - Status: **R-C BEWIESEN relativ zu Lemma 11.13 und Step 4 (EXTERN).** Eintrittsbedingung C'C_Λδ_B ≤ log 2.
+
+2. R-M.
+   - Interpolation (D235): X_u = X + u(Y−X), u ∈ I = [0,1]. Die Nebenbedingungen sind linear (Z. 13099–13140), die Normen konvex, also sup_u v(X_{u,b}) ≤ v̄_b := max(v(X_b), v(Y_b)) ≤ v(X_b) + v(Y_b). Für Exponentialfaktoren gilt |f_u| ≤ max(|f_X|, |f_Y|) ≤ ε. Für die Fusion gilt Σ_a sup_u|ℓ_{a,u}| < ∞.
+   - Terme: F_α(u) = c_α·∫Π_{r}W_{a_r}(X_u)dν. Das ist ein endliches Produkt von C¹-Faktoren (affin bzw. exp∘affin in u), also C¹ in u.
+   - Ableitung unter dem Integral:
+     - |∂_uΠW| ≤ Σ_r|H_{a_r}|^~·Π_{s≠r}W̄_{a_s}. Dabei ist W̄ die Hüllkurve zu v̄ und H^~ der Ableitungsfaktor mit Majorante e^{ε}v(H_a) bzw. e^{γ}v(δℓ_a).
+     - Diese Funktion ist u-unabhängig. Lemma 11.14(i) mit Faktorschranken v̄ (Hölder-Variante D250) gibt eine endliche integrierbare Majorante, also gilt nach dominierter Konvergenz d/du∫ = ∫d/du.
+     - Die Gaußseite (Λ_i, K_i, Γ) hängt nicht von u ab: u interpoliert nur die eingehenden Amplituden. **Die R-C-Majorante liefert hier die gleichmäßige Integrierbarkeit.** ‖G^0‖_{L⁴} ≤ P'(1+s)^{d'}Π a_i mit exp(C'Λ_i) ≤ 2 ist u-gleichmäßig. Beschränktheit in L⁴ impliziert gleichmäßige Integrierbarkeit (de la Vallée-Poussin). Hier gibt es sogar eine u-unabhängige dominierende Funktion.
+   - M-Test:
+     - M_α := Σ_{Vorkommen r in α}|c_α|·v^~(H_{a_r})·Π_{s≠r}v̄_{a_s}, also sup_u‖F'_α(u)‖ ≤ M_α.
+     - Σ_αM_α ist nach der Vorkommensidentität (D250 Pkt. 2: Leibniz, 1/n! → 1/(n−1)!, Z. 13825) die gewurzelte Summe mit Wurzel am Ableitungsfaktor.
+     - Lemma 13.4, gewurzelte Klausel mit Wurzel (Z_a, e^{ε}v(H_a)) und Gewichten v̄_b, gibt Σ_αM_α ≤ Σ_a e^{ε}v(H_a)e^{ηn_a}, verankert gezählt wie in D235-1 (C(1+B)⁴-Konversion). Für die Fusion gilt dasselbe mit Lemma 13.11 und den Gewichten v̄.
+     - Hypothese von 13.4 für v̄: (2B+1)⁴ sup_xΣ_{b∋x}v̄_b e^{…} ≤ (2B+1)⁴(sup Σv_X + sup Σv_Y) ≤ η, falls jeder Endpunkt ≤ η/2 erfüllt. Die Kopplungsschwelle liefert jede feste positive Schranke, weil v_b ≤ 𝔟^{−7/16}·Gewicht → 0. Damit ist die Schwelle monoton verschärft, ohne Gewichtseinheit (η ist Kleinheitsparameter, keine Exponenteneinheit).
+     - Für 13.11 analog: (2B+1)⁴γ̄ ≤ ½ mit γ̄ ≤ γ_X + γ_Y.
+   - Konvergenz im Referenzpunkt: Σ_α‖F_α(0)‖ < ∞ nach 13.5(c) (unbewurzelte Schranke).
+   - Satz über gliedweises Differenzieren im Banachraum E (koeffizientenwertig; Normen subadditiv und submultiplikativ, Z. 13757):
+     - Aussage: Sind F_α ∈ C¹(I,E), konvergiert ΣF_α(0), und ist Σ sup_I‖F'_α‖ < ∞, so ist F = ΣF_α ∈ C¹ und F' = ΣF'_α.
+     - Beweis: F_α(u) = F_α(0) + ∫₀^u F'_α (Riemann-Integral stetiger E-wertiger Funktionen). Nach dem M-Test konvergiert ΣF'_α gleichmäßig gegen ein stetiges G. Gleichmäßige Konvergenz vertauscht mit ∫₀^u, also F(u) = F(0) + ∫₀^u G. Der Hauptsatz gibt F' = G.
+     - Koeffizientenweise gilt es genauso, denn Koeffizientenfunktionale sind stetig.
+   - Status: **R-M BEWIESEN relativ zu 13.4, 13.5(c), 13.11 und 11.14(i) (EXTERN), mit der D250-Hölder-Variante und R-C.** Eintrittsbedingung: Jeder Endpunkt hat Attachment-Summe ≤ η/2 bzw. (2B+1)⁴γ ≤ ¼, monoton.
+   - Antwort auf die Owner-Frage: **Ja, dieselbe Majorante schließt beide.** Die L⁴-Majorante mit exp(C'Λ_i) ≤ 2 ist u-unabhängig. Sie gibt in R-C die Absorption und in R-M die integrierbare Dominante für den Tausch von d/du und ∫. Die Summierbarkeit über α kommt in R-M zusätzlich aus Lemma 13.4.
+
+3. r_join als zulässige Parameterwahl.
+   - Text: „join selected large-field tests when their fixed enlarged neighbourhoods intersect“ (Z. 11073–11074). Ein Allokationssektor fixiert „their assignment to connected components of their neighbourhoods“ (Z. 10252–10253). Kein Radius ist angegeben, „fixed“ verlangt nur einen festen Stufenwert.
+   - Wahl: Die vergrößerte Umgebung eines Tests ist N_{h_locB}. Zulässigkeit gegen jede Textstelle, die den Radius benutzt:
+     - (1) Lemma 11.12 gilt „for every … allocation sector and consistent selection A“, gleichmäßig in Sektor und Periode (Z. 10284–10292). Es ist also für jede feste Komponentenbildung wahr, auch für diese.
+     - (2) Def. 11.11: Konsistenz in A^{[5B]} und Energieanker in A^{[2B]} sind Eigenschaften der Auswahl, nicht des Join-Radius. Wegen h_loc = 12 > 5 liegen A^{[5B]} und A^{[2B]} innerhalb der Join-Umgebung.
+     - (3) Step 8 (Z. 11704–11706): Die Positionen pro Test in der vergrößerten Umgebung sind (2h_locB+1)⁴, eine feste Potenz von B mal Konstante, wie verlangt.
+     - (4) Die Kompatibilität (Z. 11080–11082) gilt für verschiedene Komponenten automatisch, und §13 Step 3 ist anwendbar.
+     - (5) Periode: n_tor ≥ 100(B+1) (Lemma 11.12) > 2(h_loc+1)B bei h_loc = 12, also gibt es keine Selbstüberlappung.
+     - (6) h_loc ist frei fixierbar („Fix the support enlargement h_loc once“). Die D248-Bedingung h_loc ≥ 11 + (2δ+2)/B legt h_loc = 12 fest.
+   - Status: **BEWIESEN als zulässige Wahl unter den Manuskriptdefinitionen.** Sie ist keine Konsistenzfolgerung mehr: Die Definition lässt den Radius offen, und jede Verwendungsstelle ist erfüllt. ~~D250-R: „Lesart, durch Konsistenz erzwungen“~~ [D251: ersetzt durch eine explizite Parameterwahl, gegen alle Verwendungsstellen geprüft].
+
+D248-Schranke mit 32 bleibt eingefroren.
+R1-a: R-C, R-M und r_join sind erledigt. **R1-a BEWIESEN RELATIV ZU DEN EXTERNEN MANUSKRIPT-LEMMATA einschließlich der Beweisinterna von 11.14 (Steps 4, 6, 8)**, unter den monotonen, konstruktiv erfüllbaren Eintrittsbedingungen (D249 Pkt. 6 + D250 + D251: C'C_Λδ_B ≤ log 2; Endpunkt-Attachment ≤ η/2). Vorbehalt: Refuter unten.
+Konfidenz 0.7 vor dem Refuter. Theorem A NICHT behauptet. D154, R2 und R1-b eingefroren; R3 OFFEN.
+
+## D251-Refuter (scientific-method:refuter, frischer Kontext; Urteil prototype, Konfidenz 0.72, Substanz nicht widerlegt)
+Bestätigt:
+- K_i-Spuranteil;
+- Absorption einer festen Pro-Test-Logarithmusverluste als o(βt_f²);
+- Absorption in P_j in §13 Step 2;
+- η/2 als legitime monotone Schwellenverschärfung;
+- Dominierte Konvergenz und Bochner/C¹-Argument;
+- r_join = h_locB zulässig: Die Komponentenzuordnung ist Teil des Sektors (Z. 10252–10253), Lemma 11.12 ist sektor-uniform (Z. 10289–10292), Step 8 hält die Positionszahl, und die Konsistenz pro Komponente bleibt erhalten.
+Korrekturen [D251-R]:
+1. R-C (a): ~~w_ia = Σ_r|x_r|, also |η_i(a)| ≤ w_ia (Textlesart)~~.
+   - Der Text gibt nur „sup_a Σ_i w_ia ≤ C“ (Z. 11565), und w sind Pfadgewichte.
+   - Reparatur: Cauchy–Schwarz gilt für beliebige positive Gewichte. Wähle w_ia := Cδ_B e^{−c dist(y_i,a)}. Das ist zulässig nach Z. 11548–11553 („Each factor's coefficients decay exponentially from its own address“, Beiträge ≤ Cδ_B e^{−c dist}). Dann gilt sup_aΣ_iw_ia ≤ C'δ_B ≤ C, der Text bleibt unverändert gültig, und |η_i(a)|²/w_ia ≤ Cδ_B e^{−c dist}, also Λ_i ≤ C_Λδ_B.
+   - Label: „Step 4 mit umgewählten Gewichten“, dieselbe Art interner Modifikation wie in D250.
+2. R-C (ii): ~~Lücke κ''_B − κ'_B (Z. 11731)~~. Die Stelle gehört zu Step 8, also (iii). (ii) (A_c = ∅) wird in Step 7 bewiesen (Z. 11673–11686), mit der Lücke (κ − κ'_B)βt_f². Die Absorption gilt dort genauso.
+3. R-C: ~~Eintrittsbedingung C'C_Λδ_B ≤ log 2~~ gestrichen. exp(C'C_Λδ_B) ist eine feste Stufenkonstante und geht pro Test in die Step-7-Lücke, pro Faktor in P_j. So entsteht keine Bedingung an B, die mit B₀ der eingefrorenen D248-Konstante kollidieren könnte.
+4. R-M: ~~„η ist Kleinheitsparameter, keine Exponenteneinheit“~~. η ist auch der Exponent in e^{η cov} (Z. 13742–13744). Ausgegeben wird trotzdem nichts: η bleibt fest, und nur die linke Seite wird über die Schwelle halbiert.
+5. R-M: Die Dominante „v̄ = max“ ist nicht multilinear. Ersatz: |W_u| ≤ |W_X| + |W_Y| punktweise. Ausmultipliziert ergeben sich 2^n gemischte Produkte mit identischen Trägern, jedes zulässig. Lemma 11.14(i) auf jedes angewendet gibt Π(f_X + f_Y). Gleiche Summierbarkeit über 13.4 mit v_X + v_Y.
+6. R-M, offener Punkt „ν hängt nicht von u ab“, Probe sofort ausgeführt:
+   - Def. 13.1/13.2 (Z. 13096–13140): Aktivitäten sind Borel-Funktionen der Links bzw. Flags auf ihren Trägern.
+   - ν ist das Gaußsche Referenzmaß aus β'_u, g = (β'_u)^{−1/2}, V und Sektor (Z. 13604–13607). Es hängt nicht von den Aktivitäten ab.
+   - Die D235-Interpolation läuft NUR in den eingehenden Aktivitäten, bei festen β', V₀ und gefrorenen Links. Der Kopplungsparameter (Thm. 5.5, Z. 3687) wird getrennt über Lemma 13.19 behandelt (Cauchy im skalaren Parameter, D235 Pkt. 3).
+   - Zur Klarheit heißt der Interpolationsparameter jetzt s statt u: X_s = X + s(Y − X), s ∈ [0,1], mit X und Y zwei Eingangsfamilien derselben Stufe im Sinn von Def. 13.1/13.2. Damit ist die u-unabhängige (jetzt s-unabhängige) Dominante belegt.
+   - Diese Auflösung ist eine Definitionsprüfung am Text und nicht refutergeprüft.
+Status nach Refuter:
+- R-C BEWIESEN relativ zu Lemma 11.13 und Step 4 (umgewählte Gewichte), Step 7 und §13 Step 2.
+- R-M BEWIESEN relativ zu 13.4, 13.5(c), 13.11 und 11.14(i). Punkt 6 ist durch die Definitionsprüfung erledigt.
+- r_join zulässig.
+- **R1-a BEWIESEN RELATIV ZU DEN EXTERNEN MANUSKRIPT-LEMMATA** (11.12, 11.13, 11.14 einschließlich der Beweisinterna Steps 4/6/7/8 mit den Modifikationen aus D250 und D251, 13.4, 13.5, 13.6, 13.8, 13.11, 13.16, 13.19, Text (5.1) und Flags). Das gilt unter den monotonen, konstruktiv erfüllbaren Eintrittsbedingungen von D249 Pkt. 6, D250 (L⁴-Normbedingungen) und D251 (Endpunkt-Attachment ≤ η/2, (2B+1)⁴γ ≤ ¼).
+  - Vorbehalt: Der Refuter schlug BEDINGT vor, allein wegen Punkt 6. Dessen Auflösung ist eine eigene Textprüfung.
+  - Die Modifikationen der Beweisinterna (L⁴-Hölder, umgewählte Gewichte) sind eigene Herleitungen; sie wurden in D250/D251 je einmal refutergeprüft.
+- Konfidenz 0.7. Theorem A NICHT behauptet. D248-Schranke mit 32 eingefroren. D154, R2 und R1-b eingefroren. **R3 OFFEN, jetzt freigegeben als nächstes Ziel.**
+
+## D252 — Beginn R3: Rückgewinnung, exakte Stufe-0-Formulierung, spektrale Zweiseitenschranke, notwendige Flussbedingung (2026-12-13)
+Eingefroren:
+- D251 mit Prüfvorbehalt Punkt 6. Dessen Auflösung ist eine eigene Textprüfung ohne Refuter.
+- D248-Schranke B_UV mit Vielfachheit 32.
+- D154, R2 und R1-b.
+Keine UV-Arbeit.
+Rückgewinnung (Ledger + protocol/R3-EXCLUSIONS.md, nicht neu gerechnet):
+- D149: R3-Kern = Stufe-0-Verhältnis bei β̂₀ ≥ 2^224 auf den Tori L_p, 2L_p. A braucht eine physikalische Box ℓ* mit ℓ*√σ ≳ 3.3 (D141-Modell), also L_p ~ e^{β̄/(2b₀)}. Bedingtes Gegenbeispiel: kleine Box mit D₄^{(0)} ≈ (45/2) ln β̄.
+- D141: Q₄ = P₁⁸P₂⁴P₃²P₄ mit P_k = Tr T_k^{2L}/(Tr T_k^L)² (RP, Transfermatrizen der Boxen (L,L,L), (2L,L,L), (2L,2L,L), (2L,2L,2L)). Skalare Normierungen fallen exakt heraus.
+- D159: k-fache Vakuumentartung ⇒ D₄ → 15 ln k.
+- D160: D₄ = 16L⁴(v^p−v^q) + 16 log J_L − log J_{2L}.
+- D162: anisotrope Positivkontrolle.
+- D168: KL ~ βL³.
+- D178: ∂_βD₄ = 96L⁴(u_L−u_{2L}). Maxwell ⇒ (45/2) log β. Starke Kopplung (Osterwalder–Seiler, EXTERN) ⇒ D₄(t₀) = O(n⁴e^{−cn}). Offen ist genau der Crossover.
+- Ausschlussliste D156–D175 mit Vorfilter D174 (SU(2)/SU(3)/G₂ ✓, Maxwell ✗, Koexistenz ✗).
+Vorhersage (nach der Rückgewinnung, vor den Herleitungen 1–3 notiert):
+- (V1) Das „effektive IR-Maß“ ist exakt das vorwärtsgeschobene Wilson-Maß. Ein Vergleichssatz ist dann überflüssig, und R3 ist inhaltlich gleich A, mit Prior 0.85.
+- (V2) D₄ klein ist zweiseitig äquivalent zu kleinen Summen angeregter Zustände der vier Boxen, mit Prior 0.8.
+- (V3) Für SU(N) bindet die elektrische Flussenergie ('t Hooft) stärker als die Glueballmasse; für G₂ entfällt diese Bedingung, mit Prior 0.6.
+- Ausgangstabelle:
+  - V1 falsch ⇒ Vergleichssatz nötig, nächste Aktion dort.
+  - V2 falsch ⇒ D141 neu prüfen.
+  - V3 falsch ⇒ Flussbild verwerfen.
+
+1. Exaktes Stufe-0-Maß und J_L (V1 eingetroffen).
+   - Text, Def. 5.2 (Z. 3466–3480): 𝒱(U) = P^path_{N,0}(β,U) + Σ_i 1_{X_i healthy}E_i^reg(U) − v_sc|Λ| und dens(U) = e^{−𝒱(U)}Σ_{𝔞∈𝔉₀(U)}Π_{i∈𝔞}K_i^for(U), auf Λ = Λ_{L_pD₀} = Λ_{L_p}, mit allen geerbten regulären und erzwungenen Aktivitäten.
+   - J_L := ∫_{Λ_L} e^{−P^path−ΣE^reg}·𝓕 dU, wobei 𝓕 die Summe über exakte Überdeckungen ist (0 < 𝓕 ≤ 1, D160/D162).
+   - Exaktheit (Z. 3270–3283): Jeder Blockschritt ist ein Markov-Kern; das Gesetz von V hat die Dichte 𝓑f/∫f, also ∫𝓑f = ∫f.
+   - **Satz R3-0 (BEWIESEN relativ zur Kernexaktheit, EXTERN):** Z^W_n = e^{v^p_sc|Λ^p₀|}J_{L_p} und Z^W_{2n} = e^{v^q_sc|Λ^q₀|}J_{2L_p}. Daher **16 log J_{L_p} − log J_{2L_p} = D₄^W(n,β) − Σ_mΔ_m exakt.**
+   - Folgerungen:
+     - Der Vergleich „effektives Maß ↔ Wilson“ ist eine Identität, kein zu beweisender Satz. Das Verbot, das effektive Maß ungeprüft durch Wilson zu ersetzen, ist damit erfüllt.
+     - Ehrliche Einordnung: Die UV/IR-Aufteilung ist Buchhaltung. Das Gesamtkriterium bleibt limsup D₄^W < ln(450/449). Die Budgetteilung hilft nur, wenn die IR-Schranke **unabhängig** aus dem Stufe-0-Maß gewonnen wird. Dieses ist aber wieder eine schwach gekoppelte Theorie (β̂₀ ≥ 2^224) auf einem exponentiell großen Torus, also nicht leichter als das Ausgangsproblem (D149).
+2. Spektrale Zweiseitenschranke (V2 eingetroffen; BEWIESEN, elementar, auf D141).
+   - T_k ≥ 0 (RP), E_i die Eigenwerte von −log T_k, ε_j^{(k)} := Σ_{i≥1}e^{−jL(E_i−E₀)}. Entartete Grundzustände zählen in ε mit je 1.
+   - P_k = (1+ε₂)/(1+ε₁)² und ε₂ ≤ ε₁², daher **log(1 + 2ε₁/(1+ε₁²)) ≤ −log P_k ≤ 2 log(1+ε₁).**
+   - D₄ = −Σ_k w_k log P_k mit w = (8,4,2,1), Σw = 15.
+     - Notwendig für D₄ < ln(450/449): ε₁^{(1)} ≤ 1.3906·10⁻⁴.
+     - Hinreichend: max_k ε₁^{(k)} ≤ e^{δ/30}−1 = 7.416·10⁻⁵.
+     - Mit halbem Budget ist notwendig: ε₁^{(1)} ≤ 6.95·10⁻⁵. Das gilt für das GESAMT-D₄; das halbe Budget ist hier nur eine Kontrollzahl.
+   - **A (und damit R3) ist bis auf den Faktor ≈ 2 äquivalent zu einer endlichvolumigen Spektralaussage:** Die Summen angeregter Zustände Σ_{i≥1}e^{−ℓ(E_i−E₀)} der vier Boxen der physikalischen Seite ℓ = La sind ≤ 10⁻⁴, gleichmäßig in a. Diese Aussage braucht einen eindeutigen Grundzustand und eine endlichvolumige Lücke, die die Zustandsentropie bis zur Euklidzeit ℓ schlägt.
+3. Notwendige Flussbedingung (V3 eingetroffen; BEWIESEN, elementar, mit Standard-Sektorzerlegung EXTERN).
+   - Zentrumseichtransformationen (periodisch bis auf Zentrumselemente) kommutieren mit T_k. Die eichinvarianten Zustände zerfallen nach Charakteren e ∈ Ẑ(G)³ in Sektoren: Z = Σ_e Z_e mit Z_e = Tr(P_eT^L) ≥ 0.
+   - Liegt E₀ im Sektor e*, so ist ε₁ ≥ Σ_{e≠e*}Z_e/e^{−LE₀} ≥ Σ_{e≠e*}Z_e/Z_{e*}.
+   - **Satz R3-F:** limsup D₄ < ln(450/449) ⇒ Σ_{e≠e*}Z_e/Z_{e*} ≤ 1.39·10⁻⁴ auf der Box (ℓ,ℓ,ℓ) zur Zeit ℓ. Das ist eine endlichvolumige 't-Hooft-Bedingung an die elektrischen Flussenergien. A erzwingt sie; vorausgesetzt wird sie nicht.
+   - Reichweite D175: Das ist eine NOTWENDIGE Folgerung und kein Mechanismus. Es gibt keinen Widerspruch zum Ausschluss „Twist-Mittelung als Mechanismus“ (D172).
+   - Modellabschätzung (Modell, keine Evidenz): E(e) ≈ σℓ pro Flusseinheit. SU(2) hat 3 Einheitssektoren, also 3e^{−σℓ²} ≤ 1.39·10⁻⁴ ⇔ ℓ√σ ≥ 3.159. SU(3) hat 6, also ℓ√σ ≥ 3.267. Das passt zum unabhängigen D141-Modell (ℓ*√σ ≳ 3.3). Glueballbeiträge e^{−m_Gℓ} mit m_G ≈ 4√σ sind um Größenordnungen kleiner.
+   - G₂ hat triviales Zentrum: Die Flussbedingung ist leer, dort bindet nur die Lücke. Maxwell hat Fluss- und Nullmoden ohne Unterdrückung, also D₄ → ∞ (D178-4).
+4. Begriffsabgrenzung (Definitionen; Implikationen BEWIESEN bzw. durch Gegenbeispiele (EXTERN, Standardphysik) belegt).
+   - **Dimensionale Transmutation (DT):** Die Kopplungsfolge ist asymptotisch durch eine Konstante Λ parametrisiert, β(a) = 2b₀ log(1/(aΛ)) + (b₁/b₀) log log(1/(aΛ)) + o(1). Das ist eine UV-Eigenschaft der Renormierungstrajektorie. Im Programm ist sie durch R2/Manuskript getragen (EXTERN).
+   - **Dynamische Skalenerzeugung (DS):** Es gibt eine langreichweitig definierte Observable mit Massendimension und endlichem, positivem Kontinuumslimes (1/ξ, √σ, t₀^{−1/2}); der IR-Limes ist nicht skaleninvariant.
+   - **Spektrale Masselücke (G):** Das Vakuum ist eindeutig und spec(H) ∩ (0,m) = ∅ im unendlichen Volumen (OS-rekonstruiert).
+   - Implikationen:
+     - G ⇒ DS (m = 1/ξ).
+     - DS ⇏ G. Beispiel: masselose QCD (Skala f_π, Protonmasse; Goldstone-Pionen masselos).
+     - DT ⇏ DS. Beispiel: Banks–Zaks-Konformalfenster (asymptotisch frei, Λ definiert, IR-Fixpunkt, potenzartige Korrelationen).
+     - DT ist eine UV- und G eine IR-Aussage; keine impliziert die andere.
+   - **A liegt strikt über G:** Nach Punkt 2/3 verlangt A eine quantitative endlichvolumige Aussage (eindeutiger Torus-Grundzustand, Flussunterdrückung, Lücke gegen Entropie bei ℓ). Die §15-Kette (D80) folgert daraus G. G allein liefert A nicht ohne endlichvolumige Kontrolle.
+   - Banks–Zaks als zusätzliche Negativkontrolle zum Vorfilter D174, ohne neue Verpflichtung: Ein R3-Mechanismus muss dort versagen. Er darf also nicht nur UV-asymptotische Freiheit benutzen.
+5. Mechanismus. Benannt, NICHT bewiesen:
+   - Für SU(N) muss die nichtabelsche Dynamik bei der Box ℓ* (a) den Torus-Grundzustand eindeutig machen, (b) elektrische Flusssektoren mit F_e ≳ 10 unterdrücken und (c) alle sektorinternen Anregungen mit ℓ·ΔE ≳ log(Zustandszahl) + 9 lückenhaft halten. Das gilt gleichmäßig über den ganzen β-Bereich des D178-Integrals bis β(a).
+   - Rigoros zugänglich sind nur die Enden: starke Kopplung (Osterwalder–Seiler, EXTERN) und schwache Kopplung bei kleiner Box (Manuskript-RG; dort ist D₄ groß).
+   - Der Crossover hat keinen kleinen Parameter. Dafür ist kein Werkzeug bekannt, und eine Lösung wird hier nicht behauptet.
+6. Bearbeitbare Restverpflichtungen. Keine neue Richtung, nur Präzisierung:
+   - (R3-a) Satz R3-0 am Text auf Normierungen prüfen (Haar-Normierung, Tag-Wahrscheinlichkeiten λ^tag, v_sc = |Λ|⁻¹log𝓗(1)).
+   - (R3-b) Sektorzerlegung für die tatsächliche Transfermatrix des Wilson-Gitters belegen (RP-Konstruktion, Zentrumsoperatoren). Die Quelle ist zu lesen; bis dahin EXTERN.
+   - (R3-c) Gegenprobe der Zweiseitenschranke an der exakt lösbaren anisotropen Referenz D162 (2D-Faktoren) als Konsistenzprüfung, ohne Numerik.
+Status:
+- R3 OFFEN. Exakt formuliert (R3-0) und spektral charakterisiert (Pkt. 2), mit einer notwendigen Flussbedingung (R3-F).
+- Kein Fortschritt auf A behauptet; Theorem A NICHT behauptet.
+- Konfidenz: R3-0 0.85 (Rest: Normierungen R3-a), Pkt. 2 0.9, R3-F 0.8 (Rest: R3-b).
+
+## D252-Refuter (scientific-method:refuter, frischer Kontext; Urteil confirmed für R3-0, Pkt. 2 und R3-F mit Korrekturen; Pkt. 4 teilweise überzogen; Konfidenz 0.85; keine Richtung beendet)
+Bestätigt (direkt nachgerechnet):
+- R3-0 über Z. 3270–3283 und Def. 5.2. λ^tag ist ein Wahrscheinlichkeitsmaß, alle Zweige sind enthalten. ΣΔ_m = 16L_p⁴(v^p−v^q) nach D180 (S₀ = Σsc_m, Wilson-Start S_N = 0). Extensive Normierungskonstanten (Haar, pro Plakette) kürzen sich in 16 log Z_n − log Z_{2n} exakt, R3-a ist damit weitgehend gegenstandslos.
+- P_k = (1+ε₂)/(1+ε₁)², ε₂ ≤ ε₁², die Zweiseitenschranke, die Gewichte (8,4,2,1) aus dem Teleskop mit hyperkubischer Umbenennung und alle Zahlen. Positivkontrolle k-fache Entartung: P = 1/k, D₄ = 15 ln k (= D159) ✓.
+- R3-F: Zentrumstransformationen auf einer Zeitscheibe kürzen sich in jeder Plakette (temporale Eichung), kommutieren also mit T ≥ 0. Daraus folgen Z_e ≥ 0 und die Ungleichung. Modellzahlen 3.159/3.267 ✓. Kein Konflikt mit D165/D169/D172 (D175: notwendige Folgerung ≠ Mechanismus).
+Korrekturen [D252-R]:
+1. Pkt. 1: J_L := ∫ e^{−P^path−Σ_i1_{X_i healthy}E_i^reg}𝓕 dU, also mit dem Gesundheitsindikator wie in Def. 5.2. R3-0 ist eine Umformulierung von D149/D180, kein neuer Inhalt. Konfidenz R3-0 0.85 → 0.9.
+2. Pkt. 2: ~~„bis auf den Faktor ≈ 2 äquivalent“~~ → Für kleine ε gilt D₄ = 2Σ_kw_kε₁^{(k)}·(1+O(ε)). Der Faktor ≈ 2 ist nur der Abstand zwischen der notwendigen Bedingung (nur P₁) und der hinreichenden (max_k).
+3. Vorhersage V3: ~~„eingetroffen“~~ → „durch das Modell gestützt, nicht gezeigt“. Modellvorbehalte:
+   - Lüscher-Term (≈ e^{π/3} ≈ 2.8× größer) und Multiplizitäten der Flusszustände sind weggelassen.
+   - Glueballunterdrückung: ~~„um Größenordnungen kleiner“~~ → etwa 1–1.5 Größenordnungen.
+4. Pkt. 4:
+   - Kopfzeile ~~„Implikationen BEWIESEN“~~ → „G ⇒ DS definitorisch; Nicht-Implikationen EXTERN (Standardphysik, nicht rigoros)“.
+   - DT-Formel in der Konvention β = 2N/g² (Wilson), b₀ = 11N/(48π²) bzw. die entsprechenden Koeffizienten. Ohne Konvention sind 2b₀ und b₁/b₀ mehrdeutig.
+   - ~~„A liegt strikt über G“~~ → **A ⇒ G über D80 (bedingt, eingefroren). G ⇏ A als Klassenaussage: Die dekonfinierte Z₂-Eichtheorie ist gelückt mit eindeutigem Vakuum im unendlichen Volumen, hat aber Torusentartung und daher D₄ → 45 log 2 (D169; Modellebene, EXTERN). Für SU(N)-YM ist die Frage OFFEN; G zusammen mit Konfinement könnte A bei großem ℓ* liefern.**
+5. Pkt. 5(b) „Flusssektoren unterdrücken“ ist im Kern die Konfinierungsfrage, genau der Ausschlussgrund in D165/D169 („Gewichtung = Konfinierungsfrage“). Sie bleibt ausdrücklich eine NOTWENDIGE Anforderung, nie ein Beweisweg.
+Status nach Refuter:
+- R3 OFFEN, exakt formuliert und spektral charakterisiert. R3-0 BEWIESEN relativ zur Kernexaktheit (EXTERN, §11 nicht neu gelesen), Konfidenz 0.9. Pkt. 2 BEWIESEN (elementar auf D141), 0.9. R3-F BEWIESEN, Rest R3-b (Quelle der RP-Transfermatrix lesen), 0.8.
+- Kein Fortschritt auf A; Theorem A NICHT behauptet.
+- Nächste Probe: R3-b, die RP-Transfermatrix-Konstruktion (Osterwalder–Seiler 1978 bzw. Lüscher 1977) mit Zentrumsoperatoren auf dem eichinvarianten Raum mit periodischen Randbedingungen.
+
+## D253 — Quantitativer Transfermatrix-Mechanismus für R3: was aus der RP-Konstruktion folgt, und die genaue Obstruktion (2026-12-13)
+Eingefroren: D251, D248, D154, R2 und R1-b.
+Quellen:
+- Lüscher (CMP 54, 1977) und Osterwalder–Seiler (Ann. Phys. 110, 1978) waren NICHT lesbar. Project-Euclid-Abrufe lieferten leere Seiten (HTTP 200, 0 Zeichen), Ann. Phys. ist hinter einer Bezahlschranke. Beide bleiben EXTERN, nichts wird daraus zitiert.
+- Ersatz: Alle unten benutzten Struktureigenschaften sind hier aus der Wilson-Wirkung **selbst hergeleitet** (elementar). Damit ist ihr Inhalt unabhängig von der Quelle prüfbar.
+- Vorabgleich: Ausschlussliste D156–D175, Bereich „Kommutator-Tal“ des Logs (Z. ≈1383–1425, 2999–3089, 3515–3523: Simon 1983, Lüscher 1983, Skala g^{2/3}/L, nicht gleichmäßig in L).
+Vorhersage (vor den Herleitungen):
+- Aus RP und Faktorisierung folgen nur (a) exakte Sektor- und Spektralstruktur und (b) Schranken mit extensivem Fehler. Eine Abschätzung für ε(ℓ), die stärker ist als die Umformulierung, ist so nicht zu gewinnen, mit Prior 0.8.
+- Die Flussbedingung R3-F ist exakt das Problem der Wirbel-Freien-Energie (Tomboulis–Yaffe), mit Prior 0.7.
+- Ausgangstabelle:
+  - Eine intensive Schranke entsteht ⇒ ausbauen.
+  - Nur extensive Schranken ⇒ Obstruktion benennen, und der Transfermatrix-Ansatz ruht.
+
+1. Transfermatrix aus der Wilson-Wirkung (BEWIESEN, elementar). S = βΣ_p(1 − Re tr U_p/N), temporale Eichung.
+   - Kern: T(U,U') = T_V^{1/2}(U)·Π_{l räumlich}k_β(U_lU'^{−1}_l)·T_V^{1/2}(U') mit T_V = exp(−βΣ_{p räumlich}(1 − Re tr U_p/N)) ∈ (0,1] und k_β(x) = exp((β/N)Re tr x − β).
+   - Positivität: e^{(β/N)Re tr x} = Σ_n(β/2N)^n(tr x + tr x̄)^n/n!. (χ_f + χ_f̄)^n zerfällt mit nichtnegativen Vielfachheiten in Charaktere, und jede irreduzible Darstellung r kommt in einer Potenz vor. Daher sind die Fourierkoeffizienten c_r(β) > 0.
+   - T_K := ⊗_l(Faltung mit k_β) ist diagonal in der Peter–Weyl-Basis: Pro Link wirkt c_r/d_r auf den r-Block, normiert e^{−κ_r(β)} := (c_r/d_r)/(c_0/d_0) mit κ_r > 0 für r ≠ 0. Damit ist T_K strikt positiv und Spurklasse.
+   - Folgerungen:
+     - T = T_V^{1/2}T_KT_V^{1/2} ist strikt positiv, selbstadjungiert und Spurklasse auf H = L²(G^{3L³}). Das Spektrum ist diskret, und N(E) < ∞ für jedes E (endliches Gitter, kompakter Konfigurationsraum).
+     - Auf dem physikalischen Raum H_phys = H^𝒢 (zeitunabhängige Eichtransformationen) kommutiert T mit 𝒢.
+2. Zentrums- und Flussstruktur (BEWIESEN, elementar).
+   - Multipliziert man alle i-Links, die die Scheibe x_i = c kreuzen, mit z ∈ Z(G), so kommutiert das mit T_V: Jede Plakette in einer (i,j)-Ebene enthält je einen solchen Link vorwärts und rückwärts. Es kommutiert auch mit T_K, weil k(zU(zU')^{−1}) = k(UU'^{−1}).
+   - Auf H_phys ist das eine Darstellung von Z(G)³ mit Flussprojektoren P_e.
+   - **Peter–Weyl-Charakterisierung:** ψ ∈ P_eH_phys mit e_i ≠ 0 ⇔ Für jede Scheibe x_i = c (c = 0..L−1) ist die gesamte N-alität der kreuzenden Links ≡ e_i ≠ 0. Daher trägt jede Basiskonfiguration ≥ L Links nichttrivialer N-alität.
+   - Auch T_V erhält die N-alität jeder Scheibe, denn eine Plakette ändert zwei kreuzende Links um f bzw. f̄.
+   - **Schranke F1:** λ_e ≤ ‖T_V‖·‖P_eT_KP_e‖ ≤ c₀^{#}·e^{−Lκ_f(β)} mit κ_f := min_{N-alität(r)≠0}κ_r(β).
+3. Zählidentität (BEWIESEN). ε(ℓ) = Σ_{n≥1}e^{−ℓΔ_n} = ∫e^{−ℓE}dN(E) = ℓ∫₀^∞e^{−ℓE}N(E)dE. Partielle Integration ist zulässig, weil N(0⁻) = 0 und e^{−ℓE}N(E) ≤ ε(ℓ') e^{−(ℓ−ℓ')E} → 0 für ℓ' < ℓ (Spurklasse). Die Owner-Schranke Cℓ/(ℓ−a)·e^{−(ℓ−a)Δ} bei N ≤ Ce^{aE}, N|_{[0,Δ)} = 0 ist nachgerechnet ✓.
+4. Was daraus quantitativ folgt, und wo es endet.
+   - (a) Extensiver Verlust (BEWIESEN als Struktur):
+     - F1 benutzt T_V ≤ 1, verwirft also die magnetischen Kosten. Für einen Vergleich mit dem Vakuum braucht man λ₀ ≥ ⟨φ,Tφ⟩. Jeder Variationszustand zahlt die magnetischen Kosten mit log(c₀^{#}/λ₀) ≥ c(β)·L³, wobei c(β) > 0 die Nullpunktsenergie pro Platz ist.
+     - Ergebnis: E_e − E₀ ≥ Lκ_f(β) − c(β)L³. Nützlich ist das nur, wenn c(β)L² < κ_f(β). Bei starker Kopplung ist κ_f ~ log(1/β); dann gilt es nur bei kleinem L, und bei schwacher Kopplung gilt es nie.
+     - Dasselbe gilt für die Entropie: Araki–Lieb–Thirring gibt Tr T^ℓ ≤ Tr(T_V^{ℓ/2}T_K^ℓT_V^{ℓ/2}). Zusammen mit dem Variations-λ₀ wird die Schranke für ε(ℓ) e^{+O(L³)}.
+     - **Obstruktion O-ext:** ε(ℓ) ist ein Quotient zweier volumenexponentieller Größen und verlangt ABSOLUTE Genauigkeit 10⁻⁴ (nicht pro Volumen). Operatorungleichungen zwischen T_V, T_K und P_e, Spur- und Variationsschranken kontrollieren log Tr T^ℓ und log λ₀ nur getrennt, mit einem Fehler ∝ Volumen. Sie können ε nur dort beschränken, wo dieser Fehler exakt verschwindet.
+     - Das ist der Ausschlussgrund von D158 („getrennte Schranken an f_L“) und D168 (KL ~ βL³), jetzt auf der Transfermatrix-Ebene. Damit fällt der Weg unter die bestehende Ausschlussliste (Reichweite D175: nur getrennte Schranken für Spur und Grundzustand).
+   - (b) Die Flussbedingung ist exakt das Wirbelproblem (BEWIESEN, elementar):
+     - Mit den verdrehten Zustandssummen Z(k) (Zeit-Raum-Twist) gilt Z_e = N^{−3}Σ_ke^{2πie·k/N}Z(k), Z_e ≥ 0 und Z(k) ≤ Z(0).
+     - Mit r_k := Z(k)/Z(0) folgt Σ_{e≠0}Z_e/Z₀ = Σ_k(1−r_k)/Σ_kr_k.
+     - R3-F ⇔ alle Wirbel-Freie-Energien −log r_k ≲ 1.4·10⁻⁴·N³/(N³−1). Das ist die 't-Hooft- bzw. Tomboulis–Yaffe-Größe.
+     - Als Mechanismus ist sie ausgeschlossen (D172: „Twist-Mittelung / r-Faktor = Tomboulis-Größe“). Rigoros bekannt ist sie nur bei starker Kopplung (EXTERN). Die hier gezeigte Äquivalenz ist eine Umformulierung, kein Fortschritt.
+   - (c) Niederenergiezählung entlang der Trajektorie:
+     - Rigoros zugänglich sind nur Variations-OBERschranken an Anregungsenergien, also Untergrenzen an N(E). Sie zeigen, dass Entropie existiert, und haben die falsche Richtung für R3.
+     - Untergrenzen an Anregungsenergien (N(E) = 0 unter ≈ 9/ℓ) gibt es nur bei starker Kopplung (Osterwalder–Seiler, EXTERN) und in der kleinen Box über das Kommutator-Tal (Lüscher/Simon, E ~ g^{2/3}/ℓ, bereits im Log). Letzteres geht für ℓ → groß gegen 0 und ist nicht gleichmäßig.
+     - Der nichtabelsche Mechanismus „Kommutator schließt flache Richtungen“ ist der einzige bekannte, der Zustände zählbar begrenzt und Maxwell besteht. Er ist bekannt (Log Z. 1425) und bricht bei g = O(1) ab.
+5. Ergebnis.
+   - **Keine stärkere quantitative Abschätzung.** Die genaue Obstruktion hat zwei Teile:
+     - (O-ext) Jede auf RP und Faktorisierung gestützte Schranke trägt einen extensiven Fehler. ε verlangt aber absolute Genauigkeit.
+     - (O-cross) Die einzigen intensiven Kontrollen sind die Polymer- bzw. Clusterentwicklung bei starker Kopplung (Osterwalder–Seiler, EXTERN) und das Kommutator-Tal in der kleinen Box. Die Manuskript-RG hält die effektive Kopplung auf jeder Stufe bei β̂ ≥ 2^224 und erreicht das konvergente Gebiet bei der Skala ℓ* nie. Eine Brücke bräuchte kontrollierte RG-Schritte bei Kopplung O(1) ohne kleinen Parameter.
+   - Was eine echte Verbesserung leisten müsste: eine INTENSIVE Kontrolle des Quotienten λ_e/λ₀ bzw. von ε(ℓ), das heißt eine Entwicklung um die Skala ℓ*, deren Fehler nicht mit dem Volumen wächst. Im Moment ist keine Konstruktion bekannt, die das bei O(1)-Kopplung liefert.
+   - Nach dem Owner-Kriterium ruht der Transfermatrix-Ansatz. Er wird nur wieder aufgenommen, wenn eine intensive Vergleichsschranke vorgeschlagen wird.
+Status: R3 OFFEN. Kein Fortschritt auf A. Pkt. 1–3 und 4(b) BEWIESEN (elementar; die Herleitung ersetzt die nicht gelesenen Quellen). O-ext und O-cross als Obstruktion benannt, ohne Unmöglichkeitsbeweis. Konfidenz 0.8.
+
+## D253-Refuter (scientific-method:refuter, frischer Kontext; Urteil prototype, Konfidenz 0.80)
+Bestätigt (von Hand nachgerechnet):
+- Pkt. 1: c_r > 0, weil jede Darstellung in einer Potenz f^{⊗n} vorkommt (f treu). Faltungseigenwert c_r/d_r, κ_r > 0, Spur Σd_rc_r = k(1) < ∞.
+- Pkt. 2: Zentrumsoperatoren kommutieren mit T_V und T_K. Die Scheiben c und c+1 unterscheiden sich um eine zentrale Eichtransformation, wirken also auf H_phys gleich. Die N-alitäts-Charakterisierung stimmt, und F1 gilt mit # = 3L³.
+- Pkt. 3 für ℓ > 1. Owner-Schranke ✓.
+- Algebra in 4(b).
+- Die Pause entspricht der vorab registrierten Ausgangstabelle (Pause, kein Abbruch).
+Korrekturen [D253-R]:
+1. Pkt. 1: Periodische temporale Eichung lässt die Links einer Zeitscheibe offen. Daher gilt Z = Tr(P_𝒢T^ℓ), mit P_𝒢 dem Projektor auf H_phys.
+2. Pkt. 3: Die Zählidentität gilt für ℓ > 1. Spurklasse sichert ε(ℓ') < ∞ nur für ℓ' ≥ 1.
+3. Pkt. 4(a), Richtungsfehler: ~~„log(c₀^{#}/λ₀) ≥ c(β)L³ ⇒ E_e − E₀ ≥ Lκ_f − c(β)L³“~~.
+   - Richtig: c₋L³ ≤ log(c₀^{#}/λ₀) ≤ c₊L³. Die Ungleichung E_e − E₀ ≥ Lκ_f − c₊L³ braucht die OBERschranke c₊; sie folgt aus jedem Variationszustand.
+   - Die Aussage „F1 ist wertlos“ braucht die UNTERschranke c₋ > 0, also eine positive Nullpunktsenergie pro Platz. Diese ist hier nicht bewiesen und gilt als BEDINGT/EXTERN.
+4. O-ext, Überdehnung: ~~„Jede auf RP und Faktorisierung gestützte Schranke trägt einen extensiven Fehler“~~ → „Die hier benutzte Schrankenklasse trägt einen extensiven Fehler: getrennte Spur- bzw. Variationsschranken für Tr T^ℓ und λ₀, sowie F1 mit T_V ≤ 1.“ RP liefert auch intensive Abschätzungen (Schachbrett, Infrarotschranken); diese sind hier nicht geprüft.
+5. Ausschlusszuordnung: ~~„fällt unter die bestehende Ausschlussliste (D158/D168)“~~ → „analog zu D158/D168“. Der Ausschluss gilt nur für die hier benutzte Schrankenklasse; neuer Eintrag D253 unten.
+6. 4(b):
+   - ~~„R3-F ⇔ alle −log r_k ≲ …“~~ → Hinreichend: alle −log r_k ≤ x mit x klein genug. Notwendig: nur max_k(1−r_k) ≤ δN³/(1+δ), mit δ der Schwelle aus R3-F.
+   - ~~„Als Mechanismus ist sie ausgeschlossen (D172)“~~ → „Die KONSTRUKTION Twist-Mittelung ist ausgeschlossen (D172); der Mechanismus ist es nicht (D175).“
+7. 4(c)/5:
+   - ~~„der einzige bekannte“~~ → „der einzige im Log betrachtete“. Eine Literatursuche wurde nicht gemacht, und die Quellen sind nicht gelesen.
+   - ~~„Die einzigen intensiven Kontrollen sind …“~~ → „im Vorabgleich gefunden“. Die schwach gekoppelte RG nach Bałaban ist pro Block ebenfalls intensiv und betrifft O-cross direkt: Sie liefert die intensive Kontrolle bei schwacher Kopplung, und die Lücke bleibt der Bereich O(1).
+8. Vorarbeit nicht zitiert: R3-EXCLUSIONS.md hält „Transfermatrix“ (D87/D88) bereits eingefroren. D253 ergänzt dazu, steht aber nicht im Widerspruch.
+Status nach Refuter:
+- Pkt. 1–3 und die Algebra von 4(b) BEWIESEN (elementar).
+- O-ext nur für die benutzte Schrankenklasse, die Wertlosigkeit von F1 BEDINGT (c₋).
+- O-cross als Befund des Vorabgleichs.
+- Der Transfermatrix-Ansatz ruht in der eingeschränkten Form.
+- R3 OFFEN. Kein Fortschritt auf A.
+- Offene Probe, und der einzige Kandidat, der O-ext selbst in eingeschränkter Form falsifizieren könnte: eine intensive Schranke für λ_e/λ₀ über RP-Schachbrett- bzw. Infrarotabschätzungen, mit dem Zentrums-Twist als Verflechtung zwischen P_eTP_e und T.
+
+## D254 — Schachbrett-/Infrarotschranke mit Zentrums-Twist: direkte Quotientenabschätzung geprüft; Richtung beendet (2026-12-13)
+Eingefroren: D251, D248, D154, R2 und R1-b. Vorabgleich mit R3-EXCLUSIONS.md: D172 (Twist-Mittelung als Konstruktion), D253 (getrennte Spurschranken), D158 und D168.
+Vorhersage (vor der Rechnung):
+- (V1) Schachbrettschranken beschränken Erwartungen von Produkten reflexionssymmetrischer Observabler nur von OBEN. Für R3-F braucht man r_k nahe 1, also eine UNTERschranke. Die Richtung ist daher falsch, mit Prior 0.75.
+- (V2) Infrarotschranken werden von Maxwell gesättigt und können deshalb nach D174-VF2 nichts liefern, mit Prior 0.8.
+- Ausgangstabelle:
+  - Unterschranke an r_k mit intensivem Fehler ⇒ ausbauen.
+  - Nur Oberschranken bzw. Maxwell-gesättigt ⇒ Richtung beenden (Owner-Regel).
+
+1. Reflexionspositivität mit Twist (BEWIESEN, elementar).
+   - Der Twist k_{0i} ersetzt auf der Schicht Σ = {(0,i)-Plaketten bei festem (x₀,x_i)} (L² Plaketten) tr U_p durch tr(zU_p). Also gilt r_k = Z(k)/Z(0) = ⟨Π_{p∈Σ}F_p⟩ mit F_p = exp((β/N)Re tr((z−1)U_p)) > 0.
+   - Unter einer Spiegelung kehrt sich die Orientierung um: U_p ↦ U_p^{−1}. Wegen tr(z̄U^{−1}) = \overline{tr(zU)} ist Re tr(z̄U_p^{−1}) = Re tr(zU_p). Daher ist F_p spiegelinvariant, und das Wilson-Maß bleibt RP in allen Achsenrichtungen (Ebenen durch Links bzw. durch Plätze).
+2. Schachbrett, Richtung und Größe (BEWIESEN, elementar).
+   - Schachbrett: ⟨Π_{p∈Σ}F_p⟩ ≤ Π_{p∈Σ}⟨Π_{q∈Bahn(p)}F_q⟩^{1/|Bahn|}. Die Spiegelbahn einer (0,i)-Plakette sind alle L⁴ (0,i)-Plaketten.
+   - Damit gilt r_k ≤ (Z_all(z)/Z(0))^{|Σ|/L⁴} = (Z_all/Z)^{1/L²}, wobei Z_all(z) = z auf JEDER (0,i)-Plakette. Die Gemeinsamkeit wird hier tatsächlich gekürzt (Freie-Energie-Dichte mal Träger).
+   - **Richtung:** Es ist eine OBERschranke an r_k. Sie ergibt eine UNTERschranke Z_e/Z₀ = Σ_kχ_e(k)r_k/Σ_kr_k ≥ … an die Flussgewichte, also eine OBERschranke an Flussenergien. R3-F braucht das Gegenteil: 1 − r_k ≤ ~10⁻⁴.
+   - **Größe, sogar in dieser Richtung leer:**
+     - Ist N | L, so ist U_{x,0} ↦ z^{x_i}U_{x,0} eine wohldefinierte Haar-invariante Variablentransformation, periodisch wegen z^L = 1.
+     - Sie multipliziert jede (0,i)-Plakette mit z̄ (z^{x_i}z^{−(x_i+1)}), und (0,j)-Plaketten mit j ≠ i bleiben unverändert.
+     - Also ist Z_all(z) = Z(0) exakt, und die Schachbrettschranke ist r_k ≤ 1. Das wusste man schon aus Z_e ≥ 0.
+     - Für N ∤ L unterscheidet sich Z_all von Z(0) nur durch einen globalen Rest-Twist, der Zuwachs ist nicht extensiv. Die Schranke bleibt bis auf o(1) leer.
+   - Der Grund: Ein gleichmäßig über alle Plaketten verschmierter Zentrums-Twist ist (bis auf einen globalen Rest) eichtrivial. Das Schachbrett verteilt den Twist genau so und verliert dabei die gesamte Information.
+3. Unterschranken an r_k: Was RP liefert.
+   - RP gibt nur Z_e ≥ 0, daraus Z(k) ≤ Z(0) (Oberschranke).
+   - Jensen gibt r_k ≥ exp(⟨Σ_{p∈Σ}(β/N)Re tr((z−1)U_p)⟩) = exp(−L²·β(1−Re z)·u_{0i}) mit u_{0i} = ⟨Re tr U_p/N⟩ ≈ 1. Das ist ein extensiver Verlust ∝ βL², also die D253-Schrankenklasse.
+   - GKS-artige Korrelationsungleichungen, die Unterschranken an positive Observable gäben, sind für nichtabelsche Gruppen nicht verfügbar. Eine RP-Unterschranke an r_k ohne extensiven Verlust ist hier NICHT gefunden.
+4. Infrarotschranken (Gauß-Dominanz).
+   - Sie geben ⟨|F̂(p)|²⟩ ≤ C/(β p̂²), eine OBERschranke durch einen masselosen Propagator. Villain-U(1) erfüllt RP und Gauß-Dominanz und sättigt die Schranke (Photon); dort scheitert A (D178-4).
+   - Daher kann keine Folgerung allein aus der Infrarotschranke A bzw. R3 implizieren (D174-VF2, Maxwell-Gegenprobe).
+   - Für neutrale Niederenergieanregungen liefern sie höchstens masselos-artige Oberschranken an Fluktuationen und keine Untergrenze an Anregungsenergien. Neutrale Anregungen werden NICHT eingeschränkt.
+5. Ergebnis.
+   - Die direkte Quotientenabschätzung kürzt die extensiven Beiträge tatsächlich, ist aber (i) in der falschen Richtung und (ii) für den Zentrums-Twist exakt leer (N | L) bzw. asymptotisch leer.
+   - Infrarotschranken sind Maxwell-gesättigt. Neutrale Anregungen bleiben unberührt.
+   - Eine stärkere Schranke als Tomboulis–Yaffe bzw. Z_e ≥ 0 gibt es nicht; das Verfahren reproduziert nur r_k ≤ 1.
+   - **Nach der Owner-Regel ist die Richtung „RP/Schachbrett/Infrarot mit Zentrums-Twist für R3“ BEENDET.** Das ist kein allgemeiner Unmöglichkeitssatz, aber die Begründung ist konkret: falsche Ungleichungsrichtung plus exakte Eichtrivialität des verschmierten Twists.
+Status: R3 OFFEN. Kein Fortschritt auf A. Pkt. 1 und 2 BEWIESEN (elementar), Pkt. 3 Suchbefund, Pkt. 4 BEWIESEN über die Maxwell-Gegenprobe. Konfidenz 0.85.
+
+## D254-Refuter (scientific-method:refuter, frischer Kontext; Urteil confirmed für das Beenden der Richtung, mit Pflichtkorrekturen; Konfidenz 0.82)
+Bestätigt:
+- Schachbrettbahn (alle L⁴ (0,i)-Plaketten), Exponent 1/L² und Oberschranken-Richtung.
+- Jensen mit Vorzeichen und extensivem Verlust ∝ βL².
+- Maxwell-Gegenprobe als Wenn-nicht-Test (Villain-U(1) RP, gaußdominiert, masselos).
+- Neutrale Anregungen bleiben unberührt.
+- Das Beenden ist gerechtfertigt, weil das Verfahren genau Z_e ≥ 0 bzw. r_k ≤ 1 reproduziert.
+Korrekturen [D254-R]:
+1. Pkt. 1, Orientierungsfehler: ~~„F_p spiegelinvariant; verdrehtes Maß RP in allen Achsenrichtungen“~~.
+   - In fester positiver Orientierung trägt das Spiegelbild z̄: θF_p = exp(c·Re tr((z̄−1)U_{θp})). Die Identität Re tr(z̄U^{−1}) = Re tr(zU) war falsch herum angewendet.
+   - Ein verdrehtes Maß ist für Spiegelebenen, die Σ schneiden, im Allgemeinen NICHT RP: Die Kreuzungskoeffizienten c_rχ_r(z) haben komplexe Phasen. RP bleibt nur in den Querrichtungen j und k.
+   - Nicht tragend: r_k = ⟨ΠF_p⟩₀ wird im unverdrehten Wilson-Maß genommen. Dieses ist für Spiegelungen an Platzebenen in jeder Richtung RP, und für gerades L ist das Schachbrett dort zulässig. Pkt. 1 wird von BEWIESEN auf „korrigiert, nicht tragend“ herabgestuft.
+2. Pkt. 2: ~~Z_all = z auf JEDER (0,i)-Plakette~~ → Z_alt mit dem alternierenden Muster z^{(−1)^{x₀+x_i}}.
+3. Pkt. 2, Eichtrivialität: ~~Fallunterscheidung N | L bzw. N ∤ L~~.
+   - Das korrekte alternierende Muster ist geschlossen (dn = 0 auf jedem Würfel) und hat für gerades L Fluss 0 durch jeden (0,i)-2-Torus. Es ist also exakt, und für JEDES N mit geradem L gilt Z_alt = Z(0).
+   - Damit ist r_k ≤ 1 robuster als in D254 angegeben. Die Algebra U_{x,0} ↦ z^{x_i}U_{x,0} selbst ist korrekt, betraf aber das falsche Muster; für das gleichmäßige Muster wäre die Bedingung N | L², nicht N | L.
+4. Pkt. 3, Reichweite: ~~„RP gibt nur Oberschranken“~~.
+   - Schachbrett zusammen mit Peierls- bzw. Konturargumenten gibt auch Unterschranken an geordnete Erwartungen (Kotecký–Shlosman, Dobrushin–Shlosman, Übergänge erster Ordnung). Diese drücken r_k aber gegen 0, also in den geordneten, wirbelteuren Bereich, nicht gegen 1.
+   - Eine RP-Unterschranke, die r_k nahe 1 bringt, ist weder hier noch beim Refuter bekannt (Gedächtnis, keine Literatursuche). Die Aussage bleibt ein Suchbefund mit dieser Reichweite.
+5. Pkt. 4: ~~„Infrarotschranken geben ⟨|F̂(p)|²⟩ ≤ C/(βp̂²)“~~ für SU(N)-Wilson. Gauß-Dominanz ist für die nichtabelsche Wilson-Wirkung nicht etabliert und gilt als EXTERN/nicht verfügbar. Die Maxwell-Gegenprobe bleibt gültig.
+6. Ausschlusszeile präzisiert (unten). Ausdrücklich NICHT ausgeschlossen: Schachbrett mit Peierls/Kontur, und RP auf andere Observable als den Twist-Quotienten.
+Status nach Refuter:
+- Die Richtung „RP/Schachbrett/Infrarot mit Zentrums-Twist für den Quotienten λ_e/λ₀ bzw. Z_e/Z₀“ ist BEENDET, jetzt mit sauberer Begründung (gerades L, jedes N).
+- R3 OFFEN. Kein Fortschritt auf A.
+- Optionale Restprobe: Literaturprüfung auf RP- bzw. Schachbrett-Unterschranken für 't-Hooft-Twist-Quotienten, etwa in Zitaten von Tomboulis–Yaffe 1985 und Borgs–Seiler 1983.
+
+## D255 — Replica-Switching und relative Torusrekonstruktion (Shen 2611.39042, Adhikari–Cao, Bootstrap 2502.14421) (2026-12-13)
+Eingefroren: D251, D248, D154, R2 und R1-b.
+Vorabgleich (Ledger + R3-EXCLUSIONS.md):
+- Shen 2611.39042 ist bereits gelesen (T172, ZITAT §1–6): Replica + Markierung vertikaler Plaketten, q = 1 − e^{−4N²β_vert}, Satz nur für N²β_vert ≤ b* (winzig), „Bem. 4: nicht anwendbar, wenn alle β groß“. Der Mechanismus ist gruppenagnostisch und gilt ebenso für U(1) (D162, T003).
+- Adhikari–Cao: D158, P(U_P = I) = 0 für kontinuierliche G, und die δ-Schwellenvariante liefert den masselosen Kleinfeldsektor. DO-NOT-RE-ATTACK.
+- Bootstrap 2502.14421 (Guo): D69 (aℤ^d, unendliches Gitter, Präzision 10⁻⁵) und D158 (getrennte f-Schranken). DO-NOT-RE-ATTACK für D₄.
+- Gemeinsame Darstellung der Tori: D168 (gleiche Linkmenge, Kreuzplaketten N_L = 96(2L³−L²), symmetrisierte KL ≈ 384βL³; Störungsansätze ausgeschlossen).
+- Diese Punkte werden nicht neu angegriffen. Neu sind nur die Punkte 2–5.
+Vorhersage (vor den Herleitungen):
+- (V1) Die exakte Aufhebung „gemeinsamer Beiträge“ ist genau die Aufhebung kontrahierbarer Cluster durch lokale Isomorphie. Sie reproduziert die Struktur von R1-a (Δ_m = Wickelcluster).
+- (V2) Replica-Mischungs- und Disagreement-Kopplungen verlieren auf der isotropen Trajektorie jede Unterdrückung (Markierungsdichte ≤ e^{−2β}).
+- (V3) Die fehlende Ungleichung ist die Wickelcluster-Unterdrückung auf Stufe 0, die eine konvergente Entwicklung bei O(1)-Kopplung braucht (O-cross).
+- Priors 0.8, 0.85 und 0.75.
+- Ausgangstabelle: Gelingt eine Wickelschranke ohne konvergente Entwicklung ⇒ neuer Hebel. Sonst die kleinste Ungleichung isolieren.
+
+1. Gemeinsame Darstellung (BEWIESEN, elementar; Anschluss an D168).
+   - Konfigurationsraum G^{4(2L)⁴}: Linkslots (x,μ) mit demselben Haar-Maß für beide Identifikationen π_A (großer Torus) und π_B (16 Tori).
+   - S_A und S_B unterscheiden sich nur auf den Kreuzplaketten (D168). Daraus folgt D₄ = log⟨e^{−β(S_B−S_A)}⟩_A exakt. Zähler und Nenner werden dabei nicht getrennt geschätzt.
+2. Exakte Aufhebung durch lokale Isomorphie (BEWIESEN, elementar, unter Konvergenz).
+   - Annahme: Beide Maße besitzen eine absolut konvergente Polymer- bzw. Clusterdarstellung log Z = Σ_γ φ(γ), deren Aktivitäten lokal und translationskovariant sind. φ(γ) hängt also nur von der Isometrieklasse des r-Halsbands von γ ab.
+   - Behauptung: Jeder Cluster γ mit diam(γ) + 2r < L ist in beide Geometrien gleich oft und mit gleichem Gewicht einbettbar: 16·L⁴ = (2L)⁴ Translate pro Klasse, denn A und B sind auf Kugeln vom Radius < L/2 isometrisch zu ℤ⁴.
+   - Folge: **D₄ = Σ_{γ nicht einbettbar in B} φ_B(γ) − Σ_{γ nicht einbettbar in A} φ_A(γ)**. Es bleiben nur Cluster, die eine Periode (L in B bzw. 2L in A) „sehen“: wickelnde oder Durchmesser ≥ L − 2r. Das sind die topologieerkennenden Verbindungen.
+   - Positivkontrollen:
+     - Starke Kopplung (Osterwalder–Seiler-Konvergenz, EXTERN): Daraus folgt |D₄| ≤ C L⁴e^{−cL}.
+     - k-fache Vakuumentartung (D159): Es gibt keine konvergente Entwicklung um ein Vakuum, und D₄ = 15 ln k bleibt ✓ (ohne Konvergenz kein Schluss).
+   - **Einordnung (V1 eingetroffen):** Das ist genau der Mechanismus der UV-Stufen: Δ_m = 16sc^p − sc^q = Vakuum-Wickelcluster der Stufe m (D149-3, R1-a), mit |Δ_m| ≤ C(2L_pD_m)⁴e^{−ηR_m}. Die Manuskriptalgebra (vollständige Leseträger, Lemma 13.4/13.5) kontrolliert die relative Entwicklung bis Stufe 0. Das ist bereits R1-a.
+   - Auf Stufe 0 gibt es keine konvergente Entwicklung: „No volume-independent bound on the full density follows“ (Z. 13229). Die Gauß-Näherung des Stufe-0-Integrals liefert die Nullmoden-Zählung D₄^{(0)} ≈ (45/2) ln β̂₀ (D178-4, D149).
+3. Grenze der Replica-Mischung (Shen-Typ) auf der isotropen Trajektorie (BEWIESEN, elementar).
+   - Normierte Plakettengewichte w(U) = exp((β/N)Re tr U − β) ∈ [e^{−2β}, 1], weil Re tr U ≥ −N.
+   - Eine Zerlegung w = q·1 + (1−q)w̃ mit w̃ ≥ 0 verlangt q ≤ min w = e^{−2β}.
+   - Also ist die Dichte entkoppelter (markierter) Plaketten ≤ e^{−2β}, und die gekoppelten Plaketten haben Dichte ≥ 1 − e^{−2β}. In d = 4 ist das weit über jeder Perkolationsschwelle, sobald β ≳ 1.
+   - Bei β̂_m ≥ 2^224, also auf JEDER Manuskriptstufe einschließlich Stufe 0, ist q ≤ e^{−2^{225}}.
+   - Die Schranke hängt nur von min/max w ab und ist für U(1) wörtlich gleich. Sie kann daher nicht zwischen Maxwell und SU(N) unterscheiden (D174-VF2).
+4. Grenze der Disagreement-Kopplung (van den Berg–Maes; BEWIESEN als Struktur, elementar).
+   - Das bedingte Gesetz eines Links bei gegebenen Klammern ist ∝ exp((β/N)Re tr(U·Σ_staples)). Für β → ∞ konzentriert es sich auf ein Maximum der Breite ~ β^{−1/2}.
+   - Bei zwei Randdaten mit verschiedenen Maximierern geht die Totalvariation gegen 1, und damit auch die Disagreement-Wahrscheinlichkeit der maximalen Kopplung. Es entsteht superkritische Disagreement-Perkolation.
+   - Wirksam ist die Methode nur im Dobrushin-Gebiet (starke Kopplung). Bei schwacher Kopplung versagt sie für SU(N) und U(1) gleichermaßen.
+5. Kleinste neue Ungleichung (V3 eingetroffen).
+   - (W0) Es gibt eine Darstellung von J_{L_p} und J_{2L_p} mit lokalen, translationskovarianten Aktivitäten, deren nicht einbettbare Clustersumme (Pkt. 2) im Betrag ≤ δ/2 ist.
+   - Nach Pkt. 2 genügt dafür eine konvergente Clusterentwicklung des Stufe-0-Maßes mit Wickelrate e^{−cL}. Nach Pkt. 3/4 und D253 gibt es diese bei β̂₀ ≥ 2^224 nicht.
+   - Die kleinste fehlende Zutat ist daher **(R3-X) ein kontrollierter Blockschritt bei O(1)-Kopplung:** Man setzt die RG unterhalb von Stufe 0 mit weiteren Blockschritten fort, bis die effektive Kopplung im Konvergenzgebiet einer Clusterentwicklung liegt (Osterwalder–Seiler- bzw. Dobrushin-Gebiet). Dabei muss jeder Schritt eine Polymernorm mit Aktivitätsgröße ≤ η und lokalen, translationskovarianten Aktivitäten erhalten. Pkt. 2 liefert dann W0 mit |D₄^{(0)}| ≤ C·Σ_k(2L_k)⁴e^{−ηR_k} + Wickelrest im Konvergenzgebiet.
+   - Beweisbare Teile, schon erledigt:
+     - (i) Aufhebung kontrahierbarer Cluster (Pkt. 2);
+     - (ii) die Stufen mit großem β̂ (R1-a);
+     - (iii) das Ende bei starker Kopplung (EXTERN, Osterwalder–Seiler).
+   - Fehlend ist allein (R3-X) im Bereich ohne kleinen Parameter. Das ist O-cross aus D253, jetzt als genau eine Blockschritt-Ungleichung formuliert.
+6. Kein Übertrag: Anisotrope Schranken (Shen) und Aussagen für endliche Gruppen (Adhikari–Cao) werden NICHT auf isotrope kontinuierliche G übertragen. Pkt. 3/4 zeigen ausdrücklich, warum ihre Mechanismen hier verschwinden.
+Status:
+- R3 OFFEN, kein Fortschritt auf A.
+- Pkt. 1, 2 (unter Konvergenz), 3 und 4 BEWIESEN (elementar).
+- (W0) und (R3-X) als kleinste fehlende Ungleichung isoliert; (R3-X) OFFEN, ohne Unmöglichkeitsbeweis.
+- Konfidenz 0.8.
+
+## D255-Refuter (scientific-method:refuter, frischer Kontext; Urteil prototype, Konfidenz 0.75; Pkt. 5 Forschungsstatus, Richtung bleibt offen)
+Bestätigt:
+- Pkt. 1.
+- Zählung (2L)⁴ = 16·L⁴ für Cluster ohne Translationsstabilisator (Rotationen auf beiden Seiten gleich).
+- Pkt. 3/4 im Ergebnis.
+- Fairness gegenüber Shen (nur Splitting einzelner Plaketten mit konstantem q, isotrop).
+- Keine Wiederaufnahme von D158/D168/D69.
+- Ehrlicher Status.
+Korrekturen [D255-R]:
+1. E1 und E2, Pkt. 2: ~~„isometrisch auf Kugeln vom Radius < L/2“~~ und ~~Restformel mit „nicht einbettbar“~~.
+   - Richtig ist „L-gut“: gelifteter Umfang pro Koordinate + 2r < L. Solche Cluster sind über den injektiven Lift in beide Geometrien eingebettet. Der Torusdurchmesser ist das falsche Maß, denn auch eine wickelnde Schleife hat Torusdurchmesser ≤ L/2.
+   - Korrekte Restformel: **D₄ = Σ_{γ⊂B, nicht L-gut}φ_B(γ) − Σ_{γ⊂A, nicht L-gut}φ_A(γ)**. Sie enthält insbesondere A-Cluster mit Umfang in [L−2r, 2L−2r), die in A kontrahierbar sind, aber in B keinen Partner haben.
+2. E3: ~~„genau der Mechanismus der UV-Stufen: Δ_m = Vakuum-Wickelcluster“~~ und ~~„schon erledigt (ii)“~~.
+   - Exakte Aufhebung verlangt identische Aktivitäten, also eine gemeinsame Kopplung. Nach D149-3 gilt aber Δ_m = |Λ^q|(ν^p − ν^q) + Wickelcluster, mit einem Trajektorienterm Lip_ν u_{≥m} (b^p ≠ b^q, Z. 5416, D178/D180).
+   - Pkt. 2 deckt nur den Wickelanteil ab. Der Trajektorienanteil ist durch die eingefrorene UV-Schranke (D248/D251, R1-a relativ bewiesen mit Prüfvorbehalt Pkt. 6) erfasst, nicht durch lokale Isomorphie.
+3. E4: ~~„Auf Stufe 0 gibt es keine konvergente Entwicklung: Z. 13229“~~. Z. 13220–13229 ist eine stufenallgemeine Bemerkung über Dichtesummen bei festem Volumen. Richtig nach D149: Das Manuskript liefert keine volumenunabhängige Kontrolle, und die Konstruktion endet bei Stufe 0.
+4. E5, Pkt. 3:
+   - Re tr U ≥ −N wird nur für gerades N angenommen (−I ∈ SU(N)). Für SU(3) ist min Re tr U = −3/2, also min w = e^{−3β/2}; G₂ weicht ebenfalls ab.
+   - Allgemein: q ≤ min w = e^{−c_Gβ} mit c_G > 0 gruppenabhängig. Die Markierungsdichte ist q/⟨w⟩ ~ e^{−c_Gβ}·poly(β). Das Ergebnis bleibt.
+   - Pkt. 6 auf die Reichweite D175 eingeengt: ~~„ihre Mechanismen verschwinden“~~ → „diese Realisierung, Splitting einzelner Plaketten mit konstantem q bzw. maximale Kopplung einzelner Links auf der isotropen Trajektorie, verliert ihre Wirkung“. Replica-Splitting auf geblockten bzw. RG-Variablen ist NICHT ausgeschlossen.
+5. E6, Pkt. 4: ~~„superkritische Disagreement-Perkolation entsteht“~~ → „das hinreichende Kriterium nach van den Berg–Maes versagt“ (sup TV → 1).
+6. E7, Pkt. 5:
+   - (R3-X) ist eine Umformulierung von O-cross aus D253 und nach D253-R auf das O(1)-Fenster eingeengt (Bałaban deckt schwache Kopplung). Dass sie die „kleinste“ Ungleichung ist, ist nicht gezeigt; „kleinste“ wird gestrichen.
+   - Die Schranke Σ_k(2L_k)⁴e^{−ηR_k} braucht L_k ≫ 1 am Übergang. Das ist die Bedingung ℓ*√σ ≳ 3.3 (D149, Modell).
+   - Blockschritte unterhalb von Stufe 0 sind eine neue Konstruktion außerhalb des Manuskripts (D156: Stufe-0-Torus fest). Es ist keine Wiederaufnahme von D156, weil der IR-Eingang explizit ist.
+Status nach Refuter:
+- Pkt. 1, 3 und 4 BEWIESEN (mit E5/E6). Pkt. 2 BEWIESEN unter der Konvergenzannahme (mit E1–E3).
+- (W0) und (R3-X) haben Forschungsstatus: Umformulierung von R3/O-cross ohne Unmöglichkeitsbeweis. Die Richtung bleibt offen.
+- R3 OFFEN, kein Fortschritt auf A.
+
+## D256 — Nichtabelsche Selbstwechselwirkung als Angriffspunkt: relative Energieungleichung aus Kommutatorpotential + transversalen Fluktuationen? (2026-12-13)
+
+**Auftrag (Owner):** Prüfen, ob Kommutatorpotential und transversale Fluktuationsenergien im eichinvarianten YM-Hamiltonoperator eine RELATIVE Ungleichung H − E₀ ⪰ m(I − P₀) erlauben, die SU(N) von U(1) trennt, kommutierende Richtungen kontrolliert und entlang der Skalierungstrajektorie nichttrivial bleibt. Fünf Pflichtpunkte: Eichzwänge, kommutierende Täler, extensive Vakuumenergie, Blockkopplung, Gleichmäßigkeit in Volumen und a. Endlichdimensionales diskretes Spektrum zählt nicht.
+
+**Wiederhergestellter Stand (Ledger, nicht neu):**
+- D63 (Z. 1391–1428): Verengungskanal (Simon x²y²) und O'Neill-Krümmung des Orbitraums sind die einzigen U(1)-passierenden nichtabelschen Mechanismen im Log; gleichmäßig nur im kleinen Volumen (E₁ ~ g(L)^{2/3}/L). D63.1: Maz'ya–Shubin-Konstanten hängen von n ∝ L³ ab.
+- D108 (Z. 3180): Eichinvarianz-Lemma (BEWIESEN): kein H ≥ c‖A‖₂ + K mit c > 0 für eichkovariantes H; Ersatz nur durch eichinvariante Funktionale (inf_g‖A^g‖, ‖F‖).
+- D112/D115: exakte Quadratergänzung mit freier Vakuumsubtraktion, Konstantmoden-Airy 3.50716·g^{2/3}V^{−1/3}; Grundzustandsverschiebung ~1/L, keine Lücke, nicht L-gleichmäßig.
+- D116–D118: Singulettlücke von H₉ (9D-Konstantmodenmodell); Transfer auf nichtkonstante Moden ohne extensive UV-Fehler OFFEN = eigentliches Hindernis. D140: DO-NOT-RE-ATTACK Konstantmoden-Airy als Weg zu A.
+- D253: O-ext (getrennte Spur-/Variationsschranken tragen extensiven Fehler), O-cross (O(1)-Kopplungsfenster). D255: (R3-X) = Umformulierung von O-cross.
+- Neu ist also nur die Frage nach dem VOLUMENGLEICHMÄSSIGEN, RELATIVEN Transfer — genau der in D116–D118 offen gelassene Schritt.
+
+**Vorhersagen (vor der Herleitung festgelegt):**
+
+| Ergebnis | Prior | Schluss | nächste Aktion |
+|---|---|---|---|
+| (P1) Neue relative, volumengleichmäßige Ungleichung mit m > 0 aus Kommutator + Nullpunktsenergie | 0.05 | Fortschritt auf R3 | Refuter + Peer-Review |
+| (P2) Hindernis = Skalenkovarianz: jede Simon/Airy-artige Schranke liefert m ~ φ(g(ℓ))/ℓ, uniform nur für ℓ ≳ ξ, d. h. g = O(1) → O-cross | 0.55 | Richtung reduziert sich exakt auf O-cross | Ausschlussliste ergänzen |
+| (P3) Zusätzliches strukturelles Hindernis in den kommutierenden Richtungen (extensiver Cartan-Sektor mit residualer U(1)^r-Eichinvarianz) | 0.30 | Kommutatortrick erreicht den extensiven abelschen Sektor nicht | Ausschlussliste, Ziel neu benennen |
+| (P4) Methode reproduziert nur Lüscher/Tomboulis–Yaffe-Bedingung | 0.10 | Richtung beenden (D254-Regel) | — |
+
+(P2) und (P3) schließen sich nicht aus; n = 1 Herleitung, Prüfung durch einen Refuter.
+
+**Rahmen.** Kogut–Susskind-Hamiltonoperator auf Λ = (ℤ/N_s)³, Gitterabstand a:
+H = (g²/2a) Σ_l E_l² + (1/(g²a)) Σ_p (N − Re tr U_p), physikalischer Raum ℋ_phys = 𝒢-invariante Vektoren in L²(G^{Links}).
+- Dimensionslos: H = a⁻¹ h(g, N_s). Lücke m = a⁻¹ μ(g, N_s).
+- Achtung (Pkt. 5, Transfer): Das Manuskript arbeitet auf dem isotropen euklidischen Gitter; dort ist T = T_V^{1/2}T_KT_V^{1/2} (D253), und −log T ist NICHT der KS-Operator. Eine Ungleichung für H_KS überträgt sich nicht automatisch auf T (Owner-Regel D255: keine Übertragung anisotroper Resultate ohne Beweis). Alles Folgende gilt zunächst für H_KS; der Transfer ist eine eigene, offene Verpflichtung.
+
+### 1. Eichzwänge und physikalische Freiheitsgrade
+- Auf dem Gitter ist der Konfigurationsraum G^{Links} kompakt, das Spektrum von H|ℋ_phys bei endlichem N_s also automatisch diskret. Simons Mechanismus (Diskretheit trotz nichtkompakter Täler) hat auf dem Gitter keinen Gegenstand; relevant ist nur die QUANTITATIVE Anhebung.
+- Nach D108 kann ein Lift nur eichinvariante Richtungen betreffen. Die flachen Zusammenhänge modulo Eichung sind auf T³ der Raum der kommutierenden Holonomietripel, Identitätskomponente ≅ T_max³/W, Dimension 3r (r = Rang). **Volumenunabhängig.** Damit lebt Simons Verengungskanal auf 3r Freiheitsgraden, unabhängig von N_s (BEWIESEN, Standard; EXTERN für die Komponentenstruktur bei SU(N), N ≥ 2: Borel–Friedman–Morgan).
+
+### 2. Kommutierende Täler und transversale Fluktuationen — das extensive Cartan-Problem
+- „Kommutierende Richtungen“ sind nicht nur die 3r Konstantmoden. Auf der gesamten Menge 𝒞 = {U_l ∈ T_max ∀l} (Cartan-wertige Konfigurationen) verschwindet jeder Kommutator exakt; dort ist das Potential das abelsche Wilson-Potential von U(1)^r. dim 𝒞 = r·#Links, extensiv.
+- Transversale (nichtdiagonale, „W“-)Moden um einen Cartan-Hintergrund a sehen Frequenzen ω_k(a)² ≈ |k|² + g²|a|²-artig; Simons Schranke −∂_y² + ω²y² ≥ ω liefert nach Integration ein induziertes Funktional W(a) = Σ_k ω_k(a) − (Vakuum).
+- **Lemma D256-L1 (Methodengrenze; BEDINGT).** Sei H ≥ H_eff := (g²/2a)Σ_l(E_l^{Cartan})² + V_U(1)^r(a) + W(a) eine durch harmonische Unterschranken der Nichtdiagonalmoden gewonnene Ungleichung auf 𝒞. Annahmen: (i) W ist invariant unter der residualen Eichgruppe T_max^{Λ} (die Konstruktion respektiert sie, weil H es tut); (ii) die zweite Variation von W bei a = 0 ist eine quadratische Form Q mit Q(δa) ≤ C·Σ_k |k|²(1 + log₊(1/|k|a))·|δâ(k)|² (polylogarithmisch nichtlokal, wie bei masselosen Nichtdiagonalmoden zu erwarten).
+  - Behauptung: Das Spektrum von H_eff oberhalb seines Grundzustands enthält einen Zustand mit Energie ≤ C′·(2π/L)·polylog(L/a); die aus H ≥ H_eff folgende Unterschranke für m kann also nicht volumengleichmäßig sein.
+  - Beweis (Skizze): Wegen (i) hängt Q nur von der Feldstärke des residualen Zusammenhangs ab, Q(δa + dλ) = Q(δa); auf einer transversalen Mode mit |k| = 2π/L ist daher die Gesamtfrequenz ≤ √((1+C)·|k|²·(1+log)) (harmonische Näherung von H_eff um a = 0, Testvektor = Ein-Photon-Zustand des Cartan-Sektors, Fehler durch Anharmonizität O(g²) relativ). ∎ (Skizze; Anharmonizitätsschranke nicht ausgeführt.)
+  - Konsequenz: Gaußsche/Simon-artige Anhebungen erreichen den extensiven Cartan-Sektor nicht. Dessen Photonen sind durch residuale abelsche Eichinvarianz gegen jeden Massenterm geschützt; eine Lücke dort wäre ein nichtperturbativer Effekt (Typ Polyakov-Monopole in 2+1 D, EXTERN; in 3+1 D reinem YM nicht rigoros). Diese anzunehmen verbietet der Auftrag.
+  - Vorbehalt: Abelsche Projektion ist eichabhängig (maximal abelsche Eichung, Gribov-Kopien). Das Lemma ist eine Aussage über die METHODENKLASSE (Unterschranke durch Integration der Nichtdiagonalmoden), nicht über das wahre Spektrum.
+
+### 3. Aufhebung der extensiven Vakuumenergie
+- Zerlege H = Σ_B h_B (Blöcke der Seitenlänge ℓ, Grenzterme anteilig verteilt). Dann H − E₀ ≥ Σ_B (h_B − E₀(h_B)) − [E₀(H) − Σ_B E₀(h_B)].
+- Die eckige Klammer (Verankerungsverlust) ist ≥ 0 und verschwindet genau dann, wenn das Vakuum Ω Grundzustand jedes h_B ist (Frustrationsfreiheit).
+- **Lemma D256-L2 (BEWIESEN, elementar).** Für die natürliche Zerlegung in Link- und Plakettenterme ist H_KS frustriert: Ω ist kein Eigenvektor eines Plakettenterms N − Re tr U_p.
+  - Beweis: Re tr U_p ist Multiplikation mit einer reell-analytischen, nichtkonstanten Funktion f_p auf G^{Links}. Aus f_pΩ = cΩ folgt supp Ω ⊂ {f_p = c}, eine Haar-Nullmenge (Niveaumengen nichtkonstanter analytischer Funktionen auf zusammenhängenden analytischen Mannigfaltigkeiten haben Maß 0). Also Ω = 0, Widerspruch. ∎
+  - Für beliebige andere lokale Zerlegungen ist Frustration NICHT gezeigt (OFFEN); dafür müsste man Ω kennen (Elternhamiltonian-Konstruktion).
+- Folge: Die bekannten Lokal→Global-Lückensätze (Knabe 1988; Nachtergaele-Martingal 1996; Gosset–Mozgunov 2016; Lemm–Mozgunov 2019; alle EXTERN, aus Erinnerung, nicht nachgelesen) setzen Frustrationsfreiheit voraus und sind für die natürliche Zerlegung nicht anwendbar. Ohne sie ist der Verankerungsverlust extensiv (~ Oberfläche × #Blöcke ~ |Λ|/ℓ). Σ_B m_ℓ(1 − P_B) minus extensive Konstante ist wertlos. Das ist O-ext (D253) in Hamiltonform, nicht neu.
+- Generische Frustration ist kein Detail: Für frustrierte translationsinvariante lokale Hamiltonoperatoren ist die Lückenfrage im Allgemeinen unentscheidbar (Cubitt–Pérez-García–Wolf 2015, EXTERN). Das schließt YM nicht aus, zeigt aber: Ein Lokal→Global-Satz muss YM-spezifische Information benutzen, nicht nur Lokalität + lokale Lücken.
+
+### 4. Kopplung zwischen Blöcken und 5. Gleichmäßigkeit (Skalenhindernis)
+- **Lemma D256-L3 (BEWIESEN für die Klasse).** Jede Unterschranke, die nur aus skalenkovarianten Operatorungleichungen (Simon −∂² + ω²y² ≥ ω, Airy, Temple/Ritz, Quadratergänzung) für H auf einem Block der Seitenlänge ℓ mit Kopplung g(ℓ) gewonnen wird, hat die Form m_ℓ ≥ φ(g(ℓ), ℓ/a)/ℓ.
+  - Beweis: H_ℓ = a⁻¹h(g, ℓ/a) ist exakt homogen in a⁻¹; alle genannten Ungleichungen sind dimensionsverträglich. Im Kontinuumsfenster (ℓ/a → ∞ bei fester laufender Kopplung) bleibt φ(g(ℓ)) übrig. ∎
+- Bedarf entlang der Trajektorie: m_phys ≥ c·Λ_YM, also μ(g, N_s) ≥ c·e^{−1/(2b₀g²)}·g^{−b₁/b₀²} für ALLE N_s (Zweischleifen-β-Funktion, EXTERN). Eine Blockschranke φ(g(ℓ))/ℓ ist damit nur für ℓ ≲ c·ξ (ξ = 1/Λ_YM) informativ; für die GLOBALE Lücke muss die Blockkopplung von ℓ auf ξ hochgereicht werden.
+- Bei ℓ ≪ ξ ist die Blocklücke ~ g(ℓ)^{2/3}/ℓ (Lüscher-Regime, D112/D115) und ÜBERSCHÄTZT die globale Lücke ~1/ξ um den Faktor ξ/ℓ. Ein Lokal→Global-Schritt von Skala ℓ < ξ ist daher notwendig verlustbehaftet um einen Faktor, der nur durch Kenntnis der O(1)-Physik bei ℓ ~ ξ kontrolliert werden kann. Das ist O-cross (D253) bzw. (R3-X) (D255), jetzt aus Hamiltonsicht hergeleitet.
+- Positiv-/Negativkontrollen:
+  - Simons x²y² (endlichdimensional): Mechanismus wirkt — Positivkontrolle bestanden, aber nicht extensiv.
+  - Maxwell/U(1)^r: kein Kommutator, Lemma L1 trivial wahr, gapless bei schwacher Kopplung (Guth 1980, Fröhlich–Spencer 1982, EXTERN) — Negativkontrolle konsistent.
+  - Starke Kopplung: U(1) UND SU(N) haben Lücke (Osterwalder–Seiler, EXTERN). Eine Ungleichung, die bei starker Kopplung wirkt, trennt die Gruppen nicht; die Trennung muss im Fenster g = O(1) bis g → 0 erfolgen.
+  - Störungstheorie: Gluonmasse = 0 in jeder Ordnung (Slavnov–Taylor, EXTERN). Simon-Schranken sind exakt auf Gauß-Niveau, also „einschleifenartig“; dass sie in großem Volumen keine Masse erzeugen, ist konsistent mit L1 (heuristische Einordnung, OFFEN).
+  - G₂: Kommutatormechanismus vorhanden, Zentrum trivial (R3-F leer). Kein Widerspruch zum Befund, da der Befund keine Lücke behauptet.
+
+### Ergebnis (Status)
+- (P1) nicht erreicht: Keine neue relative, volumengleichmäßige Ungleichung.
+- ~~(P2) bestätigt (L3, BEWIESEN für die Klasse): Der Kommutatorweg reduziert sich in der Blockkopplung exakt auf O-cross.~~ [D256-R: L3-Form trivial (Dimensionsanalyse); „nur φ(g(ℓ))“ = Annahme; Einordnung als O-cross heuristisch.]
+- ~~(P3) bestätigt als Methodengrenze (L1, BEDINGT unter (i)–(ii)):~~ [D256-R: Methodengrenze BEDINGT, Skizze mit Nullmoden-Lücke; Umformulierung, kein Fortschritt] (alt: Der extensive Cartan-Sektor ist durch residuale U(1)^r-Eichinvarianz gegen jede Gaußsche Anhebung geschützt. ~~Das ist eine SCHÄRFERE Fassung von O-cross:~~ Die fehlende Ungleichung ist eine Lücke im abelschen (Cartan-)Sektor bei g = O(1), die nicht aus Nullpunktsenergien der Nichtdiagonalmoden folgen kann.
+- L2 (BEWIESEN): natürliche KS-Zerlegung frustriert ⇒ Knabe/Martingal-Lokal→Global-Sätze nicht anwendbar.
+- (P4): Die Richtung reproduziert NICHT Tomboulis–Yaffe; sie endet in O-cross. Nach D254-Regel nicht beendet; ~~auf die Klasse „Gaußsche/skalenkovariante Anhebung“ eingeschränkt ausgeschlossen~~ [D256-R: für die Gaußsche Klasse heuristisch begrenzt; kein Unmöglichkeitsbeweis; nicht in R3-EXCLUSIONS].
+- **Genaues Hindernis:** Ein volumengleichmäßiges m > 0 aus nichtabelscher Selbstwechselwirkung verlangt (a) eine nicht-Gaußsche Kontrolle des extensiven kommutierenden Sektors und (b) eine Lokal→Global-Aussage für einen frustrierten Hamiltonoperator auf der Blockskala ℓ ~ ξ (g = O(1)); dazu (c) den Transfer von H_KS auf das isotrope T des Manuskripts. Keines davon folgt aus Kommutatorpotential + transversaler Nullpunktsenergie.
+- R3 OFFEN. Kein Fortschritt auf A. Theorem A nicht beansprucht.
+- Konfidenz für „Kommutatorpotential + Gaußsche transversale Fluktuationen liefern kein volumengleichmäßiges relatives m“: ~~0.8~~ 0.6 [D256-R] (~~L3 rigoros für die Klasse;~~ L1 bedingt, Residuum: Anharmonizitätsschranke und Annahme (ii)).
+- Provenienz: Simon 1983, Lüscher 1983, van Baal (Torus-Effektivpotential), Knabe, Nachtergaele, Gosset–Mozgunov, Cubitt–Pérez-García–Wolf, Polyakov 1977, Guth, Fröhlich–Spencer, Osterwalder–Seiler: alle EXTERN aus Erinnerung, nicht nachgelesen. L1–L3 als Formulierungen: keine Vorarbeit gesucht (ungesucht).
+
+## D256-Refuter (scientific-method:refuter, frischer Kontext; Urteil research, Konfidenz 0.6; L2 korrekt 0.95)
+Korrekturen [D256-R]:
+1. L1 (ii): ~~„zweite Variation von W bei a = 0 ist eine quadratische Form Q …“~~ → um einen generischen flachen Hintergrund a₀ mit nichttrivialer Holonomie (keine Nichtdiagonal-Nullmoden) ist W zweimal differenzierbar mit Q(δa) ≤ …; bei a₀ = 0 ist W nicht differenzierbar (Kegel ~g|a|, Lüscher/van Baal).
+2. L1: ~~„Q hängt nur von der Feldstärke ab“~~ → nur für k ≠ 0; Holonomie-(k = 0-)Moden ausgenommen (Polyakov-Schleifen eichinvariant, van-Baal-Potential).
+3. L1: ~~„H ≥ H_eff … auf 𝒞“~~ (𝒞 Haar-Nullmenge) → nach maximal abelscher Eichfixierung (Jacobideterminante, Gribov-Problem OFFEN) H ≥ H_eff im gefaserten/Born-Oppenheimer-Sinn. Die Logik „Lücke(H_eff) begrenzt die erreichbare Unterschranke“ ist korrekt.
+4. L1: ~~„Ein-Photon-Zustand“~~ → Weyl-symmetrischer Zwei-Photonen-Zustand (Weyl wirkt als Ladungskonjugation; Energie bleibt O(1/L)).
+5. ~~„Dessen Photonen sind … gegen jeden Massenterm geschützt“~~ → Innerhalb der Methodenklasse erhalten diese Photonen keine Masse.
+6. Ergebnis: ~~„SCHÄRFERE Fassung von O-cross: fehlende Ungleichung = Lücke im abelschen Sektor bei g = O(1)“~~ → Methodengrenze (BEDINGT, Skizze): Gaußsche Anhebungen erreichen den Cartan-Sektor der (eichabhängigen) abelschen Projektion nicht; Umformulierung, kein Fortschritt; keine Aussage über die wahre fehlende Ungleichung.
+7. ~~„L3 (BEWIESEN für die Klasse)“~~ → Form φ(g, ℓ/a)/ℓ trivial (Dimensionsanalyse, Klasse undefiniert); „im Kontinuum nur φ(g(ℓ))“ = Renormierbarkeitsannahme (OFFEN).
+8. ~~„ÜBERSCHÄTZT … notwendig verlustbehaftet … Das ist O-cross, jetzt hergeleitet“~~ → Torus-Lücke g^{2/3}/ℓ bei ℓ ≪ ξ liegt über 1/ξ; Blöcke mit Rand (h_B) nicht verglichen; Einordnung als O-cross heuristisch, passend zu D253-R.
+9. ~~„Verankerungsverlust extensiv (~|Λ|/ℓ)“~~ → vermutlich extensiv (OFFEN, nicht abgeschätzt).
+10. ~~„setzen Frustrationsfreiheit voraus“~~ → setzen Frustrationsfreiheit bzw. beschränkte Terme voraus; BHM-Stabilität (Bravyi–Hastings–Michalakis, EXTERN) erlaubt frustrierte kleine Störungen frustrationsfreier Modelle (Σ E_l² ist frustrationsfrei); hier unanwendbar wegen unbeschränkter Terme und nicht kleiner Störung, nicht wegen Frustration.
+11. ~~„Für frustrierte translationsinvariante lokale Hamiltonoperatoren ist die Lückenfrage unentscheidbar“~~ → CPW 2015: unentscheidbar für eine konstruierte 2D-Familie endlicher lokaler Dimension; keine Aussage über YM.
+12. Guth, Fröhlich–Spencer, Osterwalder–Seiler: euklidisch-isotrop; Übertragung auf H_KS nicht bewiesen (spiegelbildlich zur Owner-Regel D255).
+13. ~~„(BEWIESEN, Standard; EXTERN …)“~~ → (EXTERN: Borel–Friedman–Morgan).
+14. ~~„eingeschränkt ausgeschlossen“~~ → für die Gaußsche Klasse heuristisch begrenzt; kein Unmöglichkeitsbeweis; NICHT in R3-EXCLUSIONS.md eingetragen.
+15. Konfidenz ~~0.8~~ → 0.6 (L1 Skizze mit Nullmoden-Lücke, L3 trivial bzw. Annahme).
+Status nach Refuter:
+- L2 BEWIESEN (elementar; gilt auch auf ℋ_phys).
+- L1 BEDINGT/Skizze (Methodengrenze der Gaußschen Klasse; offen: generischer Hintergrund a₀, Eichfixierung, Anharmonizität).
+- L3 trivial; O-cross-Einordnung heuristisch.
+- Insgesamt Umformulierung von O-cross, kein Fortschritt auf R3. R3 OFFEN, A nicht beansprucht. Richtung NICHT beendet (kein Unmöglichkeitsargument).
+- Nächste Prüfung: L1 um generisches a₀ (W glatt) mit Weyl-symmetrischem Zwei-Photonen-Testvektor und expliziter Anharmonizitätsschranke.
+
+## D257 — Nichtabelsche Holonomie-Koerzivität (Misumi arXiv:2612.00849, Abschn. IV, IV B, Anh. A) (2026-12-13)
+
+**Auftrag (Owner):** Ist Misumis Holonomie-Koerzivität auf das ungetwistete Wilson-Maß übertragbar? Pfadungleichung aus Holonomiepaaren ohne gemeinsame invariante adjungierte Richtung herleiten. Kann die echte YM-Dynamik auf physikalischen Blöcken genügend Holonomie-Koerzivität erzeugen, mit kontrollierten Ausnahmekonfigurationen und kontrollierter Pfadüberlastung? Kein Fluss als neue Annahme. Adjungierte Laplace-Koerzivität von physikalischer Lücke trennen. Gleichmäßigkeit in Kompaktifizierungsgröße, Kopplung und a prüfen. Stopp, falls O-cross nur durch eine äquivalente unbewiesene Annahme ersetzt wird. Eingefroren: D251, D248, D154, R2, R1-b.
+
+**Vorabdeckung im Ledger:**
+- Z. 1661 und Z. 4386 (Audit): Theoreme 1–5 und Abschn. III C/X gelesen, Beweise EXTERN. Die Aussage gilt für festes N bei g₀ → 0. Die Lücke → ω₀ ist kinematisch. Transferhindernis ist N → ∞.
+- D73: getwistete Zustandssummen sind nur in 2 von 4 Richtungen RP.
+- D165:
+  - Holonomie-Ungleichung für iσ₁, iσ₃ BEWIESEN.
+  - Zentrumssummation BEWIESEN (R = 2/(1 + Z₋/Z₊), Wirbel-Freie-Energie).
+  - Punkt 3: Auf dem ungetwisteten Torus haben flache Verbindungen kommutierende Holonomien, also ist die Konstante 0.
+- Neu in D257 sind nur: die Lektüre von Abschn. IV/IV B/Anh. A, die quantitative Fassung von D165 Punkt 3 und die Blockfrage.
+
+**Gelesen (ZITAT, Primärquelle über alphaXiv-Volltext, S. 15–19, 52–54):**
+- Gl. (25): Bei b_p U_p = 1 auf allen kompakten Plaketten gilt W₃W₄ = −W₄W₃. Die Twist-Eater-Referenz ist W₃⁽⁰⁾ = iσ₁, W₄⁽⁰⁾ = iσ₃. Die flache Verbindung ist bis auf Eichung eindeutig.
+- Lemma 1 (Gl. 30/31): |q_x|² ≤ cN³S_x und |q_e|² ≤ cN⁴(S_e + S_x + S_x′). Beweis durch Teleskopieren entlang Pfaden.
+  - Die Eckplakette mit b_p = −1 kontrolliert den Antikommutator, Gl. (A6): |W₃W₄ + W₄W₃| ≤ cN√S_x.
+  - Gl. (A9)–(A11): Die gemeinsame Koerzivität der Referenzholonomien gibt Σ|[W⁽⁰⁾,U_root]|² ≥ 4|w|² ≥ 2 min_s|U_root − s1|². Das ist die D165-Ungleichung; der Fluss geht hier wesentlich ein.
+- Lemma 2: λ₀ = c*N⁻⁴. Anh. A (Gl. A12–A14) zeigt durch ein Beispiel mit fast kommutierenden abelschen Holonomien, dass N⁴ nicht durch N² ersetzbar ist. Misumi selbst: „A stronger global estimate would require a different … treatment of configurations with nearly commuting holonomies.“
+- IV B (Gl. 36–40): Die Zentrumsintegration ist exakt: Σ_η → Π_p cosh(βh_p), V_p = log cosh(βN²) − log cosh(βh_p).
+  - Misumi: „The conditional center sum needs only the finite compact size, not the twist.“
+  - Daraus folgt die Flächengesetz-Oberschranke |⟨½Tr U(C)⟩| ≤ tanh(βN²)^{A(C)}. ~~Die zugehörige Stringspannung ~2e^{−2βN²}~~ Die Stringspannungs-Unterschranke −log tanh(βN²) ≈ 2e^{−2βN²} [D257-R] → 0 für N → ∞ oder β → ∞.
+- III C: Für das Kontinuum bei festem L ~~wäre eine Bałaban-RG bis ℓ = L/N* nötig~~ nennt Misumi eine Bałaban-RG bis ℓ = L/N* als möglichen Weg [D257-R], mit Schranken gleichmäßig in N. Das liegt außerhalb der Arbeit.
+
+**Vorhersagen (vor der Herleitung):**
+
+| Ergebnis | Prior | Schluss | nächste Aktion |
+|---|---|---|---|
+| (Q1) Ungetwistete Dynamik liefert Holonomie-Koerzivität dichter Blöcke bei kontrollierten Ausnahmen, gleichmäßig | 0.05 | neuer Weg | Refuter + Peer-Review |
+| (Q2) Ohne Fluss verlangt Nichtkommutativität Krümmung; Koerzivität ≤ Funktion der Plakettenenergie; Pfadkoerzivität ≤ C/s², also nur die Skala der Schleifengröße; physikalisch gleichmäßig nur bei s ~ ξ ⇒ äquivalent zu O-cross ⇒ Stopp | 0.65 | Stoppkriterium greift | Ledger, Bericht |
+| (Q3) Zentrumsintegration oder Flächengesetz übertragbar, aber ohne Gleichmäßigkeit (N → ∞) | 0.25 | kein Beitrag | festhalten |
+| (Q4) Unerwarteter UV-Effekt erzeugt Koerzivität | 0.05 | prüfen, ob physikalisch | Kontrolle |
+
+### 1. Pfadungleichung (BEWIESEN, elementar)
+- Setup: ψ ist ein adjungiertes Feld auf Gitterplätzen, ∇_Uψ(e) = Ad_{U_e}ψ(y) − ψ(x) für e = (x,y). Für einen geschlossenen Pfad γ mit Basis x und Holonomie W_γ telekopiert Ad_{W_γ}ψ_x − ψ_x = Σ_k Ad_{(Teilpfad)}∇_Uψ(e_k). Ad ist isometrisch, also ‖(Ad_{W_γ} − 1)ψ_x‖ ≤ Σ_k‖∇_Uψ(e_k)‖ ≤ |γ|^{1/2}(Σ_{e∈γ}‖∇_Uψ(e)‖²)^{1/2} (mit Vielfachheit).
+- Definiere κ(W₁,W₂) := λ_min(Σ_i(1 − Ad_{W_i})ᵀ(1 − Ad_{W_i})). Dann gilt:
+  **κ(W_{γ₁},W_{γ₂})‖ψ_x‖² ≤ |γ₁|Σ_{e∈γ₁}‖∇_Uψ(e)‖² + |γ₂|Σ_{e∈γ₂}‖∇_Uψ(e)‖².**
+  Flachheit wird nicht benötigt. Das ist genau die Ungleichung des Owners. ∎
+- Globalisierung: Jeder Platz x erhält ein Schleifenpaar der Länge ≤ 4s. Die Überlastung ist c(e) := Σ_{x,i: e∈γ_{x,i}} |γ_{x,i}|·mult ≤ C_d s², weil jede Kante auf O(s) Quadratschleifen der Seite s je Orientierung liegt. Daraus folgt ⟨ψ, −Δ_U^{adj}ψ⟩ ≥ (min_x κ_x / C_d s²)‖ψ‖².
+- Twist-Eater: κ(iσ₁, iσ₂) = κ(iσ₁, iσ₃) = 4. Rust: twist-eater kappa = 4.000000.
+
+### 2. Obergrenzen der Holonomie-Koerzivität ohne Fluss (BEWIESEN)
+- **(a) Skalenschranke.** Für alle W gilt ‖X − Ad_W X‖² ≤ 4‖X‖², also ~~κ ≤ 8~~ κ ≤ 4 [D257-R: Testvektor = Achse von W₁; scharf am Twist-Eater]. Damit ist die aus §1 erreichbare Koerzivität ≤ ~~8/(C_d s²)~~ 4/(C_d s²) (Schranke für die Ausbeute der Methode, nicht für das Spektrum): höchstens die kinematische Skala der Schleifengröße s, nie mehr (vgl. Misumi ω₀² ~ (π/N)²).
+- **(b) Kommutatorschranke (SU(2)).** κ(W₁,W₂) ≤ √2‖[W₁,W₂]‖_F.
+  - Beweis: Schreibe W₁ = e^{iα n·σ}, W₂ = e^{iβ m·σ}. Die Testvektoren X = m bzw. X = n geben κ ≤ 4 min(sin²α, sin²β)|n×m|² ≤ 4 sinα sinβ |n×m|. Ferner gilt ‖[W₁,W₂]‖_F = 2√2 sinα sinβ |n×m|. ∎
+  - Rust (2·10⁶ Zufallspaare, Code-sha256 f7c2a02fbb6c913d): max κ/(√2‖[·,·]‖_F) = 0.999871. Die Schranke ist scharf. Das ist EMPIRISCH; der Beweis ist die Herleitung.
+- **(c) Ungetwisteter Torus.** Gl. (A6) ohne Vorzeichen b_p gibt ‖W₃W₄W₃⁻¹W₄⁻¹ − 1‖ ≤ Σ_p r_p ≤ N√(2S_x), also ~~κ(W₃,W₄) ≤ √2·cN√S_x~~ κ ≤ 2Σ_p r_p ≤ 2N√(2S_x) [D257-R: Misumi-Norm |M|² = ½Tr M†M = ‖M‖_F²/2]. Das ist die quantitative Fassung von D165 Punkt 3.
+- **(d) Einfach zusammenhängender Block.** Mit der Gitter-Stokes-/Lasso-Zerlegung gilt |W_γ − 1| ≤ Σ_{p∈Σ_γ} r_p. Daher κ ≤ 4Σ_i(Σ_{p∈Σ_i} r_p)².
+- **Folge.** Misumis Koerzivität ist KRÜMMUNGSFREI: eine flache Verbindung mit nichtkommutierenden Holonomien, möglich nur durch die Fluss-Topologie. Ohne Fluss ist jede Holonomie-Nichtkommutativität durch Plakettenkrümmung bezahlt. Der Fluss ist also nicht ersetzbar durch „mehr Holonomien“; ersetzbar wäre er nur durch Krümmung.
+
+### 3. Kann die ungetwistete Dynamik genügend dichte Koerzivität erzeugen?
+- **(e) Umkehrung der Ausnahmemenge.**
+  - Bei Misumi ist die Ausnahmemenge die Großfeldmenge. Sie ist Boltzmann-unterdrückt (Gauß-Schwänze, Gl. 52), und K − Q_D ≥ λ₀ bleibt auch dort (Gl. 45).
+  - Ungetwistet ist die SCHLECHTE Menge die nahezu flache. Bei schwacher Kopplung ist sie für Krümmungsfluktuationen auf Skalen s ≪ ξ Boltzmann-BEGÜNSTIGT, weil die effektive Kopplung g(s) dort klein ist.
+  - Polymer-/Großfeldtechnik kontrolliert seltene schlechte Mengen, nicht typische. ~~BEWIESEN ist dabei nur die Umkehrung der Rolle.~~ [D257-R: Einordnung (heuristisch), gültig nur für geglättete Holonomien; für rohe Holonomien mit s ≳ 1/g² siehe (g).] Die Quantifizierung „typisch“ ist eine Einordnung auf Skalen s ≪ ξ; zu (Q4) siehe unten.
+- **(f) Lifshitz-Argument ~~(BEWIESEN unter Ergodizität)~~ (BEWIESEN; DLR-Endlichenergie-Argument, keine Ergodizität nötig) [D257-R].** Die Wilson-Dichte ist überall positiv. Ein Ball vom Radius R mit allen r_p ≤ δ hat Wahrscheinlichkeit ≥ e^{−C(δ,β)R⁴} > 0. Im unendlichen Volumen kommt er also f.s. vor, und dort ist λ_min(−Δ_U^{adj}) ≤ ~~C/R² + Cδ²~~ C/R² + C(Rδ)², δ = R⁻² [D257-R]. Für R → ∞, δ → 0 folgt inf spec = 0 f.s. Eine globale Operatorungleichung −Δ_U ≥ m > 0 gibt es also nicht; nur lokale oder typische Kontrolle mit Ausnahmemengen ist möglich.
+- **(g) UV-Kontrolle (Q4).**
+  - Rohe Gitterholonomien einer Schleife der Länge s haben Perimeterfluktuationen |log W|² ~ g²s (Störungstheorie, EXTERN). Für s ≳ 1/g² sind sie also durch UV-Rauschen O(1)-nichtkommutativ, und κ = O(1) wäre dort typisch.
+  - Das ist die Wilson-Linien-Selbstenergie, ein Regularisierungsartefakt, das jede Glättung (Gradientenfluss) entfernt. Analog verschiebt der Tadpol ⟨U⟩ = 1 − O(g²) den Boden der rohen adjungierten Laplace um O(g²) in Gittereinheiten, d. h. physikalisch um O(g²/a²) → ∞. Das ist sichtbar unphysikalisch (heuristisch, Mittelfeld).
+  - Negativkontrolle: Für U(1) ist Ad = 1. Die adjungierte Laplace ist frei, es gibt keine Verschiebung. Die Größe trennt also SU(N) von U(1), misst aber UV, nicht IR.
+- **(h) Adjungierte Laplace ≠ Hesse-Operator ≠ Lücke.**
+  - Bei Misumi ist K die Hessesche der Wirkung an der FLACHEN getwisteten Verbindung (Gl. 43/44). Dort fehlt der Spin-/Krümmungsterm.
+  - An einer gekrümmten Hintergrundkonfiguration ist die Hessesche −D_U² + 2 ad F + (Eichfixierung). Der Term 2 ad F ist indefinit und von der Ordnung r_p.
+  - Im konstanten chromomagnetischen Feld ist der tiefste Eigenwert von −D² + 2 ad F gleich −g|B| < 0 (Nielsen–Olesen/Savvidy, EXTERN): Der Landau-Gewinn g|B| wird vom Spinterm 2g|B| überkompensiert.
+  - Folge: Krümmungserzeugte Koerzivität der SKALAREN adjungierten Laplace (≤ O(|F|) nach (b)–(d)) überträgt sich nicht auf die Gluon-Fluktuationsform. Sie liefert daher nicht das positive K, das Misumis Entwicklung trägt. Physikalische Lücke = Transfermatrix-Spektrum (D253), eine dritte, verschiedene Größe.
+
+### 4. Gleichmäßigkeit
+- Kompaktifizierungsgröße: Misumi λ₀ = c*N⁻⁴, ω₀ ≈ π/N → 0. Die Flächengesetz-Konstante ist ~e^{−2βN²}. Nicht gleichmäßig in N (Autor selbst, III C).
+- Kopplung: Ergebnis bei festem N für g₀ < g*(N). Keine Aussage für g = O(1).
+- Gitterabstand: g₀ → 0 bei festem N bedeutet L = Na → 0 physikalisch, also kein Kontinuumslimes bei festem L.
+- Ungetwistete Blockvariante: Nach (a) ist die Koerzivität ≤ 8/(C_d s²). Eine physikalisch gleichmäßige Lücke braucht daher s_phys fest. Ihre Nichtkommutativität muss aus IR-Physik auf der Skala s ~ ξ kommen, nicht aus UV-Rauschen (g).
+
+### Ergebnis und Stoppentscheidung
+- (Q2) bestätigt. Die übertragbare Struktur ist:
+  1. die Pfadungleichung (BEWIESEN);
+  2. die Obergrenzen κ ≤ 8, κ ≤ √2‖[W₁,W₂]‖, κ ≤ krümmungsbeschränkt (BEWIESEN);
+  3. die exakte Zentrumsintegration (Misumi: ohne Twist gültig, Inhalt = D165, nicht gleichmäßig).
+- Die benötigte Zusatzannahme lautet: **(H-hol)** Auf Blöcken der physikalischen Größe s_* (fest in Einheiten Λ_YM) haben geglättete, renormierte Holonomiepaare κ ≥ κ₀ > 0, mit Ausnahmedichte ≤ ε, gleichmäßig in a und Volumen, UND die Gluon-Fluktuationsform ist dort koerziv.
+  - (H-hol) ist eine Unordnungsaussage auf der Übergangsskala g(s_*) = O(1). Das ist dieselbe Skala und derselbe Typ wie O-cross/(R3-X) (D253/D255).
+  - Bei schwacher Kopplung (s ≪ ξ) ist (H-hol) für geglättete Holonomien nach (c)/(d) ~~+ (e) nicht erfüllbar, außer durch Krümmung, die nach (h) die Hessesche nicht koerziv macht~~ nur über Krümmung erfüllbar; Nicht-Koerzivität der Hesseschen nur heuristisch (h) [D257-R].
+- **Stoppkriterium des Owners greift:** Die Konstruktion ersetzt O-cross durch ~~die äquivalente~~ die gleichartige (gleiche Skala, gleicher Typ) unbewiesene Annahme (H-hol) [D257-R: Äquivalenz nicht bewiesen; Stopp als Ermessensentscheid im Sinn der Owner-Regel]. Ein Unmöglichkeitsbeweis liegt NICHT vor, nur die Reduktion. Die Richtung ruht nach Owner-Regel; sie ist nicht widerlegt.
+- Zu (Q3): Die exakte Zentrumsintegration ist übertragbar, aber nicht gleichmäßig (bekannt aus D165).
+- Abgrenzung: Adjungierte Laplace-Koerzivität (§1–2), Hesse-Koerzivität (Misumi K, §3h) und physikalische Lücke (Transfermatrix) sind drei verschiedene Größen. Nur die zweite trägt eine Entwicklung, nur die dritte ist A.
+- R3 OFFEN. Kein Fortschritt auf A. Theorem A nicht beansprucht.
+- Konfidenz für „ohne Fluss reduziert sich Holonomie-Koerzivität auf eine O-cross-äquivalente Annahme“: ~~0.7~~ 0.6 [D257-R].
+  - Herleitung: (a)–(d) direkt bewiesen (LR hoch). (e) und (h) gerichtet, aber (h) über Nielsen–Olesen EXTERN und nur für konstantes Feld exakt.
+  - Residuum: Eine Glättungs-/RG-Variante könnte Holonomie-Koerzivität mit Hesse-Koerzivität bei mittlerem g verbinden. Ungeprüft.
+- Provenienz: Pfadungleichung und Schranken (a)–(d) als Formulierungen: keine Vorarbeit gesucht (ungesucht; Teleskopieren entspricht Misumi Anh. A). Lifshitz-Argument: Standard (EXTERN, Kirsch/Pastur-Typ). Nielsen–Olesen 1978, Savvidy 1977: EXTERN aus Erinnerung.
+
+**Reproduce:** `rustc -O --edition 2021 /root/fruits/research/YM-001/code/d257/k.rs -o k && ./k` (sha256 Quelle f7c2a02fbb6c913d; Ausgabe: max 0.999871, twist-eater 4.000000). Quelle: arXiv:2612.00849v1, S. 15–19, 52–54.
+
+## D257-Refuter (scientific-method:refuter, frischer Kontext; Urteil confirmed (eingeschränkt, nach Korrekturen), Konfidenz 0.8; Stopp als Analogie 0.65)
+Geprüft: Rust erneut ausgeführt (0.999871 / 4.000000, sha256 stimmt); ZITATE an der Primärquelle (S. 13, 15–19, 52–54) bestätigt: Gl. 25, Lemma 1/2, A6, A9–A14, Gl. 36–40, 45, 52 und der Satz zur Zentrumssumme ohne Twist.
+Korrekturen [D257-R] (oben im Text durchgestrichen bzw. eingefügt):
+1. §2(a): κ ≤ 4 statt 8 (Testvektor = Achse von W₁, scharf am Twist-Eater); Methodenausbeute ≤ 4/(C_d s²).
+2. §2(c): Norm-Konvention Misumi; κ ≤ 2Σ_p r_p ≤ 2N√(2S_x). In (d) gilt auch κ ≤ min_i 4(Σ_{p∈Σ_i} r_p)² (schärfer als Σ_i).
+3. §1/§2(b) Rust: Die Kommutatornorm ist in k.rs analytisch (2√2 sinα sinβ|n×m|) eingesetzt; die Identität [W₁,W₂] = −2i sinα sinβ (n×m)·σ ist nur per Hand hergeleitet (vom Refuter nachgerechnet). Winkel in [0,π] ⇒ sin ≥ 0, Beweis gilt auch für α, β > π/2.
+4. (e): Einordnung, nicht BEWIESEN; nur für geglättete Holonomien.
+5. (f): Abweichung der Links im eichfixierten Ball O(Rδ); keine Ergodizität nötig (DLR-Endlichenergie, Produkt über disjunkte Boxen).
+6. (g): ~~„verschiebt den Boden der rohen adjungierten Laplace um O(g²)“~~ → verschiebt den typischen (Mittelfeld-)Spektralbereich um O(g²); inf spec bleibt 0 nach (f).
+7. (h): ~~„überträgt sich nicht auf die Gluon-Fluktuationsform“~~ → überträgt sich nicht automatisch; Gegenbeispiel nur für konstantes Feld (EXTERN), allgemein OFFEN. Misumis Großfeldkontrolle trägt die globale Schranke Lemma 2 / Gl. 45 (K − Q_D ≥ λ₀), nicht die Hessesche allein.
+8. Stopp: (H-hol) ⇔ O-cross in keiner Richtung gezeigt; gleiche Skala und gleicher Typ, also Analogie. Die zweite Klausel von (H-hol) ist selbst eine Lückenaussage. Stopp = Ermessensentscheid nach Owner-Regel, kein Unmöglichkeitsbeweis. Konfidenz 0.6.
+9. Zitate: Gl. 40 liefert eine Stringspannungs-UNTERschranke; Bałaban in III C „a possible approach“. Anh. A vollständig: „A stronger global estimate would require a different choice of variables, norm, or treatment of configurations with nearly commuting holonomies.“
+Status nach Refuter:
+- BEWIESEN: Pfadungleichung mit Überlastung C_d s²; κ ≤ 4; κ ≤ √2‖[W₁,W₂]‖_F (SU(2), scharf); Krümmungsschranken (c), (d); Lifshitz inf spec(−Δ_U^{adj}) = 0 f.s. im unendlichen Volumen.
+- Befund: flussfreie Holonomie-Koerzivität ist durch Krümmung bezahlt (Misumis ist krümmungsfrei, durch Fluss-Topologie).
+- (e), (g), (h): heuristisch/OFFEN. (H-hol) ~ O-cross: Analogie.
+- Richtung ruht (Owner-Stoppregel, Ermessen); nicht widerlegt; nicht in R3-EXCLUSIONS. R3 OFFEN, A nicht beansprucht.
+- Nächste Prüfung (falls gewünscht): (H-hol) ⇒ O-cross oder Umkehrung schriftlich aus den Definitionen D253/D255.
+
+## D258 — Analytische Fortsetzung des relativen Volumendefekts (Taylor-Auslöschung + Nullstellenkorridor) (2026-12-13)
+
+**Auftrag (Owner):**
+- Ledger auf Fisher-/Lee–Yang-/komplexe-Kopplungs-Ansätze prüfen.
+- Verschwinden der Taylor-Koeffizienten von F_L(z) = log Z_L/L⁴ − log Z_{2L}/(2L)⁴ bis Ordnung ⌊L/8⌋−1 beweisen.
+- Die konforme Abbildung g_h und die Borel–Carathéodory-Schranke |D₄| ≤ C_hL⁴(1+β)e^{πβ/(2h)}exp[−c_hLe^{−πβ/(2h)}] prüfen.
+- α aus der Trajektorie des Manuskripts bestimmen.
+- Klären, ob h > π/(2α) erreichbar ist oder ob Auslöschung gemeinsamer Nullstellen ein äquivalentes Gebiet liefert.
+- Preprints.org 202611.1282 v4 lesen.
+- D174-Vorfilter anwenden.
+- Keine Nullstellenfreiheit aus Positivität, Phasenfreiheit, Konfinement oder Lücke annehmen. Die bedingte Schranke zählt nicht als Fortschritt.
+- Eingefroren: D251, D248, D154, R2, R1-b.
+
+**Vorabdeckung im Ledger (umfangreich):**
+- **D26** (Z. ~854–889): exakte Kompensation der Taylor-Koeffizienten in der gemischten Kopplung t; erste überlebende Ordnung = Röhren.
+- **D27** (Z. ~900–931): Barvinok-Fortsetzung der exakten t-Kompensation unter der Annahme ZF_δ (nullstellenfreie δ-Umgebung von [0,β]) mit Erfolgsbedingung n₀ ~ e^{O(β/δ)}.
+  - EMPIRISCH: Linie erster Ordnung im anisotropen Modell bei β_e ∈ (8,32], also ZF_δ falsch.
+  - Die Obstruktion ist auf „den geraden t-Pfad“ eingeengt.
+- **D28** (Z. 933–964) ist die isotrope Barvinok-Route, also genau der vorliegende Vorschlag:
+  - Exp. 1: Taylor-Koeffizienten von Δ_M(n;β) bei β = 0 verschwinden für k < n.
+  - Exp. 2: Erfolgsbedingung n₀·g_D(β,0) ≳ log(V/(gδ)) (Green-Funktion des nullstellenfreien Gebiets).
+  - Exp. 3: kritische Streifenbreite δ* = π/(2·3π²/11) = 11/(6π) ≈ 0.584 (Wick-Rotation der Skalenvariablen), „marginal“.
+  - D28.5: Schwarz-Verstärkungssatz (Refuter 0.93).
+  - D28.6: exaktes 2D U(1), Nullstellen nähern sich bei schwacher Kopplung arg β = π/2.
+  - D28.7: H-FLUX (Vermutung, research 0.6). Elektrische Flusssektoren erzeugen Nullstellen bei |Im β| → δ*/2, also ist OBL-ZF-B durch einen β-Streifen nicht gleichmäßig erfüllbar.
+  - D28.9: Die Projektion e = 0 verbreitert das Gebiet in 2D.
+- **D30**:
+  - D30.0 (Hadamard): vollständige Kompensation auf ℂ unmöglich.
+  - D30.4: exakte 3D-ℤ₂- und 2D-U(1)-Modelle haben ggT(W_n, W_{2n}) = 1, also keine gemeinsamen Nullstellen.
+- **D43.3 KILL**: Δ ist eine Nullstellenfreiheitsgröße vom Typ OBL-ZF-B.
+- OBL-AN/OBL-UB (Z. 1637–1640): Holomorphie bzw. obere Schranke auf einem komplexen Gebiet D, OFFEN.
+- **Folge:** Der D258-Vorschlag ist die D28-Route in der konkreten Halbstreifen-Realisierung. Die Bedingung h > π/(2α) ist identisch mit δ* aus D28 Exp. 3 (siehe §3).
+
+**Preprint 202611.1282 v4:**
+- NICHT gelesen. Abruf (web-fetch-Agent, 2026-12-13) lieferte nur eine Akamai-Schutzseite (118 Zeichen) für die Basis- und die v4-URL.
+- Stand bleibt Z. 3789 (nur Such-Abstract, EXTERN) und D140/D165 („Bhattacharjee v4“, Kontrolle bis β_W = 0.3626, EXTERN, nicht selbst gelesen; ob identisch, ist ungeprüft).
+- Die Angabe des Owners „nullstellenfreier Bereich um den Starkkopplungspunkt, Ungleichung jenseits offen“ bleibt EXTERN.
+
+**Vorhersagen (vor der Herleitung):**
+
+| Ergebnis | Prior | Schluss | nächste Aktion |
+|---|---|---|---|
+| (V1) Taylor-Verschwinden mindestens bis Ordnung L−1 (stärker als ⌊L/8⌋−1) | 0.9 | Owner-Aussage gilt, konservativ | — |
+| (V2) Konforme Abbildung korrekt; Schranke unter Nullstellenfreiheit herleitbar, ggf. mit besserem Vorfaktor | 0.8 | bedingter Satz | — |
+| (V3) α = 1/κ_G, h* = π/(2α) = πκ_G/2 = δ* aus D28 | 0.85 | Wiederholung D28 | DO-NOT-RE-ATTACK prüfen |
+| (V4) Korridor h > h* bei schwacher Kopplung aus Skalierungsgründen höchstens marginal (Wick-Nullstellen am Auswertepunkt) | 0.7 | Route scheitert schon bedingt | Vorfilter |
+| (V5) Auslöschung gemeinsamer Nullstellen = äquivalente Umformulierung (D30) | 0.8 | kein Ersatzgebiet | — |
+
+### 1. Exaktes Verschwinden der Taylor-Koeffizienten (BEWIESEN; D28 Exp. 1, hier mit expliziter Ordnung)
+- Z_L(z) ist ganz mit Z_L(0) = 1 (normiertes Haar-Maß), also log Z_L holomorph nahe 0. Der Koeffizient von z^j/j! ist der Kumulant κ_j(S_L), S_L = Σ_p s(U_p) (Plakettenfunktion des Manuskripts).
+- Multilinearität: κ_j(S_L) = Σ_{(p₁…p_j)} κ(s(U_{p₁}),…,s(U_{p_j})). Unter Produkt-Haar verschwindet ein gemeinsamer Kumulant, sobald die Plaketten in zwei linkdisjunkte Gruppen zerfallen (Unabhängigkeit). Es bleiben link-zusammenhängende Tupel.
+- Ein link-zusammenhängendes Tupel aus j Plaketten hat einen Lift nach ℤ⁴ entlang eines Adjazenz-Spannbaums ~~mit Ausdehnung ≤ j je Koordinate~~ [D258-R: Basispunkte innerhalb von j−1, Link-Koordinaten in ≤ j+1 Werten je Richtung; ein wickelnder Adjazenzzyklus braucht ≥ L verschiedene Plaketten, daher ist der Lift baumunabhängig; wiederholte Plaketten senken nur die Zahl verschiedener Plaketten].
+  - Für j ≤ L−1 < L ist die Projektion des Lifts auf den Torus der Seitenlänge L (und erst recht 2L) injektiv auf Links. Die Identifikationsmuster sind die von ℤ⁴, der Kumulant also derselbe.
+  - Die Anzahl solcher Tupel je Wurzelplakette ist auf beiden Tori gleich. Wegen der Translationsinvarianz gilt κ_j(S_L) = L⁴c_j und κ_j(S_{2L}) = (2L)⁴c_j mit derselben ℤ⁴-Größe c_j.
+- **Satz D258-1:** [z^j]F_L = 0 für 0 ≤ j ≤ L−1, also F_L(z) = O(z^L). ∎
+  - Die Owner-Wahl k_L = ⌊L/8⌋ ist korrekt, aber unnötig schwach.
+  - Nach D26/D29 liegt die erste tatsächlich überlebende Ordnung noch höher (Röhren, ~4L Plaketten); für das Folgende reicht k = L.
+
+### 2. Konforme Abbildung und Schranke (BEWIESEN unter (ZF_h); verbessert)
+- **g_h.** w = π(z+h)/(2h) bildet S_h auf den Halbstreifen {Re w > 0, |Im w| < π/2} ab. sinh bildet diesen konform auf die rechte Halbebene ab, und (ζ − s)/(ζ + s) mit s = sinh(π/2) diese auf 𝔻. g_h(0) = 0 ✓.
+  - Für reelles β: 1 − g_h(β) = 2s/(sinh(π(β+h)/(2h)) + s) = 4 sinh(π/2)e^{−π/2}·e^{−πβ/(2h)}(1 + o(1)) = 2(1 − e^{−π})e^{−πβ/(2h)}(1 + o(1)). ✓
+- **Annahme (ZF_h):** Z_L und Z_{2L} sind nullstellenfrei auf S_{h₁}, h₁ > h (Rand für Borel–Carathéodory).
+- **Wachstum.** Mit der Manuskriptnormierung s(U) = 1 − Re tr U/N ∈ [0,2] gilt log|Z_L(z)| ≤ log Z_L(Re z) ≤ 2|P_L|·max(0, −Re z) ≤ 12hL⁴ auf S_h, und log Z_L(x) ∈ [−2|P_L|x, 0] für x ≥ 0.
+  - ~~Borel–Carathéodory auf Kreisen um reelle x mit Radien h < h₁~~ Borel–Carathéodory mit reellen Zentren (deckt die Ecken von S_h nur für h₁ > √2·h; sonst endliche Kreiskette, Konstante C_{h,h₁}) [D258-R] gibt |log Z_L(z)|/L⁴ ≤ C_h(1 + Re z); ebenso für 2L. Also |F_L(z)| ≤ C_h(1 + Re z) auf S_h. ✓
+- **Schwarz mit schrumpfendem Radius.** G := F_L∘g_h⁻¹ ist holomorph auf 𝔻 mit Nullstelle der Ordnung ≥ L bei 0 (g_h′(0) ≠ 0).
+  - Für |w| = 1 − ε setze ρ = 1 − ε/2. Dann |G(w)| ≤ max_{|ζ|=ρ}|G|·(|w|/ρ)^L ≤ C_h(1 + R(ρ))·e^{−Lε/2}, mit R(ρ) = max Re g_h⁻¹ auf |ζ| = ρ = β + O(h).
+  - **Satz D258-2 (BEDINGT unter ZF_h):** |D₄(β)| ≤ C_h L⁴(1+β)·exp[−c L e^{−πβ/(2h)}], c = (1 − e^{−π})(1 + o(1)).
+  - Das ist schärfer als die Owner-Schranke; der Faktor e^{πβ/(2h)} ist überflüssig. Inhaltlich entspricht es D28.5.
+
+### 3. Exponent α der Manuskript-Trajektorie (ZITAT Manuskript)
+- Manuskript Z. 906: β_{N,p}/log(1/a_N) → κ_G. Z. 1409: für SU(n) κ_G = 11n²/(12π²) in der Normierung von Def. 2.1.
+- Der Wilson-Torus von D₄^W hat die Seitenlänge L_pD_N (R3-0, D252), D_N ~ 1/a_N. log L_p = O(ln ln β̄) (Z. 6196, D149). Also **α = 1/κ_G = 12π²/(11n²)**:
+  - SU(2): α = 3π²/11 = 2.6918, h* = π/(2α) = 11/(6π) = 0.5836, identisch mit D28 δ*;
+  - SU(3): α = 1.1963, h* = 1.3130.
+- Der Owner-Mechanismus braucht h > h* strikt: Der Exponent ist c·e^{(α−π/(2h))β}, und er muss den Vorfaktor e^{4αβ} schlagen.
+
+### 4. Ist der Korridor h > π/(2α) erreichbar?
+- **(K1) Wick-Marginalität (Vermutung; D28 Exp. 3 / H-WICK-B, hier präzisiert):**
+  - Im Skalierungsregime gilt heuristisch log Z_L(β) = L⁴f_bulk(β) + Φ(x) + …, mit x = L·a(β)Λ ∝ L e^{−β/κ_G}. F_L hebt f_bulk exakt auf, und D₄ → 16Φ(x) − Φ(2x).
+  - Für komplexes β = β_r + it wird x → x e^{−it/κ_G} = x e^{−iαt}. Bei αt = π/2 ist die Torusgröße imaginär (Wick-Rotation); dort oszilliert Z, und Nullstellen entstehen.
+  - Auf der Trajektorie ist x = O(1) am Auswertepunkt selbst (R3 verlangt ℓ√σ ≳ 3.3, D149/D252). Die Wick-Nullstellen liegen also im Abstand ≈ π/(2α) = h* vom Auswertepunkt, nicht nur irgendwo im Gebiet.
+  - Folge: h ≤ h* + o(1). ~~Mit h ≤ h* ist der Exponent c·e^{(α−π/(2h))β} = O(1). … Die Route ist schon BEDINGT marginal-gescheitert.~~ [D258-R: Bei h = h* entscheiden e^{o(β)}-Faktoren (2-Schleifen-Term, L_p = e^{O(ln ln β̄)}); der Exponent ist höchstens polylogarithmisch in β und verliert gegen L⁴ = e^{4αβ(1+o(1))}; unter der (K1)-Vermutung marginal-gescheitert.]
+  - **Kontraposition [D258-R, Hauptargument, BEDINGT auf Skalierung]:** Satz D258-2 mit h > h* gäbe entlang der Trajektorie |D₄| ≤ exp(−c′e^{(α−π/(2h))β}) → 0. Im Skalierungsregime gilt aber (heuristisch) D₄ → 16Φ(x) − Φ(2x) ≠ 0 bei x = O(1), bzw. D₄ → 15 log k bei Koexistenz (D159/D171). Also ist (ZF_h, h > h*) mit der erwarteten Kontinuumsphysik unverträglich, ohne Annahme über die Lage der Wick-Nullstellen. Bedingtes Unmöglichkeitsargument für die Route, kein Beweis.
+  - Exakte Kontrolle: 2D U(1)/θ₃ (D28.6): Nullstellen nähern sich der Wick-Linie arg = π/2 von innen. Das stützt die Struktur, beweist sie in 4D aber nicht.
+- **(K2) Flusssektoren (D28.7, H-FLUX, Vermutung research 0.6):** Nullstellen bei |Im β| → h*/2. Dann ist h ≤ h*/2 < h* sicher zu klein.
+- **(K3) Übergangsfenster:** Nullstellenfreiheit in einer komplexen Umgebung von [β_sc, β_min], gleichmäßig in L, ist eine Aussage vom Typ vollständiger Analytizität. ~~Bei Spinsystemen ist sie äquivalent zu starker Mischung (Dobrushin–Shlosman 1987)~~ [D258-R: Dobrushin–Shlosmans vollständige Analytizität (alle Teilvolumina, Randbedingungen, lokale komplexe Störungen) ist äquivalent zu starker Mischung; torusgleichmäßige Nullstellenfreiheit in einem Parameter ist schwächer, der Schluss auf Clustering nur in Spezialfällen bekannt (multivariat; EXTERN, aus Erinnerung). Ohnehin verbietet der Owner jede ZF-Annahme.] Für Eichtheorien ist die Äquivalenz nicht etabliert. Als Annahme wäre sie eine O-cross-artige Eingabe, die der Owner verbietet.
+- **Ergebnis §4:** Der Korridor h > h* ist nicht nachweisbar. Bei schwacher Kopplung ist er nach (K1) höchstens marginal (Vermutung, 0.7) und nach (K2) vermutlich verletzt. Im Übergangsfenster ist er eine O-cross-artige Eingabe. Kein Unmöglichkeitsbeweis: (K1) und (K2) sind Vermutungen.
+
+### 5. Auslöschung gemeinsamer Nullstellen als Ersatzgebiet
+- Hadamard: Re F_L(z) = ∫log|1 − z/ζ| d(μ_L − μ_{2L})(ζ) + (Polynomanteil). μ_L = L⁻⁴Σ_{Z_L(ζ)=0}δ_ζ, μ_{2L} = (2L)⁻⁴Σδ_ζ; jede Nullstelle trägt die Masse L⁻⁴ bzw. (16L⁴)⁻¹.
+- D₄ = 16L⁴ Re F_L(β) verlangt |Re F_L(β)| ≤ δ/(16L⁴). Die Nullstellenmaße müssten also im Potentialsinn am Auswertepunkt auf der Skala EINZELNER Nullstellen übereinstimmen: ~~Jede Nullstelle von Z_L braucht ≈16 Nullstellen von Z_{2L} in ihrer Nähe, mit kontrolliertem Abstand.~~ [D258-R: Nullstellen im Abstand O(h) von β müssen auf der Skala einzelner Nullstellen übereinstimmen (Masse L⁻⁴ gegen 16·(16L⁴)⁻¹); ferne Nullstellen gehen nur über die aggregierte Potentialdifferenz ein.] Das ist eine Umformulierung der D₄-Kontrolle, kein Gebiet.
+- F_L ist an jeder nicht exakt kompensierten Nullstelle verzweigt. Exakte Kompensation gibt es in den exakt lösbaren Modellen nicht (D30.4: ggT = 1), und vollständig ist sie unmöglich (D30.0).
+- **Ergebnis §5:** kein äquivalentes analytisches Gebiet; äquivalente Umformulierung (V5 bestätigt).
+
+### 6. D174-Vorfilter
+- **Maxwell/kompaktes U(1):** 4D-U(1)-Wilson hat einen Übergang erster Ordnung bei β ≈ 1.01 (EXTERN). Fisher-Nullstellen klemmen die reelle Achse, ZF_h ist verletzt, und die Route beweist korrekt keine U(1)-Lücke ✓. Der Satz D258-2 selbst gilt aber wörtlich für U(1) (bedingt auf eine dort falsche Annahme).
+- **5D SU(2):** Bulk-Übergang (Creutz 1979, EXTERN; vgl. C7 Z. 4239), Klemmung, die Route versagt ✓.
+- **Phasenkoexistenz:** An Koexistenzpunkten klemmen die Nullstellen. Die Route versagt dort, wie verlangt ✓. Sie nutzt die konkrete Wirkung ✓ und kontrolliert den absoluten D₄ ✓.
+- **G₂:** Für die G₂-Wilson-Wirkung wird in der Literatur ein Bulk-Übergang erster Ordnung berichtet (Pepe–Wiese 2007, Cossu et al. 2007; EXTERN, aus Erinnerung, nicht gelesen).
+  - Gilt das, so schneidet eine Nullstellenlinie die reelle Achse auf der Wilson-Trajektorie. Jedes Gebiet von 0 bis β > β_bulk kreuzt sie, und die Route erreicht G₂ mit Wilson-Wirkung nicht.
+  - Für G₂ mit anderer Wirkung ist das OFFEN. Der G₂-Punkt ist nicht bestanden (BEDINGT auf EXTERN).
+- **Mechanismus:** Die Route nennt keine tragende nichtabelsche Eigenschaft. Der gesamte Inhalt steckt in (ZF_h). Satz D258-1/2 gilt wörtlich für jede Gittertheorie (Maxwell, 5D). Das ist „Rahmen, kein Mechanismus“ wie D174-VF2.
+- **Vorfilter-Ergebnis:** nicht bestanden (Rahmen ohne Mechanismus; G₂ bedingt nicht bestanden). Nach D174 wäre die Ablehnung in einer Zeile geboten. Die Rechnungen §1–§3 wurden nur auf ausdrücklichen Owner-Auftrag geprüft.
+
+### Ergebnis
+- BEWIESEN: Satz D258-1 (F_L = O(z^L), stärker als ⌊L/8⌋) und Satz D258-2 (bedingt unter ZF_h, mit verbessertem Vorfaktor).
+- ZITAT: α = 1/κ_G = 12π²/(11n²), also h* = 11n²/(24π) (SU(2): 0.5836 = D28 δ*).
+- Korridor h > h*: nicht nachweisbar. Wick-Marginalität (K1, Vermutung) macht die Route schon bedingt marginal. H-FLUX (K2) spricht für h ≤ h*/2. Im Übergangsfenster ist es eine O-cross-artige Annahme (K3).
+- Gemeinsame Nullstellen: kein Ersatzgebiet (D30).
+- Wiederholung von D28 (DO-NOT-RE-ATTACK-Kandidat). Die bedingte Schranke ist kein Fortschritt auf A. R3 OFFEN, Theorem A nicht beansprucht.
+- Konfidenz für „die Halbstreifen-Route liefert entlang der Manuskript-Trajektorie keine D₄-Kontrolle ohne eine O-cross-artige oder falsche Nullstellenannahme“: ~~0.7~~ 0.8 [D258-R: Kontraposition; Residuum Skalierungsannahme 16Φ(x) ≠ Φ(2x) und nicht streifenförmige Gebiete (g_D, D28 Exp. 2)].
+  - Satz 1/2 sicher. (K1) heuristisch über Skalierung, gestützt durch 2D-exakt. (K2) Vermutung.
+  - Residuum: ein Nullstellengebiet, das nicht streifenförmig ist und schmaler als h* nahe dem Auswertepunkt bleibt, aber anders geformt; geht dann in die Green-Funktion g_D ein (D28 Exp. 2). Ungeprüft.
+- Provenienz: Satz 1 = D28 Exp. 1 (eigene Vorarbeit). Satz 2 = D28.5-Typ (eigene Vorarbeit; Barvinok, Patel–Regts EXTERN). Wick-Struktur = D28 Exp. 3. Dobrushin–Shlosman, U(1)-/5D-/G₂-Bulk-Übergänge: EXTERN aus Erinnerung.
+
+## D258-Refuter (scientific-method:refuter, frischer Kontext; Urteil confirmed mit Korrekturen, Konfidenz 0.80)
+Geprüft (Herleitung Schritt für Schritt, kein numerischer Lauf): Satz D258-1 (Lift, Wiederholungen, Zählung je Wurzel); g_h und 2(1−e^{−π}); Def. 2.1 pr(u) = 1 − n_G⁻¹Re tr u ∈ [0,2] (main.txt ~1395); R(ρ) = β + (2h/π)ln 2 + o(1); c = 1−e^{−π}; e^{πβ/(2h)} überflüssig; α = 1/κ_G aus (1.2). Owner-Regeln eingehalten.
+Korrekturen [D258-R] (oben im Text eingearbeitet):
+1. §1 Lift-Ausdehnung präzisiert.
+2. §2 Borel–Carathéodory: Ecken von S_h nur für h₁ > √2·h, sonst Kreiskette.
+3. (K1): bei h = h* entscheiden e^{o(β)}-Faktoren; marginal-gescheitert nur unter der (K1)-Vermutung.
+4. (K1) neu als Hauptargument: Kontraposition (BEDINGT auf Skalierung) — (ZF_h, h > h*) erzwänge D₄ → 0 superexponentiell, im Widerspruch zu D₄ → 16Φ(x) − Φ(2x) ≠ 0 bzw. 15 log k bei Koexistenz.
+5. (K3): Dobrushin–Shlosman-Äquivalenz betrifft vollständige Analytizität, nicht torusgleichmäßige Einparameter-Nullstellenfreiheit.
+6. §5: Einzelnullstellen-Abgleich nur für Nullstellen im Abstand O(h) von β.
+7. §6 Ergänzungen: SU(n ≥ 5) mit Wilson-Wirkung hat nach Literatur einen Bulk-Übergang erster Ordnung (Lucini–Teper–Wenger, EXTERN, aus Erinnerung) ⇒ Wilson-Route versagt dort ebenfalls (falls zutreffend). U(1): unabhängig vom Übergang bei β ≈ 1.01 ist D₄ in der Coulomb-Phase nicht klein (masseloses Photon, EXTERN), also ZF_h dort nach Kontraposition falsch.
+8. Konfidenz 0.7 → 0.8.
+Status nach Refuter:
+- BEWIESEN: Satz D258-1 (F_L = O(z^L)); Satz D258-2 (BEDINGT unter ZF_h, schärferer Vorfaktor als Owner-Schranke).
+- ZITAT: α = 1/κ_G = 12π²/(11n²), h* = 11n²/(24π) = D28 δ* (SU(2) 0.5836).
+- Route = Wiederholung D28; ohne verbotene oder (per Kontraposition, BEDINGT auf Skalierung) physikalisch falsche Nullstellenannahme keine D₄-Kontrolle. D174-Vorfilter nicht bestanden (Rahmen ohne Mechanismus; G₂/SU(n≥5) bedingt auf EXTERN-Bulk-Übergänge).
+- DO-NOT-RE-ATTACK-Kandidat (Owner entscheidet). Nicht in R3-EXCLUSIONS eingetragen. R3 OFFEN, A nicht beansprucht.
+- Offene Prüfung: Ordnung der Bulk-Übergänge (Cossu et al. 2007; Lucini–Teper–Wenger) an der Primärquelle.
+
+## D259 — Nichtperturbative Steifigkeitsreduktion nach der Sigma-Modell-Architektur (O(4) N2 §3.7–3.8) und Schnittstelle Lemma 17.9 (2026-12-13)
+
+**Auftrag (Owner):**
+- Den Mechanismus aus N2 (O(4)-Arbeit, §3.1–3.8, Gl. 3.50–3.54) auf die Wilson-Eichtheorie übertragen.
+- Exakte Identitäten verwenden: F″ = E S″ − Var S′, δ_νX = XS − div X, Var J ≥ |E XJ|²/E(δ_νX)².
+- Physikalische, eichkovariante Randdeformation statt reiner Eichung oder Fluss.
+- Prüfen, ob gepaarte nichtkommutierende Variationen einen positiven 4D-Logarithmus ∫d⁴k/|k|⁴ = 2π² log L liefern.
+- Ziel: kontrollierte Einband-Steifigkeitsreduktion mit Vorzeichen, Koeffizient und Fehler. Iteration durch das Zwischenfenster prüfen.
+- Kontrollen: SU(2), SU(3), G₂, Maxwell, 5D, Koexistenz. Keine Schlüsse aus der perturbativen β-Funktion.
+- Schnittstelle zu Lemma 17.9 und YM/EveryPhase/Light.lean klären.
+- Eingefroren: D251, D248, D154, R2, R1-b.
+
+**Vorabdeckung im Ledger (umfangreich, ältere Nummerierung „R1 = 4D-Steifigkeitsschritt“, nicht D149-R1):**
+- T196/T197 (Z. 509–511): O(3)-Mechanismus extrahiert ([O3] EXTERN).
+  - Satz 211/212: Verdopplungskriterium.
+  - Satz 213: Bilanz φ > d/(d+κ); 4D braucht φ > 2/3 bei κ = 2.
+  - §6 FKG-Aussage zurückgenommen (OFFEN).
+- Z. 512/513: YM-FINAL-PROOF §12, Restungleichung (R1) „4D-Steifigkeit/Mischung“.
+  - Owner-Gegenbeispiel bestätigt: (R1)∧(R2) ⇏ volumengleichmäßige Lücke.
+  - Fehlendes Glied: (R3) 4D-Rechteckverdopplung bei festem Cutoff (Dobrushin–Shlosman/Martinelli–Olivieri, EXTERN). Lean cex_R1/cex_R2.
+- T204 (Z. 554–575): Twist-Steifigkeit einer Schleife, H = v − Var J (= F″ = E S″ − Var S′; „R1 for H CONFIRMED 0.9“).
+  - Steigung je ln: 11/(3π²) = 0.3715, φ = 1 bei einer Schleife (Refuter 0.92–0.95).
+  - Aufspaltung Spin −4/π² gegen Bahn +1/(3π²).
+  - E/V-Aufspaltung 2/π² gegen 17/(3π²), schemaabhängig, RESEARCH.
+- T205/T206 (Z. 577–616): exakte Wilson-Hessesche; MC-Schritte ℓ 4 → 8: 0.28–0.34 > 0.1717 (EMPIRISCH; R1-Schritt prototype 0.6, Schema offen).
+- YM-RECON P4 (Z. 659): offen u. a. „the crossover (R1 at intermediate g)“, SF-kompatibles Blocken, IR_Q/ρ_fib.
+- **Folge:** Die Identität F″ = E S″ − Var S′ und die Twist-Steifigkeitsroute sind nicht neu. Neu sind nur: die Lektüre von N2 §3.4–3.8 an der Primärquelle, die Frage nach dem 4D-Gewicht |k|⁻⁴ und die Schnittstelle zu Lemma 17.9.
+
+**Gelesene Quellen:**
+- N2 lokal, ZITAT: `/root/fruits/research/PNP-001/literature/sources/openai-math/repo/preprints/Sharp-mass-bounds-for-the-two-dimensional-O4-model-September-23-2026/` (paper.pdf md5 739ff585832b6c91…, build/sections/preliminary.tex). Gleichungsnummern per pdftotext zugeordnet.
+- Manuskript Lemma 17.9: main.txt Z. 26905–27060 (ZITAT).
+- Provenienzseite (web-fetch-Agent; nur teilweise wörtlich gesehen; die Seite ist selbst eine modellgeschriebene Analyse, EXTERN):
+  - Wörtlich: „This preliminary infrared input is logically separate from exact weak-coupling blocking.“ (also „separate“, nicht „independent“). N2 liefert dort „a full lattice transfer-gap bound of order √β e^{−πβ}“.
+  - Ein Vergleich Lemma 17.9 ↔ O(3)-Prop. 11.4 wurde im gesehenen Text NICHT gefunden. Die Owner-Angabe bleibt EXTERN.
+  - Decay.lean: „provides polynomial residual decay, not a positive spectral threshold.“
+- Light.lean (GitHub yang-mills-group/OpenAI-YM-20261028 @3456e5e, 233 Zeilen, vom Agenten gelesen, EXTERN): Hauptsatz light_bound, μ(lowE u) ≤ M·u² für u ∈ (0,1]. Hilfssätze annulus, dyadic, late, word_bound.
+
+**N2-Mechanismus (ZITAT, preliminary.tex):**
+- (3.19) = eq:pre:4-3: H_Q(A,A) = v|A|² − Var J(A). Exakt durch totale Varianz über gepinnte Zellen plus gaußsche Augmentierung mit v ≥ h ≥ sup H_c.
+- §3.7: Wähle eine Einheitsrichtung a ⟂ beide Farbspalten von A, A′ = −a × A („This is where the three-dimensional imaginary quaternion space is used“).
+  - Scores Y_i = J(G_i^{A′})/|k_i| zu Rotationsmoden u_i = χφ_i/|k_i|.
+  - Cov(J(A), 𝒮) = Σ_i E[(∂_iJ(A))Y_i] = vI_χT, mit T = Σ_{M≤|k|≤K₁}|k|⁻² = (2π)⁻¹log(K₁/M).
+  - E𝒮² ≤ v²I_χT/2 + C[vT² + v(v+T_w)] (Kreuzterm (3.49)/eq:pre:7-3).
+- (3.50): Var J ≥ (vI_χT)²/(v²I_χT/2 + C[vT² + v(v+T_w)]).
+- (3.51), langer Bereich: Var J ≥ log L/π − C_J[log B + (log L)²/v].
+- (3.52), kurzer Bereich: Var J ≥ c_sh·min(v,1).
+- §3.8: Iteration δh ≥ c√(h log B), bis h ≤ C log B. Danach feste Schritte L = B^{11J} mit Reduktion c·min(h,1) bis B^{−D}.
+- (3.54): log R_* ≤ πb + C_D√(B log B). ~~Der Leitkoeffizient π ist exakt die Einschleifen-Rate (N−2)/(2π) für N = 4~~ [D259-R: π = 2π/(N−2) ist der Kehrwert der Einschleifen-Rate (N−2)/(2π) = 1/π (N = 4); die Rate selbst erscheint in (3.51) als log L/π]; der Cauchy–Schwarz-Gewinn ist also auf Einschleifen-Niveau scharf.
+- Danach: Mischung bei kleiner Steifigkeit über Assoziation/Ginibre/XY-Ising-Einbettung (§3.10–3.11). Das ist spinsystem-spezifisch.
+
+**Vorhersagen (vor der Herleitung):**
+
+| Ergebnis | Prior | Schluss | nächste Aktion |
+|---|---|---|---|
+| (W1) Identitäten exakt; Cauchy–Schwarz-Struktur 1:1 übertragbar | 0.9 | Rahmen steht | — |
+| (W2) 4D-Gewicht |k|⁻⁴ entsteht aus dem Kommutator mit der Hintergrund-Feldstärke [F,u] (Spinkopplung), nicht aus [A,u] mit konstantem A | 0.6 | Owner-Hoffnung strukturell bestätigt (Potenzzählung) | Koeffizient bestimmen |
+| (W3) Eine kontrollierte Einband-Schranke mit Fehlern ist in dieser Sitzung nicht beweisbar; offene Glieder benennbar | 0.85 | kein Satz | Verpflichtungen G1–G6 |
+| (W4) Der Übergang „kleine Steifigkeit ⇒ Mischung“ (N2 §3.10–3.11) hat kein Eichanalogon; nach Ledger (R1)∧(R2) ⇏ Lücke | 0.8 | Endglied fehlt unabhängig von W2 | festhalten |
+| (W5) Lemma 17.9 ist kinematisch (Lokalität + Spektrum), Maxwell-saturiert, aus sich selbst nicht ausbaubar | 0.85 | Schnittstelle = exponentielle Clustereingabe | festhalten |
+
+### 1. Exakte Identitäten (BEWIESEN, Standard)
+- F(θ) = −log∫e^{−S_θ}dμ ⇒ F″ = E_θ[S_θ″] − Var_θ(S_θ′) (zweimal unter dem Integral differenzieren; endliches Gitter, S glatt). Identisch mit T204 „H = v − Var J“.
+- Partielle Integration auf der kompakten Mannigfaltigkeit G^{Links} mit Haar-Volumen (glatte Vektorfelder, kein Rand): E_ν[XJ] = E_ν[J·δ_νX], δ_νX = XS − div X, und E_ν δ_νX = 0 (J ≡ 1).
+- Cauchy–Schwarz: Var J ≥ |E XJ|²/E(δ_νX)², falls E(δ_νX)² > 0. ✓
+- Reine Eichfelder X (Generatoren von Eichtransformationen) geben XJ = 0 für eichinvariante J. Nötig sind daher Linkvariationen mit nichttrivialem eichinvariantem Anteil (Owner ✓).
+
+### 2. Wo der 4D-Logarithmus herkommt (Potenzzählung; Vermutung, Gauß-Niveau)
+- In N2 (d = 2) ist der Gewinn pro Mode ‖A′u_k‖²/‖∇u_k‖² = |k|⁻². Das Sigma-Modell-Strompaar enthält eine Ableitung, die Kommutatorquelle A′u keine. In d = 2 gilt Σ|k|⁻² = (2π)⁻¹log ✓.
+- 4D-Eichtheorie mit konstantem Zusammenhang A (dA = 0): Der Strom J(F) = ∂_FS paart mit dF. Die Kommutatorquelle [A,u_k] gibt d[A,u_k] = [A,du_k]. Damit ist der Gewinn pro Mode ‖[A,du_k]‖²/‖du_k‖² = O(|ad_A a|²)·k⁰: skalenfrei.
+  - Summiert über ein 4D-Band ist das potenzartig (UV-dominiert, Zahl der Moden), nicht logarithmisch.
+  - Das passt zu T204: In jedem Teil (E und V) gibt es UV-Konstanten; der Logarithmus ist subdominant.
+- 4D mit konstanter Hintergrund-FELDSTÄRKE (T204-Geometrie, U_k = exp(iθ(t)σ₃/2), F_{0k} = ε/T): d[A,u] = [F,u] + [A,du].
+  - Der Term [F,u] trägt pro Mode ‖[F,u_k]‖²/‖du_k‖² ~ |ad_F a|²/|k|² auf Feldebene. ~~Normiert auf die Steifigkeit (Koeffizient von ε², F ∝ ε) ergibt das das Gewicht |k|⁻⁴ (dimensionsgerecht: [F] = 2).~~ [D259-R: Kein |k|⁻⁴-Gewicht hergeleitet; die ε-Normierung ändert nur ε-, nicht k-Potenzen. [F,u] = δ_{Du}F und J(Du) = 0 bei Eichinvarianz, also J([A,u]) = −J(du): der Score hängt nur über du ab. Bei N2-Normierung (u ~ φ/|k|) Gewicht |k|⁻², in 4D UV-quadratisch (∝ K²), kein Log. Ein 4D-Log ∫d⁴k/k⁴ braucht zwei Propagatoren → OFFEN, ob bilineare Scores |k|⁻⁴ liefern.]
+  - Summe im Einheitstorus: Σ_{M≤|k|≤K}|k|⁻⁴ = (2π)⁻⁴·2π²·log(K/M) = (8π²)⁻¹log(K/M). ~~Das ist genau der Owner-Logarithmus ∫d⁴k/|k|⁴.~~ [D259-R: Falls ein |k|⁻⁴-Gewicht entsteht, ergibt sich (8π²)⁻¹log(K/M).]
+- **Einordnung (Vermutung, research):**
+  - Der Term [F,u] ist die Spin-/Magnetmomentkopplung 2 ad F, also derselbe Term, der in D257(h) die Nielsen–Olesen-Instabilität trägt.
+  - Sein Einschleifen-Anteil an der Steigung ist der Spinteil −4/π² (T204: −0.4053), dem der Bahnteil +1/(3π²) entgegensteht (Abschirmung). Netto 11/(3π²).
+  - In N2 gibt es keinen Gegenterm mit Abschirmungsvorzeichen. In 4D muss die Bahn-/diamagnetische Abschirmung entweder in der induktiven Zellschranke h (sup über Randdaten) stecken oder als Fehler kontrolliert werden. ~~Welche Lesart gilt, ist schemaabhängig (T204, RESEARCH).~~ [D259-R: T204 misst den Spin/Bahn-Split (Gauß-Niveau); schemaabhängig (RESEARCH) ist dort der E/V-Split. Die Subtraktion des Bahnteils außerhalb von Cauchy–Schwarz ist ein unbegründetes Modell; der Bahnteil sitzt in E S″ ≤ v, also in h.]
+- **Schwellen (~~BEDINGT auf die Spin/Bahn-Lesart~~ [D259-R: heuristisches Modell, OFFEN]):**
+  - Erfasst die Score-Schranke einen Bruchteil φ des Spinteils und geht der Bahnteil voll dagegen, so ist die Nettoreduktion je ln gleich (4φ − 1/3)/π².
+  - Positiv für φ > 1/12. Erreicht sie die Satz-213-Schwelle (2/3)·11/(3π²) für φ ≥ 25/36 ≈ 0.694.
+  - Die Kontinuumsschärfe log R_* ≤ β/κ_G + o(β), nötig für eine physikalisch gleichmäßige Aussage (vgl. N2 (3.54) mit exaktem π), verlangt φ → 1.
+
+### 3. Kontrollen (Vorfilter)
+- Maxwell/U(1): ad_F ≡ 0, also kein Kommutatorgewinn und keine Steifigkeitsreduktion ✓ (die Kopplung läuft nicht).
+- 5D: Das Gewicht |k|⁻⁴ ist im 5D-Einheitsband UV-dominiert. Relativ zur Baumsteifigkeit (∝ L^{d−4}) gibt es keinen IR-Logarithmus, also läuft die Iteration nicht ✓. [D259-R: nicht diskriminierend, solange das 4D-Gewicht nicht feststeht — bei |k|⁻² hat auch 4D keinen Log.]
+- SU(2), SU(3), G₂: ad_F ≠ 0 für nichtabelsche Hintergründe. Für G₂ ist die Spin/Bahn-Bilanz das bekannte Einschleifen-Vorzeichen; der Satz bleibt ungeprüft (OFFEN).
+- Koexistenz: Die induktive Schranke sup_b H_c(b) über alle Randdaten erfasst auch geordnete Randbedingungen. Ob die Score-Schranke an Koexistenzpunkten versagt (wie verlangt), ist ohne vollständige Konstruktion nicht entscheidbar (OFFEN).
+- β-Funktion: nicht verwendet. Die Einschleifen-Zahlen dienen nur als Zielkoeffizient (T204 gemessen, EMPIRISCH/BEWIESEN auf Gauß-Niveau).
+
+### 4. Was für eine kontrollierte Einband-Schranke fehlt (W3) — Verpflichtungen
+- **G1:** Eichkovariante Zellzerlegung mit gepinnten Zellrändern (Dirichlet-Links), exakte totale Varianz F″(L) = E[F″_cells(b)] − Var(∂_θF_cells(b)), und gleichmäßige Zellschranke sup_b H_c(b) ≤ h.
+  - Start: H_c(b) ≤ E_b S″ ≤ β·max Plaketten-Hessesche, also h₀ = O(β) ✓.
+  - Plausibel, nicht ausgeführt.
+- **G2:** 4D-Analogon der Strommomente nahe gepinntem Rand („Uniform current moments“, N2 §3.2) und der Ward-Schranken für Zellströme. Der Haar-kompakte Teil ist übertragbar, die 4D-Konstanten sind OFFEN.
+- **G3:** Kreuzterm-Schranke analog (3.49)/eq:pre:7-3 mit |k|⁻⁴-Gewichten. Sie muss klein gegen den Hauptterm v²T₄ sein (T₄ = Σ|k|⁻⁴ ~ log). Dazu die exakte Kontrolle der UV-Potenzanteile aus §2 (k⁰-Gewichte aus [A,du]), die in N2 nicht auftreten. OFFEN, Kern der 4D-Arbeit.
+- **G4:** Transversale Projektion der Scores (reine Eichanteile von u_k tragen nicht) und Eichkovarianz der Zellränder (Gribov-frei, da nur Linkvariationen ohne Eichfixierung). OFFEN.
+- **G5:** Kurzer Bereich (Analogon (3.52)): Var J ≥ c_sh·min(v,1) gleichmäßig bei festem Zellverhältnis.
+  - Das ist die Iteration durch das Zwischenfenster. In N2 kommt sie aus derselben Cauchy–Schwarz-Formel mit beschränktem T.
+  - In 4D ist sie genau das O(1)-Fenster (O-cross). Strukturell ist sie dort nicht von einer Annahme abhängig, sondern von G2/G3 mit gleichmäßigen Konstanten. OFFEN.
+- **G6:** Kleine Twist-Steifigkeit ⇒ Mischung/Lücke.
+  - N2 nutzt Assoziation/Ginibre/XY-Ising (§3.10–3.11), ohne Eichanalogon (T197 §6: FKG für Eichtheorie OFFEN, Aussage zurückgenommen).
+  - Nach Ledger: (R1)∧(R2) ⇏ volumengleichmäßige Lücke (Owner-Gegenbeispiel, Lean cex_R1/cex_R2). Nötig wäre zusätzlich ein 4D-Rechteckverdopplungs- bzw. Finite-Size-Kriterium (R3 alt).
+  - Unabhängig von G1–G5 ist das das Endglied, das fehlt.
+
+### 5. Schnittstelle Lemma 17.9 / Light.lean (BEWIESEN als Einordnung)
+- ~~Der Beweis von Lemma 17.9 (Z. 26920–27000) benutzt nur:~~ [D259-R: Die Schranken (17.11)/(17.12) benutzen nur:]
+  1. Lokalität ([A*, α_{(y,t)}A] = 0 für |y| > R, |t| ≤ 1);
+  2. Spektralbedingung (|p⃗| ≤ E);
+  3. Positivität und gleichmäßige Gesamtmasse M.
+  Daraus folgt per Schalensummation μ({0 < E ≤ u}) ≤ CR³Mu² (17.11), dann per Tonelli ≤ 2C_As⁻² (17.12). [D259-R: Die Vakuumeindeutigkeit (Q_ξ = P₀) benutzt zusätzlich Lemma 17.3/17.8 (f.a. ξ) und Stetigkeit in ξ — nicht kinematisch.]
+- Diese Eingaben gelten für jede lokale relativistische Theorie, auch für freie masselose Felder. Für das freie masselose Skalarfeld ist μ_{φΩ}({E ≤ u}) ∝ ∫_{|p|≤u}d³p/|p| ∝ u². ~~Die Schranke ist also Maxwell-saturiert,~~ [D259-R: Die Schranke ist durch das freie masselose Skalarfeld saturiert (u²); Maxwell-Feldstärken liefern u⁴. Beide sind lückenlos und erfüllen die Voraussetzungen,] und ihre Beweismittel können keine Lücke erzeugen (W5 ✓).
+- Schnittstelle: Eine exponentielle Fassung ⟨AΩ,(e^{−sH} − P₀)AΩ⟩ ≤ M e^{−ms} braucht als Eingabe gleichmäßige exponentielle Clusterung entlang der Trajektorie in physikalischen Einheiten. In N2/N3 liefert diese die vorgelagerte Mischung, im Manuskript fehlt sie (Decay.lean: „polynomial residual decay, not a positive spectral threshold“).
+  - Eine erfolgreiche Kette G1–G6 würde genau diese Eingabe liefern und Lemma 17.9 ersetzen, nicht ausbauen.
+  - Das ist ein alternativer Weg zur Lücke (Owner ✓), kein R3-Abschluss.
+
+### Ergebnis
+- (W1) bestätigt: Identitäten BEWIESEN (Standard, = T204).
+- ~~(W2) als Potenzzählung (Vermutung) bestätigt:~~ [D259-R: (W2) OFFEN; Potenzzählung widersprüchlich, siehe §2-Korrektur. Ursprünglicher Text:] Der 4D-Logarithmus ∫d⁴k/|k|⁴ entsteht aus dem Kommutator mit der Hintergrund-Feldstärke (Spinkopplung), nicht aus [A,u] bei konstantem A. Letzteres ist skalenfrei und UV-dominiert.
+- (W3): Keine kontrollierte Einband-Schranke. Offene Glieder G1–G5; G3 (Kreuzterm plus UV-Potenzanteile) ist der 4D-spezifische Kern.
+- (W4): Endglied G6 (kleine Steifigkeit ⇒ Lücke) fehlt unabhängig davon; nach Ledger reicht die Steifigkeit allein nicht.
+- (W5): Lemma 17.9 ist kinematisch und Maxwell-saturiert; die Schnittstelle ist eine exponentielle Clustereingabe.
+- Kein Fortschritt auf A, keine äquivalente Umformulierung als Fortschritt beansprucht. R3 OFFEN, Theorem A nicht beansprucht. Die Richtung bleibt offen (Forschungsstatus) und knüpft an T196–T208 an.
+- ~~Konfidenz für „Die N2-Architektur überträgt sich bis auf die Glieder G3 (4D-Kreuzterm) und G6 (Mischung), und das 4D-Gewicht stammt aus der Spinkopplung“: 0.6.~~ [D259-R: alte Fassung 0.35. Neu: „N2-Identitäten und Cauchy–Schwarz-Rahmen übertragbar (BEWIESEN, Standard); G1–G6 OFFEN; Herkunft eines 4D-Logarithmus ungeklärt“: 0.9.]
+  - §1 und §5 sicher. §2 Potenzzählung ohne Rechnung.
+  - Residuum: Spin/Bahn-Lesart schemaabhängig (T204), Kreuzterm-Größenordnung in 4D ungeprüft.
+- Nächste Prüfung (ausführbar, Rust): Gauß-Niveau-Rechnung der Score-Schranke (3.50) in der T204-Geometrie mit [F,u]-Scores, um φ auf Einschleifen-Niveau zu bestimmen. Vorhersage dann: φ = 1 für den Spinteil.
+- Provenienz:
+  - N2/N3 = OpenAI-Preprints (ZITAT lokal bzw. EXTERN).
+  - Spin/Bahn-Zerlegung = Nielsen–Hughes (EXTERN, aus Erinnerung) und T204 (eigen).
+  - [F,u]-Gewicht als Übertragungsidee: keine Vorarbeit gesucht (ungesucht).
+
+### D259-Refuter (2026-12-13, ein frischer Refuter, Urteil: research, Konfidenz der Prüfung 0.8)
+- Geprüft und bestätigt:
+  - N2-Zitate (4-3, 7-8/9/10, 8-1/8-2, A′, Y_i, T = (2π)⁻¹log, E𝒮² aus 7-2 + 7-3).
+  - 4D-Summe (8π²)⁻¹log und Schwellenarithmetik (φ > 1/12, φ ≥ 25/36).
+  - (17.11)/(17.12) kinematisch; Skalarfeld-Saturation ∝ u².
+  - Kein Anspruch auf A, keine Umformulierung als Fortschritt.
+- Korrekturen (oben in-place gestrichen):
+  - π ist Kehrwert der Rate.
+  - **|k|⁻⁴ nicht hergeleitet:** Eichinvarianz J(Du) = 0 ⇒ Score nur über du, bei N2-Normierung |k|⁻² (4D UV-quadratisch, kein Log). (W2) → OFFEN.
+  - Spin/Bahn vs. E/V-Schemafrage verwechselt; Schwellenmodell heuristisch.
+  - 5D-Kontrolle nicht diskriminierend.
+  - Vakuumeindeutigkeit in Lemma 17.9 nicht kinematisch (17.3/17.8).
+  - Maxwell liefert u⁴, saturiert ist das freie Skalarfeld.
+  - Konfidenzaussage verengt; G1–G6 alle OFFEN (nicht nur G3/G6).
+- Keine Unmöglichkeitsaussage: Richtung bleibt offen.
+- Neue Hypothese (OFFEN): Ein 4D-Log ∫d⁴k/k⁴ erfordert zwei Propagatoren, also bilineare (statt N2-lineare) Scores.
+- Nächste Prüfung (Rust, Gauß-Niveau, T204-Geometrie):
+  - Σ_i E[(∂_iJ)Y_i] mit herausprojiziertem reinem Eichanteil bei zwei Werten von K berechnen.
+  - Vorhersage-Tabelle: ∝ log K → |k|⁻⁴ (Mechanismus lebt); ∝ K² → |k|⁻² (lineare Scores tot in 4D, nur bilineare bleiben).
