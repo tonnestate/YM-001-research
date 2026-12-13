@@ -8810,7 +8810,7 @@ Status nach Refuter:
 
 ### Inline-REFUTE
 
-- (i) §3: Der Faktor 2 der Sandwich-Schranke ist unvermeidlich (Beispiel: gleichverteilte Gewichte). E ist nur bei Grundzustandsdominanz gleich Σ log(1 + Z_exc). Allgemein gilt die Form mit w_max.
+- (i) §3: Der Faktor 2 der Sandwich-Schranke ist unvermeidlich ~~(Beispiel: gleichverteilte Gewichte)~~ [D263-R: falsches Beispiel; gleichverteilte Gewichte geben P = w_max, also die obere Seite. Scharf für die untere Seite ist w = (a, viele ε→0) mit P → a² = w_max²]. E ist nur bei Grundzustandsdominanz gleich Σ log(1 + Z_exc). Allgemein gilt die Form mit w_max.
 - (ii) Die Maxwell-Schranke verwendet nur die 12 Ein-Photon-Zustände, als Untergrenze korrekt. Gitterdispersion: arcsinh(x) < x ⇒ Lω < 2π (Z8: 5.27 … 6.2832).
 - (iii) Die Fluss-Bedingung setzt Flussenergie σL voraus. Das ist **keine** bewiesene Confinement-Annahme, sondern als Hypothese markiert. Ohne sie bleibt nur die rigorose Form 1 − P ≥ 1 − Σq_e².
 - (iv) Die Donnelly-Folgerung gilt für reduzierte Teilblock-Zustände und nicht für die Transfer-Purities. Der Flächen-Abfall ist bedingt.
