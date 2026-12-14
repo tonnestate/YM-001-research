@@ -147,6 +147,39 @@ theorem multiplicities (Λ0 Λ1 Λ2 Λ3 W : ℝ)
     (h0 : Λ0 ≤ 27 * W) (h1 : Λ1 ≤ 54 * W) (h2 : Λ2 ≤ 108 * W) (h3 : Λ3 ≤ 216 * W) :
     2 * (8 * Λ0 + 4 * Λ1 + 2 * Λ2 + Λ3) ≤ 1728 * W := by linarith
 
+/-- Consolidation: finite-volume transfer gap from the certificate. If e^{−mL} ≤ Z_exc ≤ e^{Y} − 1
+(Λ_k ≤ Y) and 0 < Y ≤ 1/2, then m ≥ −log(8Y)/L. With Y = 216·L⁴ρ^{4L} (Λ_k ≤ 27·V_k·ρ^{4L},
+V_k ≤ 8L⁴) this is m ≥ 4 log(1/ρ) − (log 1728 + 4 log L)/L. -/
+theorem gap_from_cert (m Lr Y : ℝ) (hL : 0 < Lr) (hY0 : 0 < Y) (hY : Y ≤ 1 / 2)
+    (h : exp (-m * Lr) ≤ exp Y - 1) : -log (8 * Y) / Lr ≤ m := by
+  have hb : exp Y * (1 - Y) ≤ 1 := by
+    calc exp Y * (1 - Y) ≤ exp Y * exp (-Y) :=
+          mul_le_mul_of_nonneg_left (by linarith [add_one_le_exp (-Y)]) (exp_pos _).le
+      _ = 1 := by rw [← exp_add]; simp
+  have h2 : exp Y - 1 ≤ 8 * Y := by nlinarith [exp_pos Y]
+  have h3 : -m * Lr ≤ log (8 * Y) := by
+    rw [← exp_le_exp, exp_log (by positivity)]; linarith
+  rw [div_le_iff₀ hL]; linarith
+
+/-- Value at ρ = 1/2, L = 8: −log(1728·8⁴·2⁻³²)/8 = (7/4)log 2 − (3/8)log 3 ≥ 0.80. -/
+theorem gap_value : (4 : ℝ) / 5 ≤ -log (1728 * 8 ^ 4 * (1 / 2) ^ 32) / 8 := by
+  have hnum : (1728 : ℝ) * 8 ^ 4 * (1 / 2) ^ 32 = 3 ^ 3 / 2 ^ 14 := by norm_num
+  rw [hnum, log_div (by norm_num) (by norm_num), log_pow, log_pow]
+  have h2 : 0.6931471803 < log 2 := log_two_gt_d9
+  have h3 : log 3 < 1.1 := by
+    rw [log_lt_iff_lt_exp (by norm_num)]
+    have he : 2.7182818283 < exp 1 := exp_one_gt_d9
+    have hq : 1 + 0.1 + (0.1 : ℝ) ^ 2 / 2 ≤ exp 0.1 := quadratic_le_exp_of_nonneg (by norm_num)
+    have : exp 1.1 = exp 1 * exp 0.1 := by rw [← exp_add]; norm_num
+    rw [this]; nlinarith [exp_pos 0.1]
+  push_cast; linarith
+
+/-- Two weighted doubling steps from the entry threshold land below the original acceptance level. -/
+theorem two_steps : (75 : ℝ) * (75 * (1 / 160) ^ 2) ^ 2 < log (450 / 449) := by
+  have := one_sub_inv_le_log_of_pos (show (0 : ℝ) < 450 / 449 by norm_num)
+  have h : (75 : ℝ) * (75 * (1 / 160) ^ 2) ^ 2 < 1 - (450 / 449 : ℝ)⁻¹ := by norm_num
+  linarith
+
 end YM001.ResidualCert
 
 #print axioms YM001.ResidualCert.cs_dominance
@@ -158,3 +191,6 @@ end YM001.ResidualCert
 #print axioms YM001.ResidualCert.rho_half
 #print axioms YM001.ResidualCert.cert_small
 #print axioms YM001.ResidualCert.multiplicities
+#print axioms YM001.ResidualCert.gap_from_cert
+#print axioms YM001.ResidualCert.gap_value
+#print axioms YM001.ResidualCert.two_steps

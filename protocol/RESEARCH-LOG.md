@@ -9095,3 +9095,54 @@ Getrennt von D266, das wie im Auftrag nur die Spanncluster behandelt und bereits
 - (iii) Kein Unmöglichkeitssatz: Ein nichtperturbatives Argument bei ḡ² = O(1), etwa Multiskalen-RG mit nichtabelscher Großfeldkontrolle, ist nicht ausgeschlossen. Es liegt außerhalb dieses einen Durchgangs und wäre ein neuer Strang (vom Auftrag ausgeschlossen).
 - (iv) Keine Annahme von Lücke, Clustering oder Confinement. m₀ in (O3) erscheint nur in einer notwendigen Bedingung, nicht als Voraussetzung.
 - Konfidenz: 0.8 für die Obstruktion (O1)–(O3).
+
+## Konsolidierung YM-001 aus bestehenden Ergebnissen (2026-12-14)
+
+Kein neuer Forschungszyklus, keine neuen Ledger-Knoten (alle Aussagen sind direkte Folgerungen aus D263–D265). Manuskript `manuscript/YM-FINAL-PROOF.md` **nicht** geändert: kein logischer Fortschritt auf Theorem A. Lean-Prüfung der beiden verlangten Ungleichungen in `formal/YM001/ResidualCert.lean` (`gap_from_cert`, `gap_value`, `two_steps`; nur Standardaxiome). Refuter inline.
+
+### 1. Geprüfte Ungleichungen
+
+- **Gitterlücke:** e^{−m_k L} ≤ Z_exc,k ≤ e^{Λ_k} − 1. Pro Richtung gilt Λ_k ≤ 27·V_k·ρ^{4L} ≤ 216·L⁴ρ^{4L} =: Y (V_k ≤ 8L⁴, κ = 4). `gap_from_cert` (Y ≤ 1/2) gibt m_k ≥ −log(8Y)/L = **4 log(1/ρ) − (log 1728 + 4 log L)/L** — genau die verlangte Formel. Die Konstante 1728 entsteht als 8·216 aus der Schranke e^Y − 1 ≤ 8Y, nicht aus der Summenschranke.
+- `gap_value`: Bei ρ = 1/2, L = 8 ist der Wert (7/4)log 2 − (3/8)log 3 = 0.8010 ≥ 0.80 ✓. Für L > 8 wächst er, denn (log 1728 + 4 log L)/L fällt für L ≥ 2.
+- `two_steps`: 75(75·(1/160)²)² = 6.44·10⁻⁴ < log(450/449) (≥ 1/450 = 2.22·10⁻³) ✓. Im D265-Gebiet ist das ohnehin unnötig: 1728·L⁴ρ^{4L} ≤ 1.65·10⁻³ < log(450/449) schon bei L = 8.
+- `m_lat,k` ist die Lücke von P_G T in Richtung k auf der Stufe-k-Geometrie bei endlichem L. Das ist keine Volumen-Gleichmäßigkeit im Sinn von T1 (B-COMPAT), aber gleichmäßig in L ≥ 8.
+
+### 2. Kompatibilität
+
+- **Transferoperatoren:** D253-TM (strikt positiv, Spurklasse, Z = Tr(P_G T^ℓ)), D263-RP und D265 (A = P_G T^L) sind dasselbe Objekt ✓.
+- **UV-Beitrag:** D248/D251 zertifizieren B_UV auf der Stufe-0-Trajektorie mit **β̂₀ ≥ 2^224** (schwach gekoppelt, L_p = cΓ). D265-SC verlangt die **nackte Wilson-Kopplung β ≤ 4.3·10⁻⁴**. Die Bereiche sind disjunkt; numerisch (B_UV → 0) wäre es verträglich, aber bei einer anderen Kopplung.
+- **Wechsel der Referenzskala:** Ein Wechsel von Stufe 0 zu einer effektiven Starkkopplung fehlt. Eine Blockwirkung ist keine Einzelplaketten-Wilson-Wirkung: Mehrplaketten- und nichtlokale Junction-Terme (D42) verletzen sowohl die Zählung Δ = 20 als auch `eps_sup`. Die D265-Hypothesen sind für eine renormierte Wirkung **nicht** gezeigt und werden nicht angenommen.
+
+### 3. Brückensuche (vollständig über ledger/registry.json: Vorfahren, Nachfahren, gemeinsame Folgerungen)
+
+- OBL-1ab / RECON-D42: keine Implikation in beiden Richtungen, keine gemeinsamen Nachfahren. D42: Das approximative MK-Blocking fließt für SU(N) **und** U(1) zur Starkkopplung (nicht unterscheidend), exakte Blockschranken OFFEN.
+- D253-OCROSS → D255-R3X: R3X ist nach Ledger eine Umformulierung von O-cross. Gemeinsame Nachfahren D257–D267 sind alle OFFEN/ZITAT.
+- D265-SC / D263-LEAN-CHAIN: keine Verbindung im Graphen. Logisch passt die Kette (D₀ ≤ 1/160 ⇒ doppelt-exponentieller Abfall), aber nur bei fester Starkkopplung.
+- B-COMPAT → D155-T1ALPHA: Die BEWIESEN-Nachfahren D205, D212, D213, D214 sind UV-Buchhaltung (R1-a), kein T1-α. T1-α bleibt OFFEN.
+- **Ergebnis: Es gibt keine bestehende Kontinuumsbrücke.**
+
+### 4. Stärkster gerechtfertigter Satz (BEDINGT)
+
+**Satz C (Starkkopplung, endliches Gitter, R3 + Transferlücke).** G ∈ {SU(2), SU(3), G₂}, reine Wilson-Wirkung bei nackter Kopplung 0 ≤ β ≤ 4.3·10⁻⁴, Tori der dyadischen Verdopplungskette, L ≥ 8. Externe Eingaben: (E1) Kotecký–Preiss-Satz (EXTERN); (E2) Jensen und Hoeffding-Lemma für c₀ (Standard, EXTERN); (E3) Grover-Quadrierung 2611.07400 Gl. (13) (ZITAT, nur für (iv)). Dann gilt mit ρ = 424e(e^β − 1) ≤ 1/2:
+1. Λ_k ≤ 216·L⁴ρ^{4L} für jede Richtung k;
+2. D₄(L) ≤ 2Σ_k m_kΛ_k ≤ 1728·L⁴ρ^{4L} < 1/320 (≤ 1.65·10⁻³ < log(450/449)); R3 mit B_UV ≤ 1/320;
+3. m_lat,k(L) ≥ 4 log(1/ρ) − (log 1728 + 4 log L)/L ≥ 0.80;
+4. dyadisch: 75·D(2^jL) ≤ (75·D(L))^{2^j}.
+
+Abhängigkeiten: D253-TM, D263-RP, D264-KL, D264-WINDOW, D265-CERT, D265-TRACE, D265-PSI1, D265-MATCH, D265-SC, D263-LEAN-CHAIN. Lean: ResidualCert.lean (12 Sätze), RelEntropy.lean, WeightedGrover.lean. Inhaltlich ist das die klassische Starkkopplungslücke (Osterwalder–Seiler, EXTERN), hier φ-frei und mit expliziten Konstanten. **Kein Kontinuum, kein Theorem A.**
+
+Hauptkette Theorem A (unverändert): A ⇐ R1 (D248/D251, BEDINGT relativ zu Manuskriptlemmata) + R2 (D154, eingefroren) + R3 auf Stufe 0 (β̂₀ ≥ 2^224, OFFEN). Danach A ⇒ G über D80 (B-COMPAT/T1-α OFFEN).
+
+### 5. Fehlende Implikation (genau eine für den Zertifikatsanschluss, eine unabhängige danach)
+
+- **(M1) = D255-R3X ≡ D253-OCROSS ≡ OBL-1ab(A,B).** Gesucht ist eine exakte, RP-erhaltende Block-RG-Abbildung von der Stufe-0-Wilson-Theorie (β̂₀ ≥ 2^224, mit D248-UV-Kontrolle) auf eine Skala, auf der die *effektive* Theorie die D265-Hypothesen erfüllt: Polymergas mit Haar-Mittel 0 pro Link und KP-Norm ≤ (848e)⁻¹ bzw. Einzelplaketten-Aktivität ≤ e^{β_eff} − 1, β_eff ≤ 4.3·10⁻⁴. Dabei darf sich D₄ höchstens um 1/320 − B_UV ändern. Die Abbildung muss für kompaktes U(1) bei schwacher Kopplung scheitern (D42, D264-NOGO).
+- **(M2) = B-COMPAT(ii)/D155-T1ALPHA.** Gleichmäßigkeit der Lücke bei fester nackter Kopplung entlang der Thm-6.1-Teilfolge. Unabhängig von (M1) und erst nach A nötig.
+- Abbruch der Konsolidierung gemäß Auftrag.
+
+### Inline-REFUTE
+
+- (i) `gap_from_cert` braucht e^{−mL} ≤ Z_exc. Das gilt, weil λ₁ der zweitgrößte Eigenwert von P_G T ist (Vielfachheit ≥ 1) ✓. Die Formel ist eine Lücke auf endlichem Volumen, keine Aussage im unendlichen Volumen.
+- (ii) Die Konstante 216 = 27·8 benutzt V_k ≤ 8L⁴ (k = 4); für k < 4 ist die Schranke besser ✓.
+- (iii) Satz C enthält keinen neuen Inhalt gegenüber D265 und wurde deshalb nicht als Knoten eingetragen ✓.
+- (iv) (M1) als *eine* Implikation: OBL-1ab, O-cross und R3-X sind nach Ledger dieselbe Lücke (O(1)-Fenster ohne kleinen Parameter); keine Doppelzählung ✓.
+- Konfidenz: 0.9 für §1 (Lean), 0.85 für §3 (Graph vollständig durchsucht; Textnachweise nur über Ledger-Aussagen), 0.8 für Satz C (an E1/E2 gebunden).

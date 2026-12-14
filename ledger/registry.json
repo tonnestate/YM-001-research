@@ -11445,7 +11445,7 @@
       "type": "THEOREM",
       "status": "BEDINGT",
       "label": "R3 sufficient condition holds L-uniformly for β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (1728 L⁴ρ^{4L} < 1/320)",
-      "statement": "Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze.",
+      "statement": "Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze. [Konsolidierung 2026-12-14: Lean gap_from_cert/gap_value ⇒ m_lat,k ≥ 4log(1/ρ)−(log1728+4logL)/L ≥ 0.80; two_steps; Anschluss an Stufe 0 fehlt = D255-R3X]",
       "deps": [
         "D265-MATCH",
         "D263-REJ-OPEN"

@@ -1244,7 +1244,7 @@ graph LR
 | D265-TRACE | THEOREM | BEWIESEN | Lean sandwich_tsum. | D264-WINDOW | protocol/RESEARCH-LOG.md |
 | D265-PSI1 | THEOREM | BEWIESEN | Kein Vakuum angenommen. | D265-CERT, D263-RP | protocol/RESEARCH-LOG.md |
 | D265-MATCH | THEOREM | BEDINGT | BEDINGT auf KP-Satz (EXTERN), Jensen/Hoeffding; Lean eps_sup, multiplicities. | D265-PSI1, RECON-D37-KPDISC | protocol/RESEARCH-LOG.md |
-| D265-SC | THEOREM | BEDINGT | Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze. | D265-MATCH, D263-REJ-OPEN | protocol/RESEARCH-LOG.md |
+| D265-SC | THEOREM | BEDINGT | Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze. [Konsolidierung 2026-12-14: Lean gap_from_cert/gap_value ⇒ m_lat,k ≥ 4log(1/ρ)−(log1728+4logL)/L ≥ 0.80; two_steps; Anschluss an Stufe 0 fehlt = D255-R3X] | D265-MATCH, D263-REJ-OPEN | protocol/RESEARCH-LOG.md |
 | D265-CTRL | EVIDENCE | EMPIRISCH | results/d265_gram_cert.txt; G3-Steigung nur bei Starkkopplung (teilweise falsifiziert). | D265-CERT, D264-NOGO | protocol/RESEARCH-LOG.md |
 | D266-TUBE | THEOREM | BEWIESEN | Keine Auslöschung unter Flächen-Spannclustern; Nicht-Mannigfaltigkeits-Komplexe offen. | D265-MATCH, RECON-D40-CUBEZETA | protocol/RESEARCH-LOG.md |
 | D266-CASIMIR | THEOREM | WIDERLEGT | Führend fundamental e^{−6L/β} (SU(2)), positiv; wirksam nur für L ≫ β; U(1) gleiche Struktur e^{−2L/β}. | D266-TUBE | protocol/RESEARCH-LOG.md |
