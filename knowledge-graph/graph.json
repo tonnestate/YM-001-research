@@ -11462,6 +11462,42 @@
     "D264-NOGO"
    ],
    "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D266-TUBE",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Exact spanning-tube activity w_tube(L)=Σ_{r≠0} a_r^{4L} > 0 (genus-1 closed surface, Migdal formula)",
+   "statement": "Keine Auslöschung unter Flächen-Spannclustern; Nicht-Mannigfaltigkeits-Komplexe offen.",
+   "deps": [
+    "D265-MATCH",
+    "RECON-D40-CUBEZETA"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D266-CASIMIR",
+   "type": "THEOREM",
+   "status": "WIDERLEGT",
+   "label": "Hypothesis: torus–slab spanning cancellations give adjoint-Casimir suppression",
+   "statement": "Führend fundamental e^{−6L/β} (SU(2)), positiv; wirksam nur für L ≫ β; U(1) gleiche Struktur e^{−2L/β}.",
+   "deps": [
+    "D266-TUBE"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D266-STOP",
+   "type": "OBSTRUCTION",
+   "status": "OFFEN",
+   "label": "No constructive residual bound beyond D40 from exact non-Abelian resummation of spanning clusters (entropy barrier; U(1) negative control)",
+   "statement": "Abbruch gemäß Auftrag D266; D263-REJ-OPEN außerhalb Starkkopplung OFFEN.",
+   "deps": [
+    "D266-CASIMIR",
+    "D264-NOGO",
+    "D263-REJ-OPEN"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
   }
  ],
  "edges": [
@@ -18348,6 +18384,36 @@
   {
    "from": "D264-NOGO",
    "to": "D265-CTRL",
+   "type": "depends_on"
+  },
+  {
+   "from": "D265-MATCH",
+   "to": "D266-TUBE",
+   "type": "depends_on"
+  },
+  {
+   "from": "RECON-D40-CUBEZETA",
+   "to": "D266-TUBE",
+   "type": "depends_on"
+  },
+  {
+   "from": "D266-TUBE",
+   "to": "D266-CASIMIR",
+   "type": "depends_on"
+  },
+  {
+   "from": "D266-CASIMIR",
+   "to": "D266-STOP",
+   "type": "depends_on"
+  },
+  {
+   "from": "D264-NOGO",
+   "to": "D266-STOP",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-REJ-OPEN",
+   "to": "D266-STOP",
    "type": "depends_on"
   }
  ],

@@ -9015,3 +9015,43 @@ Vorhersagen: `code/d265/PREDICTIONS.md`. Rechnung: `code/d265/cert.rs` → `resu
 - (vi) Der einzelne G2-Ausreißer (1.08e-12) ist durch die Rundungsschranke erklärt. Die Toleranz wurde aus n·u hergeleitet, nicht an das Ergebnis angepasst.
 - (vii) Keine Annahme von Lücke, Clustering, Confinement oder Nullstellenfreiheit für das physikalische β. Die Exponentialabfall-Aussage ist im KP-Gebiet *bewiesen* (bedingt), nicht angenommen.
 - Konfidenz: 0.92 für §1–2 (Lean); 0.8 für §3–4 (KP-Anwendung, Matching von Hand); OFFEN außerhalb der Starkkopplung.
+
+## D266 — Nichtabelsche Resummation jenseits der Starkkopplung: ein analytischer Durchgang, Abbruch (2026-12-14)
+
+Ledger zuerst: D40/D41 (exakte Würfel- und Doppelwürfel-Aktivitäten, Resummation log(1+ζ), Paarwechselwirkung log 1.0432 nicht eliminierbar), D178 (Maxwell D₄ = (45/2)log β + C bei festem n; SU(2) gleiche Zählung, bedingt), D254 (Gauß-Dominanz für SU(N) nicht etabliert), T13-P5 (Casimir-Linklücke auch für U(1)), D265-MATCH (nur Cluster mit ≥ L Schritten überleben). Kein Rust/Lean nötig: Der Durchgang ist analytisch, und es entstand keine Schranke, die zu zertifizieren wäre. Refuter inline.
+
+**Vorhersage (vor dem Durchgang):** Überlebende Spanncluster haben exakte Gewichte Σ_r(…)a_r^{Fläche} ≥ 0. Dann gibt es keine Vorzeichenauslöschung, und das führende Casimir ist das fundamentale. Prior 0.7 dafür; 0.3 für eine adjungierte Unterdrückung durch Auslöschung.
+
+### 1. Exakte Kontraktion des Spannclusters (BEWIESEN, klassisch: Migdal-Formel, schon in T171 zitiert)
+
+- Minimales überlebendes Polymer: Röhre = geschlossene orientierbare Fläche vom Geschlecht 1 (Querschnitt Plakettenrand × Zeitkreis), F = 4L Plaketten, χ = 0.
+- Für eine geschlossene Fläche gilt ∫Π_p f(U_p) = Σ_{r≠0} a_r^F d_r^{χ}, a_r = c_r/(d_r c₀). Grund: Die Kantenintegrale geben d_r^{−E}, und die Darstellung ist auf der zusammenhängenden Fläche konstant.
+- **w_tube(L) = Σ_{r≠0} a_r^{4L} > 0**: jeder Term positiv (c_r ≥ 0). Unter Spannclustern dieser Klasse gibt es **keine Auslöschung**. Vorzeichen kommen nur aus den Ursell-Koeffizienten, und deren Resummation ergibt höchstens log(1 + ·) (D40.4).
+
+### 2. Welches Casimir? (Hypothese 3 des Auftrags: FALSIFIZIERT)
+
+- SU(2) Wilson: a_j = I_{2j+1}(β)/I₁(β) ≈ exp(−2j(j+1)/β) = exp(−(8/3)·C₂(j)·… ) mit C₂(j) = j(j+1). Also w_tube ≈ Σ_{j≥1/2} e^{−8L j(j+1)/β}, führend e^{−6L/β} (**fundamental**, C_F = 3/4), nicht adjungiert (C_A = 2, e^{−16L/β}).
+- Die Unterdrückung hängt also an C₂(r)·L/β und nicht an e^β − 1. Sie ist aber nur wirksam für L ≫ β/6. Für L ≪ β gilt w_tube ≈ ½√(πβ/(8L)) → ∞: D40 in Spannform.
+- Eine adjungierte Steuerung würde verlangen, dass sich die Beiträge aller fundamental geladenen Röhren wegheben. Das ist unmöglich, weil sie positiv sind.
+
+### 3. Warum keine Schranke jenseits der D40-Barriere entsteht (BEWIESEN als Methodenaussage; Entropiekonstante heuristisch)
+
+- Die Einzelröhren-Unterdrückung ist bei der zulässigen Skala sogar wirksam: Asymptotische Freiheit gibt L ~ e^{cβ} ≫ β.
+- Aber die Spannflächen mit Fläche A wachsen mindestens wie e^{sA} (s > 0, Flächenentropie), bei Gewicht ≤ a_F^A ≈ e^{−3A/(2β)}. Die absolute Summe über exakt resummierte Spannflächen divergiert deshalb für β > 3/(2s). Das ist eine Entropie-/Aufrauhungsbarriere, unabhängig von der Form der Aktivität.
+- Die tatsächliche Endlichkeit kommt aus der nichtperturbativen Stringspannung σ(β). Diese einzusetzen hieße, die Lücke anzunehmen; das ist verboten und zirkulär.
+- **Negativkontrolle U(1):** a_n = I_n(β)/I₀(β) ≈ e^{−n²/(2β)}, w_tube ≈ 2Σ_{n≥1}e^{−2Ln²/β}. Das ist dieselbe Casimir-Struktur (C₂ = n²), dieselbe Einzelröhren-Unterdrückung und dieselbe Entropiebarriere. Kompaktes U(1) ist bei schwacher Kopplung masselos (Coulomb-Phase, Fröhlich–Spencer EXTERN), und dort scheitert R3 (D264-NOGO, D178).
+- ⇒ Jede Schranke, die nur Einzelflächen-Casimir-Unterdrückung plus Zählung benutzt, gälte auch für U(1) und wäre falsch. Der nichtabelsche Unterschied steckt nicht in den Spannflächengewichten (T13-P5 auf Clusterebene).
+
+### 4. Ergebnis und Abbruch
+
+- **Kein konstruktiver Residualbound jenseits der D40-Barriere.** Abbruch gemäß Auftrag; kein Folgeauftrag.
+- Gewonnen (als Befund, nicht als Fortschritt auf R3): exakte Spannröhren-Aktivität Σ a_r^{4L}; keine Auslöschung unter Flächen-Spannclustern; führendes Casimir fundamental; Einzelröhren-Unterdrückung e^{−6L/β} wirkt erst bei L ≫ β und ist nicht nichtabelsch-spezifisch.
+- D263-REJ-OPEN außerhalb der Starkkopplung bleibt OFFEN. Kein Theorem A.
+
+### Inline-REFUTE
+
+- (i) Positivität ist nur für Polymere vom Flächentyp (geschlossene orientierbare 2-Mannigfaltigkeit) gezeigt. Für Nicht-Mannigfaltigkeits-Komplexe können die Spin-Netzwerk-Auswertungen (6j-Symbole) negativ sein. Dort ist eine Auslöschung nicht ausgeschlossen, aber auch nicht konstruiert. Die Aussage „keine Auslöschung" gilt deshalb nur für die führende Röhrenklasse.
+- (ii) a_j ≈ e^{−2j(j+1)/β} ist die Asymptotik für β → ∞ bei festem j (Bessel), nicht gleichmäßig in j. Die Divergenz w_tube → ∞ bei L ≪ β folgt trotzdem, denn a_j → 1 für jedes feste j.
+- (iii) Die Entropiekonstante s ist nicht berechnet; die Barriere β > 3/(2s) ist qualitativ. Der Abbruch hängt aber nicht an ihr, sondern an der U(1)-Kontrolle in §3.
+- (iv) Keine Annahme von Lücke, Clustering oder Stringspannung.
+- Konfidenz: 0.85 (§1–2), 0.75 (§3 als Methodenaussage).

@@ -253,6 +253,8 @@
 | D265-PSI1 | BEWIESEN | ψ=1 (Haar-projected constant, gauge invariant, PF overlap>0): Λ = log Z_tor(L) − log Z_open(2L) + log Z_open(L), φ-free, c₀ factors cancel exactly | Kein Vakuum angenommen. | D265-CERT, D263-RP |
 | D265-MATCH | BEDINGT | Residual bound |Λ_k| ≤ 27 V_k ρ^{κL}, ρ=424eε, ε≤e^β−1 (all reps resummed), κ=min(4,L); only clusters spanning ≥L steps survive | BEDINGT auf KP-Satz (EXTERN), Jensen/Hoeffding; Lean eps_sup, multiplicities. | D265-PSI1, RECON-D37-KPDISC |
 | D265-SC | BEDINGT | R3 sufficient condition holds L-uniformly for β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (1728 L⁴ρ^{4L} < 1/320) | Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze. | D265-MATCH, D263-REJ-OPEN |
+| D266-TUBE | BEWIESEN | Exact spanning-tube activity w_tube(L)=Σ_{r≠0} a_r^{4L} > 0 (genus-1 closed surface, Migdal formula) | Keine Auslöschung unter Flächen-Spannclustern; Nicht-Mannigfaltigkeits-Komplexe offen. | D265-MATCH, RECON-D40-CUBEZETA |
+| D266-CASIMIR | WIDERLEGT | Hypothesis: torus–slab spanning cancellations give adjoint-Casimir suppression | Führend fundamental e^{−6L/β} (SU(2)), positiv; wirksam nur für L ≫ β; U(1) gleiche Struktur e^{−2L/β}. | D266-TUBE |
 
 ## Counterexamples
 
