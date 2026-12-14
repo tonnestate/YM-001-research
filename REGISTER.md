@@ -241,6 +241,10 @@
 | D263-450 | BEWIESEN | 450=2a^2, a=2^n-1: a^2 from uniform worst case, factor 2 = one-bit choice; weighted leading constant 2^{n-2}(2^n-1)≈a^2/4 | Rust n=2..6: 3,14,60,248,1008. 512−64+2 nur Binärentwicklung. Konstantengewinn, keine Skalierungsänderung. | D263-P0 |
 | D263-BITS | BEWIESEN | One bit at fixed scale from a single purity ≥2/3 (intrinsic); uniform propagation needs 7.32 bits at entry (1/160, Lean), 6.08 (numeric); b bits/β0 ⇔ D0 ≤ 2^{-b}/75 | Lean readout, bits. Untergrenze für beliebige Purity-Schemata OFFEN. | D263-P0, D263-SANDWICH |
 | D263-CTRL | BEWIESEN | Free lattice Maxwell fails the certificate at every L: rejection ≥ 12e^{-2π}/(1+12e^{-2π})=0.0219 per purity | Skaleninvarianz Lω<2π. SU(N)-Flussbedingung (BEDINGT, Flussenergie σL): σL²≥6.17/6.86 (1/160) ⇒ L≳1.11/1.17 fm; G₂ keine Flussbedingung. | D263-BITS |
+| D263-RP | BEWIESEN | Reflection positivity of single-direction interpolating Wilson measure (L≥2, SU(2)/SU(3)/G₂) | Eichfixierung der Kreuzungslinks an freien Orten L−1, 2L−1; Charakterkoeffizienten c_r ≥ 0 ⇒ ⟨F θF̄⟩_t ≥ 0 ∀t∈[0,1]. | D263-P0 |
+| D263-PINV | BEWIESEN | Invariant projectors SU(2)/SU(3)/G₂, redundancy 3→2 and 6→4, collective contraction gain 4/3 | results/d263_pinv.txt; Haar-Projektion Norm 1, keine strikte Kontraktion. | D262-C |
+| D263-SURF | BEWIESEN | Exact t=0 surface identities E₀[C]=0, Var₀(J)=(β/N)²[Var ΣW + n_C v_G]; O(β²) cancellation | Starke Kopplung x = O(β³); schwache Kopplung Defizit O(βn_W) vs O(n_W). | D263-RP, D263-PINV |
+| D263-LEAN-CHAIN | BEWIESEN | Lean: step_exact, chain, r3_conditional (domain conditions discharged) | formal/YM001/WeightedGrover.lean; bedingt auf Grover-Quadrierung (ZITAT 2611.07400). | D263-P0 |
 
 ## Counterexamples
 
