@@ -8817,3 +8817,62 @@ Status nach Refuter:
 - (v) Z2: Die Zufallsstichprobe zeigt φ ≤ 0.24 nur stichprobenbedingt; die Schranke [0, 1] ist trivial und scharf (λ_k = 0 für k ≠ 0).
 - (vi) Die Ein-Bit-Aussage bei fester Skala ist ein finites Ergebnis und **kein** Volumen-uniformer Gap.
 - Konfidenz: 0.9 für die BEWIESEN-Teile. Für den Anschluss (d) an R3 0.6: Die Flusshypothese und √σ sind EXTERN.
+
+## D263-final — Konstruktiver Abschluss von R3: Stand (2026-12-14)
+
+Vorhersagen: `code/d263/PREDICTIONS-FINAL.md` (F1–F4, vor der Rechnung). Rechnung: `code/d263/pinv.rs` → `results/d263_pinv.txt`. Lean: `formal/YM001/WeightedGrover.lean` (`step_exact`, `chain`, `r3_conditional`; nur propext/Classical.choice/Quot.sound). Refuter inline (keine Subagenten).
+
+**Ziel-Ungleichung (R3):** 16∫₀¹(1−t)λ₀(t)dt > E₀[Σ_v J_v] − (1/160 − B_UV), äquivalent D₄⁽⁰⁾ + B_UV < 1/160.
+
+### 1. Reflexionspositivität der Interpolation — BEWIESEN für eine Richtung
+
+- S_t = (1−t)S_sep + tS_glue, Verdopplung in einer Richtung, A = [0, L−1], B = [L, 2L−1], θ: x ↦ 2L−1−x.
+- Eichgruppe von S_t: G_t = {g : g(0,·) = g(L,·)}. Eichfixierung der Kreuzungslinks V(L−1→L) = 1, V'(2L−1→0) = 1 über die freien Orte x = L−1, x = 2L−1 (disjunkt, zulässig).
+- Danach: Wrap-Terme W_A = Re tr(U_μ(L−1,y)U_μ(0,y)†) liegen in A, W_B = θW_A; Kreuzungsterme C₁ = Re tr(U(L−1)·θU(L−1)†), C₂ analog bei x = 0.
+- Charakterzerlegung e^{β'Re tr Z} = Σ_r c_r χ_r(Z), c_r ≥ 0 für jede kompakte Gruppe ((χ_F+χ_F̄)^n mit nichtnegativen Vielfachheiten), χ_r(XY†) = Σ_ab D_ab(X)·conj D_ab(Y).
+- ⇒ ⟨F·θF̄⟩_t ≥ 0 für alle t ∈ [0,1], β ≥ 0, SU(2), SU(3), G₂.
+- **Hindernis (Ecken):** Bei simultaner 16-Block-Interpolation enthalten die Schnittlinks Zyklen (Eckplaketten); die Eichbindungen an Eckorten verhindern die Fixierung aller Schnittlinks. RP dort **nicht** bewiesen.
+- **Reparatur:** dyadische Kette, eine Richtung pro Schritt — genau Grovers Faktorisierung Q = P₁⁸P₂⁴P₃²P₄.
+
+### 2. Folgerungen für d_j
+
+- d₀(t) = 2Cov_t(W_A, θW_A) ≥ 0 und d₀ ≤ 2Var_t(W_A) (BEWIESEN, pro Schritt).
+- d₀(0) = 0 exakt (A, B unabhängig bei t = 0). RP + Normierung liefern **keine** t-uniforme positive Untergrenze.
+- d_j ≥ 0 für alle 16 Moden: nicht bewiesen (Ecken-Hindernis). Die Identität λ₀ − Var J_v = (15d₀+11d₁+5d₂+d₃)/16 bleibt deshalb ohne Vorzeichenkontrolle für j ≥ 1.
+
+### 3. P_inv = V(V†V)⁺V† — BEWIESEN (exakte Rechnung)
+
+- F1: G₂-Fano-Struktur: jedes Paar genau einmal; ΣT T = 6δ exakt; dim g₂ = 14.
+- F2: Alle 6 Kandidaten (3 δδ, 3 TT) invariant (max|X·v| = 0); Gram-Eigenwerte [504, 168, 168, 63, 0, 0] ⇒ Rang 4, 2 redundant.
+- F3: SU(2) ε-Paarungen Rang 2 (Schouten, 3 → 2). Koeffizienten SU(2) [4/3, −2/3], SU(3) [9/8, −3/8]. Σ|W_ij| = 4 bzw. 3 gegen ‖P_inv‖ = 1: kollektive Kontraktion vor Absolutbeträgen spart Faktor 4 bzw. 3.
+- F4: v_G = E_Haar[(Re tr U)²] = 1 (SU(2)), 1/2 (SU(3)), 1 (G₂); Monte Carlo 0.9994 / 0.4980.
+- Haar-Projektion hat Norm 1 auf dem invarianten Raum: **keine** strikte Kontraktion über die exakten t = 0-Identitäten hinaus.
+
+### 4. Oberflächenauslöschung — exakte t = 0-Identitäten (BEWIESEN)
+
+- J = S_sep − S_glue = −(β/N)ΣW + (β/N)ΣC; x = E₀[−J] − ∫₀¹(1−t)Var_t(J)dt.
+- E₀[C] = 0 (Haar-Absorption am Residual-Eichendpunkt); E₀[−J] = (β/N)·n_W·w_L, w_L = ⟨Re tr U_p⟩_L.
+- Var₀(J) = (β/N)²[Var_L(ΣW) + n_C·v_G] exakt in β; Kreuz–Kreuz (i ≠ j) und Wrap–Kreuz-Kovarianzen verschwinden exakt; n_C = n_W.
+- Starke Kopplung: O(β²)-Auslöschung exakt, x = O(β³), alle Gruppen.
+- Schwache Kopplung: t = 0-Varianz deckt nur O(n_W), Ziel ist O(β n_W). Kompensation muss aus dem Anwachsen von Var_t im Kreuzungsordnungs-Fenster kommen.
+
+### 5. Lean-Kette — BEWIESEN (bedingt auf Grovers Quadrierungsungleichung)
+
+- `step_exact`: x'_k ≤ F(s_k) mit exaktem F(s) = −log(1 − (e^s−1)²/2), x'_k ≥ 0, D ≤ 1/160 ⇒ D' ≤ 75D² ∧ D' ≤ 1/160. Alle Zwischenbedingungen s₂ ≤ 2.01D, s₃ ≤ 4.03D, s₄ ≤ 8.17D ≤ 3/50 im Beweis entladen.
+- `chain`: D₀ ≤ 1/160 ⇒ ∀j: D_j ≤ 1/160 ∧ 75D_j ≤ (75D₀)^{2^j}.
+- `r3_conditional`: D = E₀J − V und V ≥ E₀J − (1/160 − B) ⇒ D + B ≤ 1/160 (Algebra; die Hypothese hV ist der offene Inhalt).
+
+### 6. Ergebnis
+
+- **R3-Ungleichung: NICHT etabliert.** Offen ist genau eine Untergrenze ∫₀¹(1−t)Var_t(J)dt ≥ E₀[−J] − (1/160 − B_UV) im schwachen/mittleren Kopplungsbereich; die exakten t = 0-Identitäten liefern sie nur bis O(β²).
+- Bedingt bewiesen: Liegt die Startskala bei D₄⁽⁰⁾ ≤ 1/160 (z. B. starke Kopplung β ≤ 1/(720n²) via `d4_hoeffding`), so gilt die doppelt-exponentielle Kette für alle dyadischen Schritte.
+- Kein Theorem A.
+
+### Inline-REFUTE
+
+- (i) RP-Beweis: Die Eichfixierung braucht freie Orte, deren Eichtransformation nicht an G_t gebunden ist; x = L−1 und x = 2L−1 sind nicht in {0, L}, also frei. Für L = 1 fallen L−1 = 0 und 2L−1 = L in die gebundene Menge — Beweis gilt nur für L ≥ 2. Ergänzt.
+- (ii) Vorzeichenkonvention von J geprüft: E₀[−J] > 0 für w_L > 0. Das Kreuzungsplakettengewicht ist in J mit +, in S_glue mit −; konsistent.
+- (iii) `chain` ist nur bedingt auf die Hypothesen s1–s4 (Grover-Quadrierung pro Richtung). Das ist ZITAT (2611.07400, Gl. (13)), nicht in Lean.
+- (iv) P_inv-Kontraktion: Der Gewinn 4 bzw. 3 betrifft Absolutbetragsschranken, nicht den wahren Wert; er ändert die Ordnung in β nicht.
+- (v) Keine Annahme von Massenlücke, Clustering oder Nullstellenfreiheit verwendet. Kein zirkulärer Schritt: hV ist offen und so markiert.
+- Konfidenz: 0.9 BEWIESEN-Teile (1, 3, 4, 5); R3 OFFEN.

@@ -11277,6 +11277,75 @@
         "D263-CTRL"
       ],
       "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D263-RP",
+      "type": "THEOREM",
+      "status": "BEWIESEN",
+      "label": "Reflection positivity of single-direction interpolating Wilson measure (L≥2, SU(2)/SU(3)/G₂)",
+      "statement": "Eichfixierung der Kreuzungslinks an freien Orten L−1, 2L−1; Charakterkoeffizienten c_r ≥ 0 ⇒ ⟨F θF̄⟩_t ≥ 0 ∀t∈[0,1].",
+      "deps": [
+        "D263-P0"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D263-RP-CORNER",
+      "type": "OBSTRUCTION",
+      "status": "OFFEN",
+      "label": "RP for simultaneous 16-block interpolation blocked by corner plaquette cycles",
+      "statement": "Reparatur: dyadische Kette, eine Richtung pro Schritt.",
+      "deps": [
+        "D263-RP"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D263-PINV",
+      "type": "THEOREM",
+      "status": "BEWIESEN",
+      "label": "Invariant projectors SU(2)/SU(3)/G₂, redundancy 3→2 and 6→4, collective contraction gain 4/3",
+      "statement": "results/d263_pinv.txt; Haar-Projektion Norm 1, keine strikte Kontraktion.",
+      "deps": [
+        "D262-C"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D263-SURF",
+      "type": "THEOREM",
+      "status": "BEWIESEN",
+      "label": "Exact t=0 surface identities E₀[C]=0, Var₀(J)=(β/N)²[Var ΣW + n_C v_G]; O(β²) cancellation",
+      "statement": "Starke Kopplung x = O(β³); schwache Kopplung Defizit O(βn_W) vs O(n_W).",
+      "deps": [
+        "D263-RP",
+        "D263-PINV"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D263-LEAN-CHAIN",
+      "type": "THEOREM",
+      "status": "BEWIESEN",
+      "label": "Lean: step_exact, chain, r3_conditional (domain conditions discharged)",
+      "statement": "formal/YM001/WeightedGrover.lean; bedingt auf Grover-Quadrierung (ZITAT 2611.07400).",
+      "deps": [
+        "D263-P0"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D263-R3-OPEN",
+      "type": "OBSTRUCTION",
+      "status": "OFFEN",
+      "label": "R3 not established: lower bound ∫(1−t)Var_t(J) ≥ E₀[−J] − (1/160 − B_UV) missing beyond strong coupling",
+      "statement": "Einzige offene Hypothese hV in r3_conditional.",
+      "deps": [
+        "D263-SURF",
+        "D263-LEAN-CHAIN",
+        "D263-RP-CORNER"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
     }
   ]
 }

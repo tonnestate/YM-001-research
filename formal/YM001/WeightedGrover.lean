@@ -99,8 +99,85 @@ theorem iterate (D : ℕ → ℝ) (h0 : ∀ j, 0 ≤ D j) (hstep : ∀ j, D (j +
           exact pow_le_pow_left₀ (by nlinarith [h0 k]) ih 2
       _ = (75 * D 0) ^ (2 ^ (k + 1)) := by rw [← pow_mul, pow_succ]
 
+/-- The squaring defect function f(s) = −log(1 − (e^s − 1)²/2). -/
+noncomputable def F (s : ℝ) : ℝ := -log (1 - (exp s - 1) ^ 2 / 2)
+
+/-- One exact weighted doubling step, with all intermediate-domain conditions discharged:
+from x'_k ≤ F(s_k) (Grover's squaring inequality) and D ≤ 1/160 one gets D' ≤ 75 D² and D' ≤ 1/160. -/
+theorem step_exact (x1 x2 x3 x4 a b c d : ℝ)
+    (h1 : 0 ≤ x1) (h2 : 0 ≤ x2) (h3 : 0 ≤ x3) (h4 : 0 ≤ x4)
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) (hc0 : 0 ≤ c) (_hd0 : 0 ≤ d)
+    (hD : 8 * x1 + 4 * x2 + 2 * x3 + x4 ≤ 1 / 160)
+    (ha : a ≤ F (8 * x1 + 4 * x2 + 2 * x3 + x4))
+    (hb : b ≤ F (8 * x2 + 4 * x3 + 2 * x4 + a))
+    (hc : c ≤ F (8 * x3 + 4 * x4 + 2 * a + b))
+    (hd : d ≤ F (8 * x4 + 4 * a + 2 * b + c)) :
+    8 * a + 4 * b + 2 * c + d ≤ 75 * (8 * x1 + 4 * x2 + 2 * x3 + x4) ^ 2 ∧
+    8 * a + 4 * b + 2 * c + d ≤ 1 / 160 := by
+  set D := 8 * x1 + 4 * x2 + 2 * x3 + x4 with hDdef
+  have hD0 : 0 ≤ D := by positivity
+  have ha' : a ≤ 3 / 5 * D ^ 2 := le_trans ha (f_le D hD0 (by linarith))
+  have haD : a ≤ D / 200 := by nlinarith
+  have hs2 : 8 * x2 + 4 * x3 + 2 * x4 + a ≤ 3 / 50 := by nlinarith
+  have hb' : b ≤ 3 / 5 * (8 * x2 + 4 * x3 + 2 * x4 + a) ^ 2 :=
+    le_trans hb (f_le _ (by positivity) hs2)
+  have hs2D : 8 * x2 + 4 * x3 + 2 * x4 + a ≤ 201 / 100 * D := by nlinarith
+  have hbD : b ≤ D / 50 := by
+    have : (8 * x2 + 4 * x3 + 2 * x4 + a) ^ 2 ≤ (201 / 100 * D) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) hs2D 2
+    nlinarith
+  have hs3 : 8 * x3 + 4 * x4 + 2 * a + b ≤ 3 / 50 := by nlinarith
+  have hc' : c ≤ 3 / 5 * (8 * x3 + 4 * x4 + 2 * a + b) ^ 2 :=
+    le_trans hc (f_le _ (by positivity) hs3)
+  have hs3D : 8 * x3 + 4 * x4 + 2 * a + b ≤ 403 / 100 * D := by nlinarith
+  have hcD : c ≤ D / 10 := by
+    have : (8 * x3 + 4 * x4 + 2 * a + b) ^ 2 ≤ (403 / 100 * D) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) hs3D 2
+    nlinarith
+  have hs4 : 8 * x4 + 4 * a + 2 * b + c ≤ 3 / 50 := by nlinarith
+  have hd' : d ≤ 3 / 5 * (8 * x4 + 4 * a + 2 * b + c) ^ 2 :=
+    le_trans hd (f_le _ (by positivity) hs4)
+  have key := recursion x1 x2 x3 x4 a b c d h1 h2 h3 h4 hD ha0 hb0 hc0 ha' hb' hc' hd'
+  refine ⟨key, ?_⟩
+  nlinarith
+
+/-- Complete chain: the four defect sequences of the dyadic bootstrap, D₀ ≤ 1/160 ⇒
+D_j ≤ 1/160 for all j and 75 D_j ≤ (75 D₀)^{2^j}. -/
+theorem chain (x1 x2 x3 x4 : ℕ → ℝ)
+    (h1 : ∀ j, 0 ≤ x1 j) (h2 : ∀ j, 0 ≤ x2 j) (h3 : ∀ j, 0 ≤ x3 j) (h4 : ∀ j, 0 ≤ x4 j)
+    (s1 : ∀ j, x1 (j+1) ≤ F (8 * x1 j + 4 * x2 j + 2 * x3 j + x4 j))
+    (s2 : ∀ j, x2 (j+1) ≤ F (8 * x2 j + 4 * x3 j + 2 * x4 j + x1 (j+1)))
+    (s3 : ∀ j, x3 (j+1) ≤ F (8 * x3 j + 4 * x4 j + 2 * x1 (j+1) + x2 (j+1)))
+    (s4 : ∀ j, x4 (j+1) ≤ F (8 * x4 j + 4 * x1 (j+1) + 2 * x2 (j+1) + x3 (j+1)))
+    (h0 : 8 * x1 0 + 4 * x2 0 + 2 * x3 0 + x4 0 ≤ 1 / 160) :
+    ∀ j, (8 * x1 j + 4 * x2 j + 2 * x3 j + x4 j ≤ 1 / 160) ∧
+      75 * (8 * x1 j + 4 * x2 j + 2 * x3 j + x4 j) ≤
+        (75 * (8 * x1 0 + 4 * x2 0 + 2 * x3 0 + x4 0)) ^ (2 ^ j) := by
+  set D : ℕ → ℝ := fun j => 8 * x1 j + 4 * x2 j + 2 * x3 j + x4 j with hDdef
+  have hstep : ∀ j, D j ≤ 1 / 160 → D (j+1) ≤ 75 * D j ^ 2 ∧ D (j+1) ≤ 1 / 160 := by
+    intro j hj
+    exact step_exact (x1 j) (x2 j) (x3 j) (x4 j) (x1 (j+1)) (x2 (j+1)) (x3 (j+1)) (x4 (j+1))
+      (h1 j) (h2 j) (h3 j) (h4 j) (h1 (j+1)) (h2 (j+1)) (h3 (j+1)) (h4 (j+1)) hj
+      (s1 j) (s2 j) (s3 j) (s4 j)
+  have hdom : ∀ j, D j ≤ 1 / 160 := by
+    intro j; induction j with
+    | zero => exact h0
+    | succ k ih => exact (hstep k ih).2
+  have hpos : ∀ j, 0 ≤ D j := fun j => by
+    simp only [hDdef]; nlinarith [h1 j, h2 j, h3 j, h4 j]
+  have hit := iterate D hpos (fun j => (hstep j (hdom j)).1)
+  exact fun j => ⟨hdom j, hit j⟩
+
+/-- R3 in conditional form (the open input is `hV`): the exact interpolation identity
+D = E₀J − V, together with V ≥ E₀J − (1/160 − B), gives D + B ≤ 1/160. -/
+theorem r3_conditional (D E0J V B : ℝ) (hid : D = E0J - V) (hV : E0J - (1 / 160 - B) ≤ V) :
+    D + B ≤ 1 / 160 := by linarith
+
 end YM001.WeightedGrover
 
 #print axioms YM001.WeightedGrover.f_le
 #print axioms YM001.WeightedGrover.recursion
 #print axioms YM001.WeightedGrover.iterate
+#print axioms YM001.WeightedGrover.step_exact
+#print axioms YM001.WeightedGrover.chain
+#print axioms YM001.WeightedGrover.r3_conditional
