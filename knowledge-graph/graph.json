@@ -1377,7 +1377,7 @@
    "type": "OBLIGATION",
    "status": "OFFEN",
    "label": "RG to strong block coupling + Otto-Reznikoff on coarse holonomies",
-   "statement": "(A) RG flow to g(ell*)=g* large (beyond Balaban); (B) coarse vacuum marginal quasilocal, |Hess U|<=delta C_A/4, small mixed Hessians; (C) gap >~ g*^2 C_A/(8 ell*) ~ Lambda. Maxwell fails (Ric=0, no AF).",
+   "statement": "(A) RG flow to g(ell*)=g* large (beyond Balaban); (B) coarse vacuum marginal quasilocal, |Hess U|<=delta C_A/4, small mixed Hessians; (C) gap >~ g*^2 C_A/(8 ell*) ~ Lambda. Maxwell fails (Ric=0, no AF). [D268: OBL-1ab(A) ⇒ Z_O; mit R3-X unvergleichbar (keine D4-Buchführung bzw. kein (B)/(C))]",
    "deps": [
     "OBL-1a",
     "OBL-1b",
@@ -10244,7 +10244,7 @@
    "type": "OBLIGATION",
    "status": "OFFEN",
    "label": "D253: O-cross – kein kontrollierter Blockschritt im O(1)-Kopplungsfenster",
-   "statement": "Befund des Vorabgleichs (nicht Unmöglichkeitsbeweis): intensive Kontrollen nur Polymer/Cluster bei starker Kopplung (Osterwalder–Seiler, EXTERN) und Kommutator-Tal in kleiner Box (nicht gleichmäßig); Manuskript-RG hält β̂≥2^224 und erreicht Konvergenzgebiet nicht; Bałaban-RG deckt schwache Kopplung (Refuter). Lücke: Bereich O(1) ohne kleinen Parameter.",
+   "statement": "Befund des Vorabgleichs (nicht Unmöglichkeitsbeweis): intensive Kontrollen nur Polymer/Cluster bei starker Kopplung (Osterwalder–Seiler, EXTERN) und Kommutator-Tal in kleiner Box (nicht gleichmäßig); Manuskript-RG hält β̂≥2^224 und erreicht Konvergenzgebiet nicht; Bałaban-RG deckt schwache Kopplung (Refuter). Lücke: Bereich O(1) ohne kleinen Parameter. [D268: Befund; Ziel Z_O wird von R3-X und OBL-1ab(A) impliziert, nicht umgekehrt]",
    "deps": [
     "D253-OEXT"
    ],
@@ -10342,7 +10342,7 @@
    "type": "OBLIGATION",
    "status": "OFFEN",
    "label": "D255: (W0)/(R3-X) kontrollierter Blockschritt bei O(1)-Kopplung – Forschungsstatus",
-   "statement": "OFFEN (Refuter prototype 0.75): (W0) lokale translationskovariante Darstellung mit nicht-einbettbarer Clustersumme ≤δ/2 bzw. (R3-X) RG-Fortsetzung unter Stufe 0 bis ins Konvergenzgebiet; Umformulierung von O-cross (D253-R auf O(1)-Fenster eingeengt); 'kleinste Ungleichung' gestrichen; braucht L_k≫1 am Übergang (ℓ*√σ≳3.3, Modell); neue Konstruktion außerhalb Manuskript. Kein Unmöglichkeitsbeweis.",
+   "statement": "OFFEN (Refuter prototype 0.75): (W0) lokale translationskovariante Darstellung mit nicht-einbettbarer Clustersumme ≤δ/2 bzw. (R3-X) RG-Fortsetzung unter Stufe 0 bis ins Konvergenzgebiet; Umformulierung von O-cross (D253-R auf O(1)-Fenster eingeengt); 'kleinste Ungleichung' gestrichen; braucht L_k≫1 am Übergang (ℓ*√σ≳3.3, Modell); neue Konstruktion außerhalb Manuskript. Kein Unmöglichkeitsbeweis. [D268: R3-X ⇒ Z_O (Blockschritt durchs Fenster) und ⇒ R3; Umkehrung unbewiesen; präzise Brückenform (M1′) a–e in D268 §3]",
    "deps": [
     "D253-OCROSS",
     "D255-CANCEL",

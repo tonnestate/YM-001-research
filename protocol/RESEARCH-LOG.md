@@ -9135,7 +9135,7 @@ Hauptkette Theorem A (unverändert): A ⇐ R1 (D248/D251, BEDINGT relativ zu Man
 
 ### 5. Fehlende Implikation (genau eine für den Zertifikatsanschluss, eine unabhängige danach)
 
-- **(M1) = D255-R3X ≡ D253-OCROSS ≡ OBL-1ab(A,B).** Gesucht ist eine exakte, RP-erhaltende Block-RG-Abbildung von der Stufe-0-Wilson-Theorie (β̂₀ ≥ 2^224, mit D248-UV-Kontrolle) auf eine Skala, auf der die *effektive* Theorie die D265-Hypothesen erfüllt: Polymergas mit Haar-Mittel 0 pro Link und KP-Norm ≤ (848e)⁻¹ bzw. Einzelplaketten-Aktivität ≤ e^{β_eff} − 1, β_eff ≤ 4.3·10⁻⁴. Dabei darf sich D₄ höchstens um 1/320 − B_UV ändern. Die Abbildung muss für kompaktes U(1) bei schwacher Kopplung scheitern (D42, D264-NOGO).
+- **(M1) = ~~D255-R3X ≡ D253-OCROSS ≡ OBL-1ab(A,B)~~ [D268-R: Äquivalenz ohne Beweis behauptet; korrekt: R3-X ⇒ Ziel(O-cross), OBL-1ab(A) ⇒ Ziel(O-cross), R3-X und OBL-1ab unvergleichbar, siehe D268 §2].** Gesucht ist eine exakte, RP-erhaltende Block-RG-Abbildung von der Stufe-0-Wilson-Theorie (β̂₀ ≥ 2^224, mit D248-UV-Kontrolle) auf eine Skala, auf der die *effektive* Theorie die D265-Hypothesen erfüllt: Polymergas mit Haar-Mittel 0 pro Link und KP-Norm ≤ (848e)⁻¹ bzw. Einzelplaketten-Aktivität ≤ e^{β_eff} − 1, β_eff ≤ 4.3·10⁻⁴. Dabei darf sich D₄ höchstens um 1/320 − B_UV ändern. Die Abbildung muss für kompaktes U(1) bei schwacher Kopplung scheitern (D42, D264-NOGO).
 - **(M2) = B-COMPAT(ii)/D155-T1ALPHA.** Gleichmäßigkeit der Lücke bei fester nackter Kopplung entlang der Thm-6.1-Teilfolge. Unabhängig von (M1) und erst nach A nötig.
 - Abbruch der Konsolidierung gemäß Auftrag.
 
@@ -9144,5 +9144,45 @@ Hauptkette Theorem A (unverändert): A ⇐ R1 (D248/D251, BEDINGT relativ zu Man
 - (i) `gap_from_cert` braucht e^{−mL} ≤ Z_exc. Das gilt, weil λ₁ der zweitgrößte Eigenwert von P_G T ist (Vielfachheit ≥ 1) ✓. Die Formel ist eine Lücke auf endlichem Volumen, keine Aussage im unendlichen Volumen.
 - (ii) Die Konstante 216 = 27·8 benutzt V_k ≤ 8L⁴ (k = 4); für k < 4 ist die Schranke besser ✓.
 - (iii) Satz C enthält keinen neuen Inhalt gegenüber D265 und wurde deshalb nicht als Knoten eingetragen ✓.
-- (iv) (M1) als *eine* Implikation: OBL-1ab, O-cross und R3-X sind nach Ledger dieselbe Lücke (O(1)-Fenster ohne kleinen Parameter); keine Doppelzählung ✓.
+- (iv) ~~(M1) als *eine* Implikation: OBL-1ab, O-cross und R3-X sind nach Ledger dieselbe Lücke (O(1)-Fenster ohne kleinen Parameter); keine Doppelzählung ✓.~~ [D268-R: gleiches Fenster ≠ gleiche Aussage; logische Trennung in D268 §2.]
 - Konfidenz: 0.9 für §1 (Lean), 0.85 für §3 (Graph vollständig durchsucht; Textnachweise nur über Ledger-Aussagen), 0.8 für Satz C (an E1/E2 gebunden).
+
+## D268 — Exakte Renormierungsbrücke: Preflight und Abbruch (2026-12-14)
+
+Preflight gegen D42, D149, D253, D255, OBL-1ab (Duplikations-/Annahme-Gate), danach Abbruch vor jeder Rechnung gemäß Terminierungsgate. Kein Lean (keine neu etablierte Implikation). Keine neuen Ledger-Knoten; Präzisierungen als Annotation an D255-R3X, D253-OCROSS, OBL-1ab. Refuter inline.
+
+### 1. Bestand an Renormierungsabbildungen im Ledger
+
+- **Manuskript-RG (Bałaban-Typ; D149-R1, D248, D251):** exakt, eichinvariant, mit Mehrplaketten-/Polymeraktivitäten und UV-Zertifikat B_UV. Gültig nur bei β̂ ≥ 2^224; erreicht kein Konvergenzgebiet (D149-R3, D253-OCROSS). Reflexionspositivität des Blockmaßes: **im Ledger nicht gezeigt.**
+- **D42:** MK/MKT-Blocking ist *approximativ* (fließt für SU(N) **und** U(1) zur Starkkopplung). Exaktes 4D-Blocking behält Junction- und nichtlokale Terme; deren Schranken sind OFFEN. Bewiesen ist nur die Großfeld-Einzelplakettenunterdrückung.
+- **D263-RP:** RP nur für die *Wilson*-Interpolation einer Richtung, nicht für Blockwirkungen.
+- Normiertes Z-Verhältnis unter Blocking: Nur im Manuskript-RG ist es exakt (Kernexaktheit, D252-R30, BEDINGT relativ zu Manuskriptlemmata), und nur im Bereich β̂ ≥ 2^224.
+- ⇒ Für die *tatsächlich erzeugte* effektive Wirkung im O(1)-Fenster gibt es weder Aktivitäts- noch Lokalitäts- noch RP-Schranken. Das Terminierungsgate greift.
+
+### 2. Logische Trennung (Aufgabe 5; korrigiert die Konsolidierung, dort durchgestrichen)
+
+- **D253-OCROSS** ist ein *Befund* über vorhandene Schranken: Keine Ledger-Schranke liefert einen kontrollierten Blockschritt im Fenster g = O(1). Als Ziel formuliert: Z_O := „es gibt einen kontrollierten (exakten, gleichmäßigen) Blockschritt durch das Fenster".
+- **D255-R3X** ist eine *hinreichende Bedingung für R3*: RG-Fortsetzung unter Stufe 0 in ein Konvergenzgebiet mit erhaltener D₄-Buchführung, oder (W0). Es gilt R3-X ⇒ Z_O (sie ist eine Instanz) und R3-X ⇒ R3 (über D255-CANCEL, BEDINGT). Z_O ⇒ R3-X ist **nicht** bewiesen, denn ein Blockschritt muss weder in einem KP-Gebiet enden noch D₄ erhalten.
+- **OBL-1ab** zielt auf die *Lücke G direkt*: (A) RG-Fluss zu großer Blockkopplung, (B) quasilokale Vakuum-Randverteilung mit Hesse-Schranken, (C) Otto–Reznikoff ⇒ Lücke ≳ Λ. Es gilt OBL-1ab(A) ⇒ Z_O. OBL-1ab ⇒ R3-X ist nicht bewiesen ((A) sagt nichts über die D₄-Buchführung bzw. das Z-Verhältnis). R3-X ⇒ OBL-1ab ist ebenfalls nicht bewiesen (R3-X liefert weder (B) noch (C)).
+- **Ergebnis:** R3-X und OBL-1ab sind unvergleichbar; beide implizieren Z_O. Gemeinsam ist nur das Fenster, nicht die Aussage.
+
+### 3. Exakte fehlende Implikation (Brücke zu Satz C)
+
+**(M1′)** Gesucht ist eine endliche Folge exakter Blockabbildungen 𝓡₁, …, 𝓡_J von der Stufe-0-Wilson-Theorie (β̂₀ ≥ 2^224, Tori L_p, mit D248-UV-Kontrolle) auf ein effektives Maß μ_eff auf Tori der Kantenlänge L′ ≥ 8, mit:
+- (a) **Eichinvarianz und Haar-Verschwinden:** e^{−S_eff} = C·Σ_{verträgliche Familien} Π w_eff(X), wobei w_eff(X) = 0, wenn ein Link von X in genau einem Faktor vorkommt. Das ist die Eigenschaft, die D265 für die Schrittkosten κ braucht; für allgemeine eichinvariante Faktoren gilt sie nicht automatisch.
+- (b) **KP-Kleinheit:** Σ_{X≁X₀}|w_eff(X)|e^{(1+b)|X|} ≤ |X₀| mit e^{−b} ≤ 1/2 (entspricht ρ_eff ≤ 1/2). Die Zählung erfolgt für die tatsächlichen Polymerformen, nicht mit Δ = 20.
+- (c) **Reflexionspositivität** von μ_eff in jeder Gitterrichtung, damit A_eff = P_G T_eff^{L′} ⪰ 0 und das Gram-Zertifikat anwendbar ist.
+- (d) **Verträglichkeit des Torusverhältnisses:** |D₄^{Stufe 0}(L_p) − D₄^{eff}(L′)| ≤ 1/320 − B_UV.
+- (e) **Negativkontrolle:** Für kompaktes U(1) bei schwacher Kopplung muss eine der Bedingungen (a)–(d) scheitern (D42, D264-NOGO).
+
+Unter (a)–(c) liefert der D265-Beweis wörtlich (Matching-Lemma, Schrittzyklus, KP) 2Σ m_kΛ_k^{eff} ≤ 1728·L′⁴·2^{−4L′} < 1/320 für L′ ≥ 8. Mit (d) folgt das verlangte 2Σ m_kΛ_k + B_UV < 1/160 auf der Trajektorie. Diese Folgerung ist BEDINGT auf (M1′). Sie ist keine neue Aussage über die erzeugte Wirkung und wird deshalb nicht als Satz eingetragen.
+
+**Keine der Bedingungen (a)–(d) ist für die erzeugte Wirkung im Ledger etabliert.** Abbruch; kein Folgeauftrag.
+
+### Inline-REFUTE
+
+- (i) (a) ist echt zusätzlich: D265 nutzt E_Haar f = 0 der Einzelplakette. Eine allgemeine effektive Wirkung muss umentwickelt werden, damit die Linkmarginalien verschwinden. Das wäre eine Konstruktion, kein Zitat.
+- (ii) RP unter exaktem Blocking: Im Ledger findet sich kein Nachweis (Suche nach RP+Block/RG: nur D263-RP-CORNER). Deshalb wird (c) nicht als „bekannt" geführt.
+- (iii) §2 korrigiert die eigene Konsolidierung (durchgestrichen dort). Die Trennung beruht auf den Ledger-Aussagen der drei Knoten, nicht auf einem neuen Beweis.
+- (iv) Keine Annahme von Lücke, Clustering oder Confinement.
+- Konfidenz: 0.85 (§1, §2), 0.8 (§3 als präzise Formulierung).
