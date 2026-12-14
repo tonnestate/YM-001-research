@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1026 nodes, 1360 dependency edges. Status counts: BEWIESEN 533, BEDINGT 166, OFFEN 116, WIDERLEGT 52, ZITAT 47, EMPIRISCH 31, EXTERN BEHAUPTET 22, UEBERHOLT 15, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1030 nodes, 1367 dependency edges. Status counts: BEWIESEN 537, BEDINGT 166, OFFEN 115, WIDERLEGT 52, ZITAT 47, EMPIRISCH 31, EXTERN BEHAUPTET 22, UEBERHOLT 16, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -119,7 +119,6 @@
 - **D262-OBST** — Benötigt (i) eichinvariante Version (geschlossene adjungierte Schleifen), (ii) Beweis, dass Korrelation (A≠1) λ₀ hebt. Urteil Mechanismus beobachtet: INCONCLUSIVE, Tendenz ja, 0.6.  (deps: D262-E, D261-OPEN)
 - **D263-REJ-OPEN** — Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen.  (deps: D263-SANDWICH, D263-CTRL)
 - **D263-RP-CORNER** — Reparatur: dyadische Kette, eine Richtung pro Schritt.  (deps: D263-RP)
-- **D263-R3-OPEN** — Einzige offene Hypothese hV in r3_conditional.  (deps: D263-SURF, D263-LEAN-CHAIN, D263-RP-CORNER)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -1234,4 +1233,8 @@ graph LR
 | D263-PINV | THEOREM | BEWIESEN | results/d263_pinv.txt; Haar-Projektion Norm 1, keine strikte Kontraktion. | D262-C | protocol/RESEARCH-LOG.md |
 | D263-SURF | THEOREM | BEWIESEN | Starke Kopplung x = O(β³); schwache Kopplung Defizit O(βn_W) vs O(n_W). | D263-RP, D263-PINV | protocol/RESEARCH-LOG.md |
 | D263-LEAN-CHAIN | THEOREM | BEWIESEN | formal/YM001/WeightedGrover.lean; bedingt auf Grover-Quadrierung (ZITAT 2611.07400). | D263-P0 | protocol/RESEARCH-LOG.md |
-| D263-R3-OPEN | OBSTRUCTION | OFFEN | Einzige offene Hypothese hV in r3_conditional. | D263-SURF, D263-LEAN-CHAIN, D263-RP-CORNER | protocol/RESEARCH-LOG.md |
+| D263-R3-OPEN | OBSTRUCTION | UEBERHOLT | Einzige offene Hypothese hV in r3_conditional. [D264: exakt äquivalent zu Σm_k(−log P_k) < 1/160 − B_UV; zusammengelegt mit D263-REJ-OPEN (Faktor-2-Fenster, RelEntropy.r3_window)] | D263-SURF, D263-LEAN-CHAIN, D263-RP-CORNER | protocol/RESEARCH-LOG.md |
+| D264-KL | THEOREM | BEWIESEN | Multiplizitäten (8,4,2,1); formal/YM001/RelEntropy.lean target_iff. | D263-RP, D263-SURF | protocol/RESEARCH-LOG.md |
+| D264-WINDOW | THEOREM | BEWIESEN | Endliche Spektren in Lean; unendlicher Fall per Limes. | D264-KL, D263-SANDWICH | protocol/RESEARCH-LOG.md |
+| D264-NOGO | THEOREM | BEWIESEN | Lean maxwell_excludes; fehlender Input muss Z_exc(L) nichtabelsch beschränken. | D264-KL, D263-CTRL | protocol/RESEARCH-LOG.md |
+| D264-CTRL | EVIDENCE | BEWIESEN | results/d264_kl_identity.txt | D264-KL | protocol/RESEARCH-LOG.md |

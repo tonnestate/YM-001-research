@@ -11336,13 +11336,60 @@
   {
    "id": "D263-R3-OPEN",
    "type": "OBSTRUCTION",
-   "status": "OFFEN",
+   "status": "UEBERHOLT",
    "label": "R3 not established: lower bound ∫(1−t)Var_t(J) ≥ E₀[−J] − (1/160 − B_UV) missing beyond strong coupling",
-   "statement": "Einzige offene Hypothese hV in r3_conditional.",
+   "statement": "Einzige offene Hypothese hV in r3_conditional. [D264: exakt äquivalent zu Σm_k(−log P_k) < 1/160 − B_UV; zusammengelegt mit D263-REJ-OPEN (Faktor-2-Fenster, RelEntropy.r3_window)]",
    "deps": [
     "D263-SURF",
     "D263-LEAN-CHAIN",
     "D263-RP-CORNER"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D264-KL",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "KL(μ0‖μ1)=E0[J]−D with J=S_glue−S_sep; exact conditional integration cancels extensive interface term: D=−log P, P=Tr T^{2L}/(Tr T^L)²",
+   "statement": "Multiplizitäten (8,4,2,1); formal/YM001/RelEntropy.lean target_iff.",
+   "deps": [
+    "D263-RP",
+    "D263-SURF"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D264-WINDOW",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "log(1+Z_exc) ≤ D ≤ 2log(1+Z_exc); R3 sufficient/necessary window with multiplicities (Lean sandwich, r3_window)",
+   "statement": "Endliche Spektren in Lean; unendlicher Fall per Limes.",
+   "deps": [
+    "D264-KL",
+    "D263-SANDWICH"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D264-NOGO",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Group-agnostic arguments (chain rule, Haar, character positivity, RP) cannot give R3: free Maxwell has D ≥ −log(1−0.02192) > 1/160",
+   "statement": "Lean maxwell_excludes; fehlender Input muss Z_exc(L) nichtabelsch beschränken.",
+   "deps": [
+    "D264-KL",
+    "D263-CTRL"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D264-CTRL",
+   "type": "EVIDENCE",
+   "status": "BEWIESEN",
+   "label": "Exact Z2 2D enumeration (2^20) confirms KL identity, Var integral, D=−log P and sandwich to ≤1e-12",
+   "statement": "results/d264_kl_identity.txt",
+   "deps": [
+    "D264-KL"
    ],
    "file": "protocol/RESEARCH-LOG.md"
   }
@@ -18146,6 +18193,41 @@
   {
    "from": "D263-RP-CORNER",
    "to": "D263-R3-OPEN",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-RP",
+   "to": "D264-KL",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-SURF",
+   "to": "D264-KL",
+   "type": "depends_on"
+  },
+  {
+   "from": "D264-KL",
+   "to": "D264-WINDOW",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-SANDWICH",
+   "to": "D264-WINDOW",
+   "type": "depends_on"
+  },
+  {
+   "from": "D264-KL",
+   "to": "D264-NOGO",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-CTRL",
+   "to": "D264-NOGO",
+   "type": "depends_on"
+  },
+  {
+   "from": "D264-KL",
+   "to": "D264-CTRL",
    "type": "depends_on"
   }
  ],

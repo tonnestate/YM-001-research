@@ -8876,3 +8876,63 @@ Vorhersagen: `code/d263/PREDICTIONS-FINAL.md` (F1–F4, vor der Rechnung). Rechn
 - (iv) P_inv-Kontraktion: Der Gewinn 4 bzw. 3 betrifft Absolutbetragsschranken, nicht den wahren Wert; er ändert die Ordnung in β nicht.
 - (v) Keine Annahme von Massenlücke, Clustering oder Nullstellenfreiheit verwendet. Kein zirkulärer Schritt: hV ist offen und so markiert.
 - Konfidenz: 0.9 BEWIESEN-Teile (1, 3, 4, 5); R3 OFFEN.
+
+## D264 — Bedingte Relativentropie und R3 (2026-12-14)
+
+Vorhersagen: `code/d264/PREDICTIONS.md`. Rechnung: `code/d264/z2.rs` → `results/d264_kl_identity.txt`. Lean: `formal/YM001/RelEntropy.lean` (`sandwich`, `target_iff`, `r3_window`, `maxwell_excludes`; nur Standardaxiome). Refuter inline, keine Subagenten.
+
+### 1. Vorzeichen und Endpunktidentität (BEWIESEN)
+
+- Auftragskonvention J := S_glue − S_sep = −J_{D263}. μ_t ∝ e^{−S_sep − tJ}, D := log Z₀ − log Z₁ = 2 log Z_L − log Z_{2L}.
+- dμ₀/dμ₁ = e^{J}·Z₁/Z₀ ⇒ KL(μ₀‖μ₁) = E₀[J] − D; Taylor mit Restglied: = ∫₀¹(1−t)Var_t(J)dt.
+- E₀[J] = (β/N)·n_W·w_L > 0 (Kreuzungsterme Haar-frei unter μ₀, D263 §4).
+- Richtungsmultiplizitäten: D₄ = 8x₁ + 4x₂ + 2x₃ + x₄, KL_ges = Σ m_k KL_k, E₀[ΣJ] = Σ m_k E₀[J_k], m = (8, 4, 2, 1).
+- `target_iff`: KL > E₀[J] − ε ⇔ D < ε. Die geforderte Ungleichung ist also wörtlich D₄ + B_UV < 1/160 — die Entropieform allein enthält nichts Neues.
+
+### 2. Kettenregel und exakte bedingte Integration (BEWIESEN)
+
+- J hängt nur von den vier Randscheiben Σ = (a = U(L−1), a' = U(0), b = U(2L−1), b' = U(L)) ab. Gegeben Σ sind die bedingten Verteilungen des Inneren unter μ₀ und μ₁ gleich ⇒ KL(μ₀‖μ₁) = KL(μ₀^Σ‖μ₁^Σ) exakt (Kettenregel, innerer Beitrag 0).
+- Unter μ₀: Law(a, a') = e^{c⟨a,a'⟩}·M(a', a)/Z_L, M = offener Transferkern über die Innenscheiben. Damit E₀[e^{−J}] = Z_L^{−2}∫M(a',a)M(b',b)e^{c⟨a,b'⟩}e^{c⟨b,a'⟩} = Tr T^{2L}/(Tr T^L)² =: P.
+- **Antwort auf die Kernfrage: Ja, der extensive Grenzflächenbeitrag hebt sich durch exakte bedingte Integration vollständig auf**: Die Faktoren e^{∓c⟨a,a'⟩} kürzen sich gegen die Randgewichte von M. Es bleibt exakt D = −log P, P = Σw_i², w_i = λ_i^L/Σλ^L (T ≥ 0 nach RP, D263-RP).
+- Kettenregel über die Kreuzungslinks V (alle zusammen; sie sind bedingt nicht unabhängig, da benachbarte V in denselben Kreuzungsplaketten stehen): KL = KL(Rest) + E₀[log Z_V(Rest)], E_Haar[C] = 0 ⇒ E₀[log Z_V] ≥ 0 (Jensen), führend (β/N)²n_C v_G/2. Das ist die D263-§4-Varianz und liefert keine Schranke für D.
+- Invariante Projektoren (D263-PINV) und PNP-Elimination wirken innerhalb von M; sie ändern P nicht, da P basisunabhängig ist.
+
+### 3. Rest = Spektralgewicht (BEWIESEN, Lean `sandwich`, `r3_window`)
+
+- log(1+Z_exc) ≤ D ≤ 2 log(1+Z_exc), Z_exc = Σ_{i≥1}(λ_i/λ₀)^L.
+- R3 hinreichend: Σ m_k·2 log(1+Z_k) < 1/160 − B_UV; notwendig: Σ m_k log(1+Z_k) < 1/160 − B_UV.
+- Das ist D263-SANDWICH; die fehlende Ungleichung ist genau D263-REJ-OPEN (Faktor-2-Fenster). D263-R3-OPEN wird damit nicht neu, sondern **zusammengelegt** (UEBERHOLT → D263-REJ-OPEN). Keine neue Verpflichtung.
+
+### 4. Grenze der Methode (BEWIESEN als Methodenaussage)
+
+- Jeder Schritt in §1–3 (Kettenregel, Haar-/Gauß-Integration, Charakterpositivität, RP, Eichfixierung) gilt wörtlich auch für freies Gitter-Maxwell.
+- Dort gilt 1 − P ≥ 0.02192 für jedes L (D263-CTRL) ⇒ D ≥ −log(1 − 0.02192) > 1/160 (`maxwell_excludes`).
+- Also kann kein Argument, das nur diese gruppenunabhängigen Eigenschaften benutzt, die D264-Ungleichung liefern. Der fehlende Input muss nichtabelsch-dynamisch sein und Z_exc(L) beschränken — das ist inhaltlich eine Spektrallücke von T auf Skala L. Sie wird hier **nicht** angenommen.
+- Kompaktes U(1) in der Coulomb-Phase (Fröhlich–Spencer): EXTERN, nur zur Einordnung.
+
+### 5. Kontrollrechnung (exakt, Z₂ 2D, S = L = 2, 2^20 Konfigurationen)
+
+| β | E₀[J] | D | KL | ∣KL − (E₀J − D)∣ | ∣∫(1−t)Var − KL∣ | Sandwich |
+|---|-------|---|----|------------------|------------------|----------|
+| 0.1 | 0.04026 | 0.000197 | 0.04006 | 2e−17 | 1e−16 | ✓ |
+| 0.5 | 1.0727 | 0.08711 | 0.98557 | 1e−16 | 7e−16 | ✓ |
+| 1 | 3.6017 | 0.47278 | 3.12887 | 0 | 7e−14 | ✓ |
+| 2 | 7.9839 | 0.68781 | 7.29612 | 0 | 1e−12 | ✓ |
+
+- E1–E5 erfüllt. Z₀, Z₁ stimmen mit der Charakterformel (c^A + s^A)², c^{2A} + s^{2A} auf 1e−15. D = −log P auf 6e−16.
+- Sichtbar: E₀[J] wächst mit β (extensiv), D ≤ log 2 bleibt beschränkt — die exakte Aufhebung.
+
+### 6. Ergebnis
+
+- **Geforderte Ungleichung KL > E₀[J] − (1/160 − B_UV): nicht hergeleitet.** Sie ist exakt äquivalent zu Σ m_k(−log P_k) < 1/160 − B_UV.
+- Konstruktiv gezeigt: Der extensive Grenzflächenterm hebt sich exakt weg. Der Rest ist das Spektralgewicht Z_exc der Richtungs-Transfermatrizen, eingeschlossen zwischen log(1+Z) und 2 log(1+Z).
+- Offen bleibt genau eine Größe: Z_exc(L) auf der Startskala (D263-REJ-OPEN). Kein Theorem A.
+
+### Inline-REFUTE
+
+- (i) `sandwich` ist für endliche Spektren formalisiert. T ist auf L²(Scheibenkonfigurationen) kompakt und spurklasse (RP, positiver Kern); der unendliche Fall folgt durch monotonen Limes der Partialsummen. Nicht in Lean.
+- (ii) Die Identität D = −log P setzt die Eichfixierung aus D263-RP voraus (L ≥ 2) und dieselbe Variablenmenge für μ₀ und μ₁ (freie Kreuzungs- bzw. Wrap-Links mit normiertem Haar-Maß). In der Z₂-Kontrolle ist genau das umgesetzt; Z₀ = Z_L² bestätigt.
+- (iii) Die Methodenaussage §4 ist keine Unmöglichkeit für SU(N), sondern nur für gruppenunabhängige Argumente. Sie benutzt D263-CTRL (Gauß-Sektor, Einphotonzustände) als bewiesene Eingabe.
+- (iv) Die Z₂-2D-Kontrolle ist gruppenunabhängig gültig für die Identitäten, sagt aber nichts über 4D-Lücken (2D konfiniert trivial: Z_exc = tanh^A β).
+- (v) Keine Annahme von Lücke, Clustering, Confinement oder Nullstellenfreiheit; keine Zirkularität.
+- Konfidenz: 0.92 für §1–3 und §5; 0.85 für §4 (hängt an D263-CTRL).

@@ -245,6 +245,9 @@
 | D263-PINV | BEWIESEN | Invariant projectors SU(2)/SU(3)/G₂, redundancy 3→2 and 6→4, collective contraction gain 4/3 | results/d263_pinv.txt; Haar-Projektion Norm 1, keine strikte Kontraktion. | D262-C |
 | D263-SURF | BEWIESEN | Exact t=0 surface identities E₀[C]=0, Var₀(J)=(β/N)²[Var ΣW + n_C v_G]; O(β²) cancellation | Starke Kopplung x = O(β³); schwache Kopplung Defizit O(βn_W) vs O(n_W). | D263-RP, D263-PINV |
 | D263-LEAN-CHAIN | BEWIESEN | Lean: step_exact, chain, r3_conditional (domain conditions discharged) | formal/YM001/WeightedGrover.lean; bedingt auf Grover-Quadrierung (ZITAT 2611.07400). | D263-P0 |
+| D264-KL | BEWIESEN | KL(μ0‖μ1)=E0[J]−D with J=S_glue−S_sep; exact conditional integration cancels extensive interface term: D=−log P, P=Tr T^{2L}/(Tr T^L)² | Multiplizitäten (8,4,2,1); formal/YM001/RelEntropy.lean target_iff. | D263-RP, D263-SURF |
+| D264-WINDOW | BEWIESEN | log(1+Z_exc) ≤ D ≤ 2log(1+Z_exc); R3 sufficient/necessary window with multiplicities (Lean sandwich, r3_window) | Endliche Spektren in Lean; unendlicher Fall per Limes. | D264-KL, D263-SANDWICH |
+| D264-NOGO | BEWIESEN | Group-agnostic arguments (chain rule, Haar, character positivity, RP) cannot give R3: free Maxwell has D ≥ −log(1−0.02192) > 1/160 | Lean maxwell_excludes; fehlender Input muss Z_exc(L) nichtabelsch beschränken. | D264-KL, D263-CTRL |
 
 ## Counterexamples
 
