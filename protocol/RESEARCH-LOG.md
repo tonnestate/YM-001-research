@@ -9186,3 +9186,10 @@ Unter (a)–(c) liefert der D265-Beweis wörtlich (Matching-Lemma, Schrittzyklus
 - (iii) §2 korrigiert die eigene Konsolidierung (durchgestrichen dort). Die Trennung beruht auf den Ledger-Aussagen der drei Knoten, nicht auf einem neuen Beweis.
 - (iv) Keine Annahme von Lücke, Clustering oder Confinement.
 - Konfidenz: 0.85 (§1, §2), 0.8 (§3 als präzise Formulierung).
+
+## D269 — Endmontage Theorem A: Gate-Abbruch vor jeder Operation (2026-12-14)
+
+- **Duplikation:** Teil 1 (nichtperturbative Schranke auf der Trajektorie) ist identisch mit dem in D263-REJ-OPEN / D267-STOP / D268 (M1′) dokumentierten offenen Punkt. Die vollständige Graphsuche (Konsolidierung 2026-12-14) fand keine komplementären Ungleichungen. Seitdem gibt es keinen neuen Ledger-Inhalt.
+- **Abhängigkeit:** Teil 2 (B-COMPAT, D155-T1ALPHA) setzt A voraus. T1-α ist laut Ledger „erwartet, nicht ausgeführt" (Gleichmäßigkeit externer Manuskriptlemmata 5.8/15.1–15.6 auf einem Kopplungsteilintervall). Allein schließt das nichts. Teil 3 setzt Teil 1 und Teil 2 voraus.
+- **Annahme:** Es ist kein konstruktiver Mechanismus verfügbar. Jede weitere Operation wäre ein neuer Forschungszyklus oder eine Wiederholung (D253/D255/D266–D268).
+- **Ergebnis:** **Der Beweis von Theorem A und der Kontinuums-Massenlücke kann mit dem vorhandenen Inventar nicht abgeschlossen werden.** Stärkstes etabliertes Resultat bleibt Satz C (Starkkopplung, endliches Gitter, BEDINGT; Konsolidierung §4). Fehlende Implikationen: (M1′) (D268 §3) und B-COMPAT(ii)/T1-α. Keine neuen Knoten, kein Lean, keine Rechnung.
