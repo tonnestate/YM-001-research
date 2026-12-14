@@ -9030,7 +9030,7 @@ Ledger zuerst: D40/D41 (exakte Würfel- und Doppelwürfel-Aktivitäten, Resummat
 
 ### 2. Welches Casimir? (Hypothese 3 des Auftrags: FALSIFIZIERT)
 
-- SU(2) Wilson: a_j = I_{2j+1}(β)/I₁(β) ≈ exp(−2j(j+1)/β) = exp(−(8/3)·C₂(j)·… ) mit C₂(j) = j(j+1). Also w_tube ≈ Σ_{j≥1/2} e^{−8L j(j+1)/β}, führend e^{−6L/β} (**fundamental**, C_F = 3/4), nicht adjungiert (C_A = 2, e^{−16L/β}).
+- SU(2) Wilson: a_j = I_{2j+1}(β)/I₁(β) ≈ exp(−2C₂(j)/β), C₂(j) = j(j+1). Also w_tube ≈ Σ_{j≥1/2} e^{−8L j(j+1)/β}, führend e^{−6L/β} (**fundamental**, C_F = 3/4), nicht adjungiert (C_A = 2, e^{−16L/β}).
 - Die Unterdrückung hängt also an C₂(r)·L/β und nicht an e^β − 1. Sie ist aber nur wirksam für L ≫ β/6. Für L ≪ β gilt w_tube ≈ ½√(πβ/(8L)) → ∞: D40 in Spannform.
 - Eine adjungierte Steuerung würde verlangen, dass sich die Beiträge aller fundamental geladenen Röhren wegheben. Das ist unmöglich, weil sie positiv sind.
 
