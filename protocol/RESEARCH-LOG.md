@@ -9055,3 +9055,43 @@ Ledger zuerst: D40/D41 (exakte Würfel- und Doppelwürfel-Aktivitäten, Resummat
 - (iii) Die Entropiekonstante s ist nicht berechnet; die Barriere β > 3/(2s) ist qualitativ. Der Abbruch hängt aber nicht an ihr, sondern an der U(1)-Kontrolle in §3.
 - (iv) Keine Annahme von Lücke, Clustering oder Stringspannung.
 - Konfidenz: 0.85 (§1–2), 0.75 (§3 als Methodenaussage).
+
+## D267 — Direktes Schwachkopplungs-Residualzertifikat: ein analytischer Durchgang, Abbruch (2026-12-14)
+
+Getrennt von D266, das wie im Auftrag nur die Spanncluster behandelt und bereits abgeschlossen ist. Ledger: D260-BIL/-OBST, D261-WEIGHT/-OPEN, D262-C/-OBST, D263-RP, D178-BETAINT/-MAXWELL, D264-NOGO, D265-PSI1. Wiederverwendet ohne Neuableitung: D40/D41, D178, T13-P5. Kein Rust/Lean: Es ist keine Schranke entstanden, die zu zertifizieren wäre. Refuter inline.
+
+**Vorhersage (vor dem Durchgang):** Entlang der Skalentrajektorie ist Λ_k eine RG-invariante Funktion der laufenden Kopplung am Startpunkt. Die nichtabelschen Mechanismen D260–D262 wirken nur über die laufende Kopplung oder im O(1)-Fenster. Erwartet wird deshalb keine konstruktive Schranke. Prior 0.8.
+
+### 1. Trajektorie (Struktur, BEDINGT auf Existenz des Kontinuumslimes, EXTERN)
+
+- Bei fester physikalischer Länge ℓ = L·a(β) und β → ∞ ist Λ_k = log Z_tor(L) − log Z_open(2L) + log Z_open(L) frei von Bulk- und Randgegentermen (D265-PSI1: die Ränder heben sich exakt weg, die Platten haben keine Ecken).
+- Daher gilt Λ_k → F_k(ḡ²(ℓ)), eine universelle Funktion der laufenden Kopplung bei ℓ. Eine in β gleichmäßige Schranke entlang der Trajektorie ist äquivalent zu einer Schranke an F_k beim Startwert ḡ²(ℓ_start).
+- Die zulässige Startskala (D263-REJ-OPEN: ℓ ≈ 1.1–1.2 fm) liegt bei ḡ² = O(1).
+
+### 2. Was die vorhandenen Mechanismen dort liefern
+
+- **D260 (nichtabelscher Log, −11/(12π²) je ln für SU(2)):** gehört zur Gauß-Ebene und geht nur über das Laufen von ḡ ein. Er verschiebt, *wo* ḡ² = O(1) erreicht wird, und gibt keine Schranke an F bei festem ḡ.
+- **Gauß-Ebene selbst:** Das sind dim G freie Maxwell-Felder mit Farbsinglett-Projektion. Freies Maxwell scheitert am Zertifikat auf jeder Skala (D264-NOGO). Die Singlett-Projektion entfernt Ein-Gluon-Zustände, bringt aber Nullmoden-Sektoren mit Energien ~ ḡ^{2/3}/ℓ ins Spiel (kleines Volumen, Lüscher/van Baal, EXTERN; Gitterseite D178: (45/2)log β bei festem n, bedingt). Im perturbativen Bereich ḡ → 0 wird Z_exc dadurch *größer*. Das Zertifikat scheitert also gerade im kontrollierten Bereich.
+- **D261 (Tensorkonkurrenz)** ⟨1/d⟩_t ≈ √(2/(πt)) und **D262 (Dekohärenz)** 1 − c ≈ 4/t: Beide verschwinden pro Link bei schwacher Kopplung. Sie sind nur im O(1)-Fenster O(1). Ihre kollektive Kontraktion dort ist offen (D261-OPEN, D262-OBST); ohne zusätzliche Auslöschung gibt es gegen die Entropie 7^ℓ keine Kontraktion.
+- **D263 (RP pro Richtung):** liefert Positivität (d₀ ≥ 0, T ≥ 0), aber keine Größe; d₀(0) = 0.
+- Exakte invariante Kontraktionen (D263-PINV, D262-L): Die Haar-Projektion hat Norm 1 auf dem invarianten Raum. Den Gewinn vor dem Absolutbetrag (Faktor 3–4) gibt es nur bei Konstanten, nicht in der Ordnung.
+
+### 3. Präzise Obstruktion
+
+- (O1) Die Schranke wird bei ḡ² = O(1) gebraucht. Dort fehlt jeder kleine Parameter: Die Aktivität ist nicht klein (D40-Barriere), und 1/β ist entlang der Trajektorie kein Parameter für F (RG-Invarianz). Die Störungsreihe in ḡ² ist asymptotisch und nicht konstruktiv.
+- (O2) Im kontrollierten perturbativen Bereich (ḡ² → 0) ist Λ groß (Maxwell-artig plus Nullmoden). Asymptotische Freiheit legt also den beweisbaren Bereich genau dorthin, wo das Zertifikat falsch ist.
+- (O3) „Alle nicht-Gaußschen Restterme" bei ḡ² = O(1) zu kontrollieren ist inhaltlich die Kontinuums-Lücke auf Skala ℓ: Λ ≥ log(1 + Z_exc), und Z_exc ≥ n·e^{−m₀ℓ} verlangt m₀ℓ ≳ log(1728·n). Das ist D263-REJ-OPEN selbst, keine neue Verpflichtung.
+- **Unterscheidung von Maxwell (Aufgabe 6):** Sie existiert nur nichtperturbativ. Maxwell läuft nicht (b₀ = 0), bleibt auf allen Skalen gaußsch und scheitert überall. SU(2), SU(3) und G₂ verlassen den perturbativen Bereich bei ℓ ~ 1/Λ_QCD (b₀ ∝ C_A). Dort *könnte* das Zertifikat gelten, aber das ist mit den vorhandenen Mitteln nicht beweisbar. Auf Gauß-Ebene unterscheiden sich die Gruppen nur durch die Multiplizität dim G, und die macht es schlechter.
+
+### 4. Ergebnis
+
+- **Keine explizite Schwachkopplungsschranke für Λ an der zulässigen Startskala.** Abbruch gemäß Auftrag; kein Folgeauftrag.
+- D263-REJ-OPEN bleibt außerhalb der Starkkopplung OFFEN. Kein Theorem A.
+
+### Inline-REFUTE
+
+- (i) §1 braucht die Existenz des Kontinuumslimes von Λ_k. Das ist unbewiesen (EXTERN), deshalb ist §1 als Struktur BEDINGT. Die Obstruktion (O1) gilt aber auch ohne ihn: Bei endlichem β auf der Trajektorie gibt es keinen kleinen Parameter, denn die Aktivität divergiert (D40) und die Einzellink-Mechanismen verschwinden (D261/D262).
+- (ii) Die Kleinvolumen-Aussage (Nullmoden, ḡ^{2/3}) ist EXTERN und wird nur qualitativ benutzt. Der Abbruch hängt an (O1)/(O3), nicht an ihr.
+- (iii) Kein Unmöglichkeitssatz: Ein nichtperturbatives Argument bei ḡ² = O(1), etwa Multiskalen-RG mit nichtabelscher Großfeldkontrolle, ist nicht ausgeschlossen. Es liegt außerhalb dieses einen Durchgangs und wäre ein neuer Strang (vom Auftrag ausgeschlossen).
+- (iv) Keine Annahme von Lücke, Clustering oder Confinement. m₀ in (O3) erscheint nur in einer notwendigen Bedingung, nicht als Voraussetzung.
+- Konfidenz: 0.8 für die Obstruktion (O1)–(O3).

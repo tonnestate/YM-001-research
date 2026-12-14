@@ -255,6 +255,7 @@
 | D265-SC | BEDINGT | R3 sufficient condition holds L-uniformly for β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (1728 L⁴ρ^{4L} < 1/320) | Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze. | D265-MATCH, D263-REJ-OPEN |
 | D266-TUBE | BEWIESEN | Exact spanning-tube activity w_tube(L)=Σ_{r≠0} a_r^{4L} > 0 (genus-1 closed surface, Migdal formula) | Keine Auslöschung unter Flächen-Spannclustern; Nicht-Mannigfaltigkeits-Komplexe offen. | D265-MATCH, RECON-D40-CUBEZETA |
 | D266-CASIMIR | WIDERLEGT | Hypothesis: torus–slab spanning cancellations give adjoint-Casimir suppression | Führend fundamental e^{−6L/β} (SU(2)), positiv; wirksam nur für L ≫ β; U(1) gleiche Struktur e^{−2L/β}. | D266-TUBE |
+| D267-TRAJ | BEDINGT | Along continuum trajectory Λ_k → F_k(ḡ²(ℓ)) (counterterm-free by D265-PSI1); uniform bound ⇔ bound on F at ḡ²(ℓ_start)=O(1) | BEDINGT auf Existenz des Kontinuumslimes (EXTERN). | D265-PSI1, D178-BETAINT |
 
 ## Counterexamples
 

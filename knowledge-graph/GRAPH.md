@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1039 nodes, 1383 dependency edges. Status counts: BEWIESEN 541, BEDINGT 168, OFFEN 116, WIDERLEGT 53, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 16, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1041 nodes, 1391 dependency edges. Status counts: BEWIESEN 541, BEDINGT 169, OFFEN 117, WIDERLEGT 53, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 16, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -120,6 +120,7 @@
 - **D263-REJ-OPEN** — Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen. [D265: Starkkopplungsteil konstruktiv geschlossen, L-gleichmäßig: β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (BEDINGT KP); außerhalb OFFEN]  (deps: D263-SANDWICH, D263-CTRL)
 - **D263-RP-CORNER** — Reparatur: dyadische Kette, eine Richtung pro Schritt.  (deps: D263-RP)
 - **D266-STOP** — Abbruch gemäß Auftrag D266; D263-REJ-OPEN außerhalb Starkkopplung OFFEN.  (deps: D266-CASIMIR, D264-NOGO, D263-REJ-OPEN)
+- **D267-STOP** — Abbruch gemäß Auftrag D267; D260/D261/D262 wirken nur über ḡ-Laufen bzw. im O(1)-Fenster; = D263-REJ-OPEN, keine neue Verpflichtung.  (deps: D267-TRAJ, D260-OBST, D261-OPEN, D262-OBST, D264-NOGO, D263-REJ-OPEN)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
 
@@ -1248,3 +1249,5 @@ graph LR
 | D266-TUBE | THEOREM | BEWIESEN | Keine Auslöschung unter Flächen-Spannclustern; Nicht-Mannigfaltigkeits-Komplexe offen. | D265-MATCH, RECON-D40-CUBEZETA | protocol/RESEARCH-LOG.md |
 | D266-CASIMIR | THEOREM | WIDERLEGT | Führend fundamental e^{−6L/β} (SU(2)), positiv; wirksam nur für L ≫ β; U(1) gleiche Struktur e^{−2L/β}. | D266-TUBE | protocol/RESEARCH-LOG.md |
 | D266-STOP | OBSTRUCTION | OFFEN | Abbruch gemäß Auftrag D266; D263-REJ-OPEN außerhalb Starkkopplung OFFEN. | D266-CASIMIR, D264-NOGO, D263-REJ-OPEN | protocol/RESEARCH-LOG.md |
+| D267-TRAJ | THEOREM | BEDINGT | BEDINGT auf Existenz des Kontinuumslimes (EXTERN). | D265-PSI1, D178-BETAINT | protocol/RESEARCH-LOG.md |
+| D267-STOP | OBSTRUCTION | OFFEN | Abbruch gemäß Auftrag D267; D260/D261/D262 wirken nur über ḡ-Laufen bzw. im O(1)-Fenster; = D263-REJ-OPEN, keine neue Verpflichtung. | D267-TRAJ, D260-OBST, D261-OPEN, D262-OBST, D264-NOGO, D263-REJ-OPEN | protocol/RESEARCH-LOG.md |

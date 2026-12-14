@@ -11499,6 +11499,34 @@
         "D263-REJ-OPEN"
       ],
       "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D267-TRAJ",
+      "type": "THEOREM",
+      "status": "BEDINGT",
+      "label": "Along continuum trajectory Λ_k → F_k(ḡ²(ℓ)) (counterterm-free by D265-PSI1); uniform bound ⇔ bound on F at ḡ²(ℓ_start)=O(1)",
+      "statement": "BEDINGT auf Existenz des Kontinuumslimes (EXTERN).",
+      "deps": [
+        "D265-PSI1",
+        "D178-BETAINT"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D267-STOP",
+      "type": "OBSTRUCTION",
+      "status": "OFFEN",
+      "label": "No explicit weak-coupling residual bound at admissible start scale: no small parameter at ḡ²=O(1); perturbative regime is where certificate fails (Maxwell-like + zero modes); SU(N)/G₂ vs Maxwell distinction only non-perturbative",
+      "statement": "Abbruch gemäß Auftrag D267; D260/D261/D262 wirken nur über ḡ-Laufen bzw. im O(1)-Fenster; = D263-REJ-OPEN, keine neue Verpflichtung.",
+      "deps": [
+        "D267-TRAJ",
+        "D260-OBST",
+        "D261-OPEN",
+        "D262-OBST",
+        "D264-NOGO",
+        "D263-REJ-OPEN"
+      ],
+      "file": "protocol/RESEARCH-LOG.md"
     }
   ]
 }
