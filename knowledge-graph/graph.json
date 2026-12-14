@@ -11270,7 +11270,7 @@
    "type": "OBSTRUCTION",
    "status": "OFFEN",
    "label": "No constructive upper bound on rejected (nonzero-state) weight from Wilson dynamics outside strong coupling",
-   "statement": "Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen.",
+   "statement": "Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen. [D265: Starkkopplungsteil konstruktiv geschlossen, L-gleichmäßig: β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (BEDINGT KP); außerhalb OFFEN]",
    "deps": [
     "D263-SANDWICH",
     "D263-CTRL"
@@ -11390,6 +11390,76 @@
    "statement": "results/d264_kl_identity.txt",
    "deps": [
     "D264-KL"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D265-CERT",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Gram residual certificate: 0⪯B⪯A, q≤λ₀, Z_exc ≤ Tr R/q (finite and countable spectrum)",
+   "statement": "formal/YM001/ResidualCert.lean cs_dominance, q_le_max(_tsum), zexc_le_cert.",
+   "deps": [
+    "D264-WINDOW"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D265-TRACE",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "Trace-class extension of D264 sandwich (summable spectrum)",
+   "statement": "Lean sandwich_tsum.",
+   "deps": [
+    "D264-WINDOW"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D265-PSI1",
+   "type": "THEOREM",
+   "status": "BEWIESEN",
+   "label": "ψ=1 (Haar-projected constant, gauge invariant, PF overlap>0): Λ = log Z_tor(L) − log Z_open(2L) + log Z_open(L), φ-free, c₀ factors cancel exactly",
+   "statement": "Kein Vakuum angenommen.",
+   "deps": [
+    "D265-CERT",
+    "D263-RP"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D265-MATCH",
+   "type": "THEOREM",
+   "status": "BEDINGT",
+   "label": "Residual bound |Λ_k| ≤ 27 V_k ρ^{κL}, ρ=424eε, ε≤e^β−1 (all reps resummed), κ=min(4,L); only clusters spanning ≥L steps survive",
+   "statement": "BEDINGT auf KP-Satz (EXTERN), Jensen/Hoeffding; Lean eps_sup, multiplicities.",
+   "deps": [
+    "D265-PSI1",
+    "RECON-D37-KPDISC"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D265-SC",
+   "type": "THEOREM",
+   "status": "BEDINGT",
+   "label": "R3 sufficient condition holds L-uniformly for β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (1728 L⁴ρ^{4L} < 1/320)",
+   "statement": "Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze.",
+   "deps": [
+    "D265-MATCH",
+    "D263-REJ-OPEN"
+   ],
+   "file": "protocol/RESEARCH-LOG.md"
+  },
+  {
+   "id": "D265-CTRL",
+   "type": "EVIDENCE",
+   "status": "EMPIRISCH",
+   "label": "3D Z2 exact transfer: q ≤ λ₀^L (tol 1e-11), certificate ≥ Z_exc; ε_exact ≤ e^β−1 SU(2)/SU(3); Maxwell certificate fails correctly",
+   "statement": "results/d265_gram_cert.txt; G3-Steigung nur bei Starkkopplung (teilweise falsifiziert).",
+   "deps": [
+    "D265-CERT",
+    "D264-NOGO"
    ],
    "file": "protocol/RESEARCH-LOG.md"
   }
@@ -18228,6 +18298,56 @@
   {
    "from": "D264-KL",
    "to": "D264-CTRL",
+   "type": "depends_on"
+  },
+  {
+   "from": "D264-WINDOW",
+   "to": "D265-CERT",
+   "type": "depends_on"
+  },
+  {
+   "from": "D264-WINDOW",
+   "to": "D265-TRACE",
+   "type": "depends_on"
+  },
+  {
+   "from": "D265-CERT",
+   "to": "D265-PSI1",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-RP",
+   "to": "D265-PSI1",
+   "type": "depends_on"
+  },
+  {
+   "from": "D265-PSI1",
+   "to": "D265-MATCH",
+   "type": "depends_on"
+  },
+  {
+   "from": "RECON-D37-KPDISC",
+   "to": "D265-MATCH",
+   "type": "depends_on"
+  },
+  {
+   "from": "D265-MATCH",
+   "to": "D265-SC",
+   "type": "depends_on"
+  },
+  {
+   "from": "D263-REJ-OPEN",
+   "to": "D265-SC",
+   "type": "depends_on"
+  },
+  {
+   "from": "D265-CERT",
+   "to": "D265-CTRL",
+   "type": "depends_on"
+  },
+  {
+   "from": "D264-NOGO",
+   "to": "D265-CTRL",
    "type": "depends_on"
   }
  ],

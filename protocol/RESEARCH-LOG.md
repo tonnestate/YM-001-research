@@ -8936,3 +8936,82 @@ Vorhersagen: `code/d264/PREDICTIONS.md`. Rechnung: `code/d264/z2.rs` → `result
 - (iv) Die Z₂-2D-Kontrolle ist gruppenunabhängig gültig für die Identitäten, sagt aber nichts über 4D-Lücken (2D konfiniert trivial: Z_exc = tanh^A β).
 - (v) Keine Annahme von Lücke, Clustering, Confinement oder Nullstellenfreiheit; keine Zirkularität.
 - Konfidenz: 0.92 für §1–3 und §5; 0.85 für §4 (hängt an D263-CTRL).
+
+## D265 — Konstruktives Gram-Residualzertifikat (2026-12-14)
+
+Vorhersagen: `code/d265/PREDICTIONS.md`. Rechnung: `code/d265/cert.rs` → `results/d265_gram_cert.txt`. Lean: `formal/YM001/ResidualCert.lean` (9 Sätze, kein sorry, nur Standardaxiome). Refuter inline, keine Subagenten.
+
+### 0. Ledger-Abdeckung
+
+- D36/D37/D39 (RECON-D36-ROUTES, -D37-KPDISC, -D39-FINNER): Polymerroute für Y_n = Z_n e^{−n^Dφ}; braucht die Dichte φ, KP-Scheiben SU(2) |β| < 0.0163, SU(3) < 0.0271 (BEDINGT, KP EXTERN).
+- D40 (RECON-D40-CUBEZETA): kein absolutes Kriterium für das unresummierte Gas ab β ≥ 6.24 (SU(2)).
+- D43: Trunkierung. Neu hier: φ-freie Größe über ψ = 1 und das Matching Torus ↔ zwei offene Platten.
+
+### 1. Zertifikat (BEWIESEN, Lean)
+
+- A = P_G T^L ≥ 0, Spurklasse (RECON-D32-LIDSKII; Kern positiv nach D263-RP). B = |Aψ⟩⟨Aψ|/⟨ψ,Aψ⟩.
+- `cs_dominance`: ⟨φ,Bφ⟩ ≤ ⟨φ,Aφ⟩ (gewichtetes Cauchy–Schwarz) ⇒ 0 ⪯ B ⪯ A, R ⪰ 0.
+- `q_le_max`, `q_le_max_tsum`: q = ⟨ψ,A²ψ⟩/⟨ψ,Aψ⟩ ≤ λ₀ (endlich und abzählbar).
+- `zexc_le_cert`: Z_exc ≤ Tr R/q = TrA/q − 1.
+- `sandwich_tsum`: D264-Sandwich für abzählbares Spektrum (summierbar, λ₀ maximal) — die Spurklassen-Erweiterung aus D264-REFUTE (i) ist damit geschlossen.
+
+### 2. Testvektor ψ = 1 (BEWIESEN)
+
+- ψ = 1 = Haar-Projektion der Konstanten auf die Scheibenkonfigurationen, ‖ψ‖ = 1, eichinvariant, explizit. Kein Vakuum angenommen.
+- Perron–Frobenius (positiver Kern): ⟨Ω, 1⟩ > 0, also q > 0.
+- ⟨1, T^n 1⟩ = Z_open(n): Platte aus n Transferschritten, freie Enden mit halber räumlicher Kopplung. TrA = Z_tor(L).
+- **Λ := log(1 + Tr R/q) = log Z_tor(L) − log Z_open(2L) + log Z_open(L).** Die c₀-Faktoren heben sich exakt weg: 6V = (12V + 3V/L) − (6V + 3V/L). Der Endbeitrag c₀(β/2) hebt sich ebenso weg. Es wird keine Dichte φ gebraucht.
+- Variationsbasis jenseits von 1 (invariante Tensoren aus D263-PINV): ändert nur die Konstante, nicht die Ordnung; nicht benötigt.
+
+### 3. Residualschranke durch kollektive Elimination (BEDINGT auf KP-Satz, EXTERN)
+
+- **Aktivität ohne Trunkierung:** e^{(β/N)Re tr U_p} = c₀(1 + f(U_p)), f = e^{(β/N)Re tr U}/c₀ − 1 = Σ_{r≠0}(c_r/c₀)χ_r. Alle Darstellungen sind kollektiv resummiert, deshalb gibt es keinen Trunkierungsfehler (Aufgabe 4).
+- `eps_sup` (Lean): ε := sup|f| ≤ e^β − 1 für SU(2), SU(3), G₂. Benutzt (1/N)Re tr U ∈ [−1, 1] (SU(3): [−1/2, 1], G₂: [−2/7, 1]), 1 ≤ c₀ (Jensen) und c₀ ≤ e^{β²/2} (Hoeffding-Lemma; beide Standard, EXTERN). Die Halbgewichtsplaketten erfüllen dieselbe Schranke.
+- Polymere = linkzusammenhängende Plakettenmengen; w(X) = ∫Π_{p∈X} f(U_p). Haar-Verschwinden: w(X) = 0, wenn ein Link in genau einer Plakette von X liegt (E_Haar f = 0).
+- **Zählung (elementar):** Höchstens Δ^{2(n−1)} = 400^{n−1} zusammenhängende Mengen der Größe n enthalten eine feste Plakette. Grund: Δ = 20 Linknachbarn, geschlossener Weg über einen Spannbaum. Unverträglich mit X₀ sind höchstens 24|X₀| Plaketten.
+- KP mit a(X) = |X|, d(X) = b|X|: 24y/(1 − 400y) ≤ 1 ⇔ y = εe^{1+b} ≤ 1/424. Daraus Σ_{C∋p}|Φ(C)|e^{b|C|} ≤ 1, also mit ρ := 424eε = e^{−b}: Σ_{C∋p, |C|≥m}|Φ(C)| ≤ ρ^m.
+- **Matching-Lemma (BEWIESEN, kombinatorisch):** Klassen von Clustern nach der Scheibenspanne w.
+  - Torus: L Positionen für w ≤ L−1.
+  - Platte(n): n−1−w Innenpositionen. Dazu kommen Endklassen (s = 0 bzw. t = n), deren Gewicht von n unabhängig ist, solange die Spanne < n ist.
+  - Innen: (2L−1−w) − (L−1−w) = L = Torus. Endklassen mit w ≤ L−1 kommen in beiden Platten gleich vor.
+  - Es bleiben nur Cluster, die ≥ L Schritte überdecken: Torus-umlaufend, Platte(2L) mit w ≥ L, Platte(L) mit beiden Enden.
+- **Kosten pro Schritt (BEWIESEN):** Für w(X) ≠ 0 bilden die Zeitplaketten eines Schritts einen Graphen auf den Zeitlinks mit Minimalgrad ≥ 2. Er enthält also einen Zyklus mit ≥ κ = min(4, L) Kanten. Daraus folgt |C| ≥ κL.
+- **Ergebnis:** |Λ_k| ≤ (24 + 6/L)V_k ρ^{κL} ≤ 27·V_k·ρ^{κL}, V_k = 2^{k−1}L⁴.
+- `multiplicities` (Lean): 2Σ m_kΛ_k ≤ 1728·L⁴·ρ^{κL}, m = (8, 4, 2, 1).
+
+### 4. Quantitatives Ergebnis und Startskalen-Abhängigkeit
+
+- `rho_half` (Lean): β ≤ 4.3·10⁻⁴ ⇒ ρ ≤ 1/2. `cert_small` (Lean): ρ ≤ 1/2, L ≥ 8 ⇒ 1728·L⁴·ρ^{4L} < 1/320.
+- **Damit (BEDINGT auf KP + Jensen/Hoeffding):** Für 0 ≤ β ≤ 4.3·10⁻⁴, L ≥ 8 und B_UV ≤ 1/320 gilt
+  2Σ_k m_k log(1 + Tr R_k/q_k) + B_UV < 1/160,
+  also R3 und D₄⁽⁰⁾ < 1/160 − B_UV. Das ist **gleichmäßig in L** und wird mit L besser.
+- Vergleich mit `d4_hoeffding` (D₄ ≤ 1152 n⁴β²): Bei β = 4.3e-4, L = 8 liefert Hoeffding 0.87 (versagt), das Zertifikat 1.25e-3.
+- Schwellen β*(L) für B_UV = 0 (Rust): 1.9e-5 (L=2), 2.8e-4 (4), 4.5e-4 (8), 6.0e-4 (16), 7.1e-4 (32), 7.7e-4 (64). Limes: ρ < 1 ⇔ β < 8.67e-4.
+- Mit der D39-Finner-Aktivität (‖f‖₆ ≈ 0.654β, EXTERN) verschieben sich die Konstanten. Die Ordnung bleibt (nicht hier zertifiziert).
+
+### 5. Kontrollen
+
+- G1 ✓: ε_exakt ≤ e^β − 1. SU(2) über c₀ = 2I₁(β)/β, SU(3) über Weyl-Quadratur (400²), β ∈ [1e-5, 1e-2].
+- G2 ✓: 3D Z₂, 2×2-Scheibe, exakte Transfermatrix (256 Zustände), β ∈ {1e-3, 0.05, 0.2, 0.5, 1}, L ≤ 12. q ≤ λ₀^L hält bis auf Toleranz 1e-11 (Worst-Case-Summationsfehler 65536·2⁻⁵³ = 7.3e-12; der größte Wert 1.08e-12 liegt bei β = 1e-3, L = 1). Z_exc und Tr R/q fallen ab β = 0.5, L ≥ 6 auf 4 Stellen zusammen.
+- G3 **teilweise falsifiziert**: Die Steigung d log Λ/dL ≈ 2 log tanh β stimmt bei β = 0.05 und 0.2 (−3.23 gegen −3.245). Bei β = 0.5 und 1 gilt sie nicht (−1.02 bzw. −0.07): Dort bestimmt die echte Lücke den Abfall, nicht das führende Röhren-Cluster. Die Vorhersage hatte fälschlich keinen Gültigkeitsbereich.
+- G4 ✓: Die 3D-KP-Schranke liegt in allen 32 Zeilen über |Λ| (aussagekräftig nur bei β = 1e-3).
+- G5 ✓: ρ(4.3e-4) = 0.4957; Zertifikat(4.3e-4, L=8) = 1.25e-3.
+- **Maxwell (negativ):** Nicht kompakt ⇒ sup|f| = ∞, die Polymerentwicklung ist nicht anwendbar. Zudem gilt für jedes ψ 2Λ ≥ 2 log(1+Z_exc) ≥ D ≥ 0.0222 > 1/160 (`maxwell_excludes`): Das Zertifikat schlägt korrekt fehl.
+- Kompaktes U(1) bei β < 8.67e-4 besteht ebenfalls. Das ist korrekt, denn dort herrscht konfinierte Starkkopplung (Osterwalder–Seiler, EXTERN). Das Zertifikat ist gruppenblind und nutzt nur Kompaktheit und Haar-Mittelwert 0; nichtabelsche Struktur geht **nicht** ein.
+
+### 6. Status von D263-REJ-OPEN
+
+- Starkkopplungsteil: **konstruktiv geschlossen**, gleichmäßig in L, φ-frei, mit expliziten Zahlen (BEDINGT auf KP-Satz und Standardlemmata). Das ersetzt die Hoeffding-Startbedingung β ≤ 1/(720n²).
+- Außerhalb der Starkkopplung: **OFFEN.** D40 zeigt, dass absolute Polymerkriterien ab β ≈ 6.24 grundsätzlich versagen. Die R3-Brücke (UV-Kontrolle bis ~1.1–1.2 fm) braucht schwache Kopplung, und das Zertifikat erreicht sie nicht.
+- Kein Theorem A.
+
+### Inline-REFUTE
+
+- (i) Der KP-Satz (Kotecký–Preiss, d-additive Form) ist EXTERN und nicht in Lean; deshalb ist der Gesamtstatus BEDINGT. Jensen und Hoeffding sind Standard und EXTERN.
+- (ii) Matching: Ein Torus-Cluster mit Spanne ≤ L−1 lässt mindestens einen Schritt frei. An dieser Stelle aufgeschnitten wird er injektiv und linktreu in die Platte gehoben. Die Aktivitäten sind lokal, die Ursell-Koeffizienten hängen nur am Unverträglichkeitsgraphen ✓.
+- (iii) κ = 4 braucht räumliche Ausdehnung ≥ 4 (bei 2 bzw. 3 gibt es Doppel- bzw. Dreieckszyklen). In `cert_small` ist L ≥ 8 ✓; transversale Ausdehnungen sind L oder 2L ✓.
+- (iv) Die Plattenzählung schließt die Halbgewichtsenden ein (Plaketten 12V + 3V/L und 6V + 3V/L). Anker 27V für L ≥ 2 ✓.
+- (v) Die Zählung Δ^{2(n−1)} ist grob, aber bewiesen. Mit (eΔ)^{n−1} und D37.1-Haar-Verschwinden (|X| ≥ 6) wird die Scheibe größer; das ist nicht nötig für die Aussage.
+- (vi) Der einzelne G2-Ausreißer (1.08e-12) ist durch die Rundungsschranke erklärt. Die Toleranz wurde aus n·u hergeleitet, nicht an das Ergebnis angepasst.
+- (vii) Keine Annahme von Lücke, Clustering, Confinement oder Nullstellenfreiheit für das physikalische β. Die Exponentialabfall-Aussage ist im KP-Gebiet *bewiesen* (bedingt), nicht angenommen.
+- Konfidenz: 0.92 für §1–2 (Lean); 0.8 für §3–4 (KP-Anwendung, Matching von Hand); OFFEN außerhalb der Starkkopplung.

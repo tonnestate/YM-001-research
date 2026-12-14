@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1030 nodes, 1367 dependency edges. Status counts: BEWIESEN 537, BEDINGT 166, OFFEN 115, WIDERLEGT 52, ZITAT 47, EMPIRISCH 31, EXTERN BEHAUPTET 22, UEBERHOLT 16, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1036 nodes, 1377 dependency edges. Status counts: BEWIESEN 540, BEDINGT 168, OFFEN 115, WIDERLEGT 52, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 16, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -117,7 +117,7 @@
 - **D261-OPEN** — OFFEN: Kontraktion der gewichteten Transportentwicklung im Fenster (Ein-Link-Schur-Faktor 0.39–0.67 gegen Entropie 7^ℓ und ĉ_1→1: ohne zusätzliche Auslöschung keine Kontraktion; kein Unmöglichkeitssatz); absolute Windungsschranke Σ Z_e/Z_e* ≤1.39e-4 (D252-F); SU(3)/G₂-Aktivierung; Kopplung an D263-RP-Moden. Nur diese Realisierung gescheitert.  (deps: D261-WEIGHT, D252-F, D253-OCROSS)
 - **D262-H** — Probe: SU(2)/G₂ Coulomb-Eichmaß ρ(R) bei gleicher √σ-Skala; G₂-Sektorgewichte p₇:p₁₄:p₂₇ gegen 7:14:27. Keine Daten gefunden.  (deps: D262-E)
 - **D262-OBST** — Benötigt (i) eichinvariante Version (geschlossene adjungierte Schleifen), (ii) Beweis, dass Korrelation (A≠1) λ₀ hebt. Urteil Mechanismus beobachtet: INCONCLUSIVE, Tendenz ja, 0.6.  (deps: D262-E, D261-OPEN)
-- **D263-REJ-OPEN** — Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen.  (deps: D263-SANDWICH, D263-CTRL)
+- **D263-REJ-OPEN** — Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen. [D265: Starkkopplungsteil konstruktiv geschlossen, L-gleichmäßig: β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (BEDINGT KP); außerhalb OFFEN]  (deps: D263-SANDWICH, D263-CTRL)
 - **D263-RP-CORNER** — Reparatur: dyadische Kette, eine Richtung pro Schritt.  (deps: D263-RP)
 
 ## Dependency graph of the last theory files (T017–T021) and all obligations
@@ -1227,7 +1227,7 @@ graph LR
 | D263-450 | THEOREM | BEWIESEN | Rust n=2..6: 3,14,60,248,1008. 512−64+2 nur Binärentwicklung. Konstantengewinn, keine Skalierungsänderung. | D263-P0 | protocol/RESEARCH-LOG.md |
 | D263-BITS | THEOREM | BEWIESEN | Lean readout, bits. Untergrenze für beliebige Purity-Schemata OFFEN. | D263-P0, D263-SANDWICH | protocol/RESEARCH-LOG.md |
 | D263-CTRL | THEOREM | BEWIESEN | Skaleninvarianz Lω<2π. SU(N)-Flussbedingung (BEDINGT, Flussenergie σL): σL²≥6.17/6.86 (1/160) ⇒ L≳1.11/1.17 fm; G₂ keine Flussbedingung. | D263-BITS | protocol/RESEARCH-LOG.md |
-| D263-REJ-OPEN | OBSTRUCTION | OFFEN | Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen. | D263-SANDWICH, D263-CTRL | protocol/RESEARCH-LOG.md |
+| D263-REJ-OPEN | OBSTRUCTION | OFFEN | Starke Kopplung: β ≤ 1/(429.3 n²) mit 1/160 (statt 1/(720n²)). R3-Brücke: UV-Kontrolle muss bis ~1.1–1.2 fm reichen. [D265: Starkkopplungsteil konstruktiv geschlossen, L-gleichmäßig: β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (BEDINGT KP); außerhalb OFFEN] | D263-SANDWICH, D263-CTRL | protocol/RESEARCH-LOG.md |
 | D263-RP | THEOREM | BEWIESEN | Eichfixierung der Kreuzungslinks an freien Orten L−1, 2L−1; Charakterkoeffizienten c_r ≥ 0 ⇒ ⟨F θF̄⟩_t ≥ 0 ∀t∈[0,1]. | D263-P0 | protocol/RESEARCH-LOG.md |
 | D263-RP-CORNER | OBSTRUCTION | OFFEN | Reparatur: dyadische Kette, eine Richtung pro Schritt. | D263-RP | protocol/RESEARCH-LOG.md |
 | D263-PINV | THEOREM | BEWIESEN | results/d263_pinv.txt; Haar-Projektion Norm 1, keine strikte Kontraktion. | D262-C | protocol/RESEARCH-LOG.md |
@@ -1238,3 +1238,9 @@ graph LR
 | D264-WINDOW | THEOREM | BEWIESEN | Endliche Spektren in Lean; unendlicher Fall per Limes. | D264-KL, D263-SANDWICH | protocol/RESEARCH-LOG.md |
 | D264-NOGO | THEOREM | BEWIESEN | Lean maxwell_excludes; fehlender Input muss Z_exc(L) nichtabelsch beschränken. | D264-KL, D263-CTRL | protocol/RESEARCH-LOG.md |
 | D264-CTRL | EVIDENCE | BEWIESEN | results/d264_kl_identity.txt | D264-KL | protocol/RESEARCH-LOG.md |
+| D265-CERT | THEOREM | BEWIESEN | formal/YM001/ResidualCert.lean cs_dominance, q_le_max(_tsum), zexc_le_cert. | D264-WINDOW | protocol/RESEARCH-LOG.md |
+| D265-TRACE | THEOREM | BEWIESEN | Lean sandwich_tsum. | D264-WINDOW | protocol/RESEARCH-LOG.md |
+| D265-PSI1 | THEOREM | BEWIESEN | Kein Vakuum angenommen. | D265-CERT, D263-RP | protocol/RESEARCH-LOG.md |
+| D265-MATCH | THEOREM | BEDINGT | BEDINGT auf KP-Satz (EXTERN), Jensen/Hoeffding; Lean eps_sup, multiplicities. | D265-PSI1, RECON-D37-KPDISC | protocol/RESEARCH-LOG.md |
+| D265-SC | THEOREM | BEDINGT | Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze. | D265-MATCH, D263-REJ-OPEN | protocol/RESEARCH-LOG.md |
+| D265-CTRL | EVIDENCE | EMPIRISCH | results/d265_gram_cert.txt; G3-Steigung nur bei Starkkopplung (teilweise falsifiziert). | D265-CERT, D264-NOGO | protocol/RESEARCH-LOG.md |

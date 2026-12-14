@@ -1,0 +1,50 @@
+== G1: eps_exact <= e^beta - 1
+beta=1e-5: SU2 c0=1.000000000013 eps=1.000004e-5  SU3 c0=1.000000000003 eps=1.000005e-5  bound=1.000005e-5
+beta=1e-4: SU2 c0=1.000000001250 eps=1.000038e-4  SU3 c0=1.000000000278 eps=1.000047e-4  bound=1.000050e-4
+beta=4.3e-4: SU2 c0=1.000000023113 eps=4.300693e-4  SU3 c0=1.000000005136 eps=4.300873e-4  bound=4.300925e-4
+beta=8.67e-4: SU2 c0=1.000000093961 eps=8.672819e-4  SU3 c0=1.000000020881 eps=8.673551e-4  bound=8.673760e-4
+beta=1e-3: SU2 c0=1.000000125000 eps=1.000375e-3  SU3 c0=1.000000027779 eps=1.000472e-3  bound=1.000500e-3
+beta=1e-2: SU2 c0=1.000012500052 eps=1.003754e-2  SU3 c0=1.000002779325 eps=1.004736e-2  bound=1.005017e-2
+G1 all: true
+== G5/thresholds (rho = 424 e eps, eps <= e^b-1, cert = 1728 L^4 rho^(kappa L))
+beta for rho=1/2: 4.337260e-4, rho(4.3e-4)=0.495704; rho<1 iff beta < 8.672640e-4
+L=  2: beta*(B_UV=0)=1.8919e-5 beta*(B_UV=1/320)=1.5909e-5 cert(4.3e-4)=1.669e3
+L=  4: beta*(B_UV=0)=2.8032e-4 beta*(B_UV=1/320)=2.6844e-4 cert(4.3e-4)=5.879e0
+L=  8: beta*(B_UV=0)=4.5217e-4 beta*(B_UV=1/320)=4.4248e-4 cert(4.3e-4)=1.250e-3
+L= 16: beta*(B_UV=0)=5.9969e-4 beta*(B_UV=1/320)=5.9323e-4 cert(4.3e-4)=3.534e-12
+L= 32: beta*(B_UV=0)=7.0573e-4 beta*(B_UV=1/320)=7.0192e-4 cert(4.3e-4)=1.764e-30
+L= 64: beta*(B_UV=0)=7.7392e-4 beta*(B_UV=1/320)=7.7182e-4 cert(4.3e-4)=2.749e-68
+== G2-G4: 3D Z2, spatial 2x2 torus, exact transfer (256 states)
+beta=0.001 L= 1: Zexc=4.0000e-6 TrR/q=4.0000e-6 q/l0^L-1=1.08e-12 ok=true Lambda=4.0000e-6 dlogL=NaN (2log tanh=-13.816) KPbound=1.059e1 bound>=Lambda:true
+beta=0.001 L= 2: Zexc=3.9793e-12 TrR/q=5.0506e-12 q/l0^L-1=-1.07e-12 ok=true Lambda=5.0506e-12 dlogL=-13.582 (2log tanh=-13.816) KPbound=3.721e0 bound>=Lambda:true
+beta=0.001 L= 3: Zexc=3.1530e-14 TrR/q=-4.1078e-14 q/l0^L-1=7.26e-14 ok=true Lambda=-4.1078e-14 dlogL=NaN (2log tanh=-13.816) KPbound=1.029e0 bound>=Lambda:true
+beta=0.001 L= 4: Zexc=2.8866e-15 TrR/q=1.4277e-13 q/l0^L-1=-1.40e-13 ok=true Lambda=1.4277e-13 dlogL=NaN (2log tanh=-13.816) KPbound=2.561e-1 bound>=Lambda:true
+beta=0.001 L= 5: Zexc=7.9936e-14 TrR/q=-7.2964e-13 q/l0^L-1=8.10e-13 ok=true Lambda=-7.2964e-13 dlogL=NaN (2log tanh=-13.816) KPbound=6.006e-2 bound>=Lambda:true
+beta=0.001 L= 6: Zexc=-3.7748e-15 TrR/q=1.3483e-12 q/l0^L-1=-1.35e-12 ok=true Lambda=1.3483e-12 dlogL=NaN (2log tanh=-13.816) KPbound=1.356e-2 bound>=Lambda:true
+beta=0.001 L= 7: Zexc=4.3965e-14 TrR/q=1.4722e-13 q/l0^L-1=-1.03e-13 ok=true Lambda=1.4722e-13 dlogL=-2.215 (2log tanh=-13.816) KPbound=2.981e-3 bound>=Lambda:true
+beta=0.001 L= 8: Zexc=8.5487e-14 TrR/q=-1.5991e-12 q/l0^L-1=1.68e-12 ok=true Lambda=-1.5991e-12 dlogL=NaN (2log tanh=-13.816) KPbound=6.426e-4 bound>=Lambda:true
+beta=0.001 L= 9: Zexc=9.4369e-14 TrR/q=2.3559e-13 q/l0^L-1=-1.41e-13 ok=true Lambda=2.3559e-13 dlogL=NaN (2log tanh=-13.816) KPbound=1.364e-4 bound>=Lambda:true
+beta=0.001 L=10: Zexc=2.3315e-14 TrR/q=3.6193e-13 q/l0^L-1=-3.39e-13 ok=true Lambda=3.6193e-13 dlogL=0.429 (2log tanh=-13.816) KPbound=2.862e-5 bound>=Lambda:true
+beta=0.001 L=11: Zexc=1.4078e-13 TrR/q=-3.5572e-13 q/l0^L-1=4.96e-13 ok=true Lambda=-3.5572e-13 dlogL=NaN (2log tanh=-13.816) KPbound=5.947e-6 bound>=Lambda:true
+beta=0.001 L=12: Zexc=4.7518e-14 TrR/q=-5.3579e-13 q/l0^L-1=5.83e-13 ok=true Lambda=-5.3579e-13 dlogL=0.410 (2log tanh=-13.816) KPbound=1.226e-6 bound>=Lambda:true
+beta=0.05 L= 1: Zexc=1.0120e-2 TrR/q=1.0120e-2 q/l0^L-1=-1.58e-8 ok=true Lambda=1.0070e-2 dlogL=NaN (2log tanh=-5.993) KPbound=2.644e4 bound>=Lambda:true
+beta=0.05 L= 3: Zexc=6.2198e-8 TrR/q=6.2198e-8 q/l0^L-1=1.11e-13 ok=true Lambda=6.2198e-8 dlogL=-5.993 (2log tanh=-5.993) KPbound=1.599e10 bound>=Lambda:true
+beta=0.05 L= 6: Zexc=-2.6201e-14 TrR/q=-5.1137e-13 q/l0^L-1=4.85e-13 ok=true Lambda=-5.1137e-13 dlogL=NaN (2log tanh=-5.993) KPbound=3.278e18 bound>=Lambda:true
+beta=0.05 L= 9: Zexc=-4.9516e-14 TrR/q=-4.9960e-15 q/l0^L-1=-4.44e-14 ok=true Lambda=-4.9960e-15 dlogL=NaN (2log tanh=-5.993) KPbound=5.127e26 bound>=Lambda:true
+beta=0.05 L=12: Zexc=-9.1482e-14 TrR/q=3.7148e-13 q/l0^L-1=-4.63e-13 ok=true Lambda=3.7148e-13 dlogL=0.489 (2log tanh=-5.993) KPbound=7.161e34 bound>=Lambda:true
+beta=0.2 L= 1: Zexc=1.8913e-1 TrR/q=1.8922e-1 q/l0^L-1=-7.64e-5 ok=true Lambda=1.7330e-1 dlogL=NaN (2log tanh=-3.245) KPbound=4.127e5 bound>=Lambda:true
+beta=0.2 L= 3: Zexc=2.4592e-4 TrR/q=2.4592e-4 q/l0^L-1=-3.87e-10 ok=true Lambda=2.4589e-4 dlogL=-3.231 (2log tanh=-3.245) KPbound=6.083e13 bound>=Lambda:true
+beta=0.2 L= 6: Zexc=1.6023e-8 TrR/q=1.6023e-8 q/l0^L-1=-2.56e-13 ok=true Lambda=1.6023e-8 dlogL=-3.207 (2log tanh=-3.245) KPbound=4.740e25 bound>=Lambda:true
+beta=0.2 L= 9: Zexc=1.0976e-12 TrR/q=8.5221e-13 q/l0^L-1=2.45e-13 ok=true Lambda=8.5221e-13 dlogL=-3.442 (2log tanh=-3.245) KPbound=2.820e37 bound>=Lambda:true
+beta=0.2 L=12: Zexc=-1.2546e-14 TrR/q=2.1116e-13 q/l0^L-1=-2.24e-13 ok=true Lambda=2.1116e-13 dlogL=NaN (2log tanh=-3.245) KPbound=1.498e49 bound>=Lambda:true
+beta=0.5 L= 1: Zexc=1.6993e0 TrR/q=1.7673e0 q/l0^L-1=-2.46e-2 ok=true Lambda=1.0179e0 dlogL=NaN (2log tanh=-1.544) KPbound=2.262e6 bound>=Lambda:true
+beta=0.5 L= 3: Zexc=1.0414e-1 TrR/q=1.0433e-1 q/l0^L-1=-1.67e-4 ok=true Lambda=9.9236e-2 dlogL=-1.088 (2log tanh=-1.544) KPbound=1.002e16 bound>=Lambda:true
+beta=0.5 L= 6: Zexc=4.4376e-3 TrR/q=4.4377e-3 q/l0^L-1=-8.20e-8 ok=true Lambda=4.4279e-3 dlogL=-1.028 (2log tanh=-1.544) KPbound=1.286e30 bound>=Lambda:true
+beta=0.5 L= 9: Zexc=2.0603e-4 TrR/q=2.0603e-4 q/l0^L-1=-4.01e-11 ok=true Lambda=2.0600e-4 dlogL=-1.021 (2log tanh=-1.544) KPbound=1.260e44 bound>=Lambda:true
+beta=0.5 L=12: Zexc=9.6428e-6 TrR/q=9.6428e-6 q/l0^L-1=2.79e-13 ok=true Lambda=9.6427e-6 dlogL=-1.020 (2log tanh=-1.544) KPbound=1.103e58 bound>=Lambda:true
+beta=1 L= 1: Zexc=3.0899e0 TrR/q=3.5941e0 q/l0^L-1=-1.10e-1 ok=true Lambda=1.5248e0 dlogL=NaN (2log tanh=-0.545) KPbound=6.144e6 bound>=Lambda:true
+beta=1 L= 3: Zexc=2.1841e0 TrR/q=2.1845e0 q/l0^L-1=-1.33e-4 ok=true Lambda=1.1583e0 dlogL=-0.066 (2log tanh=-0.545) KPbound=2.008e17 bound>=Lambda:true
+beta=1 L= 6: Zexc=1.6068e0 TrR/q=1.6068e0 q/l0^L-1=-4.53e-9 ok=true Lambda=9.5811e-1 dlogL=-0.064 (2log tanh=-0.545) KPbound=5.164e32 bound>=Lambda:true
+beta=1 L= 9: Zexc=1.1934e0 TrR/q=1.1934e0 q/l0^L-1=-2.95e-13 ok=true Lambda=7.8544e-1 dlogL=-0.067 (2log tanh=-0.545) KPbound=1.014e48 bound>=Lambda:true
+beta=1 L=12: Zexc=8.9376e-1 TrR/q=8.9376e-1 q/l0^L-1=-2.29e-13 ok=true Lambda=6.3857e-1 dlogL=-0.070 (2log tanh=-0.545) KPbound=1.777e63 bound>=Lambda:true
+G2 all (q <= lambda0^L, rel tol 1e-11 = worst-case f64 sum error): true; f64 floor ~1e-12 on Zexc, TrR/q

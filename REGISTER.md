@@ -248,6 +248,11 @@
 | D264-KL | BEWIESEN | KL(μ0‖μ1)=E0[J]−D with J=S_glue−S_sep; exact conditional integration cancels extensive interface term: D=−log P, P=Tr T^{2L}/(Tr T^L)² | Multiplizitäten (8,4,2,1); formal/YM001/RelEntropy.lean target_iff. | D263-RP, D263-SURF |
 | D264-WINDOW | BEWIESEN | log(1+Z_exc) ≤ D ≤ 2log(1+Z_exc); R3 sufficient/necessary window with multiplicities (Lean sandwich, r3_window) | Endliche Spektren in Lean; unendlicher Fall per Limes. | D264-KL, D263-SANDWICH |
 | D264-NOGO | BEWIESEN | Group-agnostic arguments (chain rule, Haar, character positivity, RP) cannot give R3: free Maxwell has D ≥ −log(1−0.02192) > 1/160 | Lean maxwell_excludes; fehlender Input muss Z_exc(L) nichtabelsch beschränken. | D264-KL, D263-CTRL |
+| D265-CERT | BEWIESEN | Gram residual certificate: 0⪯B⪯A, q≤λ₀, Z_exc ≤ Tr R/q (finite and countable spectrum) | formal/YM001/ResidualCert.lean cs_dominance, q_le_max(_tsum), zexc_le_cert. | D264-WINDOW |
+| D265-TRACE | BEWIESEN | Trace-class extension of D264 sandwich (summable spectrum) | Lean sandwich_tsum. | D264-WINDOW |
+| D265-PSI1 | BEWIESEN | ψ=1 (Haar-projected constant, gauge invariant, PF overlap>0): Λ = log Z_tor(L) − log Z_open(2L) + log Z_open(L), φ-free, c₀ factors cancel exactly | Kein Vakuum angenommen. | D265-CERT, D263-RP |
+| D265-MATCH | BEDINGT | Residual bound |Λ_k| ≤ 27 V_k ρ^{κL}, ρ=424eε, ε≤e^β−1 (all reps resummed), κ=min(4,L); only clusters spanning ≥L steps survive | BEDINGT auf KP-Satz (EXTERN), Jensen/Hoeffding; Lean eps_sup, multiplicities. | D265-PSI1, RECON-D37-KPDISC |
+| D265-SC | BEDINGT | R3 sufficient condition holds L-uniformly for β ≤ 4.3e-4, L ≥ 8, B_UV ≤ 1/320 (1728 L⁴ρ^{4L} < 1/320) | Lean rho_half, cert_small; ersetzt Hoeffding-Start; nur Starkkopplung, D40-Grenze. | D265-MATCH, D263-REJ-OPEN |
 
 ## Counterexamples
 
