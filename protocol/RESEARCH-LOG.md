@@ -9888,3 +9888,32 @@ Der Owner-Befund trifft zu. Abgleich gegen den Ledger:
 
 **Urteil.** D294 liefert keinen Fortschritt auf O-1. Neu sind nur die Lean-Formalisierung einer bekannten Notwendigkeit und die Schwellen-Aktualisierung auf 1/160. Status O-1: OFFEN, unverändert.
 **DO-NOT-RE-ATTACK:** Torelon-/Flusssektor-Spektroskopie als „O-1-Test“ (NATURE-SCAN-001 + D294); Wurzelmoden-/Toron-Masse als O-1-Mechanismus (D141 §3 + D294 T.1).
+
+## D295 — Bedingter Hauptsatz in prüfbarer Form; Gutachten der Yang–Mills-Gruppe gelesen (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**1. Neue Datei `manuscript/YM-THEOREM-A-CONDITIONAL.md`.**
+- Hauptsatz `theoremA_bounded` mit allen Lean-Argumenten in einer Tabelle (Bedeutung, Status, Quelle).
+- §3 sagt ausdrücklich, was der Satz gegenüber Clay NICHT liefert: O-1, Konvergenz, Nichttrivialität, alle G, Wightman, unbeschränkte Observable.
+- Kein neuer Satz, eine Redaktion. Die Historie bleibt in YM-PROOF-COMPLETE.md.
+
+**2. Lean-Neubau aus leerem Verzeichnis** (`scratchpad/repro294`, Lean 4.35.0):
+- Dateien: WeightedGrover, D271Budget, ResidualCert, TransferGap, Continuum, TheoremAChain, Recombination, FluxNecessity.
+- Axiomzeilen 6/4/12/13/22/9/4/4 = 74, alle Standardaxiome, 0 Fehler. grep sorry/axiom/admit: nur ein Kommentar.
+
+**3. Gutachten gelesen (ZITAT).** „Validation of the OpenAI Yang–Mills construction“, Yang–Mills group, 2026-11-10; https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf, sha256 8e658c00900bf723…, pdftotext.
+- Urteil (S. 1): Wightman-QFT als Skalenlimes für jede einfache kompakte G „does not prove that the infinite-volume limit is unique or that there is a mass gap“.
+- Thm 4.1: Konvergenz bei festem Volumen längs der ganzen Folge a_N. Thm 5.1: unendliches Volumen nur über Teilfolgen (Arzelà–Ascoli). §6: Phasenzerlegung, OS je Komponente, kein Clustering von S^mix.
+- §8, offene Frage 3 wörtlich: „Establish a uniform mass gap, giving exponential decay of corresponding correlations and a spectral gap in the Osterwalder–Schrader Hamiltonian.“
+- Einordnung: Das deckt sich mit D141/D291/YM-FINAL-PROOF §6. Unsere Kette liefert unter O-1 genau Frage 3. Über RECON D17 (Clustering im iterierten Limes) würde sie auch die Clustering-Lücke aus §6.2 des Gutachtens schließen. Beides BEDINGT auf O-1.
+
+**4. Prüf-Repo** yang-mills-group/YM @319ecd5 (geklont nach scratchpad/ymreview, nur gelesen).
+- `checks/AcceptanceSpec.lean` + `CombinedAcceptance.lean`: `LatticeAndScale` (u. a. finite_law, public_limit, common_coupling: β_{N,p,0} = betaRef) und `PhaseAndOS` (phase_average: ∫ Phasen = S^mix auf getrennten Wörtern; verifiedOS).
+- (E1-tok) lokalisiert in der Quelle: `submission/YM/FullVolume/Pavilion.lean:84` (`C.book.reflectedToken`), `YM/Bid/Phase.lean:54` (`opposite`: star(M A w) = M A (reflect w timeAxis)).
+- Status (E1-tok): OFFEN → EXTERN-lokalisiert. Die Form ist nicht gegen unsere Brückenanforderung abgeglichen. (B-ch), (Tok-YM) unverändert OFFEN; `phase_average` ist ein Kandidat für (B-ch), nicht geprüft.
+- Nächste Probe: `grep -n "reflectedToken" -A15 submission/YM/Book*.lean` gegen YM-FINAL-PROOF §6 (E1-tok-Wortlaut, Log Z. 769).
+
+**Urteil.** Kein Fortschritt auf O-1. Status Theorem A unverändert: nicht bewiesen; bedingt auf O-1 (+ EXTERN) in Lean geprüft.
