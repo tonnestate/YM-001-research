@@ -9775,3 +9775,40 @@ n = 1 Kernel-Lauf + sauberer Neubau. Keine blinde Rücklesung durch Subagenten (
 **DO-NOT-RE-ATTACK:**
 - „O-1 über das Ebene-0-Modell der OpenAI-Konstruktion“;
 - „Eintrittszertifikat über Peter-Weyl-Trunkierung eines festen Wilson-Gitters“ (beweist bestenfalls eine Lücke bei einem β).
+
+## D292 — Prüfung des Vorschlags „RG-Block-Kontraktion (Weg B) / Femto-Box (Weg A)“ für O-1 (2026-12-17)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Vorlage.** Ein vom Owner eingereichter Vorschlag (Herkunft: externe KI-Ausgabe) mit Lean-Modul `RGBlockContraction.lean` und zwei Regimen.
+
+**Weg B — Verdikt: Umbenennung, kein Fortschritt (Regelverstoß „keine neuen Pflichten durch Umbenennung“).**
+- Die Struktur `RGBlockContractionData` enthält als *Felder*:
+  - (i) exakte Zerlegung log Z_L = L⁴ℰ_UV + log Z_eff mit *derselben* Dichte für L und 2L;
+  - (ii) Clusterzerlegung auf Λ_{L_eff} in kontraktible und windende Polymere;
+  - (iii) |winding| ≤ L_eff⁴ e^{−L_eff}.
+- (ii)+(iii) sind (M1′)(b) mit Rate 1 je effektivem Gitterabstand. Das ist eine Massenlücke der effektiven Theorie, also genau der Inhalt von O-1. Damit ist es zirkulär, entgegen der Behauptung „ohne zirkuläre Vorwegnahme“.
+- Der Hauptsatz ist nach Annahme trivial (`ring` + `linarith`). Die Zahlenschranke 32·24⁴·e^{−24} ≈ 4·10⁻⁴ < 1/160 stimmt zwar, ist aber der triviale Teil. Die Taylor-Ordnung 6 im Entwurf scheitert, was der Vorschlag selbst einräumt.
+- (i) ist *nicht exakt*: Jeder RG-Schritt auf dem Torus erzeugt windende Polymere, also Endlichvolumen-Terme. Die Kürzung gilt nur bis auf diese.
+- Wo liegt a_*?
+  - Ist a_* schwach gekoppelt (Reichweite Balaban/OpenAI, D291), so ist die effektive Theorie nahezu frei und masselos. Windende Beiträge fallen dann nicht wie e^{−L_eff}; (iii) ist falsch.
+  - Ist a_* bei ḡ² = O(1), so gibt es keine Kontrolle (D267, D289, D291).
+- Konfidenz 0.95.
+
+**Weg A — Verdikt: WIDERLEGT (Hypothese steht im Widerspruch zur bekannten Kleinvolumen-Physik).**
+- Behauptung: In einer kleinen physikalischen Box (g(ℓ₀) klein) folge D₄ ≤ C g² < 1/160.
+- **Gegenargument:**
+  - D₄ < 1/160 erzwingt Reinheit der Transfermatrix: (μ₁/μ₀)^{2L₀} ≤ 15/32 (`purity_readout`, D287). Das heißt E₁·ℓ₀ ≥ log(32/15)/2 ≈ 0.38 für den niedrigsten angeregten Zustand.
+  - Im Femto-Universum liegen die niedrigsten Anregungen (Nullmoden-/Toron-Dynamik, elektrische Flusssektoren) bei E·L ∝ g^{2/3} → 0 für g → 0. Quelle: Lüscher, Nucl. Phys. B219 (1983); van Baal–Koller. EXTERN, aus dem Gedächtnis, Primärquelle nicht gelesen.
+  - Kleine Kopplung macht die Box also *weniger* rein. D₄ ist dort O(1).
+- Auch strukturell (eigene Rechnung, HEURISTIK): Für eine fast freie masselose Theorie trägt der volumenunabhängige Teil c von log Z (Nullmoden, Moduli-Volumen ~ log g) mit 15c zum Defekt bei.
+- Die „Spalt-Ungleichung ω ≥ 2π/L_eff“ betrifft nur Nicht-Null-Impulsmoden; die Nullmoden sind gerade das Problem.
+- Konfidenz 0.85. Residuum: Lüscher 1983 nicht im Original geprüft. Probe: Lüscher NPB 219, 233 (1983), Gl. für E_i·L.
+
+**DO-NOT-RE-ATTACK:**
+- O-1 über Femto-Box/Toron-Störungstheorie (falsche Richtung);
+- O-1 über eine Struktur, die Wicklungsabfall e^{−L_eff} als Feld enthält (Umbenennung von (M1′)(b)).
+
+**Status.** O-1 OFFEN. Theorem A NICHT BEWIESEN.
