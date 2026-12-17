@@ -9390,3 +9390,95 @@ The unresolved step is the quantitative verification of D265's residual/spectral
   - Damit trägt (O-1) jetzt **allein** die gesamte Unterscheidung zwischen gapped und masselos auf dem Gitter. Das ist kein Widerspruch, sondern macht (O-1) zur Kernaussage.
 - *Tragweite:* Die mathematischen Bausteine (Satz 24, Satz 25, D67.1) waren im Programm vorhanden. Neu sind die vollständige Formalisierung und der Nachweis, dass keine weitere Annahme gebraucht wird. Kein Fortschritt bei (O-1) oder (O-4).
 - *Urteil:* confirmed (Formalisierung/Reduktion). Konfidenz 0.94. Residuum: Satz 24 ist von Hand bewiesen, nicht in Lean; die Wilson-Normierung auf periodischen Boxen ist nicht formalisiert.
+
+## D286 — O-4: Korrelationsschranke, thermische Unterdrückung, iterierter Kontinuumslimes, OS-Spektrum (2026-12-17)
+
+**Auftrag (Owner):** O-4 mit der gleichmäßigen Lücke aus D285 angehen.
+- Kontinuumskonstruktion wiederherstellen (OpenAI-YM @3456e5e, T130, T188, B-COMPAT, T1-α).
+- 0 ≤ C_{a,j}(t) ≤ e^{−m_* t} C_{a,j}(0) mit m_* = log(32/15)/ℓ₀ herleiten.
+- Erhalt unter dem tatsächlichen Limes zeigen.
+- Verträglichkeit von periodischen Korrelationen, Vakuum, renormierten Observablen und OS-Hilbertraum zeigen.
+- `Continuum` durch die konkrete Aussage ersetzen und die Kette in Lean zertifizieren.
+- O-2 und O-3 bleiben geschlossen.
+
+**Wiederhergestellt (gelesen):**
+- T130 Thm A: (UC_m) ⇒ Einphasigkeit, spec(H) ⊂ {0} ∪ [m,∞), Wightman-Lücke.
+- T188 Satz 166 (BEDINGT auf (E1′)); Lemma 163/164; Prop 165; Hindernisse O1 und O2.
+- RECON D17: OS-Vakuumnorm ‖ψ_F‖² ≤ (1+z)⟨θF·F⟩ und Clustering im iterierten Limes über Lemma 5.3(b–d).
+- RECON D19–D22 (E1′-Audit, RP/TM, gemeinsames (O1), E1-tok).
+- B-COMPAT (OFFEN), D155-T1ALPHA (OFFEN), OBL-JOINT-O1 (OFFEN, nicht verbraucht).
+
+**Vorhersage (vor dem Lauf).** Mit D285 im Lean-Format statt D16 wird D17 neu aufgebaut:
+1. *Vakuumschranke (Gitter):* Aus C(τ) = Σ_{k≠0} c_k (μ_k/μ₀)^τ mit c_k ≥ 0 und μ_k ≤ μ₀e^{−a m_*} folgt 0 ≤ C(aτ) ≤ e^{−m_* aτ}C(0).
+   - Gilt für jede Observable mit OS-Positivität (c_k = |⟨k|ψ_F⟩|²).
+   - Renormierung ist unschädlich: Ein Faktor Z_O kürzt sich im Quotienten. Additive Konstanten fallen im zusammenhängenden Teil weg.
+   - Prior 0.95.
+2. *Thermische Unterdrückung:* z_j = Σ_{k≠0}(μ_k/μ₀)^{L_j} ≤ e^{d_j} − 1 ≤ (15/32)^{2^j}, gleichmäßig in a.
+   - Damit ist die Zustandsdichte-Hälfte von T188 O1a erledigt und Prop 165 als Gegenbeispiel ausgeschlossen.
+   - Prior 0.9.
+3. *Verträglichkeit Torus ↔ Vakuum:*
+   - Für A_kk ≥ 0 gilt A₀₀ ≤ (1+z)⟨A⟩_Torus.
+   - Für |A_kk| ≤ M gilt |⟨A⟩_Torus − A₀₀| ≤ 2Mz.
+   - Prior 0.95.
+4. *Iterierter Limes:* Die abgeschlossene Ungleichung T_t ≤ c_N T₀ + ε mit c_N → e^{−m_* t} und limsup_N ε ≤ η(p) → 0 überträgt sich auf S(t) ≤ e^{−m_* t}S(0), entsprechend für die untere Schranke.
+   - Außergitter-t über τ = ⌊t/a⌋, Faktor e^{m_* a} → 1.
+   - Prior 0.85.
+5. *OS-Seite:* Gilt ∫e^{−tλ}dν_ψ ≤ e^{−m t}ν_ψ(ℝ) für alle t ≥ 0, dann ist ν_ψ([0,m)) = 0. Eine stetige Projektion, die auf einer totalen Menge verschwindet, ist 0.
+   - Prior 0.8 (Mathlib-Maßtheorie).
+6. *Ersatz von `Continuum`:* Theorem A wird konkret als „die Spektralprojektion E([0,m_*)) von H auf Ω^⊥ ist 0“ formuliert. Bleiben werden als benannte Hypothesen, nicht als neue Pflichten:
+   - (E1′)/OS-Rekonstruktion: EXTERN (Spektralmaß-Darstellung des Limes).
+   - Gitter-Spektraldarstellung: RECON D20, BEWIESEN von Hand.
+   - Lemma 5.3(b,c) mit konvergenten Momenten: D17, Converges EXTERN.
+   - (DYADIC): Gitterzahl der Familie = 2^j·L₀ mit a·L₀ ≤ ℓ₀. Neue Verträglichkeitsbedingung; erwarteter Status OFFEN für die existenzielle Familie, als Teil des O-1-Quantors zu führen.
+   - Phasenkollaps und Lorentz: T130 Schritte 2 und 4, EXTERN bzw. von Hand.
+7. *Statusvorhersage:*
+   - T188 O2 (Hamiltonform) ist durch D285 erledigt.
+   - T1-α wird in den O-1-Quantor absorbiert (Kopplung je (N,p)).
+   - OBL-JOINT-O1 bleibt nicht verbraucht.
+   - Theorem A bleibt NICHT BEWIESEN, weil O-1 offen ist.
+
+| Ergebnis | Schluss | Nächste Aktion |
+|---|---|---|
+| 1–6 kompilieren, Standardaxiome | `Continuum` ersetzt durch konkrete Kette + benannte EXTERN-Eingaben | Manuskript §O-4 neu, Rücklesung |
+| 5 scheitert an Mathlib | OS-Schritt bleibt von Hand (T130) | genau benennen |
+| 4 braucht gemeinsame statt iterierte Schranke | OBL-JOINT-O1 würde verbraucht | als Befund melden, nicht umbenennen |
+| Gegenbeispiel zu 2 | thermischer Teil offen | WIDERLEGT eintragen |
+
+n = 1 Kernel-Lauf plus 1 sauberer Neubau. Die Rechnung ist deterministisch, Wiederholungen ändern nichts.
+
+**Ergebnis (D286).**
+- Neue Datei `formal/YM001/Continuum.lean` mit 12 Sätzen:
+  - Gitter: `vacuum_correlation_bound`, `zperp_le`, `thermal_suppression`, `torus_vacuum_compat`, `torus_vacuum_close`;
+  - Limes: `floor_mesh_tendsto`, `iterated_limit_le`, `iterated_limit_nonneg`, `lemma53_error_vanishes`, `thermal_vanishes`;
+  - OS-Seite: `laplace_gap`, `proj_zero_of_dense_span`.
+- `TheoremAChain.lean` Part V: `theoremA_concrete` ersetzt `theoremA_conditional`. Das undurchsichtige `Continuum` ist entfernt.
+  - Schluss: E_H([0,m_*))P_⊥ = 0 und ν_F([0,m_*)) = 0 sowie 0 ≤ S_F(t) ≤ e^{−m_* t}S_F(0) für alle t ≥ 0.
+- Kernel, Neubau aus leerem Verzeichnis (6 Dateien): 54 `#print axioms`-Zeilen, alle [propext, Classical.choice, Quot.sound], 0 Fehler. Kein sorry/axiom/native_decide/implemented_by/extern.
+- Korrektur während des Laufs (Inline-Refuter): Die Momentschranke B(F) wurde zu B(F,t), weil die Gleichmäßigkeit in t nicht belegt war. Danach erneut kompiliert, Standardaxiome.
+- Vorhersagen 1–6 bestätigt. Punkt 5 ging in Mathlib durch (`setIntegral_ge_of_const_le`, `ContinuousLinearMap.ext_on`).
+- Status:
+  - T188-O2 erledigt; T1-α UEBERHOLT (in den O-1-Quantor verschoben); O1a-Zustandsdichte erledigt; B-COMPAT(ii) T1–T3 bis auf EXTERN erledigt.
+  - (DYADIC) als Bestandteil (i′) von B-COMPAT eingetragen: kein neuer Knoten, ungerader Anteil(l)·a ≤ ℓ₀, OFFEN.
+  - Registry: neuer Ergebnisknoten D286-O4CONC (BEDINGT).
+- Blinde Rücklesung `formal/READBACK-D286.md`:
+  - Die Rate ist hergeleitet; die Limesordnung ist iteriert; keine Hypothese behauptet die Lücke.
+  - Ausgewiesen: (O-1) ist selbst eine Lückenaussage in endlichem Volumen auf der Skala L₀, die Kette transportiert sie.
+  - Nicht-Leerheit nur trivial. Die Bindung P ↔ H steckt in hP (EXTERN).
+
+**Urteil.** CONFIRMED als Formalisierung und Reduktion: O-4 enthält keine dynamische Abschätzung mehr. Bleiben:
+- (DYADIC) (OFFEN);
+- (E1′) mit Einphasigkeit (EXTERN/BEDINGT);
+- OS-Rekonstruktion, Spektralsatz, Wightman/Lorentz (Standard, EXTERN, nicht in Mathlib);
+- D20 und Lemma 5.3 (von Hand);
+- (AVG_G) für G ≠ SU(2).
+
+Theorem A bleibt NICHT BEWIESEN, (O-1) OFFEN.
+
+**Refuter (inline).**
+- *Umbenennung?* Nein. (DYADIC) ist die Konkretisierung der im E1′-Audit schon festgestellten Lücke „dyadic site counts not guaranteed“ und hängt an B-COMPAT. Entfernt bzw. erledigt wurden T1-α, T188-O2 und die Zustandsdichte-Hälfte von O1a.
+- *Zirkularität?* Keine Hypothese setzt Clustering oder Lücke voraus. Die Lücke stammt aus (O-1) + TransferRep.
+- *Gegenbeispiele:*
+  - Freies masseloses Feld bzw. Maxwell: S(t) fällt polynomial, also muss (O-1) scheitern. Das ist konsistent mit `maxwell_excludes`.
+  - Prop 165 (H = 0 ⊕ mI_N): ausgeschlossen durch `thermal_suppression`, weil Z_⊥ dort mit N(a) wächst.
+- *Schwäche:* Nur triviale Nicht-Leerheit. Die Spektralbindung von P liegt in der EXTERN-Hypothese hP.
+- *Urteil:* confirmed (Reduktion), Konfidenz 0.88. Residuum: Lemma 5.3/D20 nicht in Lean; ob 3456e5e eine dyadische Familie zulässt, ist ungeprüft.

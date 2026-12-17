@@ -6764,7 +6764,7 @@
       "type": "OBLIGATION",
       "status": "OFFEN",
       "label": "A and B-EXT concern the same theory",
-      "statement": "(i) A-sequence (fixed p, pair L_p,2L_p, tuned endpoints) covered conditionally (Lemma 13.24/14.31/14.32); (ii) transfer of the gap from Q4 to the infinite-volume theory of Thm 6.1 (subsequence-dependent S); (iii) phase xi. (ii) is the continuum transfer (T) of D80: T1 lattice gap uniform in volume along Thm 6.1 subsequence, T2 clustering => spectral gap via OS (standard), T3 same coupling sequence and phase. D155: Thm-6.1-Familie ist pro Volumen getunt (Z. 2353); §15-Lücke gilt bei fester Kopplung β_{N,p}(0) ⇒ (T1-α): Thm 6.1 auf Familie fester Kopplung (verstellte Endpunkte |s| ≤ 0.0074) anwenden, Endpunktfreiheit im Beweis prüfen.",
+      "statement": "(i) A-sequence (fixed p, pair L_p,2L_p, tuned endpoints) covered conditionally (Lemma 13.24/14.31/14.32); (ii) transfer of the gap from Q4 to the infinite-volume theory of Thm 6.1 (subsequence-dependent S); (iii) phase xi. (ii) is the continuum transfer (T) of D80: T1 lattice gap uniform in volume along Thm 6.1 subsequence, T2 clustering => spectral gap via OS (standard), T3 same coupling sequence and phase. D155: Thm-6.1-Familie ist pro Volumen getunt (Z. 2353); §15-Lücke gilt bei fester Kopplung β_{N,p}(0) ⇒ (T1-α): Thm 6.1 auf Familie fester Kopplung (verstellte Endpunkte |s| ≤ 0.0074) anwenden, Endpunktfreiheit im Beweis prüfen. [D286: (ii)/(T) T1–T3 durch theoremA_concrete (Lean) bis auf OS/Spektralsatz/Converges (EXTERN), D20/Lemma 5.3 (von Hand) erledigt; neu benannt als Bestandteil (i′) (DYADIC): Gitterzahl des (N,p)-Torus = 2^j·L₀ mit a·L₀ ≤ ℓ₀ (ungerader Anteil(l)·a ≤ ℓ₀), in 3456e5e existenziell, OFFEN; (iii) Phase ξ BEDINGT auf (E1′).]",
       "deps": [
         "B-EXT",
         "D148-R2"
@@ -6937,9 +6937,9 @@
     {
       "id": "D155-T1ALPHA",
       "type": "OBLIGATION",
-      "status": "OFFEN",
+      "status": "UEBERHOLT",
       "label": "T1-alpha: Uebertrag auf Familie fester nackter Kopplung W'",
-      "statement": "Chain D80 uses FIXED bare coupling beta_{N,p}(0) on all volumes, but R2 only makes volume p unshifted; larger volumes carry the shifted branch (offset |s|<=0.0074 not vanishing as p'->inf). Open: Prop. 5.8 / Lemmas 15.1-15.6 uniform for endpoints in a fixed subinterval of J (expected, not executed). T1-beta (uniform continuity of gap in coupling) not to be pursued.",
+      "statement": "Chain D80 uses FIXED bare coupling beta_{N,p}(0) on all volumes, but R2 only makes volume p unshifted; larger volumes carry the shifted branch (offset |s|<=0.0074 not vanishing as p'->inf). Open: Prop. 5.8 / Lemmas 15.1-15.6 uniform for endpoints in a fixed subinterval of J (expected, not executed). T1-beta (uniform continuity of gap in coupling) not to be pursued. [D286: für die D285/D286-Kette gegenstandslos — sie läuft je (N,p) bei der festen Familienkopplung β_{N,p} auf allen Hilfsboxen; die Forderung wandert in den Quantor von (O-1) (iterierte Form R3entry).]",
       "deps": [
         "D154-R2CLOSE",
         "B-COMPAT"
@@ -11527,6 +11527,20 @@
         "D263-REJ-OPEN"
       ],
       "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D286-O4CONC",
+      "type": "THEOREM",
+      "status": "BEDINGT",
+      "label": "O-4 konkret (Lean theoremA_concrete): (O-1) iteriert + TransferRep + (DYADIC) ⇒ 0 ≤ C(t) ≤ e^{−m_* t}C(0) auf dem Gitter, Z_⊥ ≤ (15/32)^{2^j}, Erhalt im iterierten Limes lim_p lim_N, E_H([0,m_*))P_⊥ = 0 im OS-Raum; m_* = log(32/15)/ℓ₀",
+      "statement": "BEDINGT auf: (O-1) (OFFEN), TransferRep (EXTERN/T143 Satz 24), (DYADIC) (OFFEN, B-COMPAT(i′)), D20-Spektralform und Lemma 5.3(b,c) (von Hand), Converges/(E1′)/OS-Rekonstruktion/Spektralsatz (EXTERN). Verbraucht OBL-JOINT-O1 nicht. Theorem A zusätzlich: Einphasigkeit (T130 Schritt 2), Wightman/Lorentz (Schritt 4), (AVG_G). Theorem A NICHT BEWIESEN.",
+      "deps": [
+        "B-COMPAT",
+        "D155-T1ALPHA",
+        "OBL-JOINT-O1",
+        "D153-TCHAIN"
+      ],
+      "file": "formal/YM001/Continuum.lean"
     }
   ]
 }

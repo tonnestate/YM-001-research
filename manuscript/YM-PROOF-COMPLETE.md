@@ -3,7 +3,7 @@
 - Research Author: Björn Tonn
 - AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
 - Formal Verification: Lean 4
-- Stand: 2026-12-17 (D283, D284, D285). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`.
+- Stand: 2026-12-17 (D283–D286). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`, `formal/YM001/Continuum.lean`.
 
 > **STATUS: THEOREM A IST NICHT BEWIESEN.**
 > Dieses Dokument enthält (1) alles, was in YM-001 tatsächlich bewiesen ist, mit Beweis,
@@ -11,6 +11,12 @@
 > **D284/D285:** Die früheren offenen Aussagen (O-3) und (O-2) sind jetzt Lean-Sätze (`uniform_physical_gap`).
 > Offen bleiben nur (O-1) und (O-4). Dazu kommt eine **angenommene physikalische Eingabe**: die Transferdarstellung der
 > Wilson-Zustandssumme (T143 Satz 24; EXTERN Lüscher 1977, Osterwalder–Seiler 1978). Sie ist in Lean Hypothese, nicht Satz.
+>
+> **D286:** Die undurchsichtige Aussage `Continuum` (O-4) ist ersetzt durch den Lean-Satz `theoremA_concrete`.
+> - Aus der Lücke folgen die Gitterschranke 0 ≤ C(t) ≤ e^{−m_* t}C(0), die thermische Unterdrückung, der iterierte Kontinuumslimes und die OS-Spektralaussage E_H([0,m_*))P_⊥ = 0.
+> - OS-Rekonstruktion, Spektralsatz, die Konvergenz der externen Konstruktion, Lemma 5.3 und die Gitter-Spektralform gehen als **benannte Hypothesen** ein. Sie sind EXTERN oder von Hand bewiesen, nicht in Lean.
+> - (O-4) ist damit nicht geschlossen, sondern auf benannte, nicht-dynamische Verträglichkeitseingaben reduziert (siehe 3.8 und §4).
+>
 > Lean prüft, dass diese genügen. Lean prüft nicht, dass sie wahr sind.
 
 Status-Labels (Projektstandard): **BEWIESEN** (Lean ohne `sorry`/Zusatzaxiome oder nachvollzogene Herleitung),
@@ -29,8 +35,10 @@ und deren Hamiltonoperator spec(H) ⊆ {0} ∪ [m, ∞) für ein m > 0 hat.
 
 ```
 Theorem A
-  ⇐ (O-4) Continuum:  gleichmäßige Gitterlücke ⇒ Theorem A
-                      [B-COMPAT(ii), T1-α, (O1), (E1′); für G ≠ SU(2) zusätzlich (AVG_G)]
+  ⇐ Wightman/Lorentz-Schritt und Phasenidentifikation (T130 Schritte 2, 4; von Hand/EXTERN); für G ≠ SU(2) (AVG_G)
+  ⇐ theoremA_concrete: E_H([0,m_*))P_⊥ = 0 und 0 ≤ S_F(t) ≤ e^{−m_* t}S_F(0)      [BEWIESEN, Lean, D286]
+       unter: (E1′)/OS-Rekonstruktion + Spektralsatz, Converges (EXTERN); D20-Spektralform, Lemma 5.3 (von Hand);
+              (DYADIC) Gitterzahl 2^j·L₀, a·L₀ ≤ ℓ₀ (OFFEN, B-COMPAT)
        ⇐ gleichmäßige Gitterlücke (in Gitterabstand a und Volumen L)
             Route II (D-Serie, in Lean formalisiert):
               ⇐ uniform_physical_gap: E_k − E_0 ≥ log(32/15)/ℓ₀ für alle a, alle L_j = 2^j L₀   [BEWIESEN, Lean, D284]
@@ -108,7 +116,7 @@ Nach zwei Schritten ist wD₂ ≤ 75³·wD₀⁴ ≤ 75·(75·(1/160)²)² < log
   Die Zweischrittschranke schließt also nicht ohne einen Einstieg dieser Größenordnung; die Schwelle 1/160 trägt Last. (Kein Notwendigkeitsbeweis, siehe Abschnitt 6.)
 - **Maxwell** (`maxwell_excludes`) scheitert korrekt; **U(1) bei starker Kopplung** besteht korrekt (siehe 3.1).
 
-### 3.5 Die Bedingungskette (BEWIESEN, Lean `theoremA_conditional`, Fassung D285)
+### 3.5 Die Bedingungskette (BEWIESEN, Lean `theoremA_conditional`, Fassung D285) — [D286-R: `theoremA_conditional` ersetzt durch `theoremA_concrete`, siehe 3.8]
 
 Θ indiziert den Cutoff: Gitterabstand a(θ), Einstiegsbox L₀(θ) mit a(θ)·L₀(θ) ≤ ℓ₀, Wilson-Funktion Z_θ
 (feste Kopplung, dieselbe Funktion auf allen Boxen und in allen Richtungen).
@@ -116,8 +124,9 @@ Gilt **für alle θ** (O-1) und die Transferdarstellung auf allen periodischen B
 und gilt (O-4), dann gilt Theorem A. Es gibt keine Hypothese `GroverStep` und keine Hypothese `GapCriterion` mehr.
 *Fassung D284 (überholt):* ~~Gelten für alle θ (O-1), (O-2) und die Transferdarstellung …~~ [D285-R: (O-2) hergeleitet, 3.7.]
 (O-4) erhält als Prämisse die **konkrete** Spektralaussage aus 3.6, keine undurchsichtige Aussage.
-Nur `TheoremA` selbst ist in Lean undurchsichtig, weil Mathlib weder Wilson-Maß noch OS-Rekonstruktion kennt
-(`formal/OBLIGATIONS.md` F1–F3).
+~~Nur `TheoremA` selbst ist in Lean undurchsichtig, weil Mathlib weder Wilson-Maß noch OS-Rekonstruktion kennt
+(`formal/OBLIGATIONS.md` F1–F3).~~ [D286-R: Es gibt keine undurchsichtige Aussage mehr. Die Schlussfolgerung ist die konkrete
+OS-Spektralaussage aus 3.8. Wilson-Maß und OS-Rekonstruktion gehen weiterhin nur über die Zahlen und Maße ein, die sie liefern.]
 
 *Fassung D283 (überholt):* ~~(O-3) `GapCriterion` als undurchsichtige Aussage „Defekt < log(450/449) ⇒ UniformLatticeGap“~~
 [D284-R: durch den Satz `uniform_physical_gap` ersetzt.]
@@ -215,6 +224,55 @@ Transferdarstellung auf allen positiven ganzzahligen Boxen in allen Richtungen u
 gemeinsam erfüllbar, der Satz ist nicht leer. Zur Physik sagt diese Kontrolle nichts.
 Der Quantor über *positive ganzzahlige* Seiten ist nötig: Bei Seite 0 wäre Σμ⁰ nicht summierbar und die Hypothese unerfüllbar.
 
+### 3.8 O-4 konkret: von der gleichmäßigen Transferlücke zum OS-Spektrum (BEWIESEN unter benannten Eingaben; Lean `Continuum`, `theoremA_concrete`, D286)
+
+**Rahmen (wiederhergestellt, EXTERN).** Die Konstruktion OpenAI-YM @3456e5e (T130, RECON D17/D19) ist wie folgt aufgebaut:
+- Wilson-Familie auf kubischen 4-Tori mit l = period(p)·denominator(N) Plätzen, Gitterabstand a_N = 1/denominator(N) und Kopplung β = C.beta N p.
+- `Converges`: Geglättete Tokenwörter an paarweise verschiedenen Punkten konvergieren **iteriert**, zuerst N → ∞ bei festem p, dann p → ∞ entlang `volumeOrder`, gegen S^mix.
+- Es wird keine Massenlücke behauptet. OS-Positivität, Phasenstruktur und θ-Abschluss sind (E1′); E1-tok ist nach Reparatur BEWIESEN (D22).
+
+**Getrennt zu halten.**
+- *Angenommene physikalische Transferdarstellung:* `TransferRep` (T143 Satz 24, RECON D20; EXTERN Lüscher, OS).
+- *Zertifizierte spektrale Implikation:* alles, was in Lean aus ihr folgt (`uniform_physical_gap`, `thermal_suppression`, unten 1–5).
+
+Sei F ein Tokenwort mit Zeitträger in [ε, s] (OS-Halbraum), ψ_F = GΩ sein Transferrepräsentant und m_* = log(32/15)/ℓ₀.
+
+1. **Gitterschranke (Lean `vacuum_correlation_bound`).**
+   - Die zusammenhängende Vakuumkorrelation hat die Spektralform C(τ) = Σ_{k≥1} c_k (μ_k/μ₀)^τ mit c_k = |⟨k|ψ_F⟩|² ≥ 0 (RECON D20; von Hand BEWIESEN).
+   - Mit μ_k ≤ μ₀e^{−a m_*} (`uniform_physical_gap`) gilt **0 ≤ C_{a,j}(aτ) ≤ e^{−m_* aτ} C_{a,j}(0)**, gleichmäßig in a, j und F.
+   - *Renormierte Observable:* Ein Faktor Z_O kürzt sich im Quotienten C(t)/C(0). Additive Konstanten fallen im zusammenhängenden Teil weg. Mischung ist eine Linearkombination von Wörtern, und c_k ≥ 0 bleibt für das gemischte ψ gültig. Die Schranke braucht keine Operatornorm, gilt also auch für Krümmungstoken mit ‖A‖ ~ a^{−k}.
+2. **Thermische Unterdrückung (Lean `zperp_le`, `thermal_suppression`).**
+   - Auf dem Würfel der Seite L_j = 2^j L₀ gilt Z_⊥ = Σ_{k≥1}(μ_k/μ₀)^{L_j} ≤ e^{d_j} − 1 ≤ (15/32)^{2^j}, gleichmäßig in a.
+   - Das ist die Zustandsdichte-Hälfte von T188 (O1a). Prop 165 (Lücke ohne Kontrolle von Z_⊥) ist damit für diese Familie ausgeschlossen.
+3. **Periodische Korrelationen ↔ Vakuum (Lean `torus_vacuum_compat`, `torus_vacuum_close`).**
+   - Für diagonale Observable mit A_kk ≥ 0 gilt A₀₀ ≤ (1+Z_⊥)⟨A⟩_Torus. Für |A_kk| ≤ M gilt |⟨A⟩_Torus − A₀₀| ≤ 2M·Z_⊥.
+   - Für die Zweipunktfunktion der Tokenwörter wird Lemma 5.3(b,c) des Hauptmanuskripts benutzt (RECON D17; von Hand BEWIESEN): |T_t − V_t| ≤ Z_⊥·B(F,t) + √(Z_⊥·B(F,t)).
+   - Die Momentschranke B(F,t) ist die endliche iterierte limsup der Momente bei festem F und t, die `Converges` liefert. Gleichmäßigkeit in t wird nicht angenommen. Das ist **nicht** die gemeinsame Schranke OBL-JOINT-O1, die weiterhin nicht verbraucht wird.
+4. **Erhalt im tatsächlichen Limes (Lean `floor_mesh_tendsto`, `iterated_limit_le`, `iterated_limit_nonneg`, `lemma53_error_vanishes`, `thermal_vanishes`).**
+   - Kontinuumszeit t wird auf dem Gitter als τ = ⌊t/a⌋ gelesen; a⌊t/a⌋ → t.
+   - Eventuell in N gilt T_t ≤ e^{−m_* a⌊t/a⌋}T_0 + η_0(p) + η_t(p) und T_t ≥ −η_t(p), mit η_t(p) = ζ(p)B(F,t) + √(ζ(p)B(F,t)) und ζ(p) = (15/32)^{Λ(p)} → 0. Dabei ist Λ(p) = L_p/ℓ₀ ≤ 2^j wegen a·L₀ ≤ ℓ₀.
+   - Abgeschlossene Ungleichungen überleben lim_p lim_N. Also gilt **0 ≤ S_F(t) ≤ e^{−m_* t}S_F(0) für alle t ≥ 0**, in der Limesordnung der externen Konstruktion.
+5. **OS-Hilbertraum (Lean `laplace_gap`, `proj_zero_of_dense_span`).**
+   - Nach OS-Rekonstruktion und Spektralsatz (EXTERN) gilt S_F(t) = ⟨ψ_F, e^{−tH}P_⊥ψ_F⟩ = ∫e^{−tλ}dν_F.
+   - Aus 4 folgt ν_F([0,m_*)) = 0, also E_H([0,m_*))P_⊥ψ_F = 0.
+   - {ψ_F} ist total, daher **E_H([0,m_*))P_⊥ = 0, d. h. spec(H) ∩ (0, m_*) = ∅ auf Ω^⊥.**
+
+**Lean-Satz `theoremA_concrete`.**
+- *Hypothesen:*
+  - (O-1) in iterierter Form `R3entry`: für jedes p eventuell in N, bei der Kopplung der Familie;
+  - `TransferRep`;
+  - (DYADIC) `hspec`, `hΛ`;
+  - D20-Spektralform `hV`;
+  - Lemma 5.3 `hL53`;
+  - `Converges` `hconvN`/`hconvp`;
+  - OS/Spektralsatz `hOS`, `hint`, `hP`, `hD`.
+- *Schluss:* P = 0 sowie ν_F([0,m_*)) = 0 und 0 ≤ S_F(t) ≤ e^{−m_* t}S_F(0) für alle F und alle t ≥ 0.
+- *Was Theorem A darüber hinaus braucht:*
+  - Einphasigkeit bzw. Eindeutigkeit des Vakuums der ausgewählten Phase: T130 Schritt 2 und T188 Satz 166, BEDINGT auf (E1′).
+  - Wightman-Rekonstruktion und Lorentz-Lücke: T130 Schritt 4, Standard, EXTERN.
+  - Nichttrivialität und alle G: (AVG_G) für G ≠ SU(2).
+  - Diese Schritte sind nicht formalisiert.
+
 ## 4. Die offenen Aussagen (ursprünglich vier; seit D285 nur noch O-1 und O-4)
 
 ### (O-1) R3entry — Einstieg auf der physikalischen Trajektorie — OFFEN (trägt seit D284 die Gleichmäßigkeit in a)
@@ -256,18 +314,29 @@ Das Volumen-Kriterium ist das 4D-Gegenstück von [O3] prop:criterion (Manuskript
 in d = 4 unbewiesen. Es muss Reflexionspositivität und Schachbrettstruktur nutzen: Das Zwei-Niveau-Gegenbeispiel
 `cex_R1`/`cex_R2` zeigt, dass Vergleichsschranken allein bei wachsendem Volumen nicht genügen.
 
-### (O-4) Continuum — von der gleichmäßigen Gitterlücke zu Theorem A — OFFEN
+### (O-4) Continuum — von der gleichmäßigen Gitterlücke zu Theorem A — OFFEN, seit D286 auf benannte Verträglichkeitseingaben reduziert
 
-**Aussage.** Aus der in a und L gleichmäßigen Gitterlücke folgt Theorem A.
-**Bestandteile.**
-- **B-COMPAT(ii)**: Übertragung der Lücke von der Q₄-Folge auf die unendlich-Volumen-Theorie von Satz 6.1
-  (teilfolgenabhängiges S) — OFFEN.
-- **T1-α** (D155): Die Kette D80 benutzt feste nackte Kopplung auf allen Volumina, R2 hält aber nur Volumen p unverschoben;
-  größere Volumina tragen den verschobenen Ast (|s| ≤ 0.0074, verschwindet nicht für p′ → ∞) — OFFEN.
-- **(O1)** Spur- und Vakuumnormklausel bzw. externe Konstruktion für unendliche Zeiten — OFFEN (iterierte Form BEDINGT).
-- **(E1′)** externe Konstruktion — EXTERN, Lean-Repository nicht neu gebaut.
-- **(AVG_G)** nur für G ≠ SU(2); Maßklausel BEWIESEN (T202), Rest OFFEN.
-§5–§6 des Hauptmanuskripts (T188) beweisen die Implikationen modulo dieser Bestandteile.
+**Aussage (D286, konkret).** `theoremA_concrete` (3.8) ersetzt `Continuum`. Was davon erledigt ist und was bleibt:
+- **Erledigt durch D285/D286:**
+  - **T188 O2** (Lücke für die isotrope Wilson-Transfermatrix der Familie): `uniform_physical_gap` gilt bei der Kopplung der Familie selbst.
+  - **T1-α** (D155): Die Kette läuft je (N,p) bei *einer* festen Kopplung β_{N,p} auf allen Hilfsboxen bis zum Torus. Der verschobene Ast anderer Volumina tritt nicht auf. Die Forderung wandert in den Quantor von (O-1): Einstieg bei β_{N,p}, für jedes p eventuell in N.
+  - **O1a, Zustandsdichte-Teil** (Prop 165): `thermal_suppression`.
+  - **B-COMPAT(ii)/(T)**:
+    - T1 (gleichmäßige Gitterlücke entlang der Teilfolge) folgt aus (O-1).
+    - T2 (Clustering ⇒ Spektrallücke via OS) ist in Lean bis auf OS-Rekonstruktion und Spektralsatz (EXTERN) bewiesen.
+    - T3 (gleiche Kopplung) ist durch die (N,p)-Form erfüllt.
+  - **(O1)-Vakuumnormklausel:** In iterierter Form genügt sie (D17). OBL-JOINT-O1 (gemeinsame sup_{a,L}) wird weiterhin **nicht** verbraucht.
+- **Bleibt (Bestandteile, keine neuen Pflichten):**
+  - **(DYADIC) → B-COMPAT(i′):** Die Gitterzahl des (N,p)-Torus muss 2^j·L₀ mit a·L₀ ≤ ℓ₀ sein, also ungerader Anteil(l_{N,p})·a_N ≤ ℓ₀.
+    - Das gilt, wenn period und denominator Zweierpotenzen sind.
+    - In 3456e5e sind beide existenziell (RECON E1′-Audit: „dyadic site counts not guaranteed“). OFFEN.
+  - **(E1′)** inklusive OS-Positivität jeder Phase und Phasenstruktur: EXTERN, Repository nicht neu gebaut.
+  - **Phase ξ / B-COMPAT(iii):** Einphasigkeit (T130 Schritt 2) BEDINGT auf (E1′).
+  - **Lemma 5.3(b,c)** und **D20-Spektralform:** von Hand BEWIESEN, nicht in Lean.
+  - **(AVG_G)** nur für G ≠ SU(2); Maßklausel BEWIESEN (T202), Rest OFFEN.
+- **Dynamisch offen ist nur (O-1).** O-4 enthält keine dynamische Abschätzung mehr. Es bleiben Verträglichkeit (DYADIC), die externe Konstruktion (E1′) und Standardsätze (OS, Spektralsatz, Wightman), die in Mathlib fehlen.
+
+*Fassung vor D286 (überholt):* ~~Aus der in a und L gleichmäßigen Gitterlücke folgt Theorem A; Bestandteile B-COMPAT(ii), T1-α, (O1), (E1′), (AVG_G), alle OFFEN/EXTERN.~~ [D286-R: siehe oben.]
 
 ## 5. Ausgeschlossene Wege (DO-NOT-RE-ATTACK)
 
@@ -330,17 +399,29 @@ Volltext: `formal/READBACK-D285.md` (blind, nur kommentarfreier Code).
 - `satz25_tsum` (Grenzwert) und die Arithmetik in `rect_step_seq` sind nach Auditor korrekt.
 - `theoremA_conditional` bleibt Modus ponens; der gesamte Inhalt von Theorem A über das Gitter hinaus liegt in (O-4).
 
+### 6.4 Rücklesung D286 (`Continuum`, `theoremA_concrete`; `formal/READBACK-D286.md`)
+
+Die Rücklesung wurde blind gemacht: auf Lean ohne Kommentare, ohne Kernel-Lauf. Sie lag vor der Änderung B(F) → B(F,t). Diese Änderung schwächt die Hypothese nur ab.
+- **Rate hergeleitet, nicht angenommen:** 15/32 = 75·(1/160), über chain_seq → purity_readout → root_le → ratio_exp. ℓ₀ geht nur über a·L₀ ≤ ℓ₀ ein.
+- **Limesordnung:** zuerst N bei festem p, dann p. Es wird keine gemeinsame Schranke in (N,p) angenommen. OBL-JOINT-O1 bleibt unverbraucht.
+- **Keine Hypothese behauptet Lücke, Clustering oder ν_F([0,m)) = 0 direkt.**
+- **Teil-Zirkularität (offen ausgewiesen):** (O-1) `R3entry` ist selbst schon eine Lückenaussage in endlichem Volumen auf der Skala L₀. Nach purity_readout gilt (λ₁/λ₀)^{L₀} ≤ e^{1/160} − 1. Die Kette überträgt diese Lücke auf alle größeren Volumina und durch den Limes; sie erzeugt sie nicht. Das bestätigt den D285-Befund: (O-1) trägt die gesamte dynamische Last.
+- **Nicht-Leerheit nur trivial:** Z = 0, μ = δ₀, c = 0, ν = 0, P = 0. Ein nichttriviales Modell, das alle Hypothesen erfüllt, liefert der Text nicht.
+- **Lesart von P = 0:** Iio(m_*) enthält 0. P = 0 ist eine Lückenaussage nur, weil ν_F nach hP das Spektralmaß von P_⊥ψ_F ist, also des Sektors orthogonal zum Vakuum; V lässt den Term n = 0 aus. Die Bindung von P an H steckt allein in hP (EXTERN: OS-Rekonstruktion und Spektralsatz). Aus hP und Dichte folgt P = 0 rein linear-algebraisch.
+- **Urteil der Rücklesung:** BEDINGT („research“: tragfähige bedingte Reduktion, kein Beweis einer Massenlücke), Konfidenz 0.85.
+
 ## 7. Reproduzieren
 
 ```bash
 F=/root/fruits/research/YM-001/formal; B=$F/.build; mkdir -p $B/YM001
 cd /opt/lean-mathlib; export PATH=/opt/lean/lean-4.35.0-linux/bin:$PATH
 export LEAN_PATH=$B:$(lake env printenv LEAN_PATH)
-for m in WeightedGrover ResidualCert D271Budget TransferGap; do
+for m in WeightedGrover ResidualCert D271Budget TransferGap Continuum; do
   lean --root=$F -o $B/YM001/$m.olean $F/YM001/$m.lean
 done
 lean --root=$F $F/YM001/TheoremAChain.lean
 # erwartet: sieben Zeilen "depends on axioms: [propext, Classical.choice, Quot.sound]", keine Fehler
+# (D286, Neubau aus leerem Verzeichnis, alle sechs Dateien: 54 solche Zeilen, 0 Fehler)
 ```
 Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17.
 
@@ -350,6 +431,7 @@ Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17
   Einstiegsimplikationen, die Grover-Schritte aus Satz 25 (3.7) und die gleichmäßige Transferlücke (3.6).
   Die beiden letzten sind BEDINGT auf die Standard-Transferdarstellung. Dazu kommt die Bedingungskette in Lean.
 - **Angenommene physikalische Eingabe:** Transferdarstellung der Wilson-Zustandssumme (T143 Satz 24, EXTERN).
-- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe, (O-4) Kontinuumsübertragung.
+- **D286:** Für O-4 sind in Lean bewiesen: die Gitterschranke 0 ≤ C(t) ≤ e^{−m_* t}C(0), die thermische Unterdrückung, der Erhalt im iterierten Limes und die OS-Spektralaussage E_H([0,m_*))P_⊥ = 0 (`theoremA_concrete`). Benannte Eingaben: OS/Spektralsatz/Converges (EXTERN), D20 und Lemma 5.3 (von Hand), (DYADIC) (OFFEN).
+- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe; das ist die einzige dynamische Aussage. (O-4) ist reduziert auf (DYADIC), (E1′) mit Einphasigkeit, den Wightman/Lorentz-Schritt und (AVG_G); siehe §4.
   ~~(O-3) 4D-Volumenkriterium~~ [D284-R: eliminiert]. ~~(O-2) Schrittungleichungen (ZITAT)~~ [D285-R: eliminiert].
 - **Theorem A: NICHT BEWIESEN.**
