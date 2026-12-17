@@ -9812,3 +9812,24 @@ n = 1 Kernel-Lauf + sauberer Neubau. Keine blinde Rücklesung durch Subagenten (
 - O-1 über eine Struktur, die Wicklungsabfall e^{−L_eff} als Feld enthält (Umbenennung von (M1′)(b)).
 
 **Status.** O-1 OFFEN. Theorem A NICHT BEWIESEN.
+
+## D293 — Lässt sich 4D aus 3D ableiten? Prüfung an arXiv:2201.03487 (CCHS, YMH in 3D) (2026-12-17)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Hypothese (Owner-Frage).** Aus dem 3D-Resultat lässt sich ein 4D-Beweis ableiten. Prior 0.05.
+
+**Primärquelle gelesen (alphaXiv-Volltext, v2 vom 15.04.2024).**
+- **S. 3:** „the construction of the pure YM measure in d = 3 … even in finite volume, is open.“
+- **S. 7–8:** Offen sind ein invariantes Maß und das Überleben des Prozesses für alle Zeiten („we do not even know how to show the weaker statement that the Markov process survives for all times“). ℝ³ ist „entirely open“.
+- **Remark 2.1 (S. 14–15):** Der Zustandsraum „would not support the Gaussian free field in dimension d ≥ 4 … the results of all subsequent sections break down badly in d ≥ 4.“
+- **§5:** Die Subkritikalität ist wesentlich (deg Rauschen −5/2−κ in d = 3). In d = 4 ist YM skalierungskritisch, und Regularitätsstrukturen greifen nicht.
+
+**Urteil.** FALSIFIED (Konfidenz 0.95; direkte Zitate der Autoren).
+- Weder liefert die Arbeit das 3D-Maß noch eine Lücke, noch überträgt sich die Methode auf 4D.
+- Die O-1-Wand (IR, ḡ² = O(1) bzw. g²ℓ = O(1)) steht in 3D unverändert.
+- Ein 3D-Port der eigenen Kette wäre eine Umformulierung ohne neue Aussage über 4D-Dynamik (Gate „no reformulations“). Er wird nicht gebaut.
+
+**DO-NOT-RE-ATTACK:** 4D aus 3D-stochastischer Quantisierung ableiten.
