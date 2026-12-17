@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1045 nodes, 1402 dependency edges. Status counts: BEWIESEN 541, BEDINGT 173, OFFEN 116, WIDERLEGT 53, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1047 nodes, 1403 dependency edges. Status counts: BEWIESEN 541, BEDINGT 174, OFFEN 116, WIDERLEGT 54, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -1254,3 +1254,5 @@ graph LR
 | D287-ALLPER | THEOREM | BEDINGT | BEDINGT auf (O-1) (OFFEN) und TransferFamily (EXTERN/T143 Satz 24, RECON D20, alle Perioden) sowie die D286-Eingaben (D20-Spektralform, Lemma 5.3, Converges/(E1′)/OS/Spektralsatz). Beweis: RECON D16.1 (Monotonie der Dichte) + Zwei-Term-Teleskop + D285-Kette. Theorem A NICHT BEWIESEN. | D286-O4CONC, B-COMPAT | formal/YM001/Continuum.lean |
 | D288-HALFPER | THEOREM | BEDINGT | BEDINGT auf (O-1) (OFFEN), TransferFamily (EXTERN/T143 Satz 24), hT = D20-Spektralform des periodischen Korrelators mit a_kl = \|A_kl\|², d_k = A_kk (von Hand), ‖A‖ ≤ M gleichmäßig im Cutoff, Converges/(E1′)/OS/Spektralsatz (EXTERN). Keine Clusterannahme. Dyadisch. Unbeschränkte Token weiter über Lemma 5.3/D17. Owner-Vorschlag D288. Theorem A NICHT BEWIESEN. | D287-ALLPER, D286-O4CONC, B-COMPAT | formal/YM001/Continuum.lean |
 | D288-BOUNDED | theorem | BEDINGT | Unter TransferFamily, R3entry (O-1), D20-Spektralform hT und ‖A‖≤M: thermischer Anteil bei halber Periode ≤ exp[(1/75)(15/32)^{2^j}]−1 (S₁), \|C_per−C_vac\| ≤ 6M²ε, daraus P=0 und S_F(t) ≤ e^{−m_* t}S_F(0). Lemma 5.3 als Hypothese entfällt für beschränkte Observable; Converges/OS EXTERN. | D287-ALLPER, D286-O4CONC | formal/YM001/TheoremAChain.lean |
+| D290-RECOMB | theorem | BEDINGT | Spektralträger ⊆ [m,∞) ⇒ C(τ+s) ≤ e^{−ms}C(τ); markierte Abschätzung \|C_{j+1}−C_j\| ≤ K ε_j mit Σε<0.012 ⇒ Limes existiert und erbt Abklingen. Markierte Abschätzung ist Hypothese; Negativkontrolle marked_not_from_gap: sie folgt nicht aus D285-Daten je Gitter. | D288-BOUNDED | formal/YM001/Recombination.lean |
+| D291-ENTRYRED | claim | WIDERLEGT | Widerlegt an der OpenAI-Konstruktion 3456e5e: Ebene 0 schwach gekoppelt (β̄ ≳ e^14), effektive Wirkung + Polymere (kein Wilson-Modell), Volumen L_p unbeschränkt, kein RG-Schritt über der Einheitsskala. Finites Eintrittszertifikat ohne Gegenstand. |  | protocol/RESEARCH-LOG.md |

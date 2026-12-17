@@ -1,5 +1,13 @@
 # O-1 trifft den ungelösten Kern des Clay-Problems
 
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+
+> **Korrektur D291 (2026-12-17):** Die hier als HEURISTIK genannte Reduktion von O-1 auf „ein festes endliches effektives Modell bei Kopplung O(1)“ ist an der Primärquelle WIDERLEGT. In der OpenAI-Konstruktion ist Ebene 0 schwach gekoppelt (β̄ ≳ 10⁶), kein Wilson-Modell (Wirkung + Polymeraktivitäten) und hat unbeschränktes Volumen L_p; oberhalb der Einheitsskala gibt es keinen RG-Schritt. Siehe `protocol/RESEARCH-LOG.md`, D291.
+
+
 Stand 2026-12-17. Synthese aus vier Rechercheberichten in `/root/fruits/research/YM-001/research_notes/YM O1 Einstieg Literatur/` (`balaban_rg.md`, `crossover_bootstrap_cap.md`, `probabilistic_massgap.md`, `rp_blocking_claims.md`). Die Statuslabels BEWIESEN / BEHAUPTET / HEURISTIK / EXTERN und die Konfidenzzahlen stammen unverändert aus den Notizen. Wo zwei Notizen voneinander abweichen, ist das ausdrücklich als **ungeklärt** markiert.
 
 **Kurzantwort.** Bis Ende 2026 gibt es weder Literatur noch eine Technik, die für 4D-SU(N)-Gitter-Yang–Mills mit Wilson-Wirkung auf der physikalischen Trajektorie (β→∞, a→0, feste Box ℓ₀) eine kleine Defekt- oder Clusterbedingung gleichmäßig in a liefert. O-1 („R3entry") bleibt **OFFEN**, und damit bleibt auch **Theorem A nur BEDINGT**: Es ist ausdrücklich nicht bewiesen.

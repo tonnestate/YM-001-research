@@ -3,7 +3,7 @@
 - Research Author: Björn Tonn
 - AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
 - Formal Verification: Lean 4
-- Stand: 2026-12-17 (D283–D288). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`, `formal/YM001/Continuum.lean`.
+- Stand: 2026-12-17 (D283–D291). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`, `formal/YM001/Continuum.lean`.
 
 > **STATUS: THEOREM A IST NICHT BEWIESEN.**
 > Dieses Dokument enthält (1) alles, was in YM-001 tatsächlich bewiesen ist, mit Beweis,
@@ -328,6 +328,15 @@ Der Zweipunktteil trägt ≤ 2M²z bei, der Einpunktteil ≤ 4M²z. C_vac(τ) = 
 
 **Grenze.** Unverschmierte Wilson-Schleifen sind auf dem Gitter beschränkt, konvergieren aber im Kontinuum nur nach Renormierung (Perimeterdivergenz). Gemeint sind daher Observable, die gleichmäßig im Cutoff beschränkt bleiben *und* konvergieren, etwa verschmierte oder gradientengeflossene Schleifen. Genau diese Konvergenz ist `Converges` (EXTERN). Für unbeschränkte Token (Krümmung, ‖A‖ ~ a^{−k}) bleibt es bei Lemma 5.3 / D17 (`theoremA_concrete`). `theoremA_bounded` ist dyadisch (Seite 2^{j+1}L₀). Für beliebige Perioden fehlt die Halbperioden-Thermik.
 
+### 3.11 Summierbare Skalenrekombination (BEWIESEN als Implikation; Lean `Recombination.lean`, D290)
+
+- `spectral_decay`: Hat das Spektralmaß Träger in [m,∞), dann gilt C(τ+s) ≤ e^{−ms}C(τ).
+- `eps_sum_lt`: Σ_j ε_j ≤ e^{1/75}/75·15/17 < 0,012 für die D285-Folge ε_j.
+- `recombination`: Aus der markierten Abschätzung |C_{j+1}(τ) − C_j(τ)| ≤ K_τ ε_j mit summierbarem ε folgt, dass die Korrelatoren konvergieren. Der Limes ist ≥ 0 und erbt die Abklingschranke. **Die markierte Abschätzung ist Hypothese.**
+- **Negativkontrolle `marked_not_from_gap`:** Gleichmäßige Lücke ≥ m bei jedem Cutoff und summierbare Thermik erzwingen keine Konvergenz. Die markierte Abschätzung in UV-Richtung folgt also nicht aus den D285-Daten je Gitter. ε_j misst die Boxverdopplung bei festem β (IR), die Abschätzung verlangt den Vergleich zwischen Cutoffs (UV).
+- In IR-Richtung (Zeitperiode, festes a, beschränkte Observable) gilt die markierte Form nach D288 mit K = 6M²(1 + ε_{j+1}/ε_j).
+- **Stand:** O-4 ist reduziert auf genau diese UV-Abschätzung, aber nicht geschlossen.
+
 ## 4. Die offenen Aussagen (ursprünglich vier; seit D285 nur noch O-1 und O-4)
 
 ### (O-1) R3entry — Einstieg auf der physikalischen Trajektorie — OFFEN (trägt seit D284 die Gleichmäßigkeit in a)
@@ -345,7 +354,7 @@ wD₀ + B_UV < 1/160, wobei wD₀ der gewichtete Doppeldefekt der Stufe-0-Wilson
   positives Referenzmaß sup_N max_{r∈{L,2L}} ‖F_{N,r} − e^{cr⁴}W_{N,r}‖₁ / (e^{cr⁴}‖W_{N,r}‖₁) ≤ 1/12000, mit exakten
   massenerhaltenden Blockkernen und gemeinsamer absoluter Normierung.
 
-**Stand.** Keine der Bedingungen (M1′)(a)–(d) ist für die erzeugte Wirkung etabliert (D268). Für das D271-Matching fehlen
+**Stand.** Keine der Bedingungen (M1′)(a)–(d) ist für die erzeugte Wirkung etabliert (D268). **D291:** Die vermutete Reduktion auf ein festes endliches Wilson-Modell bei mittlerer Kopplung ist an der Primärquelle (OpenAI-Konstruktion 3456e5e) WIDERLEGT. Deren Ebene 0 ist schwach gekoppelt (β̄ ≳ 10⁶), kein Wilson-Modell und hat unbeschränktes Volumen. Oberhalb der Einheitsskala gibt es keinen RG-Schritt. Ein endliches Eintrittszertifikat hat damit keinen Gegenstand. Für das D271-Matching fehlen
 die exakten Blockkerne und Referenzdichten im lokalen Korpus, und lokale Aktivitätskontrolle liefert nachweislich keine
 globale Dichteschranke (Refuter-Gegenbeispiel D271, Produktmaß). D266 (Röhrenaktivität, Entropiebarriere) und
 D267 (kein kleiner Parameter bei ḡ² = O(1)) schließen die naheliegenden Wege aus.

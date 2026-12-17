@@ -11577,6 +11577,26 @@
     "D286-O4CONC"
    ],
    "file": "formal/YM001/TheoremAChain.lean"
+  },
+  {
+   "id": "D290-RECOMB",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "Summierbare Skalenrekombination (Recombination.lean)",
+   "statement": "Spektralträger ⊆ [m,∞) ⇒ C(τ+s) ≤ e^{−ms}C(τ); markierte Abschätzung |C_{j+1}−C_j| ≤ K ε_j mit Σε<0.012 ⇒ Limes existiert und erbt Abklingen. Markierte Abschätzung ist Hypothese; Negativkontrolle marked_not_from_gap: sie folgt nicht aus D285-Daten je Gitter.",
+   "deps": [
+    "D288-BOUNDED"
+   ],
+   "file": "formal/YM001/Recombination.lean"
+  },
+  {
+   "id": "D291-ENTRYRED",
+   "type": "claim",
+   "status": "WIDERLEGT",
+   "label": "Reduktion O-1 → festes endliches Wilson-Modell bei mittlerer Kopplung",
+   "statement": "Widerlegt an der OpenAI-Konstruktion 3456e5e: Ebene 0 schwach gekoppelt (β̄ ≳ e^14), effektive Wirkung + Polymere (kein Wilson-Modell), Volumen L_p unbeschränkt, kein RG-Schritt über der Einheitsskala. Finites Eintrittszertifikat ohne Gegenstand.",
+   "deps": [],
+   "file": "protocol/RESEARCH-LOG.md"
   }
  ],
  "edges": [
@@ -18588,6 +18608,11 @@
   {
    "from": "D286-O4CONC",
    "to": "D288-BOUNDED",
+   "type": "depends_on"
+  },
+  {
+   "from": "D288-BOUNDED",
+   "to": "D290-RECOMB",
    "type": "depends_on"
   }
  ],

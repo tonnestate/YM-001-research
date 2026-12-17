@@ -9662,3 +9662,116 @@ Notizen: `research_notes/YM O1 Einstieg Literatur/`. Bericht: `reports/YM O1 Ein
 - Tomboulis-Interpolation ohne neues Argument für t*.
 
 **Status.** O-1 OFFEN. Theorem A NICHT BEWIESEN.
+
+## D290 — O-4 über summierbare renormierte Skalenrekombination (Owner-Auftrag „D286“, umnummeriert; 2026-12-17)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Auftrag (Owner).**
+- Beweise |C_{j+1}(τ) − C_j(τ)| ≤ K_τ ε_j mit ε_j = exp[(1/75)(15/32)^{2^{j−1}}] − 1 aus den tatsächlichen Wilson-Blocktransformationen.
+- Daraus folgen Cauchy, Limes, RP und Dichtheit sowie H|_{Ω⊥} ≥ m.
+- Lean ohne sorry. Keine Subagenten, keine neuen Zweige, D285 nicht rekonstruieren.
+
+**Quantorenprüfung vor dem Lauf (von Hand).**
+- **Welche Richtung ε_j misst.** In D285/D288 ist ε_j indiziert durch die *Boxverdopplung bei fester Kopplung β* (Torus 2^{j}L₀, gleiche Transfermatrix). ε_j misst die thermische Restmasse in Zeitrichtung, also die IR-Richtung.
+- **Was der Auftrag verlangt.** „Blocktransformation mit Observablen-Renormierung“, K_τ unabhängig vom Cutoff: Das ist der Vergleich bei *verschiedenen Gitterabständen* a_{j+1} = a_j/2, also die UV-Richtung. Er läuft über verschiedene β auf der Trajektorie.
+- **Was die D285-Eingaben enthalten.** `TransferFamily` und `R3entry` sind je Gitter formuliert. Sie enthalten keine Relation zwischen β_j und β_{j+1}.
+
+**Hypothesen.**
+- H1: Die abstrakte Implikation ist ohne Zusatzannahmen in Lean beweisbar: Spektralträger ⊆ [m,∞) ⇒ C(τ+s) ≤ e^{−ms}C(τ); markierte Abschätzung + Σε < ∞ ⇒ Cauchy ⇒ Limes; Limes erbt die Abklingschranke. Prior 0.9.
+- H2: Σ_{j≥1} ε_j ≤ e^{1/75}/75 · 15/17 < 0.012. Prior 0.95.
+- H3 (umgekehrte Hypothese): Die markierte Abschätzung in UV-Richtung folgt aus den D285-Daten je Gitter (Lücke ≥ m, kleine Thermik). Prior 0.05.
+  - Falsifikation über eine Negativkontrolle: eine Familie mit gleichmäßiger Lücke ≥ m und summierbarer Thermik, deren Korrelatoren nicht konvergieren.
+- H4: In der IR-Richtung (Zeitperiode, festes a, fester Querschnitt) gilt die markierte Abschätzung bereits, für beschränkte Observable mit K = 6M²(1 + ε_{j+1}/ε_j). Das ist ein Korollar von D288. Prior 0.85.
+
+| Ergebnis | Schluss | Nächste Aktion |
+|---|---|---|
+| H1, H2 in Lean; H3 widerlegt durch Lean-Gegenbeispiel | Die Rekombination reduziert O-4 auf *eine* Abschätzung in UV-Richtung, die neue RG-Eingabe braucht. Kein Abschluss von O-4. | Ledger, Manuskript |
+| H3 bestätigt | O-4 näher am Abschluss | sofort Refuter |
+
+n = 1 Kernel-Lauf + sauberer Neubau. Keine blinde Rücklesung durch Subagenten (Owner-Verbot); Refuter inline.
+
+**Ergebnis D290 (2026-12-17).** Lean `formal/YM001/Recombination.lean`, Kernel-Lauf exit 0, 4 Axiomzeilen [propext, Classical.choice, Quot.sound], kein sorry.
+- H1 CONFIRMED:
+  - `spectral_decay`: supp μ ⊆ [m,∞) ⇒ C(τ+s) ≤ e^{−ms}C(τ).
+  - `recombination`: markierte Abschätzung + Σε < ∞ ⇒ Grenzwert existiert, ist ≥ 0 und erbt die Abklingschranke. Die markierte Abschätzung ist dort **Hypothese** `hrec`.
+- H2 CONFIRMED: `eps_sum_lt`: Σ ε_j ≤ e^{1/75}/75·15/17 < 0.012 (über e^{1/75} ≤ 75/74).
+- H3 FALSIFIED: `marked_not_from_gap` liefert eine Familie mit
+  - Spektralträger ⊆ [m,∞) bei jedem Cutoff,
+  - summierbarer Thermik Σ e^{−E_j 2^j},
+  - aber nicht konvergenten Korrelatoren (E_j alterniert m, 2m).
+  
+  Die markierte Abschätzung folgt also **nicht** aus den Ausgaben je Gitter, die D285 liefert. Sie braucht eine Eingabe, die aufeinanderfolgende Cutoffs verknüpft (Renormierung entlang der Trajektorie). Sie ist eine UV-Aussage; ε_j ist eine IR-Größe (Boxverdopplung bei festem β).
+- H4 (von Hand, aus D288): In der Zeitperioden-Richtung (festes a, fester Querschnitt, beschränktes A) gilt |C_{j+1} − C_j| ≤ 6M²(ε_j + ε_{j+1}). Das ist die markierte Form, aber nur IR. Nicht in Lean, weil es nur ein Dreiecksungleichungskorollar ist.
+- **Urteil:**
+  - Die Rekombination ist als Implikation zertifiziert und reduziert O-4 auf eine einzige markierte Abschätzung in UV-Richtung.
+  - Diese Abschätzung ist aus D285 nachweislich nicht ableitbar. Ihre Herleitung aus den Wilson-Blocktransformationen mit Observablen-Renormierung ist eine Kontinuumslimes-Aussage vom Typ der OpenAI-Konstruktion (dort Konvergenz bei festem Volumen) und bleibt OFFEN.
+  - O-4 nicht geschlossen.
+  - Konfidenz: H1/H2 0.97 (Kernel); in H3 die Interpretation „nicht aus D285-Daten“ 0.9 (Residuum: Die Gegenfamilie ist abstrakt, kein Wilson-Gitter; sie widerlegt die Implikation, nicht die Konvergenz der Wilson-Korrelatoren).
+- **Refuter (inline; blinde Rücklesung entfällt per Owner-Verbot von Subagenten):**
+  - (a) `recombination` setzt `hrec` und `hdec` je j voraus. hdec ist für C_j = Laplace-Transformierte mit Träger ⊆ [m,∞) durch `spectral_decay` gedeckt; die gleichmäßige Lücke in physikalischen Einheiten kommt aus `uniform_physical_gap`.
+  - (b) Grenzwert, RP, Dichtheit und H|_{Ω⊥} ≥ m: Der Grenzwert ist in Lean; RP/OS-Rekonstruktion und Spektralsatz bleiben EXTERN wie in D286 (`continuum_core`, hP).
+  - (c) Keine neue Annahme eingeführt; die offene Abschätzung ist als Hypothese benannt, nicht versteckt.
+
+## D291 — Prüfung der Reduktion von O-1 auf ein endliches Wilson-Modell; Eintrittszertifikat (Owner-Auftrag „D290“, umnummeriert; 2026-12-17)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Auftrag (Owner).**
+- Primärkonstruktion, Gutachten und Lean-Repository lesen.
+- Prüfen, ob O-1 auf ein festes endliches Wilson-Modell bei mittlerer Kopplung reduziert.
+- Falls ja: zertifizierte Peter-Weyl-Trunkierung mit D₄^{(0)} ≤ U_N + R_N und 160(U_N + R_N + B_UV) < 1, Rust und Lean.
+
+**Vorhersage (vor dem Lesen).** Die Reduktion trägt nicht (Prior 0.8). Der D289-Bericht nannte sie selbst HEURISTIK, und die UV-Konstruktion endet laut Sekundärquellen bei schwacher Kopplung.
+
+| Ergebnis | Schluss | Nächste Aktion |
+|---|---|---|
+| Ebene-0-Modell = festes endliches Wilson-Gitter bei O(1)-Kopplung | Zertifikat bauen | Rust/Lean |
+| Ebene 0 schwach gekoppelt oder nicht Wilson oder Volumen nicht fest | Reduktion WIDERLEGT; Zertifikat hätte keinen Gegenstand | Ledger |
+
+**Quellen (gelesen, Primär).**
+- `yang-mills-group/OpenAI-YM-20261028` (shallow clone, HEAD siehe Commit-Nachricht): README.md; `YM/Price/Length.lean` Z. 21–31.
+- `scottnarmstrong/yang-mills-informalization`: `summary.md` Z. 110–140, 630–645; `outline/units/III-2.md` Z. 30–50, 121.
+- Statusnotiz der Arbeitsgruppe 2026-11-30 (nLab-PDF).
+
+**Befund.**
+1. **Ebenenstruktur (summary.md Z. 118).**
+   - Die RG-Ebenen laufen vom Wilson-Gitter (Ebene N) bis zum Torus der Seite L_p bei Einheitsgitterabstand (Ebene 0).
+   - Die nackte Kopplung ist so abgestimmt, dass die effektive Kopplung auf Ebene 0 eine feste Zahl β̄ ist.
+   - Wörtlich: „No RG step is taken above the unit scale; infinite volume is reached by compactness.“
+2. **β̄ ist schwache Kopplung (III-2 Z. 31; Lean `YM/Price/Length.lean` Z. 21).**
+   - Gefordert: β̄ > 1, β̄ ≥ β^ent_{j0} und x^{−1/2}e^{(log log x)²} ≤ 1 für alle x ≥ β̄.
+   - Mit y = log x heißt das (log y)² ≤ y/2; das gilt erst ab y ≈ 14 (eigene Rechnung, von Hand). Also β̄ ≳ e^{14} ≈ 10⁶ (konstruktionsnormiert).
+   - Ebene 0 ist tief schwach gekoppelt; die Einheitsskala ist physikalisch winzig.
+3. **Ebene 0 ist kein Wilson-Modell (summary.md Z. 120–122).** Die Dichte ist eine explizite eichinvariante Wirkung plus reguläre und erzwungene Polymeraktivitäten (Großfeldregionen), mit Schranken, nicht explizit. Ein Eintrittsnachweis dafür wäre ein Ersatzmodell; das ist ausgeschlossen.
+4. **Volumen nicht fest.** Ebene 0 ist der Torus der Seite L_p → ∞; kein fester endlicher Gitterumfang.
+5. **Von Ebene 0 zur Eintrittsskala ℓ₀.**
+   - Wo ḡ² = O(1) ist (dort kann D₄ < 1/160 erst gelten, da die Box größer als die Korrelationslänge sein muss), liegt die Skala nach der Einschleifen-Laufkopplung etwa exp(β̄/κ) Einheitsabstände entfernt, κ = 11C_g/(24π²).
+   - Für SU(2) (C_g = 8) ist κ ≈ 0.37, also ℓ₀/Einheit ~ exp(10⁶/0.37) (HEURISTIK, Einschleifen).
+   - Die Konstruktion nimmt dort keinen RG-Schritt vor.
+6. **Bei Ebene 0 selbst ist D₄ nicht klein (HEURISTIK).** Bei schwacher Kopplung in kleiner physikalischer Box ist die Theorie nahezu frei. Die volumenunabhängigen Terme von log Z (Nullmoden, Flusssektoren) geben einen Defekt der Ordnung 1, nicht < 1/160.
+
+**Machbarkeit eines Zertifikats bei *festem* mittlerem β (unabhängig von der Reduktion; HEURISTIK, Größenordnung).**
+- D₄ = 16 log Z(L₀⁴) − log Z((2L₀)⁴) ist eine Differenz extensiver Größen; verlangt ist absolute Genauigkeit 1/160.
+- Transfermatrix-Weg mit Peter-Weyl-Trunkierung j ≤ j_max auf dem räumlichen Torus (2L₀)³:
+  - Linkzahl 3(2L₀)³; schon für L₀ = 1 sind es 24 Links.
+  - Trunkierter Zustandsraum vor der Eichprojektion: (Σ_{j≤j_max}(2j+1)²)^{24}; für j_max = 2 sind das 55²⁴ ≈ 10⁴¹.
+  - Für L₀ = 4 (Box über der Korrelationslänge bei β ≈ 2.3): 1536 Links, Exponent 1536.
+- Selbst ein gelungenes Zertifikat bei einem β gäbe nur eine Lücke für *dieses* Gitter (D285 je Gitter), nicht die in a gleichmäßige Aussage O-1.
+
+**Urteil.**
+- Reduktion „O-1 = festes endliches Wilson-Modell bei mittlerer Kopplung“: **WIDERLEGT** an der Primärquelle.
+  - Ebene 0 ist schwach gekoppelt (β̄ ≳ 10⁶), kein Wilson-Modell, mit unbeschränktem Volumen.
+  - Die Eintrittsskala liegt exp(β̄/κ) Einheiten darüber, wo die Konstruktion keine Kontrolle hat.
+  - Konfidenz 0.9 (Residuum: Die vollständigen Gutachten A1/A2 sind nicht gelesen; Normierung von β̄ gegen Wilson-β nicht nachgerechnet).
+- Der D289-Satz „O-1 reduziert sich auf ein festes endliches effektives Modell“ ist damit zu streichen.
+- Ein Eintrittszertifikat 160(U_N + R_N + B_UV) < 1 hat **keinen festen endlichen Gegenstand**. Ein Zertifikat bei festem β ist um viele Größenordnungen jenseits der Rechenbarkeit und beträfe nicht O-1.
+- Kein Rust/Lean-Zertifikat gebaut, weil ohne Gegenstand. Nichts Äquivalentes angenommen. O-1 OFFEN. Theorem A NICHT BEWIESEN.
+
+**DO-NOT-RE-ATTACK:**
+- „O-1 über das Ebene-0-Modell der OpenAI-Konstruktion“;
+- „Eintrittszertifikat über Peter-Weyl-Trunkierung eines festen Wilson-Gitters“ (beweist bestenfalls eine Lücke bei einem β).
