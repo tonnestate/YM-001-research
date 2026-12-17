@@ -216,23 +216,24 @@ theorem iterated_limit_le (T0 Tt c : ℕ → ℕ → ℝ) (row0 rowt η : ℕ �
     (ht : ∀ p, Tendsto (fun N => Tt N p) atTop (𝓝 (rowt p)))
     (hr0 : Tendsto row0 atTop (𝓝 S0)) (hrt : Tendsto rowt atTop (𝓝 St))
     (hc : ∀ p, Tendsto (fun N => c N p) atTop (𝓝 κ))
-    (hle : ∀ p, ∀ᶠ N in atTop, Tt N p ≤ c N p * T0 N p + η p)
+    (hle : ∀ᶠ p in atTop, ∀ᶠ N in atTop, Tt N p ≤ c N p * T0 N p + η p)
     (hη : Tendsto η atTop (𝓝 0)) : St ≤ κ * S0 := by
-  have hrow : ∀ p, rowt p ≤ κ * row0 p + η p := fun p =>
-    le_of_tendsto_of_tendsto (ht p) (((hc p).mul (h0 p)).add_const (η p)) (hle p)
+  have hrow : ∀ᶠ p in atTop, rowt p ≤ κ * row0 p + η p := hle.mono fun p hp =>
+    le_of_tendsto_of_tendsto (ht p) (((hc p).mul (h0 p)).add_const (η p)) hp
   have hlim : Tendsto (fun p => κ * row0 p + η p) atTop (𝓝 (κ * S0 + 0)) :=
     (hr0.const_mul κ).add hη
   rw [add_zero] at hlim
-  exact le_of_tendsto_of_tendsto hrt hlim (Eventually.of_forall hrow)
+  exact le_of_tendsto_of_tendsto hrt hlim hrow
 
 /-- Lower bound through the iterated limit: `T_t(N,p) ≥ −η(p)` eventually, `η → 0` ⇒ `S_t ≥ 0`. -/
 theorem iterated_limit_nonneg (Tt : ℕ → ℕ → ℝ) (rowt η : ℕ → ℝ) (St : ℝ)
     (ht : ∀ p, Tendsto (fun N => Tt N p) atTop (𝓝 (rowt p)))
     (hrt : Tendsto rowt atTop (𝓝 St))
-    (hge : ∀ p, ∀ᶠ N in atTop, -η p ≤ Tt N p) (hη : Tendsto η atTop (𝓝 0)) : 0 ≤ St := by
-  have hrow : ∀ p, -η p ≤ rowt p := fun p => ge_of_tendsto (ht p) (hge p)
+    (hge : ∀ᶠ p in atTop, ∀ᶠ N in atTop, -η p ≤ Tt N p) (hη : Tendsto η atTop (𝓝 0)) :
+    0 ≤ St := by
+  have hrow : ∀ᶠ p in atTop, -η p ≤ rowt p := hge.mono fun p hp => ge_of_tendsto (ht p) hp
   have hlim : Tendsto (fun p => -η p) atTop (𝓝 0) := by simpa using hη.neg
-  exact le_of_tendsto_of_tendsto hlim hrt (Eventually.of_forall hrow)
+  exact le_of_tendsto_of_tendsto hlim hrt hrow
 
 /-- **Lemma 5.3(b,c) errors vanish in the iterated limit** (RECON D17.2): if
 `err ≤ z·B + √(z·B)` eventually in `N` with a moment bound `B` (finite iterated limsup of the
@@ -240,11 +241,11 @@ moments, which `Converges` gives; this is not the joint bound OBL-JOINT-O1) and 
 then `err ≤ η(p) := ζ(p)·B + √(ζ(p)·B) → 0`. -/
 theorem lemma53_error_vanishes (err z : ℕ → ℕ → ℝ) (ζ : ℕ → ℝ) (B : ℝ) (hB : 0 ≤ B)
     (hzζ : ∀ p, ∀ᶠ N in atTop, z N p ≤ ζ p)
-    (herr : ∀ p, ∀ᶠ N in atTop, err N p ≤ z N p * B + √(z N p * B))
+    (herr : ∀ᶠ p in atTop, ∀ᶠ N in atTop, err N p ≤ z N p * B + √(z N p * B))
     (hζ : Tendsto ζ atTop (𝓝 0)) :
-    (∀ p, ∀ᶠ N in atTop, err N p ≤ ζ p * B + √(ζ p * B)) ∧
+    (∀ᶠ p in atTop, ∀ᶠ N in atTop, err N p ≤ ζ p * B + √(ζ p * B)) ∧
     Tendsto (fun p => ζ p * B + √(ζ p * B)) atTop (𝓝 0) := by
-  refine ⟨fun p => ((hzζ p).and (herr p)).mono fun N ⟨h1, h2⟩ => ?_, ?_⟩
+  refine ⟨herr.mono fun p hp => ((hzζ p).and hp).mono fun N ⟨h1, h2⟩ => ?_, ?_⟩
   · have hm : z N p * B ≤ ζ p * B := mul_le_mul_of_nonneg_right h1 hB
     have hs : √(z N p * B) ≤ √(ζ p * B) := Real.sqrt_le_sqrt hm
     linarith
@@ -643,6 +644,182 @@ theorem every_period (Z : Rect → ℝ) (hTF : TransferFamily Z) (L0 : ℕ) (hL0
 end AllPeriods
 
 
+
+/-! ## Part F — half-period thermal weight and bounded observables (D288, owner proposal)
+
+The comparison box `S₁(n) = (n,2n,2n,2n)` has the cross-section of the cube `A₁(2n)`, hence the
+same transfer matrix at half the temporal period. The D285 geometry `dirDefect₀(S₁ n) ≤ D(n)`
+then controls `Σ_{k≥1}(μ_k/μ₀)^{n}` on the torus of side `2n`, and with it the periodic-vs-vacuum
+difference of connected correlators of bounded operators up to half the period:
+`|C_per(t) − C_vac(t)| ≤ 6 M² Σ_{k≥1}(μ_k/μ₀)^{L/2}`. -/
+
+section HalfPeriod
+open WeightedGrover TransferGap
+
+/-- An all-length family on the cube gives the three-length spectrum used by the D285 chain. -/
+lemma spectrum_of_family (Z : Rect → ℝ) (m : ℕ) (hm : 0 < m) (μ : ℕ → ℝ) (c : ℝ)
+    (hF : IsTransferFamily Z 0 (A1 (m : ℝ)) μ c) : IsTransferSpectrum Z 0 (A1 (m : ℝ)) μ m c := by
+  obtain ⟨hnn, hmax, h0, hrep⟩ := hF
+  have r1 := hrep m hm
+  have r2 := hrep (2 * m) (by omega)
+  have r4 := hrep (4 * m) (by omega)
+  have q1 : setSide 0 (A1 (m : ℝ)) (m : ℝ) = A1 (m : ℝ) := by ext <;> simp [setSide, A1]
+  have q2 : setSide 0 (A1 (m : ℝ)) ((2 * m : ℕ) : ℝ) = dbl 0 (A1 (m : ℝ)) := by
+    ext <;> simp [setSide, A1, dbl, doubleA]
+  have q4 : setSide 0 (A1 (m : ℝ)) ((4 * m : ℕ) : ℝ) = dbl 0 (dbl 0 (A1 (m : ℝ))) := by
+    ext <;> simp [setSide, A1, dbl, doubleA] <;> ring
+  refine ⟨by simp [side, A1], hnn, hmax, h0, r1.1, r2.1, r4.1, ?_, ?_, ?_⟩
+  · have := r1.2; rw [q1] at this; exact this
+  · have := r2.2; rw [q2] at this; rw [this]; push_cast; ring
+  · have := r4.2; rw [q4] at this; rw [this]; push_cast; ring
+
+/-- **Half-period thermal weight (D288).** On the cube of side `2^{j+1} L₀`, at half the temporal
+period `2^j L₀`: `Σ_{k≥1}(μ_k/μ₀)^{2^j L₀} ≤ exp((1/75)(15/32)^{2^j}) − 1` (owner's `ε_{j+1}`). -/
+theorem half_period_thermal (Z : Rect → ℝ) (hTF : TransferFamily Z) (L0 : ℕ) (hL0 : 0 < L0)
+    (h0 : rectDefect Z (A1 (L0 : ℝ)) ≤ 1 / 160) (j : ℕ) (μ : ℕ → ℝ) (c : ℝ)
+    (hF : IsTransferFamily Z 0 (A1 ((2 ^ (j + 1) * L0 : ℕ) : ℝ)) μ c) :
+    ∑' k, (μ (k + 1) / μ 0) ^ (2 ^ j * L0) ≤ exp ((1 / 75) * (15 / 32 : ℝ) ^ (2 ^ j)) - 1 := by
+  have hTR := transferRep_of_family Z hTF
+  set n := 2 ^ j * L0 with hndef
+  have hn : 0 < n := by positivity
+  have h2n : 2 ^ (j + 1) * L0 = 2 * n := by rw [hndef]; ring
+  rw [h2n] at hF
+  obtain ⟨hnn, hmax, h0μ, hrep⟩ := hF
+  have r1 := hrep n hn
+  have r2 := hrep (2 * n) (by omega)
+  have q1 : setSide 0 (A1 ((2 * n : ℕ) : ℝ)) (n : ℝ) = S1 (n : ℝ) := by
+    ext <;> simp [setSide, A1, S1]
+  have q2 : setSide 0 (A1 ((2 * n : ℕ) : ℝ)) ((2 * n : ℕ) : ℝ) = doubleA (S1 (n : ℝ)) := by
+    ext <;> simp [setSide, A1, S1, doubleA]
+  have hd : dirDefect Z 0 (S1 (n : ℝ)) =
+      2 * log (∑' i, μ i ^ n) - log (∑' i, μ i ^ (2 * n)) := by
+    show 2 * Z (S1 (n : ℝ)) - Z (doubleA (S1 (n : ℝ))) = _
+    have e1 := r1.2; rw [q1] at e1
+    have e2 := r2.2; rw [q2] at e2
+    rw [e1, e2]; push_cast; ring
+  have nn : ∀ i R, PosNatRect R → 0 ≤ dirDefect Z i R :=
+    fun i R h => (spectral_defect Z i R (hTR i R h)).1
+  have p1 := pnr_A1 n hn
+  have hS1 : S1 (n : ℝ) = doubleD (doubleC (doubleB (A1 (n : ℝ)))) := by
+    ext <;> simp [S1, A1, doubleB, doubleC, doubleD]
+  have g1 : dirDefect Z 0 (S1 (n : ℝ)) ≤ rectDefect Z (A1 (n : ℝ)) := by
+    have h := rectDefect_path2341 Z (A1 (n : ℝ))
+    have := nn 1 _ p1; have := nn 2 _ p1.dB; have := nn 3 _ p1.dB.dC
+    rw [hS1, h]; linarith
+  obtain ⟨-, -, hD⟩ := chain_seq Z L0 hL0 hTR h0 j
+  have hE0 : 0 ≤ 75 * rectDefect Z (A1 (L0 : ℝ)) := by
+    have := (chain_seq Z L0 hL0 hTR h0 0).1; simp at this; linarith
+  have hq : (75 * rectDefect Z (A1 (L0 : ℝ))) ^ (2 ^ j) ≤ (15 / 32 : ℝ) ^ (2 ^ j) :=
+    pow_le_pow_left₀ hE0 (by linarith) _
+  have hz := zperp_le μ n hnn hmax h0μ r1.1 r2.1
+  rw [← hd] at hz
+  refine hz.trans ?_
+  have : dirDefect Z 0 (S1 (n : ℝ)) ≤ (1 / 75) * (15 / 32 : ℝ) ^ (2 ^ j) := by
+    have : rectDefect Z (A1 (n : ℝ)) = rectDefect Z (A1 ((2 ^ j * L0 : ℕ) : ℝ)) := rfl
+    linarith
+  linarith [exp_le_exp.mpr this]
+
+set_option maxHeartbeats 2000000 in
+/-- **Periodic vs vacuum connected correlator, bounded operator (D288).** Transfer eigenbasis,
+`r_k = μ_k/μ₀ ∈ [0,1]`, `r₀ = 1`; temporal period `2h`, time `t ≤ h`; `a k l = |A_{kl}|²` with row
+sums `≤ M² ≥ ‖A e_k‖²`, diagonal `d k = A_{kk}`, `|d k| ≤ M`. Periodic connected correlator
+`G_per − ⟨A⟩²_per`, vacuum `G_vac − A₀₀²`. Then the difference is at most `6 M² Σ_{k≥1} r_k^h`. -/
+theorem bounded_connected_close (r : ℕ → ℝ) (a : ℕ → ℕ → ℝ) (d : ℕ → ℝ) (M : ℝ) (h t : ℕ)
+    (hr0 : r 0 = 1) (hr : ∀ k, 0 ≤ r k) (hr1 : ∀ k, r k ≤ 1)
+    (hz : Summable (fun k => r k ^ h)) (hht : t ≤ h)
+    (ha : ∀ k l, 0 ≤ a k l) (has : ∀ k, Summable (a k)) (haM : ∀ k, ∑' l, a k l ≤ M ^ 2)
+    (hd : ∀ k, |d k| ≤ M) :
+    |((∑' k, r k ^ (2 * h - t) * ∑' l, r l ^ t * a k l) / (∑' k, r k ^ (2 * h)) -
+        ((∑' k, r k ^ (2 * h) * d k) / (∑' k, r k ^ (2 * h))) ^ 2) -
+      ((∑' l, r l ^ t * a 0 l) - d 0 ^ 2)| ≤ 6 * M ^ 2 * ∑' k, r (k + 1) ^ h := by
+  have hM : 0 ≤ M := le_trans (abs_nonneg _) (hd 0)
+  set g : ℕ → ℝ := fun k => ∑' l, r l ^ t * a k l with hgdef
+  have hrt : ∀ l, r l ^ t ≤ 1 := fun l => pow_le_one₀ (hr l) (hr1 l)
+  have hgs : ∀ k, Summable (fun l => r l ^ t * a k l) := fun k =>
+    Summable.of_nonneg_of_le (fun l => mul_nonneg (pow_nonneg (hr l) t) (ha k l))
+      (fun l => by nlinarith [hrt l, ha k l]) (has k)
+  have hg0 : ∀ k, 0 ≤ g k := fun k => tsum_nonneg fun l => mul_nonneg (pow_nonneg (hr l) t) (ha k l)
+  have hgM : ∀ k, g k ≤ M ^ 2 := fun k =>
+    ((hgs k).tsum_le_tsum (fun l => by nlinarith [hrt l, ha k l]) (has k)).trans (haM k)
+  have hpow : ∀ k e, h ≤ e → r k ^ e ≤ r k ^ h := fun k e he =>
+    pow_le_pow_of_le_one (hr k) (hr1 k) he
+  -- normalisation
+  have hws : Summable (fun k => r k ^ (2 * h)) :=
+    Summable.of_nonneg_of_le (fun k => pow_nonneg (hr k) _) (fun k => hpow k _ (by omega)) hz
+  set z := ∑' k, r (k + 1) ^ h
+  have hz1 : Summable (fun k => r (k + 1) ^ h) := (summable_nat_add_iff 1).mpr hz
+  have hz0 : 0 ≤ z := tsum_nonneg fun k => pow_nonneg (hr _) _
+  set w := ∑' k, r (k + 1) ^ (2 * h)
+  have hws1 : Summable (fun k => r (k + 1) ^ (2 * h)) := (summable_nat_add_iff 1).mpr hws
+  have hw0 : 0 ≤ w := tsum_nonneg fun k => pow_nonneg (hr _) _
+  have hwz : w ≤ z := hws1.tsum_le_tsum (fun k => hpow _ _ (by omega)) hz1
+  have hW : ∑' k, r k ^ (2 * h) = 1 + w := by rw [hws.tsum_eq_zero_add, hr0, one_pow]
+  -- numerator
+  have hns : Summable (fun k => r k ^ (2 * h - t) * g k) :=
+    Summable.of_nonneg_of_le (fun k => mul_nonneg (pow_nonneg (hr k) _) (hg0 k))
+      (fun k => (mul_le_mul (hpow k (2 * h - t) (by omega)) (hgM k) (hg0 k) (pow_nonneg (hr k) _)).trans_eq
+        (mul_comm _ _)) (hz.mul_left (M ^ 2))
+  set R := ∑' k, r (k + 1) ^ (2 * h - t) * g (k + 1)
+  have hns1 : Summable (fun k => r (k + 1) ^ (2 * h - t) * g (k + 1)) :=
+    (summable_nat_add_iff 1).mpr hns
+  have hR0 : 0 ≤ R := tsum_nonneg fun k => mul_nonneg (pow_nonneg (hr _) _) (hg0 _)
+  have hRz : R ≤ M ^ 2 * z := by
+    rw [← tsum_mul_left]
+    refine hns1.tsum_le_tsum (fun k => ?_) (hz1.mul_left _)
+    have := mul_le_mul (hpow (k + 1) (2 * h - t) (by omega)) (hgM (k + 1)) (hg0 _)
+      (pow_nonneg (hr _) _)
+    linarith
+  have hN : ∑' k, r k ^ (2 * h - t) * g k = g 0 + R := by
+    rw [hns.tsum_eq_zero_add, hr0, one_pow, one_mul]
+  -- one-point function
+  have havg := torus_vacuum_close (fun k => r k ^ (2 * h)) d M (by simp [hr0])
+    (fun k => pow_nonneg (hr k) _) hws hd
+  set avg := (∑' k, r k ^ (2 * h) * d k) / ∑' k, r k ^ (2 * h)
+  have havg1 : |avg - d 0| ≤ 2 * M * z := havg.trans (by nlinarith)
+  have hsd : Summable (fun k => r k ^ (2 * h) * d k) :=
+    Summable.of_norm_bounded (g := fun k => M * r k ^ (2 * h)) (hws.mul_left M) (fun k => by
+      rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (pow_nonneg (hr k) _)]
+      nlinarith [hd k, pow_nonneg (hr k) (2 * h), abs_nonneg (d k)])
+  have hWpos : 0 < ∑' k, r k ^ (2 * h) := by rw [hW]; linarith
+  have havgM : |avg| ≤ M := by
+    have hnum : |∑' k, r k ^ (2 * h) * d k| ≤ M * ∑' k, r k ^ (2 * h) := by
+      calc |∑' k, r k ^ (2 * h) * d k| = ‖∑' k, r k ^ (2 * h) * d k‖ := rfl
+        _ ≤ ∑' k, ‖r k ^ (2 * h) * d k‖ := norm_tsum_le_tsum_norm hsd.norm
+        _ ≤ ∑' k, M * r k ^ (2 * h) := by
+            refine hsd.norm.tsum_le_tsum (fun k => ?_) (hws.mul_left M)
+            rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (pow_nonneg (hr k) _)]
+            nlinarith [hd k, pow_nonneg (hr k) (2 * h), abs_nonneg (d k)]
+        _ = M * ∑' k, r k ^ (2 * h) := tsum_mul_left
+    simp only [avg]
+    rw [abs_div, abs_of_pos hWpos, div_le_iff₀ hWpos]; exact hnum
+  have hsq : |avg ^ 2 - d 0 ^ 2| ≤ 4 * M ^ 2 * z := by
+    have e : avg ^ 2 - d 0 ^ 2 = (avg - d 0) * (avg + d 0) := by ring
+    rw [e, abs_mul]
+    have h2 : |avg + d 0| ≤ 2 * M := (abs_add_le _ _).trans (by linarith [hd 0])
+    calc |avg - d 0| * |avg + d 0| ≤ (2 * M * z) * (2 * M) :=
+          mul_le_mul havg1 h2 (abs_nonneg _) (by positivity)
+      _ = 4 * M ^ 2 * z := by ring
+  -- two-point function
+  have hG : |(g 0 + R) / (1 + w) - g 0| ≤ 2 * M ^ 2 * z := by
+    have hp : 0 < 1 + w := by linarith
+    have e : (g 0 + R) / (1 + w) - g 0 = (R - w * g 0) / (1 + w) := by field_simp; ring
+    rw [e, abs_div, abs_of_pos hp, div_le_iff₀ hp]
+    have : |R - w * g 0| ≤ M ^ 2 * z + M ^ 2 * z := by
+      rw [abs_le]; constructor
+      · nlinarith [hg0 0, hgM 0]
+      · nlinarith [hg0 0, hgM 0]
+    nlinarith [mul_nonneg (mul_nonneg (sq_nonneg M) hz0) hw0]
+  rw [hN, hW]
+  change |((g 0 + R) / (1 + w) - avg ^ 2) - (g 0 - d 0 ^ 2)| ≤ _
+  have e : ((g 0 + R) / (1 + w) - avg ^ 2) - (g 0 - d 0 ^ 2) =
+      ((g 0 + R) / (1 + w) - g 0) - (avg ^ 2 - d 0 ^ 2) := by ring
+  rw [e]
+  calc _ ≤ |(g 0 + R) / (1 + w) - g 0| + |avg ^ 2 - d 0 ^ 2| := abs_sub _ _
+    _ ≤ 2 * M ^ 2 * z + 4 * M ^ 2 * z := add_le_add hG hsq
+    _ = 6 * M ^ 2 * z := by ring
+
+end HalfPeriod
+
 /-! ## Part E — the continuum kernel shared by the dyadic (D286) and all-period (D287) chains -/
 
 /-- **Continuum kernel.** Input: an eventual (in `N`, for each `p`) transfer gap of rate `m` and an
@@ -662,7 +839,7 @@ theorem continuum_core
     (V : ι → ℕ → ℕ → ℕ → ℝ)
     (hV : ∀ F N p τ, V F N p τ = ∑' n, c F N p (n + 1) * (μ N p (n + 1) / μ N p 0) ^ τ)
     (T : ι → ℝ → ℕ → ℕ → ℝ) (B : ι → ℝ → ℝ) (hB : ∀ F t, 0 ≤ B F t)
-    (hL53 : ∀ F t p, 0 ≤ t → ∀ᶠ N in atTop,
+    (hL53 : ∀ F t, 0 ≤ t → ∀ᶠ p in atTop, ∀ᶠ N in atTop,
       |T F t N p - V F N p ⌊t / a N⌋₊| ≤
         (∑' n, (μ N p (n + 1) / μ N p 0) ^ ell N p) * B F t +
           √((∑' n, (μ N p (n + 1) / μ N p 0) ^ ell N p) * B F t))
@@ -678,11 +855,11 @@ theorem continuum_core
     P = 0 ∧ ∀ F, ν F (Iio m) = 0 ∧
       ∀ t, 0 ≤ t → 0 ≤ S F t ∧ S F t ≤ exp (-(m * t)) * S F 0 := by
   set z : ℕ → ℕ → ℝ := fun N p => ∑' n, (μ N p (n + 1) / μ N p 0) ^ ell N p with hz
-  have herr : ∀ F t, 0 ≤ t → (∀ p, ∀ᶠ N in atTop,
+  have herr : ∀ F t, 0 ≤ t → (∀ᶠ p in atTop, ∀ᶠ N in atTop,
       |T F t N p - V F N p ⌊t / a N⌋₊| ≤ ζ p * B F t + √(ζ p * B F t)) ∧
       Tendsto (fun p => ζ p * B F t + √(ζ p * B F t)) atTop (𝓝 0) := fun F t ht =>
     lemma53_error_vanishes (fun N p => |T F t N p - V F N p ⌊t / a N⌋₊|) z ζ (B F t)
-      (hB F t) hzζ (fun p => hL53 F t p ht) hζ
+      (hB F t) hzζ (hL53 F t ht) hζ
   have hbound : ∀ F t, 0 ≤ t → 0 ≤ S F t ∧ S F t ≤ exp (-(m * t)) * S F 0 := by
     intro F t ht
     obtain ⟨het, hηt⟩ := herr F t ht
@@ -696,10 +873,10 @@ theorem continuum_core
         (hc F N p) (hμnn N p) (hμ0 N p) hg (hcs F N p) τ
       rw [hV, hV]
       simpa using hb
-    have hup : ∀ p, ∀ᶠ N in atTop,
+    have hup : ∀ᶠ p in atTop, ∀ᶠ N in atTop,
         T F t N p ≤ exp (-(m * (a N * ⌊t / a N⌋₊))) * T F 0 N p + (η0 p + η p) := by
-      intro p
-      filter_upwards [hgap p, het p, he0 p] with N hg h1 h2
+      filter_upwards [het, he0] with p hp1 hp2
+      filter_upwards [hgap p, hp1, hp2] with N hg h1 h2
       simp only [zero_div, Nat.floor_zero] at h2
       obtain ⟨-, hv⟩ := hvac N p hg ⌊t / a N⌋₊
       have hc1 : exp (-(m * (a N * ⌊t / a N⌋₊))) ≤ 1 :=
@@ -710,9 +887,9 @@ theorem continuum_core
       have a1 := (abs_le.mp h1).2
       have a2 := (abs_le.mp h2).1
       nlinarith
-    have hlo : ∀ p, ∀ᶠ N in atTop, -η p ≤ T F t N p := by
-      intro p
-      filter_upwards [hgap p, het p] with N hg h1
+    have hlo : ∀ᶠ p in atTop, ∀ᶠ N in atTop, -η p ≤ T F t N p := by
+      filter_upwards [het] with p hp1
+      filter_upwards [hgap p, hp1] with N hg h1
       obtain ⟨hv, -⟩ := hvac N p hg ⌊t / a N⌋₊
       have a1 := (abs_le.mp h1).1
       linarith
@@ -762,3 +939,6 @@ end YM001.Continuum
 #print axioms YM001.Continuum.dens_double
 #print axioms YM001.Continuum.every_period
 #print axioms YM001.Continuum.continuum_core
+#print axioms YM001.Continuum.spectrum_of_family
+#print axioms YM001.Continuum.half_period_thermal
+#print axioms YM001.Continuum.bounded_connected_close

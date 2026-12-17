@@ -3,7 +3,7 @@
 - Research Author: Björn Tonn
 - AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
 - Formal Verification: Lean 4
-- Stand: 2026-12-17 (D283–D287). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`, `formal/YM001/Continuum.lean`.
+- Stand: 2026-12-17 (D283–D288). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`, `formal/YM001/Continuum.lean`.
 
 > **STATUS: THEOREM A IST NICHT BEWIESEN.**
 > Dieses Dokument enthält (1) alles, was in YM-001 tatsächlich bewiesen ist, mit Beweis,
@@ -17,6 +17,8 @@
 > - OS-Rekonstruktion, Spektralsatz, die Konvergenz der externen Konstruktion, Lemma 5.3 und die Gitter-Spektralform gehen als **benannte Hypothesen** ein. Sie sind EXTERN oder von Hand bewiesen, nicht in Lean.
 > - (O-4) ist damit nicht geschlossen, sondern auf benannte, nicht-dynamische Verträglichkeitseingaben reduziert (siehe 3.8 und §4).
 > - **D287:** (DYADIC) ist eliminiert (`theoremA_allperiods`, 3.9). Jede ganzzahlige Torusseite n ≥ L₀ ist zulässig; die Rate ist dann m_*/2.
+> - **D288:** Für beschränkte Observable ist Lemma 5.3 ein Lean-Satz (`theoremA_bounded`, 3.10): Thermik bei halber Periode ≤ exp[(1/75)(15/32)^{2^j}] − 1, |C_per − C_vac| ≤ 6M²ε, ohne Clusterannahme. Die Transfermatrix-Form `hT` des Korrelators bleibt angenommen.
+> - **D288:** Für beschränkte Observable ist Lemma 5.3 ein Lean-Satz (`theoremA_bounded`, 3.10): |C_per − C_vac| ≤ 6‖A‖²ε_j bis zur halben Periode, ohne Clusterannahme.
 >
 > Lean prüft, dass diese genügen. Lean prüft nicht, dass sie wahr sind.
 
@@ -298,6 +300,34 @@ Der Schluss gilt mit Rate m_*/2. Beide Sätze nutzen denselben Lean-Kern `contin
 
 **Preis.** Der Faktor 2 entsteht, weil n nur zwischen zwei dyadischen Skalen eingeklammert ist. Auf dyadischen Tori gilt weiter m_* (3.8).
 
+### 3.10 Beschränkte Observable: Lemma 5.3 als Lean-Satz (BEWIESEN unter der vollen Transferdarstellung; Lean `half_period_thermal`, `bounded_connected_close`, `theoremA_bounded`, D288)
+
+**Herkunft.** Owner-Vorschlag D288: aus der bereits geprüften D285-Kette, ohne sie zu rekonstruieren.
+
+**Halbperioden-Thermik** (`half_period_thermal`). Sei L = 2^{j+1}L₀ die Torusseite. Die Vergleichsbox S₁(n) = (n,2n,2n,2n), n = L/2, hat denselben Querschnitt wie der Torus A₁(L) und damit dieselbe Transfermatrix (`TransferFamily`). Mit der Pfadidentität 2341 gilt dirDefect₀(S₁ n) ≤ rectDefect(A₁ n) = D_j ≤ (15/32)^{2^j}/75 (`chain_seq`), und `zperp_le` liefert
+
+  Σ_{k≥1} (μ_k/μ₀)^{L/2} ≤ ε_j := exp[(1/75)(15/32)^{2^j}] − 1.
+
+(Owner-Notation: L_j = 2^jL₀, ε_j mit Exponent 2^{j−1}; hier um eins verschoben indiziert.)
+
+**Torus ↔ Vakuum** (`bounded_connected_close`). In der Transfer-Eigenbasis mit r_k = μ_k/μ₀, a_{kl} = |⟨k|A|l⟩|², d_k = ⟨k|A|k⟩, Σ_l a_{kl} ≤ M², |d_k| ≤ M gilt für τ ≤ h = L/2:
+
+  |C_per(τ) − C_vac(τ)| ≤ 6M² Σ_{k≥1} r_k^h.
+
+Der Zweipunktteil trägt ≤ 2M²z bei, der Einpunktteil ≤ 4M²z. C_vac(τ) = Σ_{l≥1} a_{0l} r_l^τ ist die D20-Spektralform des Vakuumkorrelators.
+
+**Kette** (`theoremA_bounded`). Wie `theoremA_concrete`, aber die Hypothese `hL53` entfällt: Sie wird mit B(F,t) = 6M_F² und ζ(p) = exp[(1/75)(15/32)^{Λ(p)}] − 1 → 0 hergeleitet. Dafür wurde `continuum_core` auf „für große p, für große N“ abgeschwächt, weil τ ≤ L/2 erst für große p gilt (`hhalf`). D286/D287 bleiben unverändert gültig.
+
+**Was dieser Satz annimmt** (die angenommene physikalische Transferdarstellung ist hier von der zertifizierten Spektralimplikation getrennt):
+- *Angenommene physikalische Eingabe:*
+  - `TransferFamily` (T143 Satz 24, EXTERN);
+  - `hT`, die Transfermatrix-Form des periodischen verbundenen Korrelators mit Matrixelementen a_{kl}, d_k (RECON D20, von Hand);
+  - ‖A‖ ≤ M gleichmäßig im Cutoff (wahr für Wilson-Schleifen und Charaktere: |χ| ≤ dim).
+- *Zertifizierte Implikation (Lean):* Lücke, Thermik, Torus↔Vakuum, iterierter Limes und OS-Spektralaussage.
+- *Weiter EXTERN:* `Converges` (dass die beschränkten Observablen renormiert konvergieren), OS und der Spektralsatz.
+
+**Grenze.** Unverschmierte Wilson-Schleifen sind auf dem Gitter beschränkt, konvergieren aber im Kontinuum nur nach Renormierung (Perimeterdivergenz). Gemeint sind daher Observable, die gleichmäßig im Cutoff beschränkt bleiben *und* konvergieren, etwa verschmierte oder gradientengeflossene Schleifen. Genau diese Konvergenz ist `Converges` (EXTERN). Für unbeschränkte Token (Krümmung, ‖A‖ ~ a^{−k}) bleibt es bei Lemma 5.3 / D17 (`theoremA_concrete`). `theoremA_bounded` ist dyadisch (Seite 2^{j+1}L₀). Für beliebige Perioden fehlt die Halbperioden-Thermik.
+
 ## 4. Die offenen Aussagen (ursprünglich vier; seit D285 nur noch O-1 und O-4)
 
 ### (O-1) R3entry — Einstieg auf der physikalischen Trajektorie — OFFEN (trägt seit D284 die Gleichmäßigkeit in a)
@@ -355,7 +385,7 @@ in d = 4 unbewiesen. Es muss Reflexionspositivität und Schachbrettstruktur nutz
   - ~~**(DYADIC) → B-COMPAT(i′):** Die Gitterzahl des (N,p)-Torus muss 2^j·L₀ mit a·L₀ ≤ ℓ₀ sein. OFFEN.~~ [D287-R: ELIMINIERT durch `theoremA_allperiods` (3.9): jede Periode n ≥ L₀, Rate m_*/2. Die existenziellen Perioden von 3456e5e spielen keine Rolle mehr.]
   - **(E1′)** inklusive OS-Positivität jeder Phase und Phasenstruktur: EXTERN, Repository nicht neu gebaut.
   - **Phase ξ / B-COMPAT(iii):** Einphasigkeit (T130 Schritt 2) BEDINGT auf (E1′).
-  - **Lemma 5.3(b,c)** und **D20-Spektralform:** von Hand BEWIESEN, nicht in Lean.
+  - ~~**Lemma 5.3(b,c)** und **D20-Spektralform:** von Hand BEWIESEN, nicht in Lean.~~ [D288-R: Für beschränkte Observable ist Lemma 5.3 ein Lean-Satz (`theoremA_bounded`, 3.10). Von Hand bleiben die D20-Spektralform (`hT`) und Lemma 5.3 für unbeschränkte Token. Ob die beschränkten Observablen renormiert konvergieren (`Converges`), bleibt EXTERN.]
   - **(AVG_G)** nur für G ≠ SU(2); Maßklausel BEWIESEN (T202), Rest OFFEN.
 - **Dynamisch offen ist nur (O-1).** O-4 enthält keine dynamische Abschätzung und seit D287 keine offene Verträglichkeitsbedingung mehr. Es bleiben die externe Konstruktion (E1′) mit Einphasigkeit, die von Hand bewiesenen Bausteine (D20, Lemma 5.3) und Standardsätze (OS, Spektralsatz, Wightman), die in Mathlib fehlen.
 
@@ -446,6 +476,18 @@ Die Rücklesung wurde blind gemacht: auf Lean ohne Kommentare, ohne Kernel-Lauf.
   - Die Momentschranke B(F,t) in Lemma 5.3 ist gleichmäßig in (N,p) eventuell in N (aus der Konvergenz der Momente, RECON D17).
 - **Urteil:** Konfidenz in die Treue der Rücklesung 0.80. Dass die Hauptsätze nichts von ihrem Schluss voraussetzen: 0.85.
 
+### 6.6 Rücklesung D288 (`half_period_thermal`, `bounded_connected_close`, `theoremA_bounded`; `formal/READBACK-D288.md`)
+
+- **Hergeleitet, nicht angenommen:** Lücke, thermische Schranke und Torus↔Vakuum-Fehler werden im Beweis erzeugt. Keine Hypothese enthält den Schluss, Clustering oder die Kleinheit der Thermik (Konfidenz 0.85).
+- **Ausgewiesen:** `R3entry` ist eine Gitterlücken-Bedingung auf endlicher Skala, nämlich Defekt < 1/160 bei physikalischer Größe ℓ₀ für alle hinreichend feinen a. Genau das ist (O-1). Die Kette verstärkt sie, sie ersetzt sie nicht (0.8).
+- **Konstante 6M²:**
+  - Von Hand nachgeprüft am Zwei-Niveau-Beispiel A = diag(1,−1): |ΔC| = 4z²/(1+z²)² ≤ 6z.
+  - Eine Zufallssuche über 2·10⁵ Fälle (2×2) ergab ein maximales Verhältnis von 1,87; die Konstante 6 hat also etwa dreifachen Spielraum (0.92).
+- **`hT`:** treu zu Tr(T^{2h−τ}AT^τA)/Tr T^{2h} − (Tr T^{2h}A/Tr T^{2h})² ohne Index- oder Exponentenfehler (0.88). Dass der YM-Korrelator diese Form hat, ist *Annahme* (D20), keine Lean-Aussage. Für τ > 2h wäre die natürliche Subtraktion Müll; `hhalf` schließt das eventuell aus.
+- **Abschwächung „eventuell in p“:** korrekt (0.9). D286 und D287 rufen `continuum_core` weiter richtig auf.
+- **Nicht-Leerheit:** nur triviale bzw. degenerierte Instanzen geprüft. Eine nicht-triviale Instanz ist plausibel, aber nicht konstruiert (INCONCLUSIVE, Tendenz 0.7).
+- **Urteil:** als bedingter Satz *prototype* (0.8); keine unbedingte Massenlücke (0.95).
+
 ## 7. Reproduzieren
 
 ```bash
@@ -456,9 +498,10 @@ for m in WeightedGrover ResidualCert D271Budget TransferGap Continuum; do
   lean --root=$F -o $B/YM001/$m.olean $F/YM001/$m.lean
 done
 lean --root=$F $F/YM001/TheoremAChain.lean
-# erwartet (bis D286): sieben Zeilen "depends on axioms: [propext, Classical.choice, Quot.sound]", keine Fehler
+# erwartet (bis D286; seit D288 neun): sieben Zeilen "depends on axioms: [propext, Classical.choice, Quot.sound]", keine Fehler
 # (D286, Neubau aus leerem Verzeichnis, alle sechs Dateien: 54 solche Zeilen, 0 Fehler)
 # (D287: TheoremAChain acht Zeilen; Neubau aller sechs Dateien 62 Zeilen, 0 Fehler)
+# (D288: TheoremAChain neun Zeilen; Neubau aller sechs Dateien aus leerem Verzeichnis 66 Zeilen, alle Standardaxiome, 0 Fehler)
 ```
 Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17.
 
@@ -470,6 +513,7 @@ Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17
 - **Angenommene physikalische Eingabe:** Transferdarstellung der Wilson-Zustandssumme (T143 Satz 24, EXTERN).
 - **D286:** Für O-4 sind in Lean bewiesen: die Gitterschranke 0 ≤ C(t) ≤ e^{−m_* t}C(0), die thermische Unterdrückung, der Erhalt im iterierten Limes und die OS-Spektralaussage E_H([0,m_*))P_⊥ = 0 (`theoremA_concrete`). Benannte Eingaben: OS/Spektralsatz/Converges (EXTERN), D20 und Lemma 5.3 (von Hand), (DYADIC) (OFFEN).
 - **D287:** (DYADIC) eliminiert (`theoremA_allperiods`, jede Periode n ≥ L₀, Rate m_*/2).
-- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe; das ist die einzige dynamische Aussage. (O-4) ist reduziert auf (E1′) mit Einphasigkeit, den Wightman/Lorentz-Schritt und (AVG_G); D20 und Lemma 5.3 sind von Hand bewiesen, nicht in Lean (siehe §4).
+- **D288:** Für beschränkte Observable ist Lemma 5.3 durch einen Lean-Satz ersetzt (`theoremA_bounded`): Thermik bei halber Periode ≤ exp[(1/75)(15/32)^{2^j}] − 1 aus S₁, und |C_per − C_vac| ≤ 6M²ε. Es gibt keine Clusterannahme. Angenommen bleiben die Transferdarstellung und die D20-Form.
+- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe; das ist die einzige dynamische Aussage. (O-4) ist reduziert auf (E1′) mit Einphasigkeit, den Wightman/Lorentz-Schritt und (AVG_G). Von Hand bewiesen, nicht in Lean, sind D20 und Lemma 5.3; für beschränkte Observable ist Lemma 5.3 seit D288 in Lean (siehe §4).
   ~~(O-3) 4D-Volumenkriterium~~ [D284-R: eliminiert]. ~~(O-2) Schrittungleichungen (ZITAT)~~ [D285-R: eliminiert].
 - **Theorem A: NICHT BEWIESEN.**

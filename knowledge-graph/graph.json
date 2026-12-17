@@ -11552,6 +11552,31 @@
     "B-COMPAT"
    ],
    "file": "formal/YM001/Continuum.lean"
+  },
+  {
+   "id": "D288-HALFPER",
+   "type": "THEOREM",
+   "status": "BEDINGT",
+   "label": "Halbperioden-Thermik + Torus↔Vakuum für beschränkte Observable (Lean half_period_thermal, bounded_connected_close, theoremA_bounded): Σ_{k≥1}(μ_k/μ₀)^{L/2} ≤ exp[(1/75)(15/32)^{2^j}]−1 auf dem Würfel L = 2^{j+1}L₀; |C_per(τ)−C_vac(τ)| ≤ 6M²·Σ_{k≥1}(μ_k/μ₀)^{L/2} für τ ≤ L/2; Lemma 5.3 für ‖A‖ ≤ M entfällt",
+   "statement": "BEDINGT auf (O-1) (OFFEN), TransferFamily (EXTERN/T143 Satz 24), hT = D20-Spektralform des periodischen Korrelators mit a_kl = |A_kl|², d_k = A_kk (von Hand), ‖A‖ ≤ M gleichmäßig im Cutoff, Converges/(E1′)/OS/Spektralsatz (EXTERN). Keine Clusterannahme. Dyadisch. Unbeschränkte Token weiter über Lemma 5.3/D17. Owner-Vorschlag D288. Theorem A NICHT BEWIESEN.",
+   "deps": [
+    "D287-ALLPER",
+    "D286-O4CONC",
+    "B-COMPAT"
+   ],
+   "file": "formal/YM001/Continuum.lean"
+  },
+  {
+   "id": "D288-BOUNDED",
+   "type": "theorem",
+   "status": "BEDINGT",
+   "label": "Lemma 5.3 für beschränkte Observable als Lean-Satz (theoremA_bounded)",
+   "statement": "Unter TransferFamily, R3entry (O-1), D20-Spektralform hT und ‖A‖≤M: thermischer Anteil bei halber Periode ≤ exp[(1/75)(15/32)^{2^j}]−1 (S₁), |C_per−C_vac| ≤ 6M²ε, daraus P=0 und S_F(t) ≤ e^{−m_* t}S_F(0). Lemma 5.3 als Hypothese entfällt für beschränkte Observable; Converges/OS EXTERN.",
+   "deps": [
+    "D287-ALLPER",
+    "D286-O4CONC"
+   ],
+   "file": "formal/YM001/TheoremAChain.lean"
   }
  ],
  "edges": [
@@ -18538,6 +18563,31 @@
   {
    "from": "B-COMPAT",
    "to": "D287-ALLPER",
+   "type": "depends_on"
+  },
+  {
+   "from": "D287-ALLPER",
+   "to": "D288-HALFPER",
+   "type": "depends_on"
+  },
+  {
+   "from": "D286-O4CONC",
+   "to": "D288-HALFPER",
+   "type": "depends_on"
+  },
+  {
+   "from": "B-COMPAT",
+   "to": "D288-HALFPER",
+   "type": "depends_on"
+  },
+  {
+   "from": "D287-ALLPER",
+   "to": "D288-BOUNDED",
+   "type": "depends_on"
+  },
+  {
+   "from": "D286-O4CONC",
+   "to": "D288-BOUNDED",
    "type": "depends_on"
   }
  ],

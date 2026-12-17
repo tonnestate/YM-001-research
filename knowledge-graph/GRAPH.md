@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1043 nodes, 1397 dependency edges. Status counts: BEWIESEN 541, BEDINGT 171, OFFEN 116, WIDERLEGT 53, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1045 nodes, 1402 dependency edges. Status counts: BEWIESEN 541, BEDINGT 173, OFFEN 116, WIDERLEGT 53, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -1252,3 +1252,5 @@ graph LR
 | D267-STOP | OBSTRUCTION | OFFEN | Abbruch gemäß Auftrag D267; D260/D261/D262 wirken nur über ḡ-Laufen bzw. im O(1)-Fenster; = D263-REJ-OPEN, keine neue Verpflichtung. | D267-TRAJ, D260-OBST, D261-OPEN, D262-OBST, D264-NOGO, D263-REJ-OPEN | protocol/RESEARCH-LOG.md |
 | D286-O4CONC | THEOREM | BEDINGT | BEDINGT auf: (O-1) (OFFEN), TransferRep (EXTERN/T143 Satz 24), (DYADIC) (OFFEN, B-COMPAT(i′)), D20-Spektralform und Lemma 5.3(b,c) (von Hand), Converges/(E1′)/OS-Rekonstruktion/Spektralsatz (EXTERN). Verbraucht OBL-JOINT-O1 nicht. Theorem A zusätzlich: Einphasigkeit (T130 Schritt 2), Wightman/Lorentz (Schritt 4), (AVG_G). Theorem A NICHT BEWIESEN. | B-COMPAT, D155-T1ALPHA, OBL-JOINT-O1, D153-TCHAIN | formal/YM001/Continuum.lean |
 | D287-ALLPER | THEOREM | BEDINGT | BEDINGT auf (O-1) (OFFEN) und TransferFamily (EXTERN/T143 Satz 24, RECON D20, alle Perioden) sowie die D286-Eingaben (D20-Spektralform, Lemma 5.3, Converges/(E1′)/OS/Spektralsatz). Beweis: RECON D16.1 (Monotonie der Dichte) + Zwei-Term-Teleskop + D285-Kette. Theorem A NICHT BEWIESEN. | D286-O4CONC, B-COMPAT | formal/YM001/Continuum.lean |
+| D288-HALFPER | THEOREM | BEDINGT | BEDINGT auf (O-1) (OFFEN), TransferFamily (EXTERN/T143 Satz 24), hT = D20-Spektralform des periodischen Korrelators mit a_kl = \|A_kl\|², d_k = A_kk (von Hand), ‖A‖ ≤ M gleichmäßig im Cutoff, Converges/(E1′)/OS/Spektralsatz (EXTERN). Keine Clusterannahme. Dyadisch. Unbeschränkte Token weiter über Lemma 5.3/D17. Owner-Vorschlag D288. Theorem A NICHT BEWIESEN. | D287-ALLPER, D286-O4CONC, B-COMPAT | formal/YM001/Continuum.lean |
+| D288-BOUNDED | theorem | BEDINGT | Unter TransferFamily, R3entry (O-1), D20-Spektralform hT und ‖A‖≤M: thermischer Anteil bei halber Periode ≤ exp[(1/75)(15/32)^{2^j}]−1 (S₁), \|C_per−C_vac\| ≤ 6M²ε, daraus P=0 und S_F(t) ≤ e^{−m_* t}S_F(0). Lemma 5.3 als Hypothese entfällt für beschränkte Observable; Converges/OS EXTERN. | D287-ALLPER, D286-O4CONC | formal/YM001/TheoremAChain.lean |

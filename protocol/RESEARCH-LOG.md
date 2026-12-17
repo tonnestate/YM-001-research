@@ -9542,3 +9542,84 @@ n = 1 Kernel-Lauf + 1 sauberer Neubau.
 - *Gegenbeispiel:* Maxwell bzw. masselos — nach wie vor muss (O-1) scheitern; `every_period` erzeugt keine Lücke ohne Einstieg.
 - *Schwäche:* Rate halbiert für nicht-dyadische n.
 - *Urteil:* confirmed, Konfidenz 0.9. Residuum: D20/Lemma 5.3 nicht in Lean.
+
+## D288 — Halbperioden-Thermik und Torus↔Vakuum für beschränkte Observable (Owner-Vorschlag; 2026-12-17)
+
+**Auftrag (Owner).** D285 nicht rekonstruieren. Aus der D285-Defektschranke auf der Vergleichsbox S₁ den thermischen Anteil bei halber Periode kontrollieren und daraus eine Torus↔Vakuum-Schranke für den verbundenen Korrelator beschränkter Operatoren gewinnen:
+- Σ_{k≥1}(λ_k/λ₀)^{L_j/2} ≤ ε_j = exp[(1/75)(15/32)^{2^{j−1}}] − 1;
+- |C_per(t) − C_vac(t)| ≤ 6‖A‖²ε_j für t ≤ L_j/2.
+
+Voraussetzung: dieselbe Wilson-Transfermatrix bei gleicher räumlicher Box und verschiedenen Zeitperioden.
+
+**Prüfung vor dem Lauf (von Hand).**
+- S₁(n) = (n,2n,2n,2n) hat den Querschnitt (2n)³ = L_j³ und die Zeitlänge n = L_j/2. Es ist derselbe Querschnitt wie beim Torus A₁(L_j), also dieselbe Transfermatrix (`TransferFamily`, D287).
+- dirDefect₀(S₁ n) ≤ rectDefect(A₁ n) = D_{j−1} ≤ (15/32)^{2^{j−1}}/75: Pfadidentität 2341 und Nichtnegativität, wie `g1` in `rect_step_seq` (nur intern, wird als eigener Satz übernommen).
+- `zperp_le` gibt Σ_{k≥1} r^{L/2} ≤ e^d − 1 ≤ ε_j.
+- 6‖A‖²: Zweipunktteil ≤ 2‖A‖²z_{L/2}, Einpunktteil ≤ 4‖A‖²z_{L/2} (wegen |⟨A⟩| ≤ ‖A‖). Bestätigt.
+
+**Vorhersage.**
+- Lean ohne Zusatzaxiome für `spectrum_of_family`, `half_period_thermal`, `bounded_connected_close` (Prior 0.8; Risiko: Doppelsummen-Bookkeeping).
+- `continuum_core` wird auf „eventuell in p“ für Lemma 5.3 abgeschwächt, weil t ≤ L_p/2 nur für große p gilt.
+- Neuer Satz `theoremA_bounded`: Lemma 5.3 (von Hand) als Hypothese entfällt für beschränkte Observable. Es bleibt die Transfermatrix-Spektralform des periodischen Korrelators (D20, von Hand) mit ‖A‖ ≤ M uniform.
+- Status: Für beschränkte Observable (Wilson-Schleifen, Charaktere, geglättete Schleifen) ist Lemma 5.3 durch einen Lean-Satz ersetzt. Für unbeschränkte Token (Krümmung, ‖A‖ ~ a^{−k}) bleibt es bei Lemma 5.3/D17. Ob die beschränkten Observable in der `Converges`-Familie liegen, bleibt EXTERN (Owner: Konvergenz renormierter Observable). O-1 und O-4 bleiben offen.
+
+| Ergebnis | Schluss | Nächste Aktion |
+|---|---|---|
+| alles kompiliert | Lemma 5.3 für beschränkte A eliminiert | Manuskript 3.10, Registry |
+| Konstante > 6 nötig | Konstante korrigieren, datiert | — |
+| eventuell-p bricht D286/D287 | Core-Varianten trennen | — |
+
+n = 1 Kernel-Lauf + 1 sauberer Neubau.
+
+**Ergebnis (2026-12-17).**
+- Lean: `spectrum_of_family`, `half_period_thermal`, `bounded_connected_close` (Continuum, Teil F) und `theoremA_bounded` (TheoremAChain, Teil VII) kompilieren.
+- Sauberer Neubau aller sechs Dateien (WeightedGrover, ResidualCert, D271Budget, TransferGap, Continuum, TheoremAChain): 66 Axiom-Zeilen, alle `[propext, Classical.choice, Quot.sound]`, 0 Fehler, kein `sorry`.
+- `continuum_core` nimmt hL53 jetzt in der Form „∀ᶠ p, ∀ᶠ N“. D286/D287 übergeben `Eventually.of_forall`, bleiben also gültig (Zeile 3 der Tabelle trat nicht ein).
+- Die Konstante 6 reicht (Zeile 2 trat nicht ein). Zeile 1 der Tabelle trifft zu.
+- Bauprobleme: Heartbeat-Limit (lokal `maxHeartbeats 2000000`), Exponent-Metavariable bei `hpow` (explizit `2*h-t`).
+
+**Refuter (inline).**
+1. *Setzt `theoremA_bounded` eine Lücke oder Clustering voraus?* Nein.
+   - `hgap` wird aus `uniform_physical_gap` über `spectrum_of_family` hergeleitet.
+   - `hzζ` wird aus `half_period_thermal` hergeleitet.
+   - `hL53` wird aus `bounded_connected_close` hergeleitet.
+   - `hV` gilt per Definition (rfl).
+   - Neu angenommen werden nur die Matrixdaten (am, dg, Mo) und `hT`.
+2. *Ist `hT` eine versteckte Schlussannahme?* Nein. `hT` ist die endliche Torus-Spektralform (Spur über die Transfer-Eigenbasis, D20). Sie enthält keine Aussage über das Spektrum: μ₁ = μ₀ ist zulässig. Die Kleinheit kommt allein aus (O-1)/R3entry.
+3. *Sind die Hypothesen konsistent?* Bei A = 0 ist alles erfüllt, also ist die Nicht-Leerheit trivial. Physikalisch: a_{kl} = |A_{kl}|², Σ_l a_{kl} = ‖A e_k‖² ≤ ‖A‖², a_{00} = A_{00}² für selbstadjungiertes A. Konsistent.
+4. *Ist die Halbperiode erzwungen?* `hhalf` verlangt ⌊t/a⌋ ≤ 2^j L₀ für jedes t, für große p und N. Daraus folgt, dass die physikalische Halbperiode a·2^jL₀ gegen ∞ geht. Es ist keine zusätzliche Volumenbedingung, sondern eine Folge des Kontinuumslimes in großem Volumen.
+5. *Grenze.*
+   - Nur dyadische Tori 2^{j+1}L₀.
+   - Nur Observable mit ‖A‖ ≤ M gleichmäßig im Cutoff.
+   - Unbeschränkte Token (Krümmung) laufen weiter über Lemma 5.3/D17 von Hand.
+   - `Converges` für die beschränkten Observablen bleibt EXTERN.
+
+**Urteil.** CONFIRMED für die Lean-Aussage: Für beschränkte Observable ist Lemma 5.3 ersetzt. Konfidenz 0.9, hergeleitet aus Kernel-Prüfung und Neubau. Das Residuum ist die Treue der Formalisierung von `hT` zur echten Wilson-Spektralform: Das prüft die Rücklesung D288, und `hT` bleibt von Hand.
+- O-4 ist weiter reduziert, aber nicht geschlossen. O-1 ist OFFEN. **Theorem A: NICHT BEWIESEN.**
+
+**Ergebnis D288 (2026-12-17).**
+- Lean, `Continuum.lean`:
+  - `spectrum_of_family`, `half_period_thermal` und `bounded_connected_close` sind bewiesen.
+  - `continuum_core` und die Limes-Lemmata sind auf „für große p, für große N“ abgeschwächt.
+- Lean, `TheoremAChain.lean`: Neu ist `theoremA_bounded` (Part VII).
+- Kernel:
+  - Einzelkompilat TheoremAChain: 9 Axiomzeilen, alle [propext, Classical.choice, Quot.sound].
+  - Sauberer Neubau aller sechs Dateien in leerem Verzeichnis: 66 Standard-Axiomzeilen, 0 andere, 0 Fehler.
+  - grep: kein `sorry`/`axiom`/`admit` im Code (nur in Kommentaren).
+- Indexierung: `half_period_thermal` auf Torus 2^{j+1}L₀ gibt ε = exp[(1/75)(15/32)^{2^j}] − 1. Das ist die Owner-Formel mit L_j ↦ L_{j+1}, also gleichwertig.
+- Fehler unterwegs:
+  - Ein Duplikat von Part VII nach der Kontextkompaktierung wurde entfernt.
+  - Ein Typfehler bei `Tendsto.comp (continuous_exp.tendsto 0)` wurde mit `_` als Argument behoben.
+- **Urteil:** CONFIRMED gegen die Vorhersage.
+  - Lemma 5.3 ist für beschränkte Observable ein Lean-Satz. Die Konstante 6 ist ausreichend; die Rücklesung fand das maximale Verhältnis 1,87.
+  - Konfidenz, dass die Lean-Aussage das Beabsichtigte sagt: 0.85. LR ≈ 5 aus der blinden Rücklesung plus Handprüfung bei Prior 0.6.
+  - Residuum: Eine nicht-triviale Instanz ist nicht konstruiert.
+
+**Refuter (inline + blinde Rücklesung `formal/READBACK-D288.md`).**
+- (a) Versteckte Lücke? `R3entry` ist (O-1), eine Gitterlücke auf Skala ℓ₀. Das ist ausgewiesen und unverändert offen. Keine neue Annahme.
+- (b) `hT` ist eine Annahme (D20), nicht zertifiziert. Das Manuskript trennt angenommene Transferdarstellung und zertifizierte Spektralimplikation (§3.10).
+- (c) Nur beschränkte Observable. Krümmungstoken bleiben bei Lemma 5.3/D17. Die Konvergenz der renormierten beschränkten Observablen (`Converges`) bleibt EXTERN.
+- (d) Der Satz ist nur dyadisch (Seite 2^{j+1}L₀). Für alle Perioden fehlt die Halbperioden-Thermik. OFFEN, kein Auftrag.
+- Verdikt: *prototype* (0.8).
+
+**Status:** O-1 OFFEN. O-4 reduziert, OFFEN. Theorem A NICHT BEWIESEN.
