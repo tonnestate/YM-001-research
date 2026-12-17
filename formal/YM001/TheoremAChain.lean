@@ -206,96 +206,100 @@ theorem theoremA_concrete
     (hP : ∀ F, ‖P (ψ F)‖ ^ 2 = (ν F (Iio (log (32 / 15) / ℓ0))).toReal) :
     P = 0 ∧ ∀ F, ν F (Iio (log (32 / 15) / ℓ0)) = 0 ∧
       ∀ t, 0 ≤ t → 0 ≤ S F t ∧ S F t ≤ exp (-(log (32 / 15) / ℓ0 * t)) * S F 0 := by
-  set m := log (32 / 15) / ℓ0 with hmdef
-  -- ℓ₀ > 0 and m ≥ 0
   have hℓ0 : 0 < ℓ0 := lt_of_lt_of_le (mul_pos (ha 0) (by exact_mod_cast hL0 0 0)) (hphys 0 0)
-  have hm : 0 ≤ m := div_nonneg (log_nonneg (by norm_num)) hℓ0.le
-  -- per (N,p) with entry: gap and thermal suppression
-  have hgapNp : ∀ N p, WeightedGrover.rectDefect (Z N p) (WeightedGrover.A1 (L0 N p : ℝ)) +
-      BUV N p < 1 / 160 → ∀ k, k ≠ 0 → μ N p k ≤ μ N p 0 * exp (-(a N * m)) := by
-    intro N p hE
-    exact uniform_physical_gap (Θ := Unit) (fun _ => a N) (fun _ => L0 N p) ℓ0 (fun _ => ha N)
-      (fun _ => hL0 N p) (fun _ => hphys N p) (fun _ => Z N p) (fun _ => TransferRep N p)
-      (fun _ => BUV N p) (fun _ => hBUV N p) (fun _ => hE) () (j N p) (μ N p) (ℓ N p) (cc N p)
-      (hspec N p)
-  have hthermNp : ∀ N p, WeightedGrover.rectDefect (Z N p) (WeightedGrover.A1 (L0 N p : ℝ)) +
-      BUV N p < 1 / 160 →
-      ∑' n, (μ N p (n + 1) / μ N p 0) ^ ℓ N p ≤ (15 / 32 : ℝ) ^ (2 ^ j N p) := by
-    intro N p hE
-    exact Continuum.thermal_suppression (Z N p) (L0 N p) (hL0 N p) (TransferRep N p)
-      (by linarith [hBUV N p]) (j N p) (μ N p) (ℓ N p) (cc N p) (hspec N p)
-  set z : ℕ → ℕ → ℝ := fun N p => ∑' n, (μ N p (n + 1) / μ N p 0) ^ ℓ N p with hz
-  obtain ⟨hzζ, hζ⟩ := Continuum.thermal_vanishes z j Λ
-    (fun p => (R3entry p).mono fun N hE => hthermNp N p hE) hΛ hΛinf
-  set ζ : ℕ → ℝ := fun p => (15 / 32 : ℝ) ^ Λ p
-  -- error bound η(F,p) → 0 for every F
-  have herr : ∀ F t, 0 ≤ t → (∀ p, ∀ᶠ N in atTop,
-      |T F t N p - V F N p ⌊t / a N⌋₊| ≤ ζ p * B F t + √(ζ p * B F t)) ∧
-      Tendsto (fun p => ζ p * B F t + √(ζ p * B F t)) atTop (𝓝 0) := fun F t ht =>
-    Continuum.lemma53_error_vanishes (fun N p => |T F t N p - V F N p ⌊t / a N⌋₊|) z ζ (B F t)
-      (hB F t) hzζ (fun p => hL53 F t p ht) hζ
-  -- the continuum two-sided bound
-  have hbound : ∀ F t, 0 ≤ t → 0 ≤ S F t ∧ S F t ≤ exp (-(m * t)) * S F 0 := by
-    intro F t ht
-    obtain ⟨het, hηt⟩ := herr F t ht
-    obtain ⟨he0, hη0⟩ := herr F 0 le_rfl
-    set η : ℕ → ℝ := fun p => ζ p * B F t + √(ζ p * B F t)
-    set η0 : ℕ → ℝ := fun p => ζ p * B F 0 + √(ζ p * B F 0)
-    have hvac : ∀ N p, WeightedGrover.rectDefect (Z N p) (WeightedGrover.A1 (L0 N p : ℝ)) +
-        BUV N p < 1 / 160 → ∀ τ : ℕ,
-        0 ≤ V F N p τ ∧ V F N p τ ≤ exp (-(m * (a N * τ))) * V F N p 0 := by
-      intro N p hE τ
-      obtain ⟨hnn, hmax, h0μ⟩ := (hspec N p).2.1, (hspec N p).2.2.1, (hspec N p).2.2.2.1
-      have hb := Continuum.vacuum_correlation_bound (μ N p) (c F N p) (a N) m (ha N).le hm
-        (hc F N p) hnn h0μ (hgapNp N p hE) (hcs F N p) τ
-      rw [hV, hV]
-      simpa using hb
-    have hup : ∀ p, ∀ᶠ N in atTop,
-        T F t N p ≤ exp (-(m * (a N * ⌊t / a N⌋₊))) * T F 0 N p + (η0 p + η p) := by
-      intro p
-      filter_upwards [R3entry p, het p, he0 p] with N hE h1 h2
-      simp only [zero_div, Nat.floor_zero] at h2
-      obtain ⟨-, hv⟩ := hvac N p hE ⌊t / a N⌋₊
-      have hc1 : exp (-(m * (a N * ⌊t / a N⌋₊))) ≤ 1 :=
-        exp_le_one_iff.mpr (by
-          have := mul_nonneg (ha N).le (Nat.cast_nonneg (α := ℝ) ⌊t / a N⌋₊); nlinarith)
-      have hc0 : 0 ≤ exp (-(m * (a N * ⌊t / a N⌋₊))) := (exp_pos _).le
-      have hηp : 0 ≤ η0 p := add_nonneg (mul_nonneg (rpow_nonneg (by norm_num) _) (hB F 0))
-        (Real.sqrt_nonneg _)
-      have a1 := (abs_le.mp h1).2
-      have a2 := (abs_le.mp h2).1
-      nlinarith
-    have hlo : ∀ p, ∀ᶠ N in atTop, -η p ≤ T F t N p := by
-      intro p
-      filter_upwards [R3entry p, het p] with N hE h1
-      obtain ⟨hv, -⟩ := hvac N p hE ⌊t / a N⌋₊
-      have a1 := (abs_le.mp h1).1
+  have hm : 0 ≤ log (32 / 15) / ℓ0 := div_nonneg (log_nonneg (by norm_num)) hℓ0.le
+  have hgapNp : ∀ p, ∀ᶠ N in atTop, ∀ k, k ≠ 0 →
+      μ N p k ≤ μ N p 0 * exp (-(a N * (log (32 / 15) / ℓ0))) := fun p =>
+    (R3entry p).mono fun N hE =>
+      uniform_physical_gap (Θ := Unit) (fun _ => a N) (fun _ => L0 N p) ℓ0 (fun _ => ha N)
+        (fun _ => hL0 N p) (fun _ => hphys N p) (fun _ => Z N p) (fun _ => TransferRep N p)
+        (fun _ => BUV N p) (fun _ => hBUV N p) (fun _ => hE) () (j N p) (μ N p) (ℓ N p) (cc N p)
+        (hspec N p)
+  obtain ⟨hzζ, hζ⟩ := Continuum.thermal_vanishes
+    (fun N p => ∑' n, (μ N p (n + 1) / μ N p 0) ^ ℓ N p) j Λ
+    (fun p => (R3entry p).mono fun N hE =>
+      Continuum.thermal_suppression (Z N p) (L0 N p) (hL0 N p) (TransferRep N p)
+        (by linarith [hBUV N p]) (j N p) (μ N p) (ℓ N p) (cc N p) (hspec N p)) hΛ hΛinf
+  exact Continuum.continuum_core a ha ha0 _ hm μ ℓ (fun N p => (hspec N p).2.1)
+    (fun N p => (hspec N p).2.2.2.1) hgapNp _ (fun p => (rpow_pos_of_pos (by norm_num) _).le)
+    hzζ hζ c hc hcs V hV T B hB hL53 row S hconvN hconvp ν hint hOS ψ hD P hP
+
+/-! ## Part VI — every period (D287): (DYADIC) eliminated
+
+`TransferFamily` (one transfer spectrum per cross-section for all lengths: T143 Satz 24 / RECON D20
+in full) and the RECON D16 interpolation replace (DYADIC): the `(N,p)` torus may be any integer cube
+of side `n ≥ L₀`. Price: the rate is `m_*/2 = log(32/15)/(2ℓ₀)`. -/
+
+open Filter Topology MeasureTheory Set in
+theorem theoremA_allperiods
+    (a : ℕ → ℝ) (ha : ∀ N, 0 < a N) (ha0 : Tendsto a atTop (𝓝 0))
+    (L0 : ℕ → ℕ → ℕ) (hL0 : ∀ N p, 0 < L0 N p) (ℓ0 : ℝ)
+    (hphys : ∀ N p, a N * L0 N p ≤ ℓ0)
+    (Z : ℕ → ℕ → WeightedGrover.Rect → ℝ)
+    (TransferFamily : ∀ N p, Continuum.TransferFamily (Z N p))
+    (BUV : ℕ → ℕ → ℝ) (hBUV : ∀ N p, 0 ≤ BUV N p)
+    (R3entry : ∀ p, ∀ᶠ N in atTop,
+      WeightedGrover.rectDefect (Z N p) (WeightedGrover.A1 (L0 N p : ℝ)) + BUV N p < 1 / 160)
+    (n : ℕ → ℕ → ℕ) (hn : ∀ p, ∀ᶠ N in atTop, L0 N p ≤ n N p)
+    (μ : ℕ → ℕ → ℕ → ℝ) (cc : ℕ → ℕ → ℝ)
+    (hfam : ∀ N p, Continuum.IsTransferFamily (Z N p) 0 (WeightedGrover.A1 (n N p : ℝ)) (μ N p)
+      (cc N p))
+    (Λ : ℕ → ℝ) (hΛ : ∀ p, ∀ᶠ N in atTop, Λ p ≤ (n N p : ℝ) / (2 * L0 N p))
+    (hΛinf : Tendsto Λ atTop atTop)
+    {ι : Type*} (c : ι → ℕ → ℕ → ℕ → ℝ) (hc : ∀ F N p k, 0 ≤ c F N p k)
+    (hcs : ∀ F N p, Summable (fun k => c F N p (k + 1)))
+    (V : ι → ℕ → ℕ → ℕ → ℝ)
+    (hV : ∀ F N p τ, V F N p τ = ∑' k, c F N p (k + 1) * (μ N p (k + 1) / μ N p 0) ^ τ)
+    (T : ι → ℝ → ℕ → ℕ → ℝ) (B : ι → ℝ → ℝ) (hB : ∀ F t, 0 ≤ B F t)
+    (hL53 : ∀ F t p, 0 ≤ t → ∀ᶠ N in atTop,
+      |T F t N p - V F N p ⌊t / a N⌋₊| ≤
+        (∑' k, (μ N p (k + 1) / μ N p 0) ^ n N p) * B F t +
+          √((∑' k, (μ N p (k + 1) / μ N p 0) ^ n N p) * B F t))
+    (row : ι → ℝ → ℕ → ℝ) (S : ι → ℝ → ℝ)
+    (hconvN : ∀ F t p, Tendsto (fun N => T F t N p) atTop (𝓝 (row F t p)))
+    (hconvp : ∀ F t, Tendsto (row F t) atTop (𝓝 (S F t)))
+    (ν : ι → Measure ℝ) [∀ F, IsFiniteMeasure (ν F)]
+    (hint : ∀ F t, 0 ≤ t → Integrable (fun x => exp (-(t * x))) (ν F))
+    (hOS : ∀ F t, 0 ≤ t → S F t = ∫ x, exp (-(t * x)) ∂(ν F))
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (ψ : ι → E)
+    (hD : Dense (Submodule.span ℂ (range ψ) : Set E)) (P : E →L[ℂ] E)
+    (hP : ∀ F, ‖P (ψ F)‖ ^ 2 = (ν F (Iio (log (32 / 15) / (2 * ℓ0)))).toReal) :
+    P = 0 ∧ ∀ F, ν F (Iio (log (32 / 15) / (2 * ℓ0))) = 0 ∧
+      ∀ t, 0 ≤ t → 0 ≤ S F t ∧ S F t ≤ exp (-(log (32 / 15) / (2 * ℓ0) * t)) * S F 0 := by
+  have hℓ0 : 0 < ℓ0 := lt_of_lt_of_le (mul_pos (ha 0) (by exact_mod_cast hL0 0 0)) (hphys 0 0)
+  have hm : 0 ≤ log (32 / 15) / (2 * ℓ0) := div_nonneg (log_nonneg (by norm_num)) (by linarith)
+  -- per (N,p) with entry and L₀ ≤ n: the all-period bounds
+  have hEP : ∀ p, ∀ᶠ N in atTop, ∃ k : ℕ, 2 ^ k * L0 N p ≤ n N p ∧ n N p ≤ 2 ^ (k + 1) * L0 N p ∧
+      (∀ i, i ≠ 0 → (μ N p i / μ N p 0) ^ (2 * L0 N p) ≤ 15 / 32) ∧
+      ∑' i, (μ N p (i + 1) / μ N p 0) ^ n N p ≤ (15 / 32 : ℝ) ^ (2 ^ k) := fun p =>
+    ((R3entry p).and (hn p)).mono fun N ⟨hE, hnN⟩ =>
+      Continuum.every_period (Z N p) (TransferFamily N p) (L0 N p) (hL0 N p)
+        (by linarith [hBUV N p]) (n N p) hnN (μ N p) (cc N p) (hfam N p)
+  have hgap : ∀ p, ∀ᶠ N in atTop, ∀ k, k ≠ 0 →
+      μ N p k ≤ μ N p 0 * exp (-(a N * (log (32 / 15) / (2 * ℓ0)))) := fun p =>
+    (hEP p).mono fun N ⟨_, _, _, hr, _⟩ k hk => by
+      have h0μ := (hfam N p).2.2.1
+      have hg := TransferGap.physical_gap _ (a N) (2 * ℓ0) (2 * L0 N p) (by have := hL0 N p; omega)
+        (ha N) (by push_cast; nlinarith [hphys N p]) (div_nonneg ((hfam N p).1 k) h0μ.le) (hr k hk)
+      rw [div_le_iff₀ h0μ] at hg
       linarith
-    have hcl : ∀ p : ℕ, Tendsto (fun N : ℕ => exp (-(m * (a N * ⌊t / a N⌋₊)))) atTop
-        (𝓝 (exp (-(m * t)))) := fun _ =>
-      (Real.continuous_exp.tendsto _).comp
-        ((Continuum.floor_mesh_tendsto a ha ha0 t ht).const_mul m).neg
-    refine ⟨Continuum.iterated_limit_nonneg (T F t) (row F t) η (S F t) (hconvN F t)
-      (hconvp F t) hlo hηt, ?_⟩
-    have h2η : Tendsto (fun p => η0 p + η p) atTop (𝓝 0) := by simpa using hη0.add hηt
-    exact Continuum.iterated_limit_le (T F 0) (T F t)
-      (fun N _ => exp (-(m * (a N * ⌊t / a N⌋₊)))) (row F 0) (row F t) (fun p => η0 p + η p)
-      (S F 0) (S F t) _ (hconvN F 0) (hconvN F t) (hconvp F 0) (hconvp F t) hcl hup h2η
-  -- OS side: Laplace bound ⇒ no spectral mass below m ⇒ P = 0
-  have hnull : ∀ F, ν F (Iio m) = 0 := by
-    intro F
-    refine Continuum.laplace_gap (ν F) m (hint F) (fun t ht => ?_)
-    have h := (hbound F t ht).2
-    rw [hOS F t ht, hOS F 0 le_rfl] at h
-    simp only [zero_mul, neg_zero, exp_zero, integral_const, smul_eq_mul, mul_one,
-      measureReal_def] at h
-    exact h
-  have hPz : P = 0 := Continuum.proj_zero_of_dense_span P (range ψ) hD (by
-    rintro _ ⟨F, rfl⟩
-    have := hP F
-    rw [hnull F, ENNReal.toReal_zero] at this
-    exact norm_eq_zero.mp (pow_eq_zero_iff (two_ne_zero) |>.mp this))
-  exact ⟨hPz, fun F => ⟨hnull F, hbound F⟩⟩
+  have hzζ : ∀ p, ∀ᶠ N in atTop,
+      ∑' i, (μ N p (i + 1) / μ N p 0) ^ n N p ≤ (15 / 32 : ℝ) ^ Λ p := fun p =>
+    ((hEP p).and (hΛ p)).mono fun N ⟨⟨k, _, hhi, _, hz⟩, hΛN⟩ => by
+      refine hz.trans ?_
+      rw [← Real.rpow_natCast]
+      refine Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num) (hΛN.trans ?_)
+      have hL : (0 : ℝ) < L0 N p := by exact_mod_cast hL0 N p
+      rw [div_le_iff₀ (by positivity)]
+      have : (n N p : ℝ) ≤ ((2 ^ (k + 1) * L0 N p : ℕ) : ℝ) := by exact_mod_cast hhi
+      push_cast at this ⊢
+      rw [pow_succ] at this
+      linarith
+  have hζ : Tendsto (fun p => (15 / 32 : ℝ) ^ Λ p) atTop (𝓝 0) :=
+    (tendsto_rpow_atTop_of_base_lt_one _ (by norm_num) (by norm_num)).comp hΛinf
+  exact Continuum.continuum_core a ha ha0 _ hm μ n (fun N p => (hfam N p).1)
+    (fun N p => (hfam N p).2.2.1) hgap _ (fun p => (rpow_pos_of_pos (by norm_num) _).le)
+    hzζ hζ c hc hcs V hV T B hB hL53 row S hconvN hconvp ν hint hOS ψ hD P hP
 
 end YM001.TheoremAChain
 
@@ -306,3 +310,4 @@ end YM001.TheoremAChain
 #print axioms YM001.TheoremAChain.entry_is_needed
 #print axioms YM001.TheoremAChain.uniform_physical_gap
 #print axioms YM001.TheoremAChain.theoremA_concrete
+#print axioms YM001.TheoremAChain.theoremA_allperiods

@@ -9482,3 +9482,63 @@ Theorem A bleibt NICHT BEWIESEN, (O-1) OFFEN.
   - Prop 165 (H = 0 ⊕ mI_N): ausgeschlossen durch `thermal_suppression`, weil Z_⊥ dort mit N(a) wächst.
 - *Schwäche:* Nur triviale Nicht-Leerheit. Die Spektralbindung von P liegt in der EXTERN-Hypothese hP.
 - *Urteil:* confirmed (Reduktion), Konfidenz 0.88. Residuum: Lemma 5.3/D20 nicht in Lean; ob 3456e5e eine dyadische Familie zulässt, ist ungeprüft.
+
+## D287 — (DYADIC) eliminieren: D16-Interpolation + D285-Kette, jede Periode (2026-12-17)
+
+**Auftrag:** „weiter“ (Owner) nach D286. Gewählt: die einzige nicht-externe Restbedingung von O-4, (DYADIC), mit vorhandenen Ergebnissen (RECON D16.1/D16.2) angreifen. Kein neuer Forschungszweig.
+
+**Idee.** D16.1 gibt Monotonie der Freie-Energie-Dichte f(b) = log Z(b)/|b| in jeder Seite. Sie folgt aus T ≥ 0: Die ℓ^s-Norm fällt in s. Damit gilt für 2^k L₀ = n_k ≤ n ≤ 2n_k:
+- d_n = 2n⁴[f(n⁴) − f(2n,n,n,n)] ≤ 2n⁴[f(n_k⁴) − f((4n_k)⁴)];
+- f(m) − f(2m) = D(m)/(16m⁴);
+- also d_n ≤ 2D_k + D_{k+1}/8 ≤ (17/600)(15/32)^{2^k}.
+
+Damit:
+- (μ_i/μ₀)^n ≤ e^{d_n} − 1 ≤ (15/32)^{2^k};
+- wegen n ≤ 2^{k+1}L₀ folgt (μ_i/μ₀)^{2L₀} ≤ 15/32, d. h. **Lücke ≥ m_*/2 an jeder ganzzahligen Periode n ≥ L₀**;
+- Z_⊥(n) ≤ (15/32)^{2^k} ≤ (15/32)^{n/(2L₀)}.
+
+Es braucht kein f_∞, keine untere Schranke für log Z und keine unendliche Summe.
+
+**Annahme.** `TransferFamily`: Je Richtung und Querschnitt gibt es ein Spektrum (μ, c) **für alle Längen ℓ**. Das ist die volle Aussage von T143 Satz 24 / RECON D20 (die Transfermatrix hängt nur vom Querschnitt ab). Das bisherige `TransferRep` (drei Längen) folgt daraus. Eine Verstärkung der angenommenen Eingabe auf ihren physikalischen Wortlaut, keine neue Physik.
+
+**Vorhersage.**
+- Lean ohne Zusatzaxiome für:
+  - Monotonie (Schritt ℓ → ℓ+1 per log-Normvergleich, Prior 0.85);
+  - `box_mono` (vier Seiten);
+  - Teleskop mit zwei Termen;
+  - `every_period`;
+  - `TransferFamily → TransferRep`;
+  - Kern-Satz `continuum_core` (Gap-Rate m als Eingabe), daraus `theoremA_concrete` (dyadisch, m_*) und `theoremA_allperiods` (ohne DYADIC, m_*/2).
+- Prior gesamt 0.8.
+- Erwarteter Status: (DYADIC) eliminiert, B-COMPAT(i′) erledigt. Bleibt: (O-1) mit Einstiegsbox L₀ ≤ Torusseite; Rate m_*/2.
+
+| Ergebnis | Schluss | Nächste Aktion |
+|---|---|---|
+| alles kompiliert | DYADIC weg, O-4 nur noch EXTERN/von Hand + (O-1) | Manuskript, Registry |
+| Monotonie scheitert an Summierbarkeit | TransferFamily um Summierbarkeit ergänzen (gehört zur Spurklasse, D20) | erneut |
+| Faktor 2 nicht vermeidbar | Rate m_*/2 für nicht-dyadische Perioden ausweisen | — |
+
+n = 1 Kernel-Lauf + 1 sauberer Neubau.
+
+**Ergebnis (D287).**
+- `Continuum.lean` Part D: `setSide`, `vol`, `cross`, `IsTransferFamily`, `TransferFamily`, `lognorm_step`, `lognorm_mono`, `density_mono_side`, `box_mono`, `transferRep_of_family`, `dens_double`, `every_period`.
+- `Continuum.lean` Part E: `continuum_core`.
+- `TheoremAChain.lean`: `theoremA_concrete` beweist jetzt über `continuum_core`; neu ist Part VI `theoremA_allperiods`.
+- Kernel, Neubau aus leerem Verzeichnis (6 Dateien): 62 `#print axioms`-Zeilen, alle [propext, Classical.choice, Quot.sound], 0 Fehler. Kein sorry/axiom/native_decide.
+- Fehlversuche nur taktisch: `field_simp`-Rest, `match` auf `↑0` in `box_mono` durch explizite Typen gelöst, Metavariable in `pow_le_pow_left₀`, Cast-Schritt `pow_succ`.
+- Vorhersage bestätigt; die Monotonie ging ohne zusätzliche Summierbarkeit durch, weil `IsTransferFamily` sie für alle ℓ enthält. Rate wie vorhergesagt m_*/2.
+- Blinde Rücklesung `formal/READBACK-D287.md`:
+  - TransferFamily ⇒ TransferRep, ohne Lücke oder Kleinheit; keine dyadische Bedingung mehr.
+  - Gittereingaben von `continuum_core` in beiden Hauptsätzen hergeleitet.
+  - Ausgewiesen: nur triviale Nicht-Leerheit; Λ zählt Volumen in L₀-Einheiten.
+
+**Urteil.** CONFIRMED: (DYADIC) ist eliminiert, B-COMPAT(i′) erledigt.
+- O-4 hat damit keine offene Verträglichkeitsbedingung mehr. Es bleiben (E1′) mit Einphasigkeit (EXTERN/BEDINGT), D20 und Lemma 5.3 (von Hand), OS/Spektralsatz/Wightman (Standard, EXTERN), (AVG_G).
+- Dynamisch offen ist nur (O-1). Theorem A NICHT BEWIESEN.
+
+**Refuter (inline).**
+- *Umbenennung?* Nein. `TransferFamily` ist der volle Wortlaut der bereits angenommenen Eingabe (T143 Satz 24/D20, alle Perioden inklusive ungerader). Entfernt wurde (DYADIC), hinzugekommen ist keine Pflicht.
+- *Kontrolle:* Die Interpolationsungleichungen L1/L3/L4 sind in `solver/ym_interp_check` am freien massiven Skalar numerisch bestätigt (RECON D14, EMPIRISCH). Die Lean-Herleitung ist unabhängig davon.
+- *Gegenbeispiel:* Maxwell bzw. masselos — nach wie vor muss (O-1) scheitern; `every_period` erzeugt keine Lücke ohne Einstieg.
+- *Schwäche:* Rate halbiert für nicht-dyadische n.
+- *Urteil:* confirmed, Konfidenz 0.9. Residuum: D20/Lemma 5.3 nicht in Lean.

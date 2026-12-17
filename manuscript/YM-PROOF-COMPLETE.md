@@ -3,7 +3,7 @@
 - Research Author: Björn Tonn
 - AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
 - Formal Verification: Lean 4
-- Stand: 2026-12-17 (D283–D286). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`, `formal/YM001/Continuum.lean`.
+- Stand: 2026-12-17 (D283–D287). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`, `formal/YM001/Continuum.lean`.
 
 > **STATUS: THEOREM A IST NICHT BEWIESEN.**
 > Dieses Dokument enthält (1) alles, was in YM-001 tatsächlich bewiesen ist, mit Beweis,
@@ -16,6 +16,7 @@
 > - Aus der Lücke folgen die Gitterschranke 0 ≤ C(t) ≤ e^{−m_* t}C(0), die thermische Unterdrückung, der iterierte Kontinuumslimes und die OS-Spektralaussage E_H([0,m_*))P_⊥ = 0.
 > - OS-Rekonstruktion, Spektralsatz, die Konvergenz der externen Konstruktion, Lemma 5.3 und die Gitter-Spektralform gehen als **benannte Hypothesen** ein. Sie sind EXTERN oder von Hand bewiesen, nicht in Lean.
 > - (O-4) ist damit nicht geschlossen, sondern auf benannte, nicht-dynamische Verträglichkeitseingaben reduziert (siehe 3.8 und §4).
+> - **D287:** (DYADIC) ist eliminiert (`theoremA_allperiods`, 3.9). Jede ganzzahlige Torusseite n ≥ L₀ ist zulässig; die Rate ist dann m_*/2.
 >
 > Lean prüft, dass diese genügen. Lean prüft nicht, dass sie wahr sind.
 
@@ -38,7 +39,7 @@ Theorem A
   ⇐ Wightman/Lorentz-Schritt und Phasenidentifikation (T130 Schritte 2, 4; von Hand/EXTERN); für G ≠ SU(2) (AVG_G)
   ⇐ theoremA_concrete: E_H([0,m_*))P_⊥ = 0 und 0 ≤ S_F(t) ≤ e^{−m_* t}S_F(0)      [BEWIESEN, Lean, D286]
        unter: (E1′)/OS-Rekonstruktion + Spektralsatz, Converges (EXTERN); D20-Spektralform, Lemma 5.3 (von Hand);
-              (DYADIC) Gitterzahl 2^j·L₀, a·L₀ ≤ ℓ₀ (OFFEN, B-COMPAT)
+              ~~(DYADIC) Gitterzahl 2^j·L₀ (OFFEN)~~ [D287-R: theoremA_allperiods, jede Periode n ≥ L₀, Rate m_*/2]
        ⇐ gleichmäßige Gitterlücke (in Gitterabstand a und Volumen L)
             Route II (D-Serie, in Lean formalisiert):
               ⇐ uniform_physical_gap: E_k − E_0 ≥ log(32/15)/ℓ₀ für alle a, alle L_j = 2^j L₀   [BEWIESEN, Lean, D284]
@@ -273,6 +274,30 @@ Sei F ein Tokenwort mit Zeitträger in [ε, s] (OS-Halbraum), ψ_F = GΩ sein Tr
   - Nichttrivialität und alle G: (AVG_G) für G ≠ SU(2).
   - Diese Schritte sind nicht formalisiert.
 
+### 3.9 Jede Periode: (DYADIC) eliminiert (BEWIESEN unter der vollen Transferdarstellung; Lean `every_period`, `theoremA_allperiods`, D287)
+
+**Eingabe.** `TransferFamily` ist T143 Satz 24 / RECON D20 im vollen Wortlaut. Je Richtung und Querschnitt gibt es *ein* Spektrum (μ, c) mit Z = ℓc + log Σμ^ℓ für **alle** Längen ℓ: Die Transfermatrix hängt nur vom Querschnitt ab. RECON D20 deckt alle Perioden ab, ungerade eingeschlossen. Das bisherige `TransferRep` (drei Längen) folgt daraus (`transferRep_of_family`). Das ist keine neue physikalische Annahme, sondern derselbe Satz ohne die Abschwächung auf drei Längen.
+
+**Beweis.** Das ist RECON D16.1–D16.2, angetrieben von der D285-Kette statt von D7:
+1. **Monotonie** (`lognorm_step`, `density_mono_side`, `box_mono`): log Σμ^ℓ / ℓ fällt in ℓ (ℓ^s-Normen fallen; Beweis über μ_n ≤ e^{s} mit s = log S/ℓ). Daher fällt die Dichte f(b) = Z(b)/|b| in jeder Seite.
+2. **Zwei-Term-Teleskop** (`dens_double`): f(m) − f(2m) = D(m)/(16m⁴).
+3. **Seien** n_k = 2^k L₀ ≤ n ≤ 2n_k. Dann gilt:
+   - d_n = 2n⁴[f(n⁴) − f(2n,n,n,n)] ≤ 2n⁴[f(n_k⁴) − f((4n_k)⁴)] ≤ 2D_k + D_{k+1}/8 ≤ (17/600)(15/32)^{2^k};
+   - es braucht weder f_∞ noch eine untere Schranke für log Z.
+4. **Auslesen** (`purity_readout`, `zperp_le`):
+   - (μ_i/μ₀)^n ≤ e^{d_n} − 1 ≤ (15/32)^{2^k}; wegen n ≤ 2^{k+1}L₀ folgt (μ_i/μ₀)^{2L₀} ≤ 15/32;
+   - **Lücke ≥ log(32/15)/(2aL₀) ≥ m_*/2 an jeder Periode n ≥ L₀**;
+   - Z_⊥(n) ≤ (15/32)^{2^k} ≤ (15/32)^{n/(2L₀)}.
+
+**Kette.** `theoremA_allperiods` ist `theoremA_concrete` ohne `hspec`/(DYADIC). Die Eingaben sind:
+- die Torusseite n_{N,p} mit eventuell L₀ ≤ n;
+- Λ(p) ≤ n/(2L₀), was aus a·L₀ ≤ ℓ₀ und L_p = n·a folgt: Λ = L_p/(2ℓ₀);
+- dieselben benannten Eingaben wie in 3.8.
+
+Der Schluss gilt mit Rate m_*/2. Beide Sätze nutzen denselben Lean-Kern `continuum_core`.
+
+**Preis.** Der Faktor 2 entsteht, weil n nur zwischen zwei dyadischen Skalen eingeklammert ist. Auf dyadischen Tori gilt weiter m_* (3.8).
+
 ## 4. Die offenen Aussagen (ursprünglich vier; seit D285 nur noch O-1 und O-4)
 
 ### (O-1) R3entry — Einstieg auf der physikalischen Trajektorie — OFFEN (trägt seit D284 die Gleichmäßigkeit in a)
@@ -327,14 +352,12 @@ in d = 4 unbewiesen. Es muss Reflexionspositivität und Schachbrettstruktur nutz
     - T3 (gleiche Kopplung) ist durch die (N,p)-Form erfüllt.
   - **(O1)-Vakuumnormklausel:** In iterierter Form genügt sie (D17). OBL-JOINT-O1 (gemeinsame sup_{a,L}) wird weiterhin **nicht** verbraucht.
 - **Bleibt (Bestandteile, keine neuen Pflichten):**
-  - **(DYADIC) → B-COMPAT(i′):** Die Gitterzahl des (N,p)-Torus muss 2^j·L₀ mit a·L₀ ≤ ℓ₀ sein, also ungerader Anteil(l_{N,p})·a_N ≤ ℓ₀.
-    - Das gilt, wenn period und denominator Zweierpotenzen sind.
-    - In 3456e5e sind beide existenziell (RECON E1′-Audit: „dyadic site counts not guaranteed“). OFFEN.
+  - ~~**(DYADIC) → B-COMPAT(i′):** Die Gitterzahl des (N,p)-Torus muss 2^j·L₀ mit a·L₀ ≤ ℓ₀ sein. OFFEN.~~ [D287-R: ELIMINIERT durch `theoremA_allperiods` (3.9): jede Periode n ≥ L₀, Rate m_*/2. Die existenziellen Perioden von 3456e5e spielen keine Rolle mehr.]
   - **(E1′)** inklusive OS-Positivität jeder Phase und Phasenstruktur: EXTERN, Repository nicht neu gebaut.
   - **Phase ξ / B-COMPAT(iii):** Einphasigkeit (T130 Schritt 2) BEDINGT auf (E1′).
   - **Lemma 5.3(b,c)** und **D20-Spektralform:** von Hand BEWIESEN, nicht in Lean.
   - **(AVG_G)** nur für G ≠ SU(2); Maßklausel BEWIESEN (T202), Rest OFFEN.
-- **Dynamisch offen ist nur (O-1).** O-4 enthält keine dynamische Abschätzung mehr. Es bleiben Verträglichkeit (DYADIC), die externe Konstruktion (E1′) und Standardsätze (OS, Spektralsatz, Wightman), die in Mathlib fehlen.
+- **Dynamisch offen ist nur (O-1).** O-4 enthält keine dynamische Abschätzung und seit D287 keine offene Verträglichkeitsbedingung mehr. Es bleiben die externe Konstruktion (E1′) mit Einphasigkeit, die von Hand bewiesenen Bausteine (D20, Lemma 5.3) und Standardsätze (OS, Spektralsatz, Wightman), die in Mathlib fehlen.
 
 *Fassung vor D286 (überholt):* ~~Aus der in a und L gleichmäßigen Gitterlücke folgt Theorem A; Bestandteile B-COMPAT(ii), T1-α, (O1), (E1′), (AVG_G), alle OFFEN/EXTERN.~~ [D286-R: siehe oben.]
 
@@ -410,6 +433,19 @@ Die Rücklesung wurde blind gemacht: auf Lean ohne Kommentare, ohne Kernel-Lauf.
 - **Lesart von P = 0:** Iio(m_*) enthält 0. P = 0 ist eine Lückenaussage nur, weil ν_F nach hP das Spektralmaß von P_⊥ψ_F ist, also des Sektors orthogonal zum Vakuum; V lässt den Term n = 0 aus. Die Bindung von P an H steckt allein in hP (EXTERN: OS-Rekonstruktion und Spektralsatz). Aus hP und Dichte folgt P = 0 rein linear-algebraisch.
 - **Urteil der Rücklesung:** BEDINGT („research“: tragfähige bedingte Reduktion, kein Beweis einer Massenlücke), Konfidenz 0.85.
 
+### 6.5 Rücklesung D287 (`every_period`, `continuum_core`, `theoremA_allperiods`; `formal/READBACK-D287.md`)
+
+- **`TransferFamily`:** impliziert `TransferRep` und ist stärker (alle Längen statt drei). Es setzt keine Lücke und keine Kleinheit voraus (μ₁ = μ₀ ist zulässig). Die Kleinheit kommt allein aus (O-1).
+- **(DYADIC):** `theoremA_allperiods` hat keine dyadische Bedingung mehr. Es bleiben L₀ ≤ n und Λ(p) ≤ n/(2L₀) → ∞, jeweils eventuell in N. Die Tori sind Würfel n⁴.
+- **Rate:** m_*/2. Der Faktor 2 stammt aus der Einklammerung 2^kL₀ ≤ n ≤ 2^{k+1}L₀.
+- **`continuum_core`:** Beide Hauptsätze nutzen ihn. Seine Gittereingaben (Lücke, thermische Schranke) werden in beiden Hauptsätzen **hergeleitet**, nicht angenommen. Weder Lücke noch Clustering des Limes ist Hypothese.
+- **Arithmetik:** `every_period` (d ≤ 2D_k + D_{k+1}/8 ≤ (17/600)q^{2^k}) wurde von Hand nachgerechnet.
+- **Ausgewiesen:**
+  - Nicht-Leerheit nur trivial.
+  - Λ zählt Volumen in Einheiten von L₀, nicht physikalisch. Die physikalische Deutung Λ = L_p/(2ℓ₀) braucht L_p = n·a → ∞, was die Konstruktion liefert, Lean aber nicht erzwingt.
+  - Die Momentschranke B(F,t) in Lemma 5.3 ist gleichmäßig in (N,p) eventuell in N (aus der Konvergenz der Momente, RECON D17).
+- **Urteil:** Konfidenz in die Treue der Rücklesung 0.80. Dass die Hauptsätze nichts von ihrem Schluss voraussetzen: 0.85.
+
 ## 7. Reproduzieren
 
 ```bash
@@ -420,8 +456,9 @@ for m in WeightedGrover ResidualCert D271Budget TransferGap Continuum; do
   lean --root=$F -o $B/YM001/$m.olean $F/YM001/$m.lean
 done
 lean --root=$F $F/YM001/TheoremAChain.lean
-# erwartet: sieben Zeilen "depends on axioms: [propext, Classical.choice, Quot.sound]", keine Fehler
+# erwartet (bis D286): sieben Zeilen "depends on axioms: [propext, Classical.choice, Quot.sound]", keine Fehler
 # (D286, Neubau aus leerem Verzeichnis, alle sechs Dateien: 54 solche Zeilen, 0 Fehler)
+# (D287: TheoremAChain acht Zeilen; Neubau aller sechs Dateien 62 Zeilen, 0 Fehler)
 ```
 Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17.
 
@@ -432,6 +469,7 @@ Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17
   Die beiden letzten sind BEDINGT auf die Standard-Transferdarstellung. Dazu kommt die Bedingungskette in Lean.
 - **Angenommene physikalische Eingabe:** Transferdarstellung der Wilson-Zustandssumme (T143 Satz 24, EXTERN).
 - **D286:** Für O-4 sind in Lean bewiesen: die Gitterschranke 0 ≤ C(t) ≤ e^{−m_* t}C(0), die thermische Unterdrückung, der Erhalt im iterierten Limes und die OS-Spektralaussage E_H([0,m_*))P_⊥ = 0 (`theoremA_concrete`). Benannte Eingaben: OS/Spektralsatz/Converges (EXTERN), D20 und Lemma 5.3 (von Hand), (DYADIC) (OFFEN).
-- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe; das ist die einzige dynamische Aussage. (O-4) ist reduziert auf (DYADIC), (E1′) mit Einphasigkeit, den Wightman/Lorentz-Schritt und (AVG_G); siehe §4.
+- **D287:** (DYADIC) eliminiert (`theoremA_allperiods`, jede Periode n ≥ L₀, Rate m_*/2).
+- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe; das ist die einzige dynamische Aussage. (O-4) ist reduziert auf (E1′) mit Einphasigkeit, den Wightman/Lorentz-Schritt und (AVG_G); D20 und Lemma 5.3 sind von Hand bewiesen, nicht in Lean (siehe §4).
   ~~(O-3) 4D-Volumenkriterium~~ [D284-R: eliminiert]. ~~(O-2) Schrittungleichungen (ZITAT)~~ [D285-R: eliminiert].
 - **Theorem A: NICHT BEWIESEN.**

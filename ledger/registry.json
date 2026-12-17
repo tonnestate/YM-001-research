@@ -6764,7 +6764,7 @@
       "type": "OBLIGATION",
       "status": "OFFEN",
       "label": "A and B-EXT concern the same theory",
-      "statement": "(i) A-sequence (fixed p, pair L_p,2L_p, tuned endpoints) covered conditionally (Lemma 13.24/14.31/14.32); (ii) transfer of the gap from Q4 to the infinite-volume theory of Thm 6.1 (subsequence-dependent S); (iii) phase xi. (ii) is the continuum transfer (T) of D80: T1 lattice gap uniform in volume along Thm 6.1 subsequence, T2 clustering => spectral gap via OS (standard), T3 same coupling sequence and phase. D155: Thm-6.1-Familie ist pro Volumen getunt (Z. 2353); §15-Lücke gilt bei fester Kopplung β_{N,p}(0) ⇒ (T1-α): Thm 6.1 auf Familie fester Kopplung (verstellte Endpunkte |s| ≤ 0.0074) anwenden, Endpunktfreiheit im Beweis prüfen. [D286: (ii)/(T) T1–T3 durch theoremA_concrete (Lean) bis auf OS/Spektralsatz/Converges (EXTERN), D20/Lemma 5.3 (von Hand) erledigt; neu benannt als Bestandteil (i′) (DYADIC): Gitterzahl des (N,p)-Torus = 2^j·L₀ mit a·L₀ ≤ ℓ₀ (ungerader Anteil(l)·a ≤ ℓ₀), in 3456e5e existenziell, OFFEN; (iii) Phase ξ BEDINGT auf (E1′).]",
+      "statement": "(i) A-sequence (fixed p, pair L_p,2L_p, tuned endpoints) covered conditionally (Lemma 13.24/14.31/14.32); (ii) transfer of the gap from Q4 to the infinite-volume theory of Thm 6.1 (subsequence-dependent S); (iii) phase xi. (ii) is the continuum transfer (T) of D80: T1 lattice gap uniform in volume along Thm 6.1 subsequence, T2 clustering => spectral gap via OS (standard), T3 same coupling sequence and phase. D155: Thm-6.1-Familie ist pro Volumen getunt (Z. 2353); §15-Lücke gilt bei fester Kopplung β_{N,p}(0) ⇒ (T1-α): Thm 6.1 auf Familie fester Kopplung (verstellte Endpunkte |s| ≤ 0.0074) anwenden, Endpunktfreiheit im Beweis prüfen. [D286: (ii)/(T) T1–T3 durch theoremA_concrete (Lean) bis auf OS/Spektralsatz/Converges (EXTERN), D20/Lemma 5.3 (von Hand) erledigt; neu benannt als Bestandteil (i′) (DYADIC): Gitterzahl des (N,p)-Torus = 2^j·L₀ mit a·L₀ ≤ ℓ₀ (ungerader Anteil(l)·a ≤ ℓ₀), in 3456e5e existenziell, OFFEN; (iii) Phase ξ BEDINGT auf (E1′).] [D287: (i′) (DYADIC) ELIMINIERT durch theoremA_allperiods (Lean): jede Periode n ≥ L₀ mit Rate m_*/2 aus TransferFamily (T143 Satz 24/D20 voller Wortlaut) + D16-Interpolation + D285-Kette.]",
       "deps": [
         "B-EXT",
         "D148-R2"
@@ -11539,6 +11539,18 @@
         "D155-T1ALPHA",
         "OBL-JOINT-O1",
         "D153-TCHAIN"
+      ],
+      "file": "formal/YM001/Continuum.lean"
+    },
+    {
+      "id": "D287-ALLPER",
+      "type": "THEOREM",
+      "status": "BEDINGT",
+      "label": "Jede Periode (Lean every_period, theoremA_allperiods): TransferFamily + Einstieg D(L₀) ≤ 1/160 ⇒ auf jedem ganzzahligen Würfel n ≥ L₀ Lücke ≥ log(32/15)/(2aL₀) und Z_⊥ ≤ (15/32)^{2^k}, n ≤ 2^{k+1}L₀; (DYADIC) entfällt",
+      "statement": "BEDINGT auf (O-1) (OFFEN) und TransferFamily (EXTERN/T143 Satz 24, RECON D20, alle Perioden) sowie die D286-Eingaben (D20-Spektralform, Lemma 5.3, Converges/(E1′)/OS/Spektralsatz). Beweis: RECON D16.1 (Monotonie der Dichte) + Zwei-Term-Teleskop + D285-Kette. Theorem A NICHT BEWIESEN.",
+      "deps": [
+        "D286-O4CONC",
+        "B-COMPAT"
       ],
       "file": "formal/YM001/Continuum.lean"
     }

@@ -334,6 +334,413 @@ theorem proj_zero_of_dense_span {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     (h : ∀ ψ ∈ D, P ψ = 0) : P = 0 :=
   ContinuousLinearMap.ext_on hD (fun ψ hψ => by simpa using h ψ hψ)
 
+
+/-! ## Part D — every period (D287): RECON D16 interpolation with the D285 chain
+
+`TransferFamily`: in each direction the transfer matrix depends only on the cross-section, so one
+spectrum `(μ, c)` serves **every** length `ℓ` (T143 Satz 24 / RECON D20 in full; the three-length
+`TransferRep` follows). Then the free-energy density `f = Z/vol` is nonincreasing in each side
+(D16.1), and for `2^k L₀ ≤ n ≤ 2^{k+1} L₀` the direction-0 defect of the cube `n` is at most
+`2 D_k + D_{k+1}/8`. With the D285 chain this gives a gap `≥ log(32/15)/(2L₀)` and
+`Z_⊥ ≤ (15/32)^{2^k}` on **every** integer cube `n ≥ L₀`: no dyadic site count is needed. -/
+
+section AllPeriods
+open WeightedGrover TransferGap
+
+/-- Replace the side in direction `i` by `ℓ`. -/
+def setSide (i : Fin 4) (R : Rect) (ℓ : ℝ) : Rect :=
+  match i.val with
+  | 0 => ⟨ℓ, R.b, R.c, R.d⟩ | 1 => ⟨R.a, ℓ, R.c, R.d⟩
+  | 2 => ⟨R.a, R.b, ℓ, R.d⟩ | _ => ⟨R.a, R.b, R.c, ℓ⟩
+
+/-- Volume of a box. -/
+def vol (R : Rect) : ℝ := R.a * R.b * R.c * R.d
+
+/-- Cross-section of `R` orthogonal to direction `i`. -/
+def cross (i : Fin 4) (R : Rect) : ℝ :=
+  match i.val with
+  | 0 => R.b * R.c * R.d | 1 => R.a * R.c * R.d | 2 => R.a * R.b * R.d | _ => R.a * R.b * R.c
+
+lemma vol_setSide (i : Fin 4) (R : Rect) (ℓ : ℝ) : vol (setSide i R ℓ) = ℓ * cross i R := by
+  fin_cases i <;> simp [vol, setSide, cross] <;> ring
+
+/-- One direction, one cross-section, all lengths. -/
+def IsTransferFamily (Z : Rect → ℝ) (i : Fin 4) (R : Rect) (μ : ℕ → ℝ) (c : ℝ) : Prop :=
+  (∀ n, 0 ≤ μ n) ∧ (∀ n, μ n ≤ μ 0) ∧ 0 < μ 0 ∧
+  ∀ ℓ : ℕ, 0 < ℓ → Summable (fun n => μ n ^ ℓ) ∧
+    Z (setSide i R ℓ) = ℓ * c + log (∑' n, μ n ^ ℓ)
+
+/-- **Assumed physical input, full form** (T143 Satz 24; RECON D20; EXTERN Lüscher, OS). -/
+def TransferFamily (Z : Rect → ℝ) : Prop :=
+  ∀ (i : Fin 4) (R : Rect), PosNatRect R → ∃ μ c, IsTransferFamily Z i R μ c
+
+/-- `log Σ μ^ℓ / ℓ` is nonincreasing (the `ℓ^s` norm decreases in `s`): one step. -/
+lemma lognorm_step (μ : ℕ → ℝ) (hnn : ∀ n, 0 ≤ μ n) (h0 : 0 < μ 0) (ℓ : ℕ) (hℓ : 0 < ℓ)
+    (hs : Summable (fun n => μ n ^ ℓ)) (hs' : Summable (fun n => μ n ^ (ℓ + 1))) :
+    log (∑' n, μ n ^ (ℓ + 1)) / (ℓ + 1 : ℕ) ≤ log (∑' n, μ n ^ ℓ) / ℓ := by
+  set S := ∑' n, μ n ^ ℓ
+  have hS : 0 < S := lt_of_lt_of_le (pow_pos h0 ℓ) (hs.le_tsum 0 (fun j _ => pow_nonneg (hnn j) _))
+  set s := log S / ℓ
+  have hℓr : (0 : ℝ) < ℓ := by exact_mod_cast hℓ
+  have hes : exp s ^ ℓ = S := by
+    rw [← exp_nat_mul, show (ℓ : ℝ) * s = log S by simp only [s]; field_simp, exp_log hS]
+  have hμ : ∀ n, μ n ≤ exp s := fun n => by
+    have : μ n ^ ℓ ≤ exp s ^ ℓ := by rw [hes]; exact hs.le_tsum n (fun j _ => pow_nonneg (hnn j) _)
+    exact (pow_le_pow_iff_left₀ (hnn n) (exp_pos s).le hℓ.ne').1 this
+  have hsum : ∑' n, μ n ^ (ℓ + 1) ≤ exp s * S := by
+    rw [← tsum_mul_left]
+    refine hs'.tsum_le_tsum (fun n => ?_) (hs.mul_left _)
+    rw [pow_succ, mul_comm]
+    exact mul_le_mul_of_nonneg_right (hμ n) (pow_nonneg (hnn n) ℓ)
+  have hpos : 0 < ∑' n, μ n ^ (ℓ + 1) :=
+    lt_of_lt_of_le (pow_pos h0 _) (hs'.le_tsum 0 (fun j _ => pow_nonneg (hnn j) _))
+  have hlog : log (∑' n, μ n ^ (ℓ + 1)) ≤ s + log S := by
+    rw [← log_exp s, ← log_mul (exp_pos s).ne' hS.ne']
+    exact log_le_log hpos hsum
+  have hsS : s + log S = s * ((ℓ : ℝ) + 1) := by simp only [s]; field_simp; ring
+  rw [div_le_iff₀ (by positivity), Nat.cast_succ]
+  calc log (∑' n, μ n ^ (ℓ + 1)) ≤ s * ((ℓ : ℝ) + 1) := by linarith
+    _ = log S / ℓ * ((ℓ : ℝ) + 1) := rfl
+
+lemma lognorm_mono (μ : ℕ → ℝ) (hnn : ∀ n, 0 ≤ μ n) (h0 : 0 < μ 0)
+    (hs : ∀ ℓ : ℕ, 0 < ℓ → Summable (fun n => μ n ^ ℓ)) (ℓ : ℕ) (hℓ : 0 < ℓ) :
+    ∀ d : ℕ, log (∑' n, μ n ^ (ℓ + d)) / (ℓ + d : ℕ) ≤ log (∑' n, μ n ^ ℓ) / ℓ := by
+  intro d
+  induction d with
+  | zero => simp
+  | succ d ih =>
+    have := lognorm_step μ hnn h0 (ℓ + d) (by omega) (hs _ (by omega)) (hs _ (by omega))
+    rw [show ℓ + (d + 1) = ℓ + d + 1 by omega]
+    exact this.trans ih
+
+/-- **D16.1 in one direction.** `Z(setSide i R ℓ)/vol` is nonincreasing in `ℓ`. -/
+lemma density_mono_side (Z : Rect → ℝ) (i : Fin 4) (R : Rect) (μ : ℕ → ℝ) (c : ℝ)
+    (hF : IsTransferFamily Z i R μ c) (hcr : 0 < cross i R) (ℓ ℓ' : ℕ) (hℓ : 0 < ℓ) (hle : ℓ ≤ ℓ') :
+    Z (setSide i R ℓ') / vol (setSide i R ℓ') ≤ Z (setSide i R ℓ) / vol (setSide i R ℓ) := by
+  obtain ⟨hnn, -, h0, hrep⟩ := hF
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hle
+  have hm := lognorm_mono μ hnn h0 (fun l hl => (hrep l hl).1) ℓ hℓ d
+  rw [vol_setSide, vol_setSide, (hrep ℓ hℓ).2, (hrep (ℓ + d) (by omega)).2]
+  have hℓr : (0 : ℝ) < ℓ := by exact_mod_cast hℓ
+  have hℓd : (0 : ℝ) < ((ℓ + d : ℕ) : ℝ) := by exact_mod_cast (show 0 < ℓ + d by omega)
+  rw [div_le_div_iff₀ (mul_pos hℓd hcr) (mul_pos hℓr hcr)]
+  rw [div_le_div_iff₀ hℓd hℓr] at hm
+  nlinarith
+
+/-- Density of a box with natural sides. -/
+noncomputable def dens (Z : Rect → ℝ) (a b c d : ℕ) : ℝ :=
+  Z ⟨a, b, c, d⟩ / vol ⟨a, b, c, d⟩
+
+/-- **D16.1, boxes.** Enlarging sides side by side does not increase the density. -/
+lemma box_mono (Z : Rect → ℝ) (hTF : TransferFamily Z) (a b c d a' b' c' d' : ℕ)
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (h1 : a ≤ a') (h2 : b ≤ b') (h3 : c ≤ c') (h4 : d ≤ d') :
+    dens Z a' b' c' d' ≤ dens Z a b c d := by
+  have step : ∀ (i : Fin 4) (R : Rect), PosNatRect R → 0 < cross i R → ∀ ℓ ℓ' : ℕ, 0 < ℓ →
+      ℓ ≤ ℓ' → Z (setSide i R ℓ') / vol (setSide i R ℓ') ≤ Z (setSide i R ℓ) / vol (setSide i R ℓ) :=
+    fun i R hR hcr ℓ ℓ' hℓ hle => by
+      obtain ⟨μ, c0, hF⟩ := hTF i R hR
+      exact density_mono_side Z i R μ c0 hF hcr ℓ ℓ' hℓ hle
+  have pnr : ∀ p q r s : ℕ, 0 < p → 0 < q → 0 < r → 0 < s →
+      PosNatRect ⟨(p : ℝ), (q : ℝ), (r : ℝ), (s : ℝ)⟩ := fun p q r s hp hq hr hs =>
+    ⟨p, q, r, s, hp, hq, hr, hs, rfl⟩
+  have ca : (0 : ℝ) < a := by exact_mod_cast ha
+  have cb : (0 : ℝ) < b := by exact_mod_cast hb
+  have cc : (0 : ℝ) < c := by exact_mod_cast hc
+  have cd : (0 : ℝ) < d := by exact_mod_cast hd
+  have ca' : (0 : ℝ) < a' := by exact_mod_cast (show 0 < a' by omega)
+  have cb' : (0 : ℝ) < b' := by exact_mod_cast (show 0 < b' by omega)
+  have cc' : (0 : ℝ) < c' := by exact_mod_cast (show 0 < c' by omega)
+  have e0 : Z ⟨(a' : ℝ), b, c, d⟩ / vol ⟨(a' : ℝ), b, c, d⟩ ≤
+      Z ⟨(a : ℝ), b, c, d⟩ / vol ⟨(a : ℝ), b, c, d⟩ :=
+    step 0 ⟨(a : ℝ), b, c, d⟩ (pnr a b c d ha hb hc hd)
+      (show (0 : ℝ) < (b : ℝ) * c * d by positivity) a a' ha h1
+  have e1 : Z ⟨(a' : ℝ), b', c, d⟩ / vol ⟨(a' : ℝ), b', c, d⟩ ≤
+      Z ⟨(a' : ℝ), b, c, d⟩ / vol ⟨(a' : ℝ), b, c, d⟩ :=
+    step 1 ⟨(a' : ℝ), b, c, d⟩ (pnr a' b c d (by omega) hb hc hd)
+      (show (0 : ℝ) < (a' : ℝ) * c * d by positivity) b b' hb h2
+  have e2 : Z ⟨(a' : ℝ), b', c', d⟩ / vol ⟨(a' : ℝ), b', c', d⟩ ≤
+      Z ⟨(a' : ℝ), b', c, d⟩ / vol ⟨(a' : ℝ), b', c, d⟩ :=
+    step 2 ⟨(a' : ℝ), b', c, d⟩ (pnr a' b' c d (by omega) (by omega) hc hd)
+      (show (0 : ℝ) < (a' : ℝ) * b' * d by positivity) c c' hc h3
+  have e3 : Z ⟨(a' : ℝ), b', c', d'⟩ / vol ⟨(a' : ℝ), b', c', d'⟩ ≤
+      Z ⟨(a' : ℝ), b', c', d⟩ / vol ⟨(a' : ℝ), b', c', d⟩ :=
+    step 3 ⟨(a' : ℝ), b', c', d⟩ (pnr a' b' c' d (by omega) (by omega) (by omega) hd)
+      (show (0 : ℝ) < (a' : ℝ) * b' * c' by positivity) d d' hd h4
+  unfold dens
+  linarith
+
+/-- `TransferFamily` implies the three-length `TransferRep` used by the D285 chain. -/
+lemma transferRep_of_family (Z : Rect → ℝ) (hTF : TransferFamily Z) :
+    ∀ i R, PosNatRect R → TransferRep Z i R := by
+  intro i R hR
+  obtain ⟨μ, c, hnn, hmax, h0, hrep⟩ := hTF i R hR
+  obtain ⟨a, b, cc, d, ha, hb, hc, hd, rfl⟩ := hR
+  have key : ∀ ℓ : ℕ, 0 < ℓ → (ℓ : ℝ) = side i ⟨a, b, cc, d⟩ →
+      TransferRep Z i ⟨a, b, cc, d⟩ := by
+    intro ℓ hℓ hs
+    have r1 := hrep ℓ hℓ
+    have r2 := hrep (2 * ℓ) (by omega)
+    have r4 := hrep (4 * ℓ) (by omega)
+    have q1 : setSide i ⟨a, b, cc, d⟩ ℓ = ⟨a, b, cc, d⟩ := by
+      fin_cases i <;> simp_all [setSide, side]
+    have q2 : setSide i ⟨a, b, cc, d⟩ ((2 * ℓ : ℕ) : ℝ) = dbl i ⟨a, b, cc, d⟩ := by
+      fin_cases i <;> simp_all [setSide, side, dbl, doubleA, doubleB, doubleC, doubleD]
+    have q4 : setSide i ⟨a, b, cc, d⟩ ((4 * ℓ : ℕ) : ℝ) = dbl i (dbl i ⟨a, b, cc, d⟩) := by
+      fin_cases i <;> simp_all [setSide, side, dbl, doubleA, doubleB, doubleC, doubleD] <;> ring
+    refine ⟨μ, ℓ, c, hs, hnn, hmax, h0, r1.1, r2.1, r4.1, ?_, ?_, ?_⟩
+    · rw [← q1]; exact r1.2
+    · rw [← q2, r2.2]; push_cast; ring
+    · rw [← q4, r4.2]; push_cast; ring
+  fin_cases i
+  exacts [key a ha (by simp [side]), key b hb (by simp [side]), key cc hc (by simp [side]),
+    key d hd (by simp [side])]
+
+/-- `f(m) − f(2m) = D(m)/(16 m⁴)` for cubes. -/
+lemma dens_double (Z : Rect → ℝ) (m : ℕ) (hm : 0 < m) :
+    dens Z m m m m - dens Z (2 * m) (2 * m) (2 * m) (2 * m) =
+      rectDefect Z (A1 (m : ℝ)) / (16 * (m : ℝ) ^ 4) := by
+  have hmr : (0 : ℝ) < m := by exact_mod_cast hm
+  have hA : doubleAll (A1 (m : ℝ)) = ⟨((2 * m : ℕ) : ℝ), ((2 * m : ℕ) : ℝ), ((2 * m : ℕ) : ℝ),
+      ((2 * m : ℕ) : ℝ)⟩ := by simp [doubleAll, A1]
+  unfold dens rectDefect vol
+  rw [hA]
+  simp only [A1]
+  push_cast
+  field_simp
+  ring
+
+/-- **Every period (D287).** Under `TransferFamily` and the entry `D(L₀) ≤ 1/160`, on every
+integer cube `n ≥ L₀` and for every all-length spectrum `μ` of its direction-0 transfer matrix:
+`(μ_i/μ₀)^{2L₀} ≤ 15/32` for `i ≠ 0`, and `Z_⊥ = Σ_{i≥1}(μ_i/μ₀)^n ≤ (15/32)^{2^k}` with
+`n ≤ 2^{k+1} L₀`. -/
+theorem every_period (Z : Rect → ℝ) (hTF : TransferFamily Z) (L0 : ℕ) (hL0 : 0 < L0)
+    (h0 : rectDefect Z (A1 (L0 : ℝ)) ≤ 1 / 160) (n : ℕ) (hn : L0 ≤ n)
+    (μ : ℕ → ℝ) (c : ℝ) (hF : IsTransferFamily Z 0 (A1 (n : ℝ)) μ c) :
+    ∃ k : ℕ, 2 ^ k * L0 ≤ n ∧ n ≤ 2 ^ (k + 1) * L0 ∧
+      (∀ i, i ≠ 0 → (μ i / μ 0) ^ (2 * L0) ≤ 15 / 32) ∧
+      ∑' i, (μ (i + 1) / μ 0) ^ n ≤ (15 / 32 : ℝ) ^ (2 ^ k) := by
+  have hTR := transferRep_of_family Z hTF
+  -- dyadic bracket
+  set m := n / L0 with hmdef
+  have hm1 : 1 ≤ m := (Nat.one_le_div_iff hL0).2 hn
+  set k := Nat.log 2 m
+  have hk1 : 2 ^ k ≤ m := Nat.pow_log_le_self 2 (by omega)
+  have hk2 : m < 2 ^ (k + 1) := Nat.lt_pow_succ_log_self (by norm_num) m
+  have hlo : 2 ^ k * L0 ≤ n :=
+    le_trans (Nat.mul_le_mul_right L0 hk1) (Nat.div_mul_le_self n L0)
+  have hhi : n ≤ 2 ^ (k + 1) * L0 := by
+    have : n < (m + 1) * L0 := by
+      have := Nat.lt_div_mul_add (a := n) hL0; rw [hmdef]; nlinarith
+    nlinarith
+  refine ⟨k, hlo, hhi, ?_⟩
+  -- spectrum at the cube n
+  obtain ⟨hnn, hmax, h0μ, hrep⟩ := hF
+  have hnpos : 0 < n := lt_of_lt_of_le hL0 hn
+  have r1 := hrep n hnpos
+  have r2 := hrep (2 * n) (by omega)
+  have q1 : setSide 0 (A1 (n : ℝ)) (n : ℝ) = A1 (n : ℝ) := by simp [setSide, A1]
+  have q2 : setSide 0 (A1 (n : ℝ)) ((2 * n : ℕ) : ℝ) = doubleA (A1 (n : ℝ)) := by
+    simp [setSide, A1, doubleA]
+  have hdn : dirDefect Z 0 (A1 (n : ℝ)) =
+      2 * log (∑' i, μ i ^ n) - log (∑' i, μ i ^ (2 * n)) := by
+    show 2 * Z (A1 (n : ℝ)) - Z (doubleA (A1 (n : ℝ))) = _
+    have e1 : Z (A1 (n : ℝ)) = n * c + log (∑' i, μ i ^ n) := by rw [← q1]; exact r1.2
+    have e2 : Z (doubleA (A1 (n : ℝ))) = ((2 * n : ℕ) : ℝ) * c + log (∑' i, μ i ^ (2 * n)) := by
+      rw [← q2]; exact r2.2
+    rw [e1, e2]; push_cast; ring
+  -- density comparison
+  set nk := 2 ^ k * L0
+  have hnk : 0 < nk := by positivity
+  have hA : dens Z n n n n ≤ dens Z nk nk nk nk := box_mono Z hTF _ _ _ _ _ _ _ _
+    hnk hnk hnk hnk hlo hlo hlo hlo
+  have h2n : 2 * n ≤ 2 * (2 * nk) := by
+    have : n ≤ 2 * nk := by simpa [pow_succ, nk, mul_comm, mul_assoc, mul_left_comm] using hhi
+    omega
+  have hB : dens Z (2 * (2 * nk)) (2 * (2 * nk)) (2 * (2 * nk)) (2 * (2 * nk)) ≤
+      dens Z (2 * n) n n n := box_mono Z hTF _ _ _ _ _ _ _ _ (by omega) hnpos hnpos hnpos h2n
+    (by omega) (by omega) (by omega)
+  have t1 := dens_double Z nk hnk
+  have t2 := dens_double Z (2 * nk) (by omega)
+  -- chain values
+  obtain ⟨hDk0, -, hDk⟩ := chain_seq Z L0 hL0 hTR h0 k
+  obtain ⟨hDk10, -, hDk1⟩ := chain_seq Z L0 hL0 hTR h0 (k + 1)
+  have hcast1 : ((2 ^ (k + 1) * L0 : ℕ) : ℝ) = ((2 * nk : ℕ) : ℝ) := by
+    simp only [nk]; push_cast; ring
+  rw [hcast1] at hDk10 hDk1
+  have hE0 : 0 ≤ 75 * rectDefect Z (A1 (L0 : ℝ)) := by
+    have := (chain_seq Z L0 hL0 hTR h0 0).1; simp at this; linarith
+  set q : ℝ := 15 / 32
+  have hq1 : (75 * rectDefect Z (A1 (L0 : ℝ))) ^ (2 ^ k) ≤ q ^ (2 ^ k) :=
+    pow_le_pow_left₀ hE0 (by rw [show q = 15 / 32 from rfl]; linarith) _
+  have hq2 : (75 * rectDefect Z (A1 (L0 : ℝ))) ^ (2 ^ (k + 1)) ≤ q ^ (2 ^ k) := by
+    refine le_trans (pow_le_pow_left₀ hE0
+      (show 75 * rectDefect Z (A1 (L0 : ℝ)) ≤ q by rw [show q = 15 / 32 from rfl]; linarith) _) ?_
+    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.pow_le_pow_right (by norm_num)
+      (Nat.le_succ k))
+  -- the defect bound d_n ≤ 2 D_k + D_{k+1}/8
+  set Dk := rectDefect Z (A1 ((nk : ℕ) : ℝ))
+  set Dk1 := rectDefect Z (A1 (((2 * nk : ℕ)) : ℝ))
+  have hnkr : (0 : ℝ) < nk := by exact_mod_cast hnk
+  have hnr : (0 : ℝ) < n := by exact_mod_cast hnpos
+  have hnle : (n : ℝ) ≤ 2 * nk := by
+    have : n ≤ 2 * nk := by simpa [pow_succ, nk, mul_comm, mul_assoc, mul_left_comm] using hhi
+    exact_mod_cast this
+  have hdn2 : dirDefect Z 0 (A1 (n : ℝ)) =
+      2 * (n : ℝ) ^ 4 * (dens Z n n n n - dens Z (2 * n) n n n) := by
+    show 2 * Z (A1 (n : ℝ)) - Z (doubleA (A1 (n : ℝ))) = _
+    unfold dens vol
+    simp only [A1, doubleA]
+    push_cast
+    field_simp
+  have hgap4 : dens Z n n n n - dens Z (2 * n) n n n ≤
+      Dk / (16 * (nk : ℝ) ^ 4) + Dk1 / (16 * ((2 * nk : ℕ) : ℝ) ^ 4) := by
+    linarith
+  have hX0 : 0 ≤ Dk / (16 * (nk : ℝ) ^ 4) + Dk1 / (16 * ((2 * nk : ℕ) : ℝ) ^ 4) := by
+    have : (0 : ℝ) < ((2 * nk : ℕ) : ℝ) := by exact_mod_cast (show 0 < 2 * nk by omega)
+    positivity
+  have hn4 : (n : ℝ) ^ 4 ≤ 16 * (nk : ℝ) ^ 4 := by
+    have := pow_le_pow_left₀ hnr.le hnle 4; nlinarith
+  have hdbound : dirDefect Z 0 (A1 (n : ℝ)) ≤ 2 * Dk + Dk1 / 8 := by
+    rw [hdn2]
+    have hc2 : ((2 * nk : ℕ) : ℝ) = 2 * (nk : ℝ) := by push_cast; ring
+    rw [hc2] at hgap4 hX0
+    calc 2 * (n : ℝ) ^ 4 * (dens Z n n n n - dens Z (2 * n) n n n)
+        ≤ 2 * (n : ℝ) ^ 4 * (Dk / (16 * (nk : ℝ) ^ 4) + Dk1 / (16 * (2 * (nk : ℝ)) ^ 4)) := by
+          gcongr
+      _ ≤ 2 * (16 * (nk : ℝ) ^ 4) * (Dk / (16 * (nk : ℝ) ^ 4) + Dk1 / (16 * (2 * (nk : ℝ)) ^ 4)) := by
+          gcongr
+      _ = 2 * Dk + Dk1 / 8 := by field_simp; ring
+  have hd17 : dirDefect Z 0 (A1 (n : ℝ)) ≤ 17 / 600 * q ^ (2 ^ k) := by
+    have : nk = 2 ^ k * L0 := rfl
+    have e1 : 75 * Dk ≤ q ^ (2 ^ k) := by simp only [Dk]; linarith
+    have e2 : 75 * Dk1 ≤ q ^ (2 ^ k) := by simp only [Dk1]; linarith
+    linarith
+  have hqk : q ^ (2 ^ k) ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  have hqk0 : 0 ≤ q ^ (2 ^ k) := by positivity
+  have hd0 := (spectral_defect Z 0 _ (hTR 0 _ (pnr_A1 _ hnpos))).1
+  have hd1 : dirDefect Z 0 (A1 (n : ℝ)) < 1 := by linarith
+  have he := WeightedGrover.exp_sub_one_le _ hd0 hd1
+  have hed : exp (dirDefect Z 0 (A1 (n : ℝ))) - 1 ≤ q ^ (2 ^ k) := by
+    have : dirDefect Z 0 (A1 (n : ℝ)) / (1 - dirDefect Z 0 (A1 (n : ℝ))) ≤ q ^ (2 ^ k) := by
+      rw [div_le_iff₀ (by linarith)]; nlinarith
+    linarith
+  refine ⟨fun i hi => ?_, ?_⟩
+  · have hread := purity_readout μ n i hi hnn hmax h0μ r1.1 r2.1
+    rw [← hdn] at hread
+    have hr0 : 0 ≤ μ i / μ 0 := div_nonneg (hnn i) h0μ.le
+    have hr1 : μ i / μ 0 ≤ 1 := (div_le_one h0μ).2 (hmax i)
+    have hmono : (μ i / μ 0) ^ (2 ^ k * (2 * L0)) ≤ (μ i / μ 0) ^ n := by
+      refine pow_le_pow_of_le_one hr0 hr1 ?_
+      have : 2 ^ k * (2 * L0) = 2 ^ (k + 1) * L0 := by ring
+      omega
+    exact root_le _ _ (2 * L0) (2 ^ k) hr0 (by norm_num) (pow_ne_zero _ two_ne_zero)
+      (by linarith)
+  · have hz := zperp_le μ n hnn hmax h0μ r1.1 r2.1
+    rw [← hdn] at hz
+    linarith
+
+end AllPeriods
+
+
+/-! ## Part E — the continuum kernel shared by the dyadic (D286) and all-period (D287) chains -/
+
+/-- **Continuum kernel.** Input: an eventual (in `N`, for each `p`) transfer gap of rate `m` and an
+eventual thermal bound `Z_⊥ ≤ ζ(p) → 0`; the D20 spectral form, Lemma 5.3(b,c), `Converges`, and
+OS/spectral theorem as named hypotheses. Output: `0 ≤ S_F(t) ≤ e^{-mt}S_F(0)`, `ν_F([0,m)) = 0`
+for all token words, and `P = 0` for the spectral projection `P = E_H([0,m))P_⊥`. -/
+theorem continuum_core
+    (a : ℕ → ℝ) (ha : ∀ N, 0 < a N) (ha0 : Tendsto a atTop (𝓝 0)) (m : ℝ) (hm : 0 ≤ m)
+    (μ : ℕ → ℕ → ℕ → ℝ) (ell : ℕ → ℕ → ℕ)
+    (hμnn : ∀ N p n, 0 ≤ μ N p n) (hμ0 : ∀ N p, 0 < μ N p 0)
+    (hgap : ∀ p, ∀ᶠ N in atTop, ∀ k, k ≠ 0 → μ N p k ≤ μ N p 0 * exp (-(a N * m)))
+    (ζ : ℕ → ℝ) (hζ0 : ∀ p, 0 ≤ ζ p)
+    (hzζ : ∀ p, ∀ᶠ N in atTop, ∑' n, (μ N p (n + 1) / μ N p 0) ^ ell N p ≤ ζ p)
+    (hζ : Tendsto ζ atTop (𝓝 0))
+    {ι : Type*} (c : ι → ℕ → ℕ → ℕ → ℝ) (hc : ∀ F N p n, 0 ≤ c F N p n)
+    (hcs : ∀ F N p, Summable (fun n => c F N p (n + 1)))
+    (V : ι → ℕ → ℕ → ℕ → ℝ)
+    (hV : ∀ F N p τ, V F N p τ = ∑' n, c F N p (n + 1) * (μ N p (n + 1) / μ N p 0) ^ τ)
+    (T : ι → ℝ → ℕ → ℕ → ℝ) (B : ι → ℝ → ℝ) (hB : ∀ F t, 0 ≤ B F t)
+    (hL53 : ∀ F t p, 0 ≤ t → ∀ᶠ N in atTop,
+      |T F t N p - V F N p ⌊t / a N⌋₊| ≤
+        (∑' n, (μ N p (n + 1) / μ N p 0) ^ ell N p) * B F t +
+          √((∑' n, (μ N p (n + 1) / μ N p 0) ^ ell N p) * B F t))
+    (row : ι → ℝ → ℕ → ℝ) (S : ι → ℝ → ℝ)
+    (hconvN : ∀ F t p, Tendsto (fun N => T F t N p) atTop (𝓝 (row F t p)))
+    (hconvp : ∀ F t, Tendsto (row F t) atTop (𝓝 (S F t)))
+    (ν : ι → Measure ℝ) [∀ F, IsFiniteMeasure (ν F)]
+    (hint : ∀ F t, 0 ≤ t → Integrable (fun x => exp (-(t * x))) (ν F))
+    (hOS : ∀ F t, 0 ≤ t → S F t = ∫ x, exp (-(t * x)) ∂(ν F))
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (ψ : ι → E)
+    (hD : Dense (Submodule.span ℂ (range ψ) : Set E)) (P : E →L[ℂ] E)
+    (hP : ∀ F, ‖P (ψ F)‖ ^ 2 = (ν F (Iio m)).toReal) :
+    P = 0 ∧ ∀ F, ν F (Iio m) = 0 ∧
+      ∀ t, 0 ≤ t → 0 ≤ S F t ∧ S F t ≤ exp (-(m * t)) * S F 0 := by
+  set z : ℕ → ℕ → ℝ := fun N p => ∑' n, (μ N p (n + 1) / μ N p 0) ^ ell N p with hz
+  have herr : ∀ F t, 0 ≤ t → (∀ p, ∀ᶠ N in atTop,
+      |T F t N p - V F N p ⌊t / a N⌋₊| ≤ ζ p * B F t + √(ζ p * B F t)) ∧
+      Tendsto (fun p => ζ p * B F t + √(ζ p * B F t)) atTop (𝓝 0) := fun F t ht =>
+    lemma53_error_vanishes (fun N p => |T F t N p - V F N p ⌊t / a N⌋₊|) z ζ (B F t)
+      (hB F t) hzζ (fun p => hL53 F t p ht) hζ
+  have hbound : ∀ F t, 0 ≤ t → 0 ≤ S F t ∧ S F t ≤ exp (-(m * t)) * S F 0 := by
+    intro F t ht
+    obtain ⟨het, hηt⟩ := herr F t ht
+    obtain ⟨he0, hη0⟩ := herr F 0 le_rfl
+    set η : ℕ → ℝ := fun p => ζ p * B F t + √(ζ p * B F t)
+    set η0 : ℕ → ℝ := fun p => ζ p * B F 0 + √(ζ p * B F 0)
+    have hvac : ∀ N p, (∀ k, k ≠ 0 → μ N p k ≤ μ N p 0 * exp (-(a N * m))) → ∀ τ : ℕ,
+        0 ≤ V F N p τ ∧ V F N p τ ≤ exp (-(m * (a N * τ))) * V F N p 0 := by
+      intro N p hg τ
+      have hb := vacuum_correlation_bound (μ N p) (c F N p) (a N) m (ha N).le hm
+        (hc F N p) (hμnn N p) (hμ0 N p) hg (hcs F N p) τ
+      rw [hV, hV]
+      simpa using hb
+    have hup : ∀ p, ∀ᶠ N in atTop,
+        T F t N p ≤ exp (-(m * (a N * ⌊t / a N⌋₊))) * T F 0 N p + (η0 p + η p) := by
+      intro p
+      filter_upwards [hgap p, het p, he0 p] with N hg h1 h2
+      simp only [zero_div, Nat.floor_zero] at h2
+      obtain ⟨-, hv⟩ := hvac N p hg ⌊t / a N⌋₊
+      have hc1 : exp (-(m * (a N * ⌊t / a N⌋₊))) ≤ 1 :=
+        exp_le_one_iff.mpr (by
+          have := mul_nonneg (ha N).le (Nat.cast_nonneg (α := ℝ) ⌊t / a N⌋₊); nlinarith)
+      have hc0 : 0 ≤ exp (-(m * (a N * ⌊t / a N⌋₊))) := (exp_pos _).le
+      have hηp : 0 ≤ η0 p := add_nonneg (mul_nonneg (hζ0 p) (hB F 0)) (Real.sqrt_nonneg _)
+      have a1 := (abs_le.mp h1).2
+      have a2 := (abs_le.mp h2).1
+      nlinarith
+    have hlo : ∀ p, ∀ᶠ N in atTop, -η p ≤ T F t N p := by
+      intro p
+      filter_upwards [hgap p, het p] with N hg h1
+      obtain ⟨hv, -⟩ := hvac N p hg ⌊t / a N⌋₊
+      have a1 := (abs_le.mp h1).1
+      linarith
+    have hcl : ∀ p : ℕ, Tendsto (fun N : ℕ => exp (-(m * (a N * ⌊t / a N⌋₊)))) atTop
+        (𝓝 (exp (-(m * t)))) := fun _ =>
+      (Real.continuous_exp.tendsto _).comp
+        ((floor_mesh_tendsto a ha ha0 t ht).const_mul m).neg
+    refine ⟨iterated_limit_nonneg (T F t) (row F t) η (S F t) (hconvN F t)
+      (hconvp F t) hlo hηt, ?_⟩
+    have h2η : Tendsto (fun p => η0 p + η p) atTop (𝓝 0) := by simpa using hη0.add hηt
+    exact iterated_limit_le (T F 0) (T F t)
+      (fun N _ => exp (-(m * (a N * ⌊t / a N⌋₊)))) (row F 0) (row F t) (fun p => η0 p + η p)
+      (S F 0) (S F t) _ (hconvN F 0) (hconvN F t) (hconvp F 0) (hconvp F t) hcl hup h2η
+  have hnull : ∀ F, ν F (Iio m) = 0 := by
+    intro F
+    refine laplace_gap (ν F) m (hint F) (fun t ht => ?_)
+    have h := (hbound F t ht).2
+    rw [hOS F t ht, hOS F 0 le_rfl] at h
+    simp only [zero_mul, neg_zero, exp_zero, integral_const, smul_eq_mul, mul_one,
+      measureReal_def] at h
+    exact h
+  have hPz : P = 0 := proj_zero_of_dense_span P (range ψ) hD (by
+    rintro _ ⟨F, rfl⟩
+    have := hP F
+    rw [hnull F, ENNReal.toReal_zero] at this
+    exact norm_eq_zero.mp (pow_eq_zero_iff (two_ne_zero) |>.mp this))
+  exact ⟨hPz, fun F => ⟨hnull F, hbound F⟩⟩
+
 end YM001.Continuum
 
 #print axioms YM001.Continuum.vacuum_correlation_bound
@@ -348,3 +755,10 @@ end YM001.Continuum
 #print axioms YM001.Continuum.thermal_vanishes
 #print axioms YM001.Continuum.laplace_gap
 #print axioms YM001.Continuum.proj_zero_of_dense_span
+#print axioms YM001.Continuum.lognorm_step
+#print axioms YM001.Continuum.density_mono_side
+#print axioms YM001.Continuum.box_mono
+#print axioms YM001.Continuum.transferRep_of_family
+#print axioms YM001.Continuum.dens_double
+#print axioms YM001.Continuum.every_period
+#print axioms YM001.Continuum.continuum_core
