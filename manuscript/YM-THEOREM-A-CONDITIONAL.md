@@ -38,12 +38,29 @@ Das ist die Massenlücke ≥ m_* oberhalb des Vakuums.
 
 **Größenordnung (EMPIRISCH, Modell D141/D294, kein Satz).** O-1 verlangt im Modell ℓ₀√σ ≳ 3.16, also ℓ₀ ≈ 1.4 fm. Dann ist m_* ≈ 0.24√σ, eine untere Schranke; die Glueball-Masse ist ≈ 3.8√σ (EXTERN).
 
+## 1b. Zusammengesetzter Satz mit der OpenAI-Konstruktion (RECON-THMA-RED, BEDINGT; Stand 2026-12-11, aktualisiert D296)
+
+Die RP-Route verbindet unsere Lücke mit der OpenAI-Konstruktion (`YM-FINAL-PROOF.md` §6 und Addendum D20–D22). Sie benutzt:
+- D20: Transferdarstellung für jede kompakte G;
+- D7/D16: gleichmäßige Lücke aus der Einstiegsbedingung;
+- D17: Vakuumnorm und Clustering im iterierten Limes;
+- D22: (E1-tok);
+- D19 + (B-ch): Phasenkollaps;
+- T188 Satz 166.
+
+**Ergebnis:** Theorem A für jede kompakte einfache G, also eine nichttriviale Wightman-Theorie mit einer Phase, eindeutigem Vakuum und Massenlücke ≥ μ. Unter drei Voraussetzungen:
+1. **H_start^it (= O-1, iterierte Form)** — OFFEN;
+2. **Korrektheit der OpenAI-Quelle** — EXTERN. Seit dem Gutachten vom 2026-11-10 ist sie **unabhängig validiert** (Clean Rebuild, Axiom-Audit, Comparator gegen `YMReview.Acceptance.combined_acceptance`). Wir haben die Quelle selbst nicht neu gebaut;
+3. **(Tok-YM)**: Tokens = renormierte Krümmungsfelder — BEDINGT/EXTERN auf `Sound.projects`/`Makes.calibrated` in der Quelle.
+
+Die Brückenschritte D17/D19/D22 sind von Hand bewiesen (Refuter 0.60–0.82), nicht in Lean. **Die einzige dynamische Lücke bleibt O-1.**
+
 ## 2. Jede Hypothese einzeln
 
 | Lean-Argument | Bedeutung | Status | Quelle |
 |---|---|---|---|
 | `a, ha, ha0, L0, hL0, ℓ0, hphys` | Cutoff-Folge, Boxseiten, a·L₀ ≤ ℓ₀ | Wahl, frei | — |
-| (H1) `Z, TransferFamily, hfam, μ, cc` | log Z = ℓc + log Σ μ_n^ℓ mit positivem Transferoperator (Reflexionspositivität), in jeder Richtung | **EXTERN, Standard** | Lüscher 1977, Osterwalder–Seiler 1978; T143 Satz 24 |
+| (H1) `Z, TransferFamily, hfam, μ, cc` | log Z = ℓc + log Σ μ_n^ℓ mit positivem Transferoperator (Reflexionspositivität), in jeder Richtung | **von Hand BEWIESEN** für jede kompakte G und β ≥ 0 (D20: positive Charakterentwicklung + Peter–Weyl; Refuter 0.82); nicht in Lean | D20; früher EXTERN Lüscher 1977, OS 1978 |
 | (H2) `BUV, hBUV, R3entry` | **O-1:** D₄(A1(L₀)) + B_UV < 1/160, für jedes p schließlich in N | **OFFEN — die einzige dynamische Eingabe** | §4 |
 | `j, Λ, hΛ, hΛinf, hhalf` | Wahl der dyadischen Periode 2^{j+1}L₀ (j → ∞) | Buchhaltung, frei | — |
 | (H4) `am, dg, Mo, ham, hams, hamM, hdg, hdiag, T, hT` | Periodischer Korrelator einer beschränkten Observablen (‖A‖ ≤ M) in Transfer-Spektralform | von Hand bewiesen, nicht in Lean | RECON D20 |
@@ -68,11 +85,13 @@ Das ist die Massenlücke ≥ m_* oberhalb des Vakuums.
      - Wightman-Axiome je Komponente.
    - Das Gutachten sagt ausdrücklich: „no mass gap is claimed“. Offene Frage 3 dort ist genau die gleichmäßige Massenlücke.
    - Unser (H5) betrifft Torus-Korrelatoren beschränkter Observabler, nicht dieselben Objekte. Die Brücke Lücke + Konstruktion ⇒ eine Phase, eindeutiges Vakuum, Wightman-Lücke ist `manuscript/YM-FINAL-PROOF.md` §6 (Theorem 6.1, BEDINGT auf (E1-tok), (B-ch), (Tok-YM)).
-   - D295: (E1-tok) ist in der Quelle lokalisiert (`C.book.reflectedToken`, `Word.reflect`, `opposite`); die Form ist noch nicht gegen unseren Bedarf abgeglichen.
+   - ~~D295: (E1-tok) ist in der Quelle lokalisiert; die Form ist noch nicht gegen unseren Bedarf abgeglichen.~~ [D296-R: Schon erledigt am 2026-12-11: (E1-tok) BEWIESEN nach Reparatur (D22); (B-ch) in der Quelle, 0.80; (Tok-YM-labels) BEWIESEN, (Tok-YM) BEDINGT/EXTERN. Siehe `YM-FINAL-PROOF.md`, Addendum RECON D20–D22, und §1b.]
 3. **Nichttrivialität.**
    - Unser Satz liefert sie nicht; unsere Hypothesen sind bisher nur trivial instanziiert (Z ≡ 0, ν = 0).
    - Die OpenAI-Konstruktion beweist `Properties.nonfree` (EXTERN, validiert). Nichttrivialität kommt also über die §6-Brücke aus der Konstruktion, nicht aus unserer Kette.
-4. **Alle kompakten einfachen Gruppen G.** Unsere Kette behandelt SU(2); für G ≠ SU(2) fehlt die Gruppenmittelung (AVG_G). Die OpenAI-Konstruktion gilt für jede einfache kompakte G (EXTERN).
+4. **Alle kompakten einfachen Gruppen G.**
+   - ~~Unsere Kette behandelt SU(2); für G ≠ SU(2) fehlt die Gruppenmittelung (AVG_G).~~ [D296-R: Die Lean-Kette ist gruppenunabhängig; sie benutzt nur Z und (H1), und (H1) gilt für jede kompakte G (D20). AVG_G betrifft nur die Mittelungsroute in YM-FINAL-PROOF §2.3.]
+   - O-1 selbst ist für jede G einzeln zu zeigen. Die OpenAI-Konstruktion gilt für jede einfache kompakte G (EXTERN, validiert).
 5. **Wightman-Axiome und Lorentz-Invarianz.** Der Schritt von OS zu Wightman ist EXTERN (T130 Schritt 4).
 6. **Unbeschränkte Observable** (renormierte lokale Felder). In Lean ist nur die beschränkte Klasse ohne Lemma 5.3 von Hand geschlossen; die übrigen Fassungen benutzen Lemma 5.3 von Hand (`theoremA_allperiods`, 3.9 der ausführlichen Fassung).
 
@@ -84,7 +103,7 @@ Dabei ist a·L₀ ≤ ℓ₀ fest; die Bedingung muss gleichmäßig für a → 0
 
 **Bewiesen über O-1.**
 - **Reinheitszerlegung, Gitter.** D₄ = 8d₁ + 4d₂ + 2d₃ + d₄ mit d_k ≥ 0 (`doubling_purity_factorisation`, `purity_log_nonneg`, Lean). D₄ hängt nur von den normierten Spektren der vier Boxformen ab (D141, von Hand).
-- **Notwendigkeit, Lean, `FluxNecessity.lean`.** O-1 ⇒ jede Familie von 7 Zuständen hat Gewicht ≤ 1/8953. Für SU(2) heißt das: Mindestens einer der 7 nichttrivialen elektrischen Flusssektoren hat ℓ₀·E ≥ log 8953 ≈ 9.1. **O-1 verlangt also Confinement auf der Skala ℓ₀.**
+- **Notwendigkeit** (zuerst D14 (L4)/D16.5; D23.2 BEWIESEN am 2026-12-11, von Hand; D24 Zwist-Form in Lean `TwistAverage.lean`; D294 Lean-Fassung `FluxNecessity.lean`). O-1 ⇒ jede Familie von 7 Zuständen hat Gewicht ≤ 1/8953. Für SU(2) heißt das: Mindestens einer der 7 nichttrivialen elektrischen Flusssektoren hat ℓ₀·E ≥ log 8953 ≈ 9.1. **O-1 verlangt also Confinement auf der Skala ℓ₀.**
 - **Ausschluss des Toron-Mechanismus.** Das effektive Toron-Potential ist zentrumsinvariant; die Flusssektoren spalten nur durch Tunneln auf (D294, van Baal–Koller EXTERN). Kleine Boxen verletzen O-1 (D141 §3, D292).
 - **U(1)-Kontrolle.** Maxwell: D₄ = (45/2)·log β + C → ∞ (D178-4, von Hand). Leichte Flusssektoren ⇒ D₄ > 1/160 (`light_flux_violates_entry`, Lean). Jeder Beweis von O-1 muss deshalb nichtabelsche Zentrumsstruktur benutzen.
 

@@ -151,7 +151,7 @@ Let ε > 0 with L > 2(t+ε), and A := e^{−εH/2}F*e^{−tH}Fe^{−εH/2} ≥ 0
   - **Audit against 3456e5e (RECON D19; EXTERN kernel logs).** BEWIESEN in the source: phase decomposition, unique vacuum in **every** phase (`every`), OS→Wightman W0–W3 for the selected phase, totality, conjugation (continuum), internal RP.
   - **Absent:** mass gap, continuum measure, uniqueness of the infinite-volume limit.
   - Mixed = selected follows (D19, BEDINGT, refuter 0.60) given H_start^it ∧ (E1-tok) ∧ the bridge (B-ch).
-  - OPEN: (E1-tok), (B-ch), and (Tok-YM): tokens = renormalised curvature fields, abstract in the public spec.
+  - ~~OPEN: (E1-tok), (B-ch), and (Tok-YM): tokens = renormalised curvature fields, abstract in the public spec.~~ [D296-R: superseded by Addendum RECON D20–D22: (E1-tok) BEWIESEN, (B-ch) in the source (0.80), (Tok-YM-labels) BEWIESEN, (Tok-YM) BEDINGT/EXTERN.]
 - **Theorem 6.1.** (UC_m^T) ∧ (E1′) ⇒ for every limit point:
   - one phase, with a unique vacuum;
   - spec(H) ⊆ {0} ∪ [m, ∞) on the whole OS space;

@@ -11604,7 +11604,7 @@
       "type": "theorem",
       "status": "BEWIESEN",
       "label": "O-1 erzwingt Flusssektor-Lücke (Lean)",
-      "statement": "Lesart von zperp_le: Familie s mit Gewicht >= q gibt Reinheitsfaktor >= log(1+|s|q); D4 <= 1/160 => je 7 Zustände q <= 1/8953 (lE >= 9.1). U(1)-Kontrolle formal. Inhalt bekannt aus D141 §4/D178-4; D294-Torelonmessung = Duplikat von NATURE-SCAN-001. O-1 OFFEN.",
+      "statement": "Lesart von zperp_le: Familie s mit Gewicht >= q gibt Reinheitsfaktor >= log(1+|s|q); D4 <= 1/160 => je 7 Zustände q <= 1/8953 (lE >= 9.1). U(1)-Kontrolle formal. Inhalt bekannt aus D141 §4/D178-4; D294-Torelonmessung = Duplikat von NATURE-SCAN-001. O-1 OFFEN. [D296: Inhalt = D23.2 (BEWIESEN von Hand, 2026-12-11) bzw. D14 (L4)/D16.5; D294 liefert nur die Lean-Fassung.]",
       "deps": [
         "D288-BOUNDED",
         "D178-MAXWELL"

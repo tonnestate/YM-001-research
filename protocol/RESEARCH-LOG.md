@@ -9883,7 +9883,7 @@ Der Owner-Befund trifft zu. Abgleich gegen den Ledger:
 |---|---|---|
 | ~~Teil M: Torelon-Messung SU(2) β=2.3/2.4 + U(1)-Kontrolle~~ | YM-NATURE-SCAN-001 (2026-12-12, `solver/ym_nscan001`): Torelons SU(2) β=2.3/2.4/2.5, U(1) Coulomb + konfiniert; Athenodorou–Teper gelesen (M₀/√σ = 3.781) | nichts. Läufe abgebrochen (6/9 fertig, Werte deckungsgleich: aE(β=2.3, L=6/8) = 0.60/0.94, aE(β=2.4, L=8) = 0.39). [D294-R: Duplikat, „Ledger zuerst“ unvollständig ausgeführt — NATURE-SCAN beim Suchen nach „Monte/heatbath“ übersehen] |
 | Teil T.1 (Toron-Mechanismus trennt Flusssektoren nicht) | D141 §3 (kleine Box: fast entartete Fluss-/Toronzustände ⇒ D₄ bis 15 ln 2); Z. 1729 (Twist hilft nur in kleinen Boxen, Misumi) | nur die explizite Zentrumsinvarianz-Begründung (eine Zeile) |
-| Teil T.2 (O-1 ⇒ Flusslücke ℓE ≳ 9) | D141 §4 („A2 äquivalent zu Endlichvolumen-Lücke E·ℓ* ≳ 10 in allen Zentrumssektoren“), D178-4 (Maxwell, Hand) | Lean-Fassung `FluxNecessity.lean` (4 Sätze, Standardaxiome) als Lesart von `zperp_le`; formale U(1)-Kontrolle |
+| Teil T.2 (O-1 ⇒ Flusslücke ℓE ≳ 9) | **D23.2 (BEWIESEN, 2026-12-11; zuerst D14 (L4)/D16.5)** [D296-R: im Audit übersehen], D141 §4 („A2 äquivalent zu Endlichvolumen-Lücke E·ℓ* ≳ 10 in allen Zentrumssektoren“), D178-4 (Maxwell, Hand) | Lean-Fassung `FluxNecessity.lean` (4 Sätze, Standardaxiome) als Lesart von `zperp_le`; formale U(1)-Kontrolle |
 | Schwelle | D141: ℓ*√σ = 3.31–3.35 bei ln(450/449) | bei der Lean-Schwelle 1/160: 3.14–3.17 (`threshold.rs`), Diagonalsektoren ohne Einfluss |
 
 **Urteil.** D294 liefert keinen Fortschritt auf O-1. Neu sind nur die Lean-Formalisierung einer bekannten Notwendigkeit und die Schwellen-Aktualisierung auf 1/160. Status O-1: OFFEN, unverändert.
@@ -9913,7 +9913,32 @@ Der Owner-Befund trifft zu. Abgleich gegen den Ledger:
 **4. Prüf-Repo** yang-mills-group/YM @319ecd5 (geklont nach scratchpad/ymreview, nur gelesen).
 - `checks/AcceptanceSpec.lean` + `CombinedAcceptance.lean`: `LatticeAndScale` (u. a. finite_law, public_limit, common_coupling: β_{N,p,0} = betaRef) und `PhaseAndOS` (phase_average: ∫ Phasen = S^mix auf getrennten Wörtern; verifiedOS).
 - (E1-tok) lokalisiert in der Quelle: `submission/YM/FullVolume/Pavilion.lean:84` (`C.book.reflectedToken`), `YM/Bid/Phase.lean:54` (`opposite`: star(M A w) = M A (reflect w timeAxis)).
-- Status (E1-tok): OFFEN → EXTERN-lokalisiert. Die Form ist nicht gegen unsere Brückenanforderung abgeglichen. (B-ch), (Tok-YM) unverändert OFFEN; `phase_average` ist ein Kandidat für (B-ch), nicht geprüft.
+- ~~Status (E1-tok): OFFEN → EXTERN-lokalisiert. Die Form ist nicht gegen unsere Brückenanforderung abgeglichen. (B-ch), (Tok-YM) unverändert OFFEN; `phase_average` ist ein Kandidat für (B-ch), nicht geprüft.~~ [D296-R: falsch. Erledigt am 2026-12-11: (E1-tok) BEWIESEN (D22, repariert), (B-ch) in der Quelle (0.80), (Tok-YM-labels) BEWIESEN, (Tok-YM) BEDINGT/EXTERN; YM-FINAL-PROOF Addendum D20–D22.]
 - Nächste Probe: `grep -n "reflectedToken" -A15 submission/YM/Book*.lean` gegen YM-FINAL-PROOF §6 (E1-tok-Wortlaut, Log Z. 769).
 
 **Urteil.** Kein Fortschritt auf O-1. Status Theorem A unverändert: nicht bewiesen; bedingt auf O-1 (+ EXTERN) in Lean geprüft.
+
+## D296 — Owner „Jetzt übernehmen“: Übernahme der OpenAI-Konstruktion — Stand abgeglichen (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Befund (Ledger zuerst).** Die Übernahme ist schon vollzogen: RECON D16–D22 und RECON-THMA-RED (2026-12-11) liefern die RP-Route.
+- Route: D20, D7, D16, D17, D22, D19 und T188 Satz 166 ergeben Theorem A für jede kompakte einfache G.
+- Voraussetzungen: H_start^it (= O-1), EXTERN-Korrektheit der OpenAI-Quelle, (Tok-YM).
+- Neu durch das Gutachten vom 2026-11-10: Die Quellkorrektheit ist unabhängig validiert (Comparator, `combined_acceptance`). Für renormierte lokale Felder sind dort bestätigt: Konvergenz bei festem Volumen über die ganze Folge, unendliches Volumen über Teilfolgen, `nonfree`, Wightman je Phase. Eine Massenlücke beweist die Quelle nicht.
+
+**Korrekturen (durchgestrichen im Text):**
+- D295: Der Vermerk „(E1-tok) lokalisiert, nicht abgeglichen“ war falsch; der Punkt war BEWIESEN in D22.
+- D294-Audit: T.2 ist ein Duplikat von D23.2, nicht nur von D141 §4.
+- YM-THEOREM-A-CONDITIONAL.md:
+  - (H1) ist von Hand BEWIESEN für jede kompakte G (D20), nicht nur EXTERN;
+  - die Lean-Kette ist gruppenunabhängig;
+  - neuer §1b mit dem zusammengesetzten Satz.
+- YM-FINAL-PROOF.md Z. 154: veraltete „OPEN“-Zeile gestrichen.
+
+**Ursache der Fehler D294–D295.** Der Ledger wurde nur über Stichworte im Log durchsucht. Die Addenda in YM-FINAL-PROOF.md und die RECON-Knoten im Register wurden nicht gelesen.
+- Prozessregel ab jetzt: vor jeder Aufgabe `grep` über `manuscript/*.md` und `REGISTER.md`, nicht nur über das Log.
+
+**Status.** THEOREM A: NICHT BEWIESEN. Einzige dynamische Lücke: O-1 = H_start^it.
