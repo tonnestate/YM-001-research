@@ -40,3 +40,4 @@ graph/research_graph.rustedduck.db*
 /solver/ym_wilson_hessian/wh
 /solver/ym_wilson_hessian/wh_s
 /solver/ym_winding_decomp/wd
+formal/.build/

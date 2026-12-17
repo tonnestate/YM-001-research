@@ -9296,3 +9296,25 @@ D265 instead states its residual/spectral certificate directly for the Wilson tr
 The unresolved step is the quantitative verification of D265's residual/spectral hypotheses for the actual weak-coupling physical continuum trajectory, with uniformity in cutoff and required volumes and with the absolute partition-function normalization retained. In particular, the available D248 UV range and D265 strong-coupling range have not been connected by a verified norm- and normalization-preserving RG estimate. This is a trajectory/application gap in the direct Wilson route, not a missing KS-to-Wilson operator inequality.
 
 **Disposition:** the route distinction is corroborated by the cited local sources. This correction does not close R3, M1′, B-COMPAT or T1-α, and does not establish Theorem A. No Lean build, kernel check, axiom audit, commit or push was performed for this documentation update.
+
+
+## D283 — Vollständiges Beweisdokument und Lean-Bedingungskette zu Theorem A (2026-12-17)
+
+**Auftrag (Owner):** den vollständigen, ehrlichen Stand zeigen: was bewiesen ist, plus eine in Lean geprüfte Kette „(O-1)–(O-4) ⇒ Theorem A“ mit den Lücken als benannten offenen Aussagen.
+
+**Vorhersage (vor dem Lauf):** Alle sechs Sätze in `formal/YM001/TheoremAChain.lean` kompilieren mit Standardaxiomen. Die blinde Rücklesung zeigt, dass `TheoremA`/`UniformLatticeGap` undurchsichtig sind, der Lean-Inhalt also (O-1) ∧ (O-2) ⇒ Prämisse von (O-3) ist. Falls die Rücklesung eine weitere Abweichung findet: Formulierung korrigieren, nicht den Status erhöhen.
+
+**Ergebnis.**
+- Lean 4.35.0: `theoremC_gap`, `entry_M1`, `entry_D271`, `below_threshold`, `entry_is_needed`, `theoremA_conditional` hängen nur von [propext, Classical.choice, Quot.sound] ab; keine Fehler, kein `sorry`. Neu: die Konstanten 216·8 = 1728 von `gap_from_cert` und `gap_value` sind zusammengesetzt geprüft.
+- Blinde Rücklesung (`formal/READBACK-TheoremAChain.md`) stimmt mit der Absicht überein. Zusätzlich:
+  - bei leerem Θ ist die Kette leer;
+  - mit x ≡ 0 ist (O-3) gleich „UniformLatticeGap“;
+  - `entry_is_needed` ist nur eine Zahlenaussage (die Formulierung im Dokument wurde entsprechend geschärft);
+  - die Annahmen von `theoremC_gap` ergeben sogar m ≳ 1.06 (4/5 ist die absichtlich schwächere Folgerung).
+- Dokument: `manuscript/YM-PROOF-COMPLETE.md`. Status: **Theorem A NICHT BEWIESEN.**
+
+**Refuter (inline).**
+- *Angriff:* Ist die Kette eine Umbenennung, die neue Pflichten erzeugt? Nein. (O-1) = R3/M1′/D271-Matching, (O-2) = D263, (O-3) = §12 (R3)/`log_threshold`, (O-4) = B-COMPAT(ii), T1-α, (O1), (E1′), (AVG_G). Das sind alles bestehende Ledger-Einträge, keiner ist neu.
+- *Angriff:* Beweist die Kette etwas über Yang–Mills? Nur die Zahlenlogik. Der physikalische Inhalt liegt vollständig in (O-1)–(O-4) und in der Identifikation der x^θ mit echten Defekten.
+- *Angriff:* Stützt Satz C Theorem A? Nein, Satz C ist gruppenblind (kompaktes U(1) besteht ihn) und gilt nur bei β ≤ 4.3·10⁻⁴.
+- *Urteil:* confirmed als Buchhaltungs- und Formalisierungsergebnis; als Fortschritt zu Theorem A: none. Konfidenz 0.95: Lean-geprüft, blind gegengelesen; das Residuum ist die Lesart der EXTERN-Schritte von Satz C.
