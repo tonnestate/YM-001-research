@@ -3,14 +3,14 @@
 - Research Author: Björn Tonn
 - AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
 - Formal Verification: Lean 4
-- Stand: 2026-12-17 (D283). Lean: `formal/YM001/TheoremAChain.lean`.
+- Stand: 2026-12-17 (D283, D284). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`.
 
 > **STATUS: THEOREM A IST NICHT BEWIESEN.**
 > Dieses Dokument enthält (1) alles, was in YM-001 tatsächlich bewiesen ist, mit Beweis,
-> (2) eine in Lean geprüfte Bedingungskette von vier genau benannten offenen Aussagen zu Theorem A
-> und (3) diese vier Aussagen im Wortlaut, mit dem Stand des Wissens zu jeder.
-> Lean prüft: Diese vier Aussagen genügen für die quantitative Gitterkette, und keine weitere wird dort gebraucht.
-> Lean prüft nicht, dass die vier Aussagen wahr sind.
+> (2) eine in Lean geprüfte Bedingungskette zu Theorem A und (3) die offenen Aussagen im Wortlaut.
+> **D284:** Die frühere offene Aussage (O-3) ist jetzt ein Lean-Satz (`uniform_physical_gap`).
+> Offen bleiben (O-1), (O-2), (O-4); dazu kommt die Transferdarstellung als EXTERN-Standardannahme.
+> Lean prüft, dass diese genügen. Lean prüft nicht, dass sie wahr sind.
 
 Status-Labels (Projektstandard): **BEWIESEN** (Lean ohne `sorry`/Zusatzaxiome oder nachvollzogene Herleitung),
 **BEDINGT** (bewiesen unter benannten Annahmen), **OFFEN**, **EXTERN** (fremde Aussage, nicht selbst geprüft),
@@ -32,17 +32,18 @@ Theorem A
                       [B-COMPAT(ii), T1-α, (O1), (E1′); für G ≠ SU(2) zusätzlich (AVG_G)]
        ⇐ gleichmäßige Gitterlücke (in Gitterabstand a und Volumen L)
             Route II (D-Serie, in Lean formalisiert):
-              ⇐ (O-3) GapCriterion: gewichteter Defekt < log(450/449) für alle (a,L) ⇒ gleichmäßige Lücke
-                   ⇐ below_threshold                         [BEWIESEN, Lean]
+              ⇐ uniform_physical_gap: E_k − E_0 ≥ log(32/15)/ℓ₀ für alle a, alle L_j = 2^j L₀   [BEWIESEN, Lean, D284]
+                   ⇐ Transferdarstellung Z = ℓc + log Σλ^ℓ (positives T)  [EXTERN Standard; T143 Satz 24]
+                   ⇐ WeightedGrover.chain: 75 D_j ≤ (75 D₀)^{2^j}      [BEWIESEN, Lean]
                         ⇐ (O-2) GroverStep: Schrittungleichungen je Skala   [D263; ZITAT 2611.07400]
-                        ⇐ (O-1) R3entry: D₀ + B_UV < 1/160 auf der physikalischen Trajektorie
+                        ⇐ (O-1) R3entry: D₀ + B_UV < 1/160 auf Boxen der physikalischen Größe a·L₀ ≤ ℓ₀
                                ⇐ entry_M1   unter (M1′)(a)–(d)              [Implikation BEWIESEN, Lean]
                                ⇐ entry_D271 unter dem D271-Matching          [Implikation BEWIESEN, Lean]
             Route I (Manuskript §7, Theorem B): (IR_Q) ∧ (ρ_fib) ⇒ (M_W)     [Implikation BEWIESEN, T046/T188]
 ```
 
 Route I und Route II sind zwei unabhängige Wege zur gleichmäßigen Gitterlücke. Beide enden an offenen Aussagen:
-Route I an (IR_Q) und (ρ_fib), Route II an (O-1)–(O-3). Die Kontinuumsstufe (O-4) brauchen beide.
+Route I an (IR_Q) und (ρ_fib), Route II an (O-1) und (O-2). Die Kontinuumsstufe (O-4) brauchen beide.
 Dieses Dokument formalisiert Route II, weil sie die zuletzt bearbeitete und quantitativ schärfste ist.
 
 ## 3. Was bewiesen ist
@@ -104,23 +105,70 @@ Nach zwei Schritten ist wD₂ ≤ 75³·wD₀⁴ ≤ 75·(75·(1/160)²)² < log
   Die Zweischrittschranke schließt also nicht ohne einen Einstieg dieser Größenordnung; die Schwelle 1/160 trägt Last. (Kein Notwendigkeitsbeweis, siehe Abschnitt 6.)
 - **Maxwell** (`maxwell_excludes`) scheitert korrekt; **U(1) bei starker Kopplung** besteht korrekt (siehe 3.1).
 
-### 3.5 Die Bedingungskette (BEWIESEN, Lean `theoremA_conditional`)
+### 3.5 Die Bedingungskette (BEWIESEN, Lean `theoremA_conditional`, Fassung D284)
 
-Sei Θ eine beliebige Indexmenge (Gitterabstand, Volumen, ggf. Gruppendaten). Gelten **für alle θ ∈ Θ**
-(O-1) und (O-2), und gelten (O-3) und (O-4), dann gilt Theorem A.
-Gleichmäßigkeit steckt im Allquantor über θ.
+Θ indiziert den Cutoff: Gitterabstand a(θ), Einstiegsbox L₀(θ) mit a(θ)·L₀(θ) ≤ ℓ₀.
+Gelten **für alle θ** (O-1), (O-2) und die Transferdarstellung, und gilt (O-4), dann gilt Theorem A.
+(O-4) erhält als Prämisse die **konkrete** Spektralaussage aus 3.6, keine undurchsichtige Aussage.
+Nur `TheoremA` selbst ist in Lean undurchsichtig, weil Mathlib weder Wilson-Maß noch OS-Rekonstruktion kennt
+(`formal/OBLIGATIONS.md` F1–F3).
 
-**Was dieser Satz leistet und was nicht.** `TheoremA` und `UniformLatticeGap` sind in Lean undurchsichtige Aussagen,
-weil Mathlib weder Wilson-Maß noch Transferoperator noch OS-Rekonstruktion kennt (`formal/OBLIGATIONS.md` F1–F3).
-Lean prüft deshalb die *Logik* und die *Zahlen* der Kette: (O-1) ∧ (O-2) liefern für jedes θ genau die Prämisse
-von (O-3). Lean prüft nicht, dass (O-3) und (O-4) die physikalischen Aussagen sind, die ihre Namen behaupten.
-Die blinde Rücklesung in Abschnitt 6 hält fest, was der Code wörtlich sagt.
+*Fassung D283 (überholt):* ~~(O-3) `GapCriterion` als undurchsichtige Aussage „Defekt < log(450/449) ⇒ UniformLatticeGap“~~
+[D284-R: durch den Satz `uniform_physical_gap` ersetzt.]
+
+### 3.6 O-3 aus der Kette: gleichmäßige Transferlücke (BEWIESEN unter Transferdarstellung; Lean `TransferGap`, D284)
+
+**Satz.** Es gelte für einen Cutoff a: (O-1) wD₀ ≤ 1/160 auf der Box L₀, (O-2) die Schrittungleichungen für alle j,
+und die Transferdarstellung auf den Würfeln L_j⁴, L_j = 2^j L₀. Dann gilt für jede Skala j und jedes angeregte
+Niveau k ≠ 0 des eichinvarianten Transferoperators T_j auf dem räumlichen Torus L_j³:
+
+  (λ_k/λ₀)^{L₀} ≤ 15/32,  also  E_k − E_0 = a⁻¹ log(λ₀/λ_k) ≥ log(32/15)/(a·L₀) ≥ log(32/15)/ℓ₀.
+
+**Beweis.**
+1. *Transferdarstellung (EXTERN, Standard; T143 Satz 24, Lüscher 1977, Osterwalder–Seiler 1978).* Der Wilson-Transferoperator
+   T ≥ 0 vertauscht mit dem Gauß-Projektor; auf dem eichinvarianten Raum gilt log Z(ℓ) = ℓ·c + log Σₙ λₙ^ℓ mit
+   λ₀ ≥ λₙ ≥ 0. Alle elektrischen Fluss- und Zentrumssektoren sind enthalten; die Schranke gilt also für das ganze
+   eichinvariante Spektrum. (`defect_of_transfer`: c und jede volumenextensive Normierung heben sich in
+   x₁(j) = dirDefect Z 0 (A1 L_j) = 2 log Σλ^{L_j} − log Σλ^{2L_j} exakt weg.)
+2. *Reinheit (`purity_readout`).* Mit wₙ = λₙ^ℓ/Σλ^ℓ ist p = Σwₙ² = e^{−d}. Es gilt p ≤ w₀, also
+   (λ_k/λ₀)^ℓ ≤ (1−w₀)/w₀ ≤ (1−p)/p = e^d − 1 für jedes k ≠ 0.
+   *Präzisierung des Auftrags:* Die Ungleichung gilt für die ℓ-te Potenz (Eigenwerte von T^ℓ), nicht für λ₁/λ₀ selbst.
+3. *Identifikation dⱼ ≤ Dⱼ.* dⱼ = x₁(j) ≥ 0 und Dⱼ = 8x₁ + 4x₂ + 2x₃ + x₄, also dⱼ ≤ Dⱼ/8 ≤ Dⱼ.
+   Die Indexierung stimmt mit der Buchhaltung überein: `x1next Z n = x1at Z (2n)`, weil doubleAll(A1 n) = A1(2n).
+4. *Kette (`WeightedGrover.chain`).* 75 Dⱼ ≤ (75 D₀)^{2^j} ≤ (15/32)^{2^j} und Dⱼ ≤ 1/160.
+5. *Zusammensetzen (`dyadic_transfer_gap`).* e^{dⱼ} − 1 ≤ dⱼ/(1−dⱼ) ≤ 75 dⱼ ≤ (15/32)^{2^j}. Mit ℓ = L_j = 2^j L₀:
+   ((λ_k/λ₀)^{L₀})^{2^j} ≤ (15/32)^{2^j}, also (λ_k/λ₀)^{L₀} ≤ 15/32 (`root_le`).
+6. *Physikalische Einheiten (`ratio_exp`, `physical_gap`).* λ_k/λ₀ ≤ exp(−log(32/15)/L₀) ≤ exp(−a·log(32/15)/ℓ₀),
+   weil a·L₀ ≤ ℓ₀. ∎
+
+**Quantoren, genau.**
+- *Cutoff:* Die Schranke log(32/15)/ℓ₀ ist unabhängig von a, **sofern** der Einstieg (O-1) auf einer Box fester
+  physikalischer Größe a·L₀(a) ≤ ℓ₀ für jedes a gilt. Die Gleichmäßigkeit in a steckt vollständig in (O-1), nicht in (O-3).
+- *Volumen:* nur die dyadischen räumlichen Tori L_j³, L_j = 2^j L₀ (j ≥ 0), jeweils bei festem a. Nicht-dyadische
+  Volumina und der Limes L → ∞ sind nicht abgedeckt; der Übergang zur Theorie in unendlichem Volumen gehört zu (O-4)
+  (B-COMPAT(ii)).
+- *Richtung:* Lean nutzt nur die Richtung 0 (Zeit) auf Würfeln. Wegen der hyperkubischen Symmetrie ist das keine
+  Einschränkung, und die übrigen Richtungen gehen nur über (O-2) in die Kette ein.
+- *Kein Dimensionskriterium:* Weder die Schwelle log(450/449) noch ein 4D-Volumenkriterium (§12 (R3)) wird gebraucht.
+  Die Volumenextensivität (D67.1, Produkt-Gegenbeispiel) wird durch die doppelt-exponentielle Abnahme von Dⱼ bei
+  nur linearem Wachstum von L_j aufgefangen.
+
+**Kontrollen.**
+- *Negativkontrolle:* Für Maxwell und für kompaktes U(1) im Coulomb-Bereich (masselos) würde der Satz eine positive Lücke
+  erzwingen. Also muss dort (O-1) oder (O-2) scheitern. Das passt zu `maxwell_excludes` (D ≥ 0.0222 > 1/160).
+  Es ist eine Konsistenzprüfung, kein Beweis.
+- *Grenze der Positivität:* Bei verdrillten Randbedingungen ist A = T^nΩ nicht ≥ 0 (D-Log, Zentrumsoperator).
+  Dann gilt `purity_readout` nicht. Der Satz gilt nur für periodische Ränder.
+- *Prior art im Programm:* D67.1/D68 (`SpectralCertificate.gap_of_purity`, endlich-dimensional, einzelne Box) enthalten
+  den Ablese-Schritt bereits. D67.1 nennt auch die gekoppelte Skalierung. Neu in D284 ist nur die Lean-Zusammensetzung mit
+  `chain` auf allen Skalen (abzählbares Spektrum, Normierungskonstante, physikalischer Quantor).
+  Damit war (O-3) in D283 als eigene offene Aussage **überzeichnet**.
 
 ## 4. Die vier offenen Aussagen
 
-### (O-1) R3entry — Einstieg auf der physikalischen Trajektorie — OFFEN
+### (O-1) R3entry — Einstieg auf der physikalischen Trajektorie — OFFEN (trägt seit D284 die Gleichmäßigkeit in a)
 
-**Aussage.** Für alle Gitterabstände a und Volumina L entlang der physikalischen Trajektorie gilt
+**Aussage.** Für alle Gitterabstände a gilt auf der Einstiegsbox L₀(a) mit a·L₀(a) ≤ ℓ₀ (feste physikalische Größe)
 wD₀ + B_UV < 1/160, wobei wD₀ der gewichtete Doppeldefekt der Stufe-0-Wilson-Theorie und B_UV das D248-UV-Budget ist.
 
 **Hinreichend (eine von zwei):**
@@ -144,10 +192,12 @@ D267 (kein kleiner Parameter bei ḡ² = O(1)) schließen die naheliegenden Wege
 **Stand.** D263 leitet sie aus der Grover-Quadrierung ab (ZITAT arXiv 2611.07400). Ihre Anwendbarkeit auf die
 physikalische Trajektorie gleichmäßig in a und L ist nicht separat bewiesen.
 
-### (O-3) GapCriterion — vom kleinen Defekt zur gleichmäßigen Lücke — OFFEN in d = 4
+### ~~(O-3) GapCriterion — vom kleinen Defekt zur gleichmäßigen Lücke — OFFEN in d = 4~~ [D284-R: ELIMINIERT, siehe 3.6]
 
-**Aussage.** Ist der gewichtete Defekt für alle (a,L) unter log(450/449), dann hat der Transfer-Hamiltonian eine
-Lücke ≥ c/n, gleichmäßig in a und im Volumen.
+~~**Aussage.** Ist der gewichtete Defekt für alle (a,L) unter log(450/449), dann hat der Transfer-Hamiltonian eine
+Lücke ≥ c/n, gleichmäßig in a und im Volumen.~~ [D284-R: Die Verbindung zu §12 (R3) war falsch. Route II braucht
+kein Volumenkriterium; die gleichmäßige Lücke folgt aus `chain` + Reinheit (3.6). Der Rest dieses Abschnitts bleibt
+nur als Protokoll von D283 stehen.]
 **Stand.** Über D₄ ≤ log(450/449) ⇒ Q₄ ≥ 449/450 (`log_threshold`) und die Grover-Quadrierung (ZITAT).
 Das Volumen-Kriterium ist das 4D-Gegenstück von [O3] prop:criterion (Manuskript §12, (R3)); in d = 2 EXTERN bewiesen,
 in d = 4 unbewiesen. Es muss Reflexionspositivität und Schachbrettstruktur nutzen: Das Zwei-Niveau-Gegenbeispiel
@@ -191,24 +241,43 @@ Volltext der Rücklesung: `formal/READBACK-TheoremAChain.md`. Abgleich mit der A
 
 Ergebnis: keine Abweichung zwischen Absicht und Code; zwei Formulierungen dieses Dokuments wurden geschärft (3.4 und diese Tabelle).
 
+### 6.2 Rücklesung D284 (`TransferGap`, `uniform_physical_gap`)
+
+Volltext: `formal/READBACK-TransferGap.md`. Der Auditor sah nur den kommentarfreien Code.
+- Die Schlussfolgerung ist eine konkrete reelle Ungleichung λ_k ≤ λ₀·exp(−a·log(32/15)/ℓ₀). Sie gilt für alle θ, j und k ≠ 0
+  und enthält keine undurchsichtige Aussage. Das stimmt mit der Absicht überein.
+- Abgedeckt sind nur dyadische Würfel n = 2^j L₀ und das Verdoppeln in Richtung 0. Ein Limes in unendlichem Volumen kommt
+  nicht vor. Das stimmt mit 3.6 überein.
+- Der Wert λ ist nur über `Transfer` an zwei Werte von Z je Skala gebunden. Dass λ das Spektrum des Wilson-Transferoperators
+  ist, wird angenommen und nicht hergeleitet (Mathlib kennt das Wilson-Maß nicht). Das ist die EXTERN-Annahme aus 3.6,
+  Schritt 1, und wird hier ausdrücklich bestätigt.
+- „Gleichmäßig in a“ heißt im Lean-Satz: Für jeden Cutoff in Θ gilt derselbe Einstieg und dasselbe ℓ₀. Ob es eine Folge
+  a → 0 mit diesen Eigenschaften gibt, ist genau (O-1).
+- Entartete Fälle: Für leeres Θ ist der Satz leer. Für x ≡ 0 und λ = (1,0,0,…) ist er trivial erfüllbar, also nicht
+  widersprüchlich. Ein entarteter oberster Eigenwert ist ausgeschlossen, weil er x₁ ≥ log 2 erzwingen würde.
+- `theoremA_conditional` ist Modus ponens. Der gesamte Inhalt zu Kontinuum und unendlichem Volumen liegt in (O-4).
+
+Ergebnis: keine Abweichung von der Absicht.
+
 ## 7. Reproduzieren
 
 ```bash
-cd /root/fruits/research/YM-001/formal
-B=$PWD/.build; mkdir -p $B/YM001
+F=/root/fruits/research/YM-001/formal; B=$F/.build; mkdir -p $B/YM001
 cd /opt/lean-mathlib; export PATH=/opt/lean/lean-4.35.0-linux/bin:$PATH
-for m in WeightedGrover ResidualCert D271Budget; do
-  lake env lean --root=/root/fruits/research/YM-001/formal -o $B/YM001/$m.olean /root/fruits/research/YM-001/formal/YM001/$m.lean
+export LEAN_PATH=$B:$(lake env printenv LEAN_PATH)
+for m in WeightedGrover ResidualCert D271Budget TransferGap; do
+  lean --root=$F -o $B/YM001/$m.olean $F/YM001/$m.lean
 done
-LEAN_PATH=$B:$(lake env printenv LEAN_PATH) lean /root/fruits/research/YM-001/formal/YM001/TheoremAChain.lean
-# erwartet: sechs Zeilen "depends on axioms: [propext, Classical.choice, Quot.sound]", keine Fehler
+lean --root=$F $F/YM001/TheoremAChain.lean
+# erwartet: sieben Zeilen "depends on axioms: [propext, Classical.choice, Quot.sound]", keine Fehler
 ```
 Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17.
 
 ## 8. Zusammenfassung
 
 - **Bewiesen:** Satz C (Gitter, starke Kopplung, BEDINGT auf KP/Jensen/Hoeffding), die gewichtete Grover-Kette, beide
-  Einstiegsimplikationen und die vollständige Bedingungskette in Lean.
-- **Offen:** (O-1) Einstieg auf der physikalischen Trajektorie, (O-2) Schrittungleichungen (ZITAT), (O-3) 4D-Volumenkriterium,
-  (O-4) Kontinuumsübertragung.
+  Einstiegsimplikationen, die gleichmäßige Transferlücke aus Kette und Reinheit (3.6, BEDINGT auf die
+  Standard-Transferdarstellung) und die Bedingungskette in Lean.
+- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe, (O-2) Schrittungleichungen (ZITAT), (O-4) Kontinuumsübertragung.
+  ~~(O-3) 4D-Volumenkriterium~~ [D284-R: eliminiert].
 - **Theorem A: NICHT BEWIESEN.**

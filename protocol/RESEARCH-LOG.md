@@ -9318,3 +9318,33 @@ The unresolved step is the quantitative verification of D265's residual/spectral
 - *Angriff:* Beweist die Kette etwas über Yang–Mills? Nur die Zahlenlogik. Der physikalische Inhalt liegt vollständig in (O-1)–(O-4) und in der Identifikation der x^θ mit echten Defekten.
 - *Angriff:* Stützt Satz C Theorem A? Nein, Satz C ist gruppenblind (kompaktes U(1) besteht ihn) und gilt nur bei β ≤ 4.3·10⁻⁴.
 - *Urteil:* confirmed als Buchhaltungs- und Formalisierungsergebnis; als Fortschritt zu Theorem A: none. Konfidenz 0.95: Lean-geprüft, blind gegengelesen; das Residuum ist die Lesart der EXTERN-Schritte von Satz C.
+
+
+## D284 — O-3 aus `WeightedGrover.chain` und der Spektralreinheit (2026-12-17)
+
+**Auftrag (Owner):** O-3 (`GapCriterion`) nicht als undurchsichtige Aussage führen, sondern aus `chain` mit p = Σwₙ² = e^{−d}, p ≤ w₀, (λ₁/λ₀)^ℓ ≤ (1−p)/p = e^d − 1, Dⱼ ≤ (15/32)^{2^j}/75 und Lⱼ = 2^j L₀ herleiten; Transferdarstellung, dⱼ ≤ Dⱼ und Quantoren prüfen.
+
+**Vorhersage (vor dem Lauf, Stand der Ledger-Lektüre).**
+- Prior art im Programm: D67.1 (`gap_of_purity`, endlich-dimensional) und D68 enthalten den Ablese-Schritt bereits; D67.1 nennt die gekoppelte Skalierung L_j = 2^j L₀. Erwartung: O-3 ist **kein** eigenständiges offenes Problem, sondern folgt aus vorhandenen Bausteinen. Die D283-Darstellung von O-3 als „4D-Volumenkriterium (§12 R3), offen“ ist dann eine Überzeichnung und wird korrigiert.
+- Lean: `purity_readout` (abzählbares Spektrum, tsum) und `dyadic_transfer_gap` kompilieren mit Standardaxiomen (Prior 0.8; Risiko: Mathlib-Namen).
+- Quantoren: Die Gleichmäßigkeit im Cutoff a steckt **nicht** in O-3, sondern in einer Bedingung an O-1: a·L₀(a) ≤ ℓ₀. Volumina nur dyadisch L_j = 2^j L₀. Erwartung: Das wird im Lean-Satz sichtbar.
+- Ausgangstabelle: kompiliert ∧ Rücklesung stimmt → O-3 aus TheoremAChain entfernt, Transferdarstellung (EXTERN/Satz 24) als konkrete Annahme; kompiliert nicht → Ursache benennen, O-3 bleibt.
+
+**Ergebnis.**
+- `formal/YM001/TransferGap.lean` (neu): `purity_readout` (abzählbares Spektrum), `root_le`, `defect_of_transfer` (Normierung c hebt sich exakt weg), `dyadic_transfer_gap`, `ratio_exp`, `physical_gap`. Alle hängen nur von [propext, Classical.choice, Quot.sound] ab. Erster Lauf ohne Fehler; `defect_of_transfer` brauchte eine Korrektur (`change` statt `rw` am `match`).
+- `TheoremAChain.lean`: Part IV neu. `uniform_physical_gap` beweist ∀θ j, ∀k≠0: λ_k ≤ λ₀·exp(−a·log(32/15)/ℓ₀). `theoremA_conditional` hat **kein** `GapCriterion` mehr; `Continuum` erhält die konkrete Spektralaussage. Sieben Sätze, Standardaxiome. Reproduce-Block aus leerem Build-Verzeichnis geprüft.
+- Präzisierung des Auftrags: Die Reinheitsungleichung gilt für (λ₁/λ₀)^ℓ, nicht für λ₁/λ₀. dⱼ = x₁(j) ≤ Dⱼ/8. Die Indexierung stimmt: doubleAll(A1 n) = A1(2n).
+- Quantoren: Die Gleichmäßigkeit in a steckt in (O-1) über a·L₀(a) ≤ ℓ₀. Volumina nur dyadisch, L_j = 2^j L₀. Der Limes in unendlichem Volumen gehört zu (O-4).
+- Blinde Rücklesung (`formal/READBACK-TransferGap.md`): keine Abweichung. Die Wilson-Transferdarstellung ist eine Annahme (EXTERN, T143 Satz 24), keine Herleitung in Lean.
+
+**Urteil.** Vorhersage bestätigt. (O-3) ist aus der Kette eliminiert. Offen bleiben (O-1) (jetzt mit physikalischem Größenquantor), (O-2) und (O-4).
+- ~~D283: (O-3) „4D-Volumenkriterium (§12 R3), offen in d = 4“~~ [D284-R: Überzeichnung. Route II braucht kein Volumenkriterium. Der Ablese-Schritt war seit D67.1/D68 vorhanden (`gap_of_purity`); D283 hat ihn fälschlich als offene Aussage geführt.]
+
+**Refuter (inline).**
+- *Neue Pflicht durch Umbenennung?* Nein. Die Transferdarstellung ist T143 Satz 24 (Standard, EXTERN Lüscher/Osterwalder–Seiler), keine neue Pflicht. Eine offene Aussage wurde entfernt, keine hinzugefügt.
+- *Äquivalente Umformulierung statt Fortschritt?* Der Inhalt ist eine echte Implikation (Kette ∧ Reinheit ⇒ gleichmäßige Lücke) und ersetzt eine Annahme durch einen Beweis. Der Fortschritt zu Theorem A ist trotzdem gering: Der mathematische Inhalt war seit D67.1 bekannt. Neu ist nur die Formalisierung und die Klärung der Quantoren.
+- *Versteckte Annahme einer Massenlücke?* Nein. Die Lücke folgt aus (O-1) ∧ (O-2). Konsistenzprüfung: Für Maxwell und U(1) im Coulomb-Bereich müssen (O-1) oder (O-2) scheitern, und `maxwell_excludes` passt dazu.
+- *Urteil:* confirmed (Formalisierung). Konfidenz 0.93. Residuum: Die Lesart von Satz 24 für die tatsächliche Normierung des Wilson-Maßes auf periodischen Würfeln ist nicht in Lean.
+
+**Nebenbefund (discovery, nicht bearbeitet).** T143 Satz 25 (BEWIESEN von Hand) leitet aus derselben Momentenform 1 − P(Dy) ≤ ε²/(2(1−ε)²) her, also x' ≤ F(x). Das ist genau der Ein-Richtungs-Schritt `hstep` von `WeightedGrover.rectangular_chain_inputs`. Damit könnte auch (O-2) auf die Transferdarstellung zurückgehen.
+- Nächste Prüfung: Satz 25 in Lean als `one_direction_step` formalisieren, in `rectangular_chain_inputs` einsetzen und prüfen, ob `hsmall` (rectDefect ≤ 3/50) aus `chain` folgt.
