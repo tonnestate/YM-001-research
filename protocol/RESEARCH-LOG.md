@@ -9623,3 +9623,9 @@ n = 1 Kernel-Lauf + 1 sauberer Neubau.
 - Verdikt: *prototype* (0.8).
 
 **Status:** O-1 OFFEN. O-4 reduziert, OFFEN. Theorem A NICHT BEWIESEN.
+
+**Zweite blinde Rücklesung D288** (`formal/READBACK-D288-2.md`, unabhängiger Kontext, 2026-12-17):
+- Die Beweise entsprechen ihren Aussagen; 6M² ist gedeckt.
+- hgap, hzζ, hL53 und hV werden hergeleitet.
+- Die Gitterlücke stammt aus R3entry (O-1, OFFEN); Nicht-Leerheit ist nur trivial; hhalf erzwingt ein physikalisches Volumen → ∞.
+- Konfidenz 0.85. Bestätigt die erste Rücklesung.
