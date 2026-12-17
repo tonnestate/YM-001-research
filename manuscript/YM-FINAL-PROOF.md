@@ -1,5 +1,10 @@
 # YM-FINAL-PROOF — Reconstructed proof of Yang–Mills existence and mass gap: consolidated manuscript
 
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+- Copyright: © 2026 Björn Tonn
+
 Date: 2026-12-10. Programme YM-001. Supersedes FINAL-PROOF-01 as the consolidated document. FINAL-PROOF-01 remains valid for the archived routes.
 Labels: PROVED (complete proof here or in the cited note, independently refereed), CONDITIONAL (proved under named hypotheses), OPEN, EXTERNAL (claimed elsewhere, not re-verified), REFUTED.
 
@@ -656,3 +661,333 @@ Consolidated reconstruction and complete list of missing steps: theory/YM-RECON-
 | RECON-SRC-SHEN-LAYER | ZITAT | dual spanning-tree exterior integration per paired layer, beta_layer-independent constants (3.2); surviving faces in box B(A); replica exchange; only beta_layer-dependent step: delta=e^{-4N^2 beta} in Thm 6.1 | RECON-SRC-SHEN |
 | RECON-THMA-RED | BEDINGT | RP route: D20,D7,D16,D17,D22,D19,Satz166 give Theorem A for every compact simple G given H_start^it and EXTERN source correctness, Tok-YM | RECON-D19, RECON-D16, OBL-HSTART, OBL-TOKYM |
 <!-- RECON-TABLE:END -->
+
+## 13. Recovery-Konsolidierung D143–D271 (2026-12-17)
+
+Diese Ergänzung konsolidiert den vorhandenen Ledger, insbesondere D143, D150, D248, D263–D265, D268 und D270. D271 ist in der Chat-Forschung vom 2026-12-16, 20:47 Uhr belegt; ein entsprechender lokaler Eintrag/Quelldatensatz liegt im Repository nicht vor. Die dort wiederhergestellte Matching-Definition und der berichtete Fehlerhaushalt werden daher als Chat-Provenienz ausgewiesen, nicht als lokal reproduzierter Beweis.
+
+### 13.1 R3 matching claim (D271) — chat source recovered; proof OPEN
+
+Die wiedergefundene Chat-Diskussion definiert den Referenzansatz
+
+\[
+ G_r(V)=e^{cr^4}W_r(V),\qquad
+ \varepsilon_r=\frac{\int |F_r-G_r|}{\int G_r},
+\]
+
+mit demselben Volumenkoeffizienten \(c\) für \(L\) und \(2L\); gefordert ist \(\sup_N\max_{r\in\{L,2L\}}\varepsilon_{N,r}\leq1/12000\).
+
+Im lokalen D150/D248-Quellmaterial fehlen weiterhin die konkreten Blockabbildungen/Kerne, die Funktion \(W_r\), die gemeinsame Referenzmaß-Normierung und die Identifikation der Parameter mit der physikalischen Trajektorie. D150 liefert eine Exponentialschwanz-Schranke für die Periodisierung freier Kerne, \(|k_n-k_{2n}|\leq2Me^{-3cn/4}\) bei \(|x|\leq n/4\), und korrigiert die Stabilitätsabschätzung zu \(U\leq\max\{4E/3,E+34F/75\}\). D248 liefert ein bedingtes absolutes UV-Zertifikat \(B_{UV}\) (D248/D251) unter den benannten Manuskript- und Enlargeability-Hypothesen; weder Aussage kontrolliert die relative \(L^1\)-Distanz der interagierenden, exakt geblockten Dichte zu \(W_r\) oder beweist eine Schranke entlang der physikalischen Kontinuumstrajektorie.
+
+Die wiederhergestellte ursprüngliche Budgetaufteilung lautet exakt: D265 \(27/16384\), D248 \(1/320\), D271 \(16/12000+1/11999\). Ihre Summe ist \(456310483/73721856000=0.0061896228\), mit positivem Abstand \(4451117/73721856000=0.0000603772\) zu \(1/160\). Der Matching-Transferterm ist bereits in der D271-Zuteilung enthalten; der gröbere \(1/700\)-Vergleich ist keine zusätzliche Budgetkomponente und darf nicht erneut addiert werden. Diese rationale Buchhaltung wird in `formal/YM001/D271Budget.lean` zertifiziert. Sie beweist nicht, dass die D265-, D248- und D271-Schranken auf derselben physikalischen Wilsontrajektorie gelten; die uniforme Matching-Schranke blieb offen.
+
+Der ältere D263/D264-R3-Test ist ein anderer, exakt identifizierter Test: mit \(D_4=8x_1+4x_2+2x_3+x_4\), \(D=-\log P\), \(P=\sum_iw_i^2\), fordert er \(D_4+B_{UV}<1/160\). D264 zeigt die exakte Identität \(D=-\log P\) und den Spektralsandwich \(\log(1+Z_{exc})\leq D\leq2\log(1+Z_{exc})\), nicht die behauptete Äquivalenz zu \(\varepsilon_r\). Der bestehende D263-Engpass bleibt die schwach/mittel gekoppelte Varianzuntergrenze
+
+\[
+\int_0^1(1-t)\operatorname{Var}_t(J)\,dt
+\geq E_0[-J]-(1/160-B_{UV}),
+\]
+
+also genau die Kontrolle der Spektralmasse auf der Startskala. D263 folgert daraus bedingt auf Grover-Schrittannahmen \(D_{j+1}\leq75D_j^2\); diese Konditionalkette beweist die Startschranke nicht. Damit sind weder \(D_4+B_{UV}<1/160\) noch das stärkere/neue D271-Matching auf der physikalischen Trajektorie bewiesen.
+
+### 13.2 M1′ exact RG and normalization — algebraic identity; trajectory control OPEN
+
+Für exakte Pushforward-Blockabbildungen \(\mu_{j+1}=(B_j)_*\mu_j\) ist die verlangte Defekt-Teleskopie eine bedingte Algebra: Setze die absolute, nicht nur bis zu einem volumenabhängigen Faktor definierte Partitionfunktion als
+
+\[
+Z_j(L)=C_j(L)Z_{j+1}(L/M),\qquad
+D_{4,j}(L):=16\log Z_j(L)-\log Z_j(2L).
+\]
+
+Dann folgt direkt
+
+\[
+D_{4,j}(L)=D_{4,j+1}(L/M)+\varepsilon_j(L),\quad
+\varepsilon_j(L)=16\log C_j(L)-\log C_j(2L),
+\]
+
+und Iteration ergibt \(D_{4,0}(L)=D_{4,J}(L/M^J)+\sum_{j=0}^{J-1}\varepsilon_j(L/M^j)\) (bei der jeweiligen Stufengeometrie). Die Identität setzt voraus, dass beide Partitionfunktionen dieselbe absolute Maß- und Hamiltonnormalisierung verwenden; ein additiver Hamiltonshift verändert die einzelnen Logpartitionen und darf nicht stillschweigend entfernt werden.
+
+D268 M1′ fordert zusätzlich für eine konkrete endliche RG-Folge (a) gaugeinvariante Polymerdarstellung mit Haar-Auslöschung pro einfach vorkommendem Link, (b) KP-Schranke, (c) Reflexionspositivität in jeder Richtung, (d) absoluten Defektfehler höchstens \(1/320-B_{UV}\), (e) Scheitern mindestens einer Eigenschaft für den schwach gekoppelten kompakten U(1)-Kontrollfall. Unter (a)–(c) gibt D265 bedingt \(2\sum m_k\Lambda_k^{eff}\leq1728L'^4 2^{-4L'}<1/320\) für \(L'\geq8\); zusammen mit (d) ergäbe sich \(D_{4,0}+B_{UV}<1/160\). Das Ledger belegt weder diese Eigenschaften der erzeugten Wirkung noch eine uniforme Schranke für \(\sum_j\varepsilon_j\) auf einer einzigen exakten UV–IR-Trajektorie. Die bekannte UV-Kontrolle D248 liegt bei \(\hat\beta_0\geq2^{224}\), während D265s Zertifikat nackte Wilson-Kopplung \(\beta\leq4.3\cdot10^{-4}\) voraussetzt. Exakte RG-Konstruktion, Normalisierungserhalt, RP und uniforme Restfehlerkontrolle schließen diese Lücke nicht automatisch.
+
+### 13.3 D263/D264 contraction audit
+
+Aus \(D=-\log\sum_iw_i^2\) folgt exakt \(\sum_iw_i^2=e^{-D}\). Daher \(P_{inv}\geq e^{-D}\) ist ein zusätzliches Statement, dessen Inhalt von der Definition von \(P_{inv}\) abhängt; keine entsprechende neue Definition oder Lemma ist im D263/D264-Ledger dokumentiert. Die skalare Abschätzung
+
+\[
+2(e^D-1)^2\leq3D^2\quad(0\leq D\leq1/160)
+\]
+
+ist eine elementare numerische Ungleichung. Für sich genommen impliziert sie jedoch nicht die D263 gewichtete Rekursion: jene verwendet pro Richtung \(x'_k\leq f(s_k)\), \(f(s)=-\log(1-(e^s-1)^2/2)\), mit den konkreten gewichteten Zwischenvariablen \(s_k\) und daraus \(D'\leq75D^2\). Eine Schranke für ein aggregiertes \(D_{neu}\) liefert ohne Brücke zu jedem \(x'_k,s_k\) keine zulässige Ersetzung des 75-Koeffizienten. D263-LEAN-CHAIN bleibt zudem bedingt auf die Grover-Quadrierungsungleichung je Richtung (zitierte externe Eingabe), nicht auf eine durch den neuen aggregierten Satz ersetzte Hypothese. Der Koeffizient wird daher nicht geändert.
+
+### 13.4 Recovered side results and continuum dependencies
+
+- **D143:** Die Windungsfehler-Schranke (und daraus die ledgerseitige O2-Aussage) ist bedingt auf die zitierten Manuskriptlemmata; sie ist keine O1- oder R3-Trajektorienschranke. Die D143-O1-Endpunktkopplung benötigt die dort formulierte Cross-Volume-Locality, die nicht bewiesen ist. Dies ist terminologisch von O1 (Tracekontrolle) aus §§5–7 zu unterscheiden.
+- **D248:** \(B_{UV}\) ist eine bedingte UV-Buchhaltungsschranke unter (P), \(r_{enl}\), (S), (C′), D216 und Manuskriptinputs. Sie kontrolliert weder das nichtperturbative Spektralgewicht bei \(\hat\beta_0\) noch den RG-Übergang zu D265.
+- **D265:** Das endliche Gitter-Residualzertifikat und Lean-Kette sind unter KP/RP/Trace-Klassen-Eingaben gültig und liefern die beschriebene Starkkopplungsschranke; sie gelten nicht automatisch für das D248-UV-Maß oder eine erzeugte effektive Wirkung.
+- **D270:** Die Mission sah laut D270-R die übermittelten Claims ohne Objective; ihre „unknown“/gap-Meldungen sind kein mathematischer Refuter und kein Beweis.
+- **O1 (Kontinuums-Tracekontrolle):** Der benötigte uniforme thermische Spurrest bzw. die alternativ hinreichenden iterierten Zeitmomentbedingungen sind im Manuskript nicht hergeleitet. D17/D19 liefern nur bedingte Aussagen unter Start-/Token-/Phasenhypothesen.
+- **E1′:** Die externe JointExistence-Konstruktion ist kein Massengap-Nachweis. Closure der Tokenfamilie unter Zeitreflexion/Konjugation, OS-Positivität jeder Phase und die erforderliche Phasenstruktur sind nicht durch deren vorhandene Theoremtypen zertifiziert.
+- **AVG_G:** Das Manuskript (§7; T202 Satz 222) führt inzwischen die Maß-Nullmengenbedingung für die metrische Projektion unter den genannten privaten Kanten-/Tangentialspannungsbedingungen als bewiesen. Offen bleiben für allgemeine \(G\) die dynamischen \((IR_Q),(UV_Q),(\rho_{fib})\)-Schranken; daher deckt dieser Fortschritt Theorem B weiterhin nur für SU(2) ab.
+- **B-COMPAT/T1-α:** Kein Beleg, dass die RG/Residualmaße dieselben Kopplungsfamilie, Volumenfolge, Observable-Normierung, Hierarchie und ausgewählte Phase der externen Witnesses haben. Insbesondere fehlt ein cutoff- und volumenuniformes physikalisches \(m_*>0\) mit \(\widehat T_{a,L}\leq P_{a,L}+e^{-am_*}(I-P_{a,L})\), samt Transfer in genau diese Kontinuumshierarchie.
+
+**Abhängigkeitsbilanz.** Die vorhandene Folge ist: D248 liefert bedingte UV-Buchhaltung; D268 verlangt die nicht konstruierte normalisierungstreue exakte RG-Folge samt uniformer \(\sum\varepsilon_j\)-Schranke; D265 liefert erst nach erfolgreichem Erreichen seiner Starkkopplungshypothesen ein bedingtes endliches Gitterzertifikat; D263/D264 übersetzen den Startdefekt in Spektralgewicht und kontrahieren ihn nur bedingt. D271s Chat-Definition ist wiederhergestellt, aber die behauptete \(1/12000\)-Matching-Schranke ist lokal nicht belegt und analytisch offen. Danach bleiben B-COMPAT/T1-α und die Kontinuumsbedingungen O1/E1′; für allgemeine Gruppen zusätzlich die dynamischen AVG_G-Schritte. Es liegt kein Beweis der unbedingten Theorem-A-Aussage und kein Lean-kernel-verifizierter Hauptsatz vor.
+
+### 13.5 Consequences of the specified matching criterion — proved implications; premise OPEN
+
+Die folgenden Folgerungen sind mathematisch gültig, sofern die im Auftrag verlangte gemeinsame Referenzmaß-Normierung und die Matching-Schranke tatsächlich gelten. Sie beweisen diese Schranke nicht.
+
+**Absolute partition functions.** Bei \(Z_r=\int F_r\), \(Z_r^{ref}=\int G_r>0\) folgt aus der Definition von \(\varepsilon_r\) und der Dreiecksungleichung
+
+\[
+|Z_r-Z_r^{ref}|=\left|\int(F_r-G_r)\right|
+\leq\int|F_r-G_r|=\varepsilon_r Z_r^{ref}.
+\]
+
+Damit gelten \((1-\varepsilon_r)Z_r^{ref}\leq Z_r\leq(1+\varepsilon_r)Z_r^{ref}\); für \(0\leq\varepsilon_r<1\) Monotonie von \(\log\) ergibt die angegebene logarithmische Schranke.
+
+**Gemeinsame Volumennormierung.** Für \(G_r=e^{cr^4}W_r\) mit demselben \(c\) bei \(L\) und \(2L\),
+
+\[
+16\log Z_L^{ref}-\log Z_{2L}^{ref}
+=16(cL^4+\log\!\int W_L)-((2L)^4c+\log\!\int W_{2L}),
+\]
+
+also hebt sich der \(c\)-Anteil exakt auf. Werden unterschiedliche \(c_L,c_{2L}\) benutzt, bleibt stattdessen \(16(c_L-c_{2L})L^4\); die behauptete Auslöschung wäre dann falsch.
+
+Schreibe \(\delta_r=\log Z_r-\log Z_r^{ref}\). Die obige Schranke liefert \(\delta_L\leq\log(1+\varepsilon_L)\) und \(\delta_{2L}\geq\log(1-\varepsilon_{2L})\), daher
+
+\[
+D_4^{UV}(L)\leq D_4^{IR}(L)+16\log(1+\varepsilon_L)-\log(1-\varepsilon_{2L}).
+\]
+
+Für \(\varepsilon_L,\varepsilon_{2L}\leq1/12000\) gilt durch Monotonie der beiden Funktionen und die elementaren Logschranken
+
+\[
+16\log(1+\varepsilon_L)-\log(1-\varepsilon_{2L})
+\leq\frac{16}{12000}+\frac1{11999}
+=\frac1{750}+\frac1{11999}<\frac1{700}.
+\]
+
+Der letzte Vergleich ist exakt: \(1/700-1/750=1/10500>1/11999\). Daher ist der Logarithmus-Transferterm höchstens \(16/12000+1/11999<1/700\). In der wiederhergestellten Budgetzuordnung ist genau der schärfere Ausdruck \(16/12000+1/11999\) bereits als D271-Komponente angesetzt; \(1/700\) ist nur dessen gröbere obere Schranke, kein weiterer Summand. Die Identifikation von \(D_4^{IR}\) mit D265s Defekt sowie die Gültigkeit aller Komponenten auf derselben tatsächlichen Wilsontrajektorie sind weiterhin nachzuweisen. D265s Starkkopplungszertifikat und D248s bedingtes UV-Zertifikat liefern diese Identifikation nicht automatisch.
+
+**L¹-Kontraktion und Fehlerfortpflanzung.** Sei \(K\) ein positiver linearer Operator auf Dichten, der Masse erhält: \(\int Kf=\int f\) für \(f\geq0\). Dann \(|Kf-Kg|=|K(f-g)|\leq K|f-g|\), also \(\|Kf-Kg\|_1\leq\|f-g\|_1\). Mit \(F_{j+1}=K_jF_j\) und der wiederhergestellten Vorzeichenkonvention \(r_j:=\widehat F_{j+1}-K_j\widehat F_j\) gilt \(F_{j+1}-\widehat F_{j+1}=K_j(F_j-\widehat F_j)-r_j\), also
+
+\[
+\|F_{j+1}-\widehat F_{j+1}\|_1
+\leq\|F_j-\widehat F_j\|_1+\|r_j\|_1,
+\quad
+\|F_J-\widehat F_J\|_1
+\leq\|F_0-\widehat F_0\|_1+\sum_{j<J}\|r_j\|_1.
+\]
+
+Dies ist eine bedingte Operatoraussage. Der Chat vom 16. Dezember, 20:49 Uhr, legt als Fehlerverteilung \(\|F_0-\widehat F_0\|_1/Z_{ref}\leq1/24000\) und \(\|r_j\|_1/Z_{ref}\leq2^{-(j+1)}/24000\) fest. Weil \(\sum_{j=0}^{J-1}2^{-(j+1)}=1-2^{-J}\), folgt dann \(\|F_J-\widehat F_J\|_1/Z_{ref}\leq(2-2^{-J})/24000<1/12000\) für jedes endliche \(J\), und damit höchstens \(1/12000\) im Supremum über \(J\). Dies ist kein Nachweis der beiden analytischen Eingaben auf der physikalischen Wilsontrajektorie.
+
+Der wiedergefundene Polymeranschluss müsste für jedes tatsächliche Residuum beweisen
+
+\[
+\frac{\|r_j\|_1}{Z_{ref}}
+\leq\sum_{P\in\mathcal P_j}C_*B_P\sqrt{s_P}\,e^{-3cn_P/4},
+\qquad
+\sum_{P\in\mathcal P_j}C_*B_P\sqrt{s_P}\,e^{-3cn_P/4}
+\leq\frac{2^{-(j+1)}}{24000}.
+\]
+
+Die wiedergefundenen Chatpassagen vom 13. Dezember geben zusätzlich die Hellinger–Fisher-Formel und einen Ausdruck für \(C_*\) an; vollständige Parameterdefinitionen und Herleitung sind im lokalen Repository jedoch nicht hinterlegt. Die Formel allein beweist weder H-loc/R1-a noch die Summierbarkeit oder die Übertragung von Aktivitätsdefekten auf L¹-Blockresiduen (siehe §13.6). D150 (freie Kernperiodisierung) und D248 (bedingte UV-Buchhaltung) liefern diese Übertragung nicht.
+
+**Präziser verbleibender R3/D271-Satz.** Für dieselben physikalischen Wilsontrajektorien und ein und dasselbe positive Referenzmaß muss noch bewiesen werden
+
+\[
+\sup_N\max_{r\in\{L,2L\}}
+\frac{\|F_{N,r}-e^{c r^4}W_{N,r}\|_1}
+{e^{c r^4}\|W_{N,r}\|_1}\leq\frac1{12000},
+\]
+
+mit konkreten Definitionen von \(F_{N,r},W_{N,r}\), exakten mass-preserving Wilson-Blockkernen und gemeinsamer absoluter Normierung. Das lokale Ledger enthält weder diese vollständige Trajektorienrealisierung noch die Start- und Residualschranken, die nach L¹-Kontraktion hinreichend wären. Die Chat-Rekonstruktion bestätigt ausdrücklich, dass der analytische Nachweis der Matching-Schranke fehlt. Folglich bleiben D271, der D263-Eintritt \(D_4^{(0)}+B_{UV}<1/160\), M1′ und danach B-COMPAT/T1-α offen. Die oben bewiesenen allgemeinen Ungleichungen können in Lean formalisiert werden, beweisen aber die offene Prämisse nicht; dafür wurde kein separates Lean-artefakt erzeugt und kein Build wiederholt.
+
+### 13.6 D258/D271 recovery: Hellinger–Fisher and polymer majorant (2026-12-17)
+
+**Recovered chat statements (not independently reproduced from a primary transcript).** Passages from the research conversation on 2026-12-13 at 03:16:18 and 03:20:07 UTC state the Hellinger–Fisher estimate
+
+\[
+|\Delta z_P|\leq B_P\sqrt{\frac{\|\Delta m\|^2}{\lambda}
++\frac{\|\Delta\Gamma\|_F^2}{2\lambda^2}}.
+\]
+
+Assuming \(\|\Delta\Gamma_P\|_{op}\leq C_\Gamma e^{-3cn/4}\), \(d_P\leq Ks_P\), and \(\Delta m=0\), the finite-dimensional inequality \(\|A\|_F\leq\sqrt{d_P}\|A\|_{op}\) gives
+
+\[
+|\Delta z_P|\leq\frac{B_PC_\Gamma\sqrt{Ks_P}}{\sqrt2\lambda}e^{-3cn/4}.
+\]
+
+The extended local estimate was reported as
+
+\[
+|\Delta z_P|\leq C_*B_P\sqrt{s_P}e^{-3cn/4},\qquad
+C_*=2M\sqrt{K\left[\frac{W(LM_f+\nu^{-1})^2}{\lambda}
++\frac{L^2}{2\lambda^2}\right]},\qquad
+L=\frac{2WrH}{\nu^2}.
+\]
+
+The complete definitions and admissible ranges for \(M,K,W,M_f,\nu,\lambda,r,H,c,n\), the dimension \(d_P\), the hypotheses of the Hellinger–Fisher estimate, and the derivation identifying this explicit \(C_*\) with the preceding \(C_\Gamma\)-bound are not included in the recovered excerpts. Those details are **unverified**.
+
+**Recovered weighted summability condition.**
+
+\[
+S_\tau:=\sup_x\sum_{P\ni x}e^{\tau s_P}B_P\sqrt{s_P}<\infty.
+\]
+
+For \(\tau\geq0\), \(s_P\geq0\), and a common lower bound \(n_P\geq n\) for all polymers in the sum, the pointwise estimate formally implies
+
+\[
+\sup_x\sum_{P\ni x}|\Delta z_P|\leq C_*S_\tau e^{-3cn/4}.
+\]
+
+This implication is conditional: finiteness and uniformity of \(S_\tau\) along the Wilson trajectory, and a scale \(n\) giving the required decay, have not been established.
+
+**Missing D271 link.** The recovered formulas bound individual activity differences and a local weighted sum. The target still requires deriving, for the actual Wilson block kernel \(\mathcal K_j\), reference density, and absolute normalization,
+
+\[
+\frac{\|\widehat F_{j+1}-\mathcal K_j\widehat F_j\|_1}{Z_{ref}}
+\leq\sum_{P\in\mathcal P_j}|\Delta z_P|
+\leq\frac{2^{-(j+1)}}{24000}
+\]
+
+uniformly in both volumes and every ultraviolet index. Missing ingredients include the exact block kernels and densities, the activity-to-density L¹ estimate including volume factors, the complete polymer family and summation domain, and a uniform weighted bound with the required geometric rate. The initial bound \(\|F_0-\widehat F_0\|_1/Z_{ref}\leq1/24000\) is also unproved. Status: local polymer estimate **CHAT-RECOVERED**; its hypotheses and uniformity **OPEN**; residual transfer **OPEN**; D271 matching and R3 entry **OPEN**.
+
+**Refuter: local rooted control does not by itself imply global relative L¹ matching.** This is a logical counterexample to that inference, not a counterexample to the Wilson trajectory. Let \(\Omega=\{-1,1\}^{\mathbb N}\) with product fair-coin probability \(\nu\), fix \(0<\delta<1\), set \(G_M=1\), and
+\[
+F_M(x)=\prod_{i=1}^M(1+\delta x_i).
+\]
+Then \(F_M>0\), \(\int F_M\,d\nu=1\), and the perturbation consists of singleton local factors of size \(\delta\), uniformly in \(M\). Yet the strong law gives
+\[
+M^{-1}\log F_M\longrightarrow\tfrac12\log(1-\delta^2)<0
+\quad\nu\text{-a.s.},
+\]
+so \(F_M\to0\) almost surely. Since \(|F_M-1|=F_M+1-2\min(F_M,1)\) and \(0\leq\min(F_M,1)\leq1\), dominated convergence yields
+\[
+\int|F_M-G_M|\,d\nu=2\left(1-\int\min(F_M,1)\,d\nu\right)\longrightarrow2.
+\]
+Thus a uniform per-site/rooted activity bound—even with exact mass preservation and positive densities—cannot alone give a volume-uniform global density bound. For polymers each counted through at least one site, the direct rooted-sum estimate gives at best a volume factor \(|\Lambda_j| C_*S_\tau e^{-3cn_j/4}\); canceling or controlling that factor requires an additional global cluster/norm estimate. The recovered material contains no such estimate identifying this global quantity with \(\|r_j\|_1/Z_{ref}\). The counterexample does not rule out a Wilson-specific proof; it identifies why the local estimate is insufficient without that missing bridge.
+
+### 13.7 D178 scope and closure result
+
+Das Ledger definiert für die reine periodische Wilson-Wirkung mit sechs Plaquetten je Platz
+
+\[
+u_L(\beta)=\frac{1}{6}\,\mathbb E_L\!\left[r\frac{I_2(\beta r)}{I_1(\beta r)}\right],\qquad
+\partial_\beta D_4(\beta)=96L^4\bigl(u_L(\beta)-u_{2L}(\beta)\bigr),
+\]
+
+und wegen \(Z(0)=1\) die Integration von \(0\) bis \(\beta\). Diese Identität gilt für das gemeinsame nackte \(\beta\) in der ursprünglichen feinen Wilson-Wirkung. Sie gilt laut D178 nicht unmittelbar für die Stufe-0-Wirkung mit \(\beta\)-abhängigen effektiven Aktivitäten; D180 korrigiert außerdem die skalare RG-Zerlegung zum Term \(16\log J_L-\log J_{2L}\). D178 kontrolliert somit einen volumenabhängigen Logpartitionfunktionsdefekt, nicht die Dichtefluktuation \(\int(F/G-1)^2d\nu\).
+
+Der in diesem Auftrag benötigte, aus dem tatsächlichen blockierten Wilsonmaß herzuleitende Satz bleibt genau
+
+\[
+\sup_N\max_{r\in\{L,2L\}}
+\left[\frac{\int F_{N,r}^2/G_r}{\int G_r}
+-2\frac{\int F_{N,r}}{\int G_r}+1\right]
+\leq \frac{1}{144000000}.
+\]
+
+Im vorhandenen Forschungskorpus ist weder eine Majorante des Dichteverhältnisses \(h_{N,r}=F_{N,r}/G_r\) noch eine uniforme Schranke für \(K_{N,r}(2)-2K_{N,r}(1)\) entlang der physikalischen Trajektorie gegeben. Ohne die exakten Blockkerne und die betreffende nichtperturbative Fluktuationskontrolle kann dieser Satz nicht bewiesen oder mit einer Lean-Theorie des tatsächlichen Wilsonmaßes formalisiert werden. Die abstrakten Ableitungsidentitäten für \(K\) wären unter zusätzlichen Positivitäts- und Integrabilitätsbedingungen formal, schließen diese Lücke aber nicht.
+
+Die wiederhergestellten Komponenten ergeben exakt
+
+\[
+\frac{27}{16384}+\frac1{320}+\frac{16}{12000}+\frac1{11999}=\frac{456310483}{73721856000}<\frac1{160},
+\]
+
+mit Marge \(4451117/73721856000\). Der D271-Transferterm \(16/12000+1/11999\) ist bereits einmal enthalten; \(1/700\) ist nur eine gröbere Schranke und wird nicht zusätzlich addiert. Die vier rationalen Aussagen sind zertifiziert in `formal/YM001/D271Budget.lean`. Dies ist keine Zertifizierung der analytischen Anwendbarkeit der drei Komponenten auf dieselbe physikalische Wilsontrajektorie.
+
+**Abschlussstatus:** Die Budgetarithmetik ist in Lean zertifiziert; D271 als analytisches Matchingresultat bleibt **OFFEN**. Die vier rationalen Theoreme verwenden nur Lean-Standardaxiome. Die konkrete analytische Blockade ist die obige uniforme zweite Momentenschranke (hinreichend für \(1/12000\)-Matching); D178 liefert dafür keine Kontrolle. Die überlieferten D271-Definitionen nennen zudem die exakten Wilson-Blockabbildungen, Integrationsräume und Referenzdichten nicht vollständig.
+
+### 13.8 Astra/D237 gruppierte Kontraktion — UV-lokale Kontrolle, keine D271-Globalkontrolle
+
+Die lokale Astra-Quelle (Abschn. 9, 10 und 18; im Ledger D240/D242) liefert für einen gruppierten Operator mit Kontraktion \(\theta^{m_0}\), Trägerkosten \(S(m_0,B)\), höchstens \(N(m_0,B)\) Endblöcken und Ableitungsfaktor \(C_q(m_0)\) die hinreichende Bedingung
+
+\[
+m_0|\log\theta|>vS(m_0,B)+\log N(m_0,B)+\log C_q(m_0),
+\]
+
+äquivalent zu \(NC_qe^{vS}\theta^{m_0}<1\). Für einen perturbativen Rest verlangt Astra zusätzlich eine quantitative Schranke \(NC_qe^{vS}\theta^{m_0}\le Ct\). Diese gruppierte Entwicklung rekonstruiert unter ihren Hypothesen gewichtete Operator-/Determinantenentwicklungen. Sie ist kein unbedingter Satz über die konkrete Wilson-Blocktrajektorie: Kontraktion, vollständige Abhängigkeitsträger, Gewichte und Ableitungsmajoranten müssen dort einzeln erfüllt sein.
+
+D237 lokalisiert unter den externen Lemma-11.13-Schranken Kovarianzrest \(R\), den quadratischen Gaußrest und den Anteil \(\tfrac12\operatorname{Tr}\log(I+R)\); für den Hauptterm \(-\tfrac12\log\det A_Y\) bleibt laut Ledger die exakte lokale Zerlegung in allgemeinen Sektoren offen. Selbst eine solche lokale Aktivitätskontrolle wäre noch nicht die D271-Aussage: Astra §1 warnt ausdrücklich, dass die unrestricted exponentielle Dichte aus getrennten Clustern volumenabhängig akkumuliert. Es fehlt weiterhin der konkrete, normierungserhaltende Cluster-/Dichtebeweis, der die Aktivitätsdifferenzen der tatsächlichen Blöcke in \(\|r_j\|_1/Z_{ref}\) überführt und die Volumenbeiträge kontrolliert.
+
+Die Chatwerte \(K_{BF}(4)=4.836\), \(K_{BF}(8)=2.890\), \(K_{BF}(16)\ge2.468\) sind Gauß-/Maxwell-Kontrollwerte (Ledger T208), keine Schranke für die wechselwirkende Wilson-Verteilung. D237, Astra-Gruppierung, D248–D251 und D263–D265 schließen daher weder uniforme D271-Residuen noch R3/M1′/B-COMPAT/T1-α. Die R3-IR-Crossover-Schranke und die übrigen Theorem-A-Abhängigkeiten bleiben offen.
+
+### 13.9 Ältere R3-Route: Entropieidentitäten, direkte Defektformel und D143-Tail
+
+**Relative Entropie (D168, lokal im Ledger).** Für die dort definierten Wilson-Maße \(P,Q\) auf derselben Linkmenge und den Kreuzplaketten-Observable \(\Phi\) gilt exakt
+
+\[
+D_4=D_{KL}(P\Vert Q)+\mathbb E_P[\Phi]
+=\mathbb E_Q[\Phi]-D_{KL}(Q\Vert P).
+\]
+
+Im SU(2)-Ledger ist dies zugleich
+
+\[
+D_4=\beta N_Lw_L-D_{KL}(Q\Vert P)
+=D_{KL}(P\Vert Q)-\beta N_Lw_{2L}.
+\]
+
+Diese Gleichungen sind exakte endliche-Volumen-Identitäten (D168); sie liefern allein keine obere Schranke \(D_4<\log(450/449)\). Eine solche Folgerung verlangt eine unabhängige quantitative Abschätzung eines KL-Terms beziehungsweise der äquivalenten Grenzflächen-Freienergie. D168 vermerkt zudem \(D_{KL}(P\Vert Q)+D_{KL}(Q\Vert P)=\beta N_L(w_L+w_{2L})\), sodass eine Klein-Störungs- oder Pinsker-Begründung zwischen \(P,Q\) nicht zur schwach gekoppelten Großvolumenlage passt. Der Entropieansatz kann einen separaten \(L^1\)-D271-Beweis umgehen, aber nur, wenn diese eigenständige Defektabschätzung bewiesen wird.
+
+**Direkter R3-Ausdruck (chat-recovered, Definitionen unvollständig).** Wiedergefunden wurde als Ziel
+
+\[
+\limsup_{a\downarrow0}\left[16\log I_0^{(p)}(a)-\log I_0^{(q)}(a)+\sum_m\Delta_m(a)\right]
+<\log\frac{450}{449},
+\]
+
+mit dem berichteten verbleibenden IR-Ausdruck
+
+\[
+16L_p^4(v_{sc}^{(p)}-v_{sc}^{(q)})+16\log J_{L_p}-\log J_{2L_p}
+<\log\frac{450}{449}-B_{UV}.
+\]
+
+Die lokale R1/R3-Buchhaltung D149 bestätigt die allgemeine Struktur „UV-Skalardefekte plus Stufe-0-Integraldefekt“ und weist den Inhalt von R3 dem Stufe-0-Verhältnis zu. Die konkreten Definitionen/Normierungen von \(I_0^{(p,q)}\), \(J\), \(v_{sc}\), die genaue Identifikation von \(B_{UV}\) und der Beweis der obigen strikten limsup-Abschätzung sind in den geprüften lokalen Quellen nicht vollständig vorhanden. Deshalb wird diese Formel als wiedergefundene Zielgleichung, nicht als zusätzlicher Beweis oder geschlossene Alternative zu D271 eingestuft.
+
+**D143-Wrapping-Tail.** Lokal belegt ist bedingt auf die zitierten Manuskriptlemmata die cutoff-uniforme Reihe
+
+\[
+\text{D143-Wickel-Fehlerreihe}\leq \frac{e^{\sigma+3}}{64}\,
+\frac{e^{-K L_p}}{1-e^{-K L_p(\sqrt3-1)}}.
+\]
+
+Sie kontrolliert die dort isolierte Wickel-Fehlklasse; direkte wickelnde Beiträge verschwinden gemäß der Textstelle \(q_f=0\). D143 lässt die gleichmäßige untere Schranke des Exponenten zusätzlich ungeprüft und lokalisiert O1-Endpunktkopplung als bedingt auf Cross-Volume-Locality. Wie der Nutzerhinweis festhält, ist diese Tail-Schranke keine Kontrolle der vollständigen Abweichung zweier RG-Trajektorien oder des Stufe-0-IR-Terms. Sie kann daher den offenen R3-Nachweis nicht allein schließen.
+
+**Status:** D168-Identitäten und D143-Tail sind lokal dokumentierte, aber bezüglich des R3-Zielwerts nicht hinreichende Resultate. Die direkte \(I_0,J\)-Ungleichung ist chat-recovered, mit fehlenden Definitionen und offenem analytischem Nachweis. R3 bleibt offen; Theorem A bleibt unbewiesen.
+
+### 13.10 Schur-/KS-Route gegenüber direkter Wilson-Route (T060/T063/T065, D265)
+
+Diese Routen haben verschiedene Operatoren und dürfen nicht zu einer vermeintlichen gemeinsamen Transferlücke vermischt werden.
+
+**T060 — Kogut–Susskind-Hamiltonoperator.** Für SU(2) auf einem endlichen räumlichen Gitter wird die Hochdarstellungsprojektion eines Links durch die elektrische Casimirenergie kontrolliert. In der dortigen Konvention gilt für den Sektor \(j_e\ge s\)
+
+\[
+Q_s(H_{KS}-E_0-z)Q_s\succeq
+\left(\frac{g^2}{2a}s(s+1)-J_S-z\right)Q_s.
+\]
+
+Dies macht die Feshbach-Elimination zulässig, sofern die rechte Seite positiv ist, und liefert die dokumentierte Ein-Link-Tail-Abschätzung. Der Satz ist eine lokale Hochdarstellungskontrolle bei festem \(a\); die simultane Trunkierungsfehlerkontrolle wächst mit der Linkzahl und das Retentionsfenster mit \(g\to0\). Er beweist keine uniforme Koerzivität des gesamten eliminierten Raums entlang des Kontinuumslimes. Quelle: `theory/YM-T060-representation-space-elimination-threshold-casimir-diagonal-tail-bound-2026-12-03.md`, Commit `e0b84fb92113d756a8ecaa508a4e1b990fadd932`.
+
+**T063 — Schur-Kriterium im KS/Feshbach-Rahmen.** Für die orthogonale Blockzerlegung
+\(K=\begin{pmatrix}A&B^*\\B&D\end{pmatrix}\), mit \(D\succeq dI\), definiere
+\(S_K=A-B^*D^{-1}B\) und \(N=I+B^*D^{-2}B\). Unter den Definitionsbereichs- und Formannahmen des Quellbeweises folgt aus \(S_K\succeq\mu N\), \(\mu,d>0\), die untere Schranke
+
+\[
+\inf\operatorname{spec}(K)\geq\frac{\mu d}{\mu+d}.
+\]
+
+Umgekehrt impliziert eine Lücke \(K\succeq mI\) die Bedingung \(S_K\succeq mN\). Das Schur-Kriterium ist daher eine exakte, normkontrollierte Gap-Charakterisierung bis auf Faktoren; es erzeugt die benötigte uniforme \(\mu\)-Schranke nicht selbst. In der YM-Anwendung bleibt insbesondere ein volumen- und cutoff-uniformes \(d\) für den vollständigen eliminierten Raum offen; der lokale T060-Hochdarstellungsboden ist dafür kein Ersatz. Quelle: `theory/YM-T063-norm-controlled-relaxed-interface-bound-schur-two-sided-criterion-2026-12-03.md`, Commit `fb3aa446a0d64b552aba9eb9dc6e5b0b937ee173`.
+
+**T065 — effektive Kopplung und Kalibrierung.** Die Identität
+\(J^{eff}_{XY}=\mathbb E[J_{XY}\mid x,y]-\operatorname{Cov}(\nabla_XF,\nabla_YF\mid x,y)\)
+folgt für die endliche glatte Dichte aus Eliminierung durch Integration. Die Gaußsche Schur-Formel und die Riccati-Identität sind ebenfalls exakte Hilfsidentitäten. Die angegebene Maxwell-Slab-Korrelation widerlegt die summierbare Korrelationsroute für die dortige freie, nichtkompakte Maxwell-Geometrie. Keiner dieser Sätze liefert eine uniforme nichtabelsche Wilson-Koerzivität; die Anwendung des Block-Hessian-Kriteriums an Wilson-Maßen bleibt bedingt. Quelle: `theory/YM-T065-log-vacuum-density-effective-coupling-maxwell-slab-correlation-riccati-block-hessian-2026-12-03.md`, Commit `c3db126` (mit Korrekturen `e15a206`).
+
+**D265 — direkte Wilson-Transferoperatorroute.** D265 formuliert sein endliches Gitter-Residual-/Spektralzertifikat unmittelbar für den Wilson-Transferoperator \(A=P_GT^L\) und dessen Spur; ein zusätzlicher Vergleich \(H_{KS}\to H_W\) gehört nicht zu dieser Route. Die Identität \(H_W=-a^{-1}\log(T_W/\lambda_0)\) ist eine Spektraldefinition und stellt keinen solchen Vergleich zu \(H_{KS}\) her. D265 gilt unter seinen KP-, Reflexionspositivitäts- und Spurklassenvoraussetzungen im Starkkopplungsbereich. Offen ist die quantitative Anwendbarkeit dieser Voraussetzungen beziehungsweise des Residualzertifikats auf die tatsächliche schwach gekoppelte physikalische Kontinuumstrajektorie samt absoluter Defektbuchhaltung. Der bekannte UV-Bereich von D248 und der nackte Starkkopplungsbereich von D265 sind nicht durch eine belegte, normierungserhaltende RG-Abschätzung verbunden; eine erzeugte effektive Wirkung darf nicht ohne Prüfung mit der reinen Wilson-Wirkung identifiziert werden. Quellen: `formal/YM001/ResidualCert.lean`, `protocol/RESEARCH-LOG.md` D265/D268-Einträge.
+
+**Präzise Disposition.** Es ist keine zusätzliche KS-zu-Wilson-Transferoperator-Ungleichung als Voraussetzung der direkten D265-Route zu verlangen. Für die KS/Schur-Route wären dagegen uniforme \(d,\mu\)-Kontrollen nötig; wegen der Gap-Äquivalenz von \(\mu\) ist dies keine unabhängige Schließung. Für die direkte Wilson-Route bleibt R3 beziehungsweise die physikalische RG-Verbindung zu D265 offen. M1′, B-COMPAT, T1-α und die übrigen in §§7, 13.4 benannten Voraussetzungen sind damit ebenfalls nicht erledigt. Theorem A bleibt **NOT ESTABLISHED**.

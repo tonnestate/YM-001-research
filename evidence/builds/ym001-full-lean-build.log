@@ -1,0 +1,504 @@
+[1] /root/fruits/research/YM-001/formal/YM001/AnchorBound.lean
+/root/fruits/research/YM-001/formal/YM001/AnchorBound.lean:30:39: warning: Variable name `hx0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YM001.AnchorBound.tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.AnchorBound.log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.AnchorBound.delta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/AnchorBound.lean
+[2] /root/fruits/research/YM-001/formal/YM001/BlockedBakryEmery.lean
+'YM001.BlockedBakryEmery.osc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.BlockedBakryEmery.antipodal_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.BlockedBakryEmery.stokes_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.BlockedBakryEmery.conj_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.BlockedBakryEmery.block_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.BlockedBakryEmery.horizontal_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/BlockedBakryEmery.lean
+[3] /root/fruits/research/YM-001/formal/YM001/BoundarySensitivity.lean
+'YM001.BoundarySensitivity.tv_two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.BoundarySensitivity.dobrushin_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.BoundarySensitivity.alpha_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/BoundarySensitivity.lean
+[4] /root/fruits/research/YM-001/formal/YM001/CasimirSplit.lean
+'YM001.CasimirSplit.pow_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CasimirSplit.excess_ge_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CasimirSplit.start_forces_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/CasimirSplit.lean
+[5] /root/fruits/research/YM-001/formal/YM001/CenterTopology.lean
+'YM001.CenterTopology.bianchi_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CenterTopology.u1_twist_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CenterTopology.twist_eater' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CenterTopology.re_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CenterTopology.ito_seiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/CenterTopology.lean
+[6] /root/fruits/research/YM-001/formal/YM001/Commutator.lean
+'YM001.norm_comm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.commutator_small_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.abelian_commutator_trivial' depends on axioms: [propext]
+'YM001.small_large_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/Commutator.lean
+[7] /root/fruits/research/YM-001/formal/YM001/ConvolutionSmoothing.lean
+'YM001.ConvolutionSmoothing.shift_off_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ConvolutionSmoothing.interior_off_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ConvolutionSmoothing.rho_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ConvolutionSmoothing.rho_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ConvolutionSmoothing.geom_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ConvolutionSmoothing.prod_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ConvolutionSmoothing.sum_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ConvolutionSmoothing.kappa_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/ConvolutionSmoothing.lean
+[8] /root/fruits/research/YM-001/formal/YM001/CoupledSurface.lean
+'YM001.popoviciu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.gruss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.log_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.kappa_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.slice_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.twist_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/CoupledSurface.lean
+[9] /root/fruits/research/YM-001/formal/YM001/CovariantTransport.lean
+'YM001.CovariantTransport.covariant_central' depends on axioms: [propext]
+'YM001.CovariantTransport.conj_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CovariantTransport.mul_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CovariantTransport.re_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/CovariantTransport.lean
+[10] /root/fruits/research/YM-001/formal/YM001/CrossingSaturation.lean
+'YM001.CrossingSaturation.re_mul_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CrossingSaturation.trace_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CrossingSaturation.adjoint_from_fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CrossingSaturation.abs_re_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CrossingSaturation.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.CrossingSaturation.saturated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/CrossingSaturation.lean
+[11] /root/fruits/research/YM-001/formal/YM001/D119Cert.lean
+'D119.six_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D119.sturm_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D119.gap_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D119.rot_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/D119Cert.lean
+[12] /root/fruits/research/YM-001/formal/YM001/D123ProperTime.lean
+'d123_coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'d123_consts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/D123ProperTime.lean
+[13] /root/fruits/research/YM-001/formal/YM001/D4Bootstrap.lean
+'log_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'d4_hoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ref_point_grover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ref_point_not_lean_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jarzynski_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lean_start_implies_grover_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'grover_start_not_lean_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'t200_to_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scale_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'doubling_purity_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/fruits/research/YM-001/formal/YM001/D4Bootstrap.lean:96:73: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'dissipation_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kinetic_rate_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'comm_le_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'order_average_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'order_average_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'adj_char_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'loop_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'helicity_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'helicity_residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pair_osc_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'airy_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/D4Bootstrap.lean
+[14] /root/fruits/research/YM-001/formal/YM001/EnergyAngleCore.lean
+PASS /root/fruits/research/YM-001/formal/YM001/EnergyAngleCore.lean
+[15] /root/fruits/research/YM-001/formal/YM001/FinalChain.lean
+/root/fruits/research/YM-001/formal/YM001/FinalChain.lean:211:46: warning: Variable name `hp1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/fruits/research/YM-001/formal/YM001/FinalChain.lean:362:5: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/fruits/research/YM-001/formal/YM001/FinalChain.lean:362:19: warning: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/fruits/research/YM-001/formal/YM001/FinalChain.lean:362:33: warning: Variable name `h3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/fruits/research/YM-001/formal/YM001/FinalChain.lean:362:47: warning: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/fruits/research/YM-001/formal/YM001/FinalChain.lean:386:42: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YM001.Final.two_scale_T046' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.bound_simplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.lemma53a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.lemma53b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.lemma53d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.one_sub_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.cover_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.dispersion_076' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.kappa_0476' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.kappa_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.lemma53a_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.tv_tanh_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.tanh_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.dobrushin_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.trace_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.exp_sub_one_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.cex_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.cex_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.scale_transfer_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.sq_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.rect_doubling_4d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.defect_squaring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.rect_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.Final.vacuum_defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/FinalChain.lean
+[16] /root/fruits/research/YM-001/formal/YM001/FiniteSize.lean
+'YM001.influence_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.influence_pow_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.influence_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.eigen_le_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.mass_ge_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.weight_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/FiniteSize.lean
+[17] /root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:13:16: warning: This simp argument is unused:
+  Quaternion.re_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:13:35: warning: This simp argument is unused:
+  Quaternion.imI_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.re_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:13:55: warning: This simp argument is unused:
+  Quaternion.imJ_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:13:75: warning: This simp argument is unused:
+  Quaternion.imK_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:39:8: warning: This simp argument is unused:
+  Quaternion.re_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] at h0 h1 h2 h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:39:27: warning: This simp argument is unused:
+  Quaternion.imI_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.re_mul, Quaternion.imJ_mul, Quaternion.imK_mul] at h0 h1 h2 h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:39:47: warning: This simp argument is unused:
+  Quaternion.imJ_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imK_mul] at h0 h1 h2 h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean:39:67: warning: This simp argument is unused:
+  Quaternion.imK_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul] at h0 h1 h2 h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'YM001.FixedLatticeEntropy.comm_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FixedLatticeEntropy.normSq_comm_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FixedLatticeEntropy.anticomm_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FixedLatticeEntropy.rare_class_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/FixedLatticeEntropy.lean
+[18] /root/fruits/research/YM-001/formal/YM001/FriedrichsAngle.lean
+'YM001.FriedrichsAngle.unit_mul_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FriedrichsAngle.plaquette_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FriedrichsAngle.trial_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FriedrichsAngle.slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FriedrichsAngle.exp_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.FriedrichsAngle.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/FriedrichsAngle.lean
+[19] /root/fruits/research/YM-001/formal/YM001/HaarPoissonCertificate.lean
+'YM001.HaarPoissonCertificate.trunc_exp_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.HaarPoissonCertificate.gradient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.HaarPoissonCertificate.tail_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.HaarPoissonCertificate.lagrange3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.HaarPoissonCertificate.functional_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/HaarPoissonCertificate.lean
+[20] /root/fruits/research/YM-001/formal/YM001/HamiltonianLehmann.lean
+'YM001.HamiltonianLehmann.schur_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.HamiltonianLehmann.rayleigh_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/HamiltonianLehmann.lean
+[21] /root/fruits/research/YM-001/formal/YM001/HSProjection.lean
+/root/fruits/research/YM-001/formal/YM001/HSProjection.lean:76:42: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PASS /root/fruits/research/YM-001/formal/YM001/HSProjection.lean
+[22] /root/fruits/research/YM-001/formal/YM001/Interpolation.lean
+PASS /root/fruits/research/YM-001/formal/YM001/Interpolation.lean
+[23] /root/fruits/research/YM-001/formal/YM001/KineticFilter.lean
+'YM001.KineticFilter.cheb_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.KineticFilter.cheb_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.KineticFilter.base_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.KineticFilter.doeblin_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/KineticFilter.lean
+[24] /root/fruits/research/YM-001/formal/YM001/LocalizationObstruction.lean
+'YM001.LocalizationObstruction.omega_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalizationObstruction.one_dim_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalizationObstruction.jensen_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalizationObstruction.no_uniform_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalizationObstruction.force_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalizationObstruction.overlap_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/LocalizationObstruction.lean
+[25] /root/fruits/research/YM-001/formal/YM001/LocalPoincareKnabe.lean
+'YM001.LocalPoincareKnabe.patch_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.knabe_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.deficit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.mixture_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.holley_stroock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.gauss_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.schur_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.two_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LocalPoincareKnabe.free_gap_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/LocalPoincareKnabe.lean
+[26] /root/fruits/research/YM-001/formal/YM001/LoopGramCertificate.lean
+'YM001.LoopGramCertificate.spectral_suff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LoopGramCertificate.ratio_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LoopGramCertificate.light_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.LoopGramCertificate.staircase_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/LoopGramCertificate.lean
+[27] /root/fruits/research/YM-001/formal/YM001/MonopoleLoop.lean
+/root/fruits/research/YM-001/formal/YM001/MonopoleLoop.lean:13:8: warning: This simp argument is unused:
+  Quaternion.re_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/fruits/research/YM-001/formal/YM001/MonopoleLoop.lean:85:68: warning: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YM001.MonopoleLoop.shared_plaquette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MonopoleLoop.other_plaquette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MonopoleLoop.cost_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MonopoleLoop.exponent_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MonopoleLoop.prod_one_sub_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MonopoleLoop.normSq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/MonopoleLoop.lean
+[28] /root/fruits/research/YM-001/formal/YM001/MultiPathRandomization.lean
+'YM001.MultiPathRandomization.pow_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MultiPathRandomization.exp_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MultiPathRandomization.tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MultiPathRandomization.small_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MultiPathRandomization.median_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MultiPathRandomization.I8_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.MultiPathRandomization.I8_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/MultiPathRandomization.lean
+[29] /root/fruits/research/YM-001/formal/YM001/NonabelianCurvature.lean
+'YM001.NonabelianCurvature.comm_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.NonabelianCurvature.witness_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.NonabelianCurvature.witness_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.NonabelianCurvature.centraliser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.NonabelianCurvature.plaquette_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.NonabelianCurvature.decay_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/NonabelianCurvature.lean
+[30] /root/fruits/research/YM-001/formal/YM001/OscStability.lean
+'YM001.OscStability.step_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.OscStability.inv_sq_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.OscStability.inv_sq_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/OscStability.lean
+[31] /root/fruits/research/YM-001/formal/YM001/PhaseCollapse.lean
+PASS /root/fruits/research/YM-001/formal/YM001/PhaseCollapse.lean
+[32] /root/fruits/research/YM-001/formal/YM001/PhysicalOperator.lean
+'YM001.PhysicalOperator.electric_form_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.PhysicalOperator.electric_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.PhysicalOperator.sandwich_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.PhysicalOperator.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/PhysicalOperator.lean
+[33] /root/fruits/research/YM-001/formal/YM001/QuotientInfluence.lean
+'YM001.QuotientInfluence.rank_count' depends on axioms: [propext, Quot.sound]
+'YM001.QuotientInfluence.dim_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.QuotientInfluence.fibre_exceeds_kernel' depends on axioms: [propext, Quot.sound]
+'YM001.QuotientInfluence.no_symmetric_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.QuotientInfluence.trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/QuotientInfluence.lean
+[34] /root/fruits/research/YM-001/formal/YM001/Reconstruction.lean
+'YM001.two_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.martingale_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.doubling_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.free_dispersion_no_uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.kernel_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/Reconstruction.lean
+[35] /root/fruits/research/YM-001/formal/YM001/Recoupling.lean
+'YM001.frame_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.frame_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.frame4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.frame6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/Recoupling.lean
+[36] /root/fruits/research/YM-001/formal/YM001/RelEntropy.lean
+'YM001.RelEntropy.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.RelEntropy.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.RelEntropy.r3_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.RelEntropy.maxwell_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/RelEntropy.lean
+[37] /root/fruits/research/YM-001/formal/YM001/ResidualCert.lean
+'YM001.ResidualCert.cs_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.q_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.zexc_le_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.sandwich_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.q_le_max_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.eps_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.rho_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.cert_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.gap_from_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.gap_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ResidualCert.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/ResidualCert.lean
+[38] /root/fruits/research/YM-001/formal/YM001/RGInduction.lean
+'YM001.RGInduction.recursion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.RGInduction.harmonic_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.RGInduction.step_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/RGInduction.lean
+[39] /root/fruits/research/YM-001/formal/YM001/SeamTransport.lean
+'YM001.SeamTransport.stab_mono' depends on axioms: [propext, Quot.sound]
+'YM001.SeamTransport.crossing_identity' depends on axioms: [propext]
+'YM001.SeamTransport.crossing_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SeamTransport.conj_pure_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/SeamTransport.lean
+[40] /root/fruits/research/YM-001/formal/YM001/SparseCertificateLocality.lean
+'YM001.SparseCertificateLocality.disjoint_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SparseCertificateLocality.residual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SparseCertificateLocality.rate_to_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SparseCertificateLocality.radius_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/SparseCertificateLocality.lean
+[41] /root/fruits/research/YM-001/formal/YM001/SpectralCertificate.lean
+/root/fruits/research/YM-001/formal/YM001/SpectralCertificate.lean:31:51: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/fruits/research/YM-001/formal/YM001/SpectralCertificate.lean:80:41: warning: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'YM001.SpectralCertificate.diag_form_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.diag_gap_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.gap_of_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.purity_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.product_purity_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.moment_square_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.squaring_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.gap_along_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.hankel_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.SpectralCertificate.variance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/SpectralCertificate.lean
+[42] /root/fruits/research/YM-001/formal/YM001/SurfaceFusion.lean
+'YM001.one_sub_pow_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.screen_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.pos_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.area_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.fused_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.diag_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.diag_weight_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.su2_grading' depends on axioms: [propext, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/SurfaceFusion.lean
+[43] /root/fruits/research/YM-001/formal/YM001/TransferPositivity.lean
+PASS /root/fruits/research/YM-001/formal/YM001/TransferPositivity.lean
+[44] /root/fruits/research/YM-001/formal/YM001/TruncationSchedule.lean
+'YM001.TruncationSchedule.width_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TruncationSchedule.width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TruncationSchedule.diagonal_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/TruncationSchedule.lean
+[45] /root/fruits/research/YM-001/formal/YM001/TwistAverage.lean
+'YM001.TwistAverage.each_defect_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TwistAverage.avg_of_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/TwistAverage.lean
+[46] /root/fruits/research/YM-001/formal/YM001/TwistDeterminant.lean
+'YM001.TwistDeterminant.cheb_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TwistDeterminant.anti_per_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TwistDeterminant.log_ratio_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TwistDeterminant.walk_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TwistDeterminant.second_order' depends on axioms: [propext]
+'YM001.TwistDeterminant.pair_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/TwistDeterminant.lean
+[47] /root/fruits/research/YM-001/formal/YM001/UVHolonomy.lean
+'YM001.UVHolonomy.bessel_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.UVHolonomy.ratio_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.UVHolonomy.geom_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.UVHolonomy.deficit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.UVHolonomy.greedy_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.UVHolonomy.laplace_deg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/UVHolonomy.lean
+[48] /root/fruits/research/YM-001/formal/YM001/WeightedGrover.lean
+'YM001.WeightedGrover.f_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WeightedGrover.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WeightedGrover.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WeightedGrover.step_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WeightedGrover.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WeightedGrover.r3_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/WeightedGrover.lean
+[49] /root/fruits/research/YM-001/formal/YM001/WilsonForceMass.lean
+'YM001.WilsonForceMass.young_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WilsonForceMass.force_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WilsonForceMass.surplus_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WilsonForceMass.scheme_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.WilsonForceMass.pair_count' depends on axioms: [propext, Quot.sound]
+'YM001.WilsonForceMass.gap_from_r4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/WilsonForceMass.lean
+[50] /root/fruits/research/YM-001/formal/YM001/ZeroState.lean
+'YM001.ZeroState.purity_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ZeroState.purity_ge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ZeroState.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ZeroState.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.ZeroState.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS /root/fruits/research/YM-001/formal/YM001/ZeroState.lean
+[51] /root/fruits/research/YM-001/formal/YM001/ZeroTolerant.lean
+PASS /root/fruits/research/YM-001/formal/YM001/ZeroTolerant.lean

@@ -9203,3 +9203,96 @@ Ausgeführt über den nativen Lebenszyklus `MissionFacade.start` (www-data, Anan
 - **Mathematisches Ergebnis:** kein neuer konstruktiver Mechanismus, kein Fortschritt auf (M1′), B-COMPAT(ii) oder T1-α. Das approbierte Budget (24 Calls) ist erschöpft; Stopp gemäß Auftrag.
 - Status unverändert: Theorem A und Kontinuums-Massenlücke **nicht bewiesen**. Stärkstes Resultat: Satz C (BEDINGT, Starkkopplung). Keine neuen Ledger-Knoten.
 - Refuter (inline): Das FruitStack-„NO NEW VIABLE MECHANISM" ist **kein** unabhängiger Beleg für Nichtexistenz, denn die Untersucher sahen den Inhalt nicht. Das Urteil „kein Mechanismus gefunden" stützt sich auf D266–D268, nicht auf diese Missionen.
+
+## D271 — Closure disposition (2026-12-17)
+
+- Chat provenance recovered: the 2026-12-16 20:47 discussion gives `G_r(V)=exp(c r^4)W_r(V)` with a common `c`, and `epsilon_r=∫|F_r-G_r|/∫G_r`. It also reports total budget `0.0061896228 < 1/160`, while explicitly leaving the uniform physical-trajectory matching estimate open.
+- D178 source check: `u_L(β)=(1/6) E_L[r I₂(βr)/I₁(βr)]` and `∂βD₄=96L⁴(u_L-u_{2L})`; integration from zero uses `Z(0)=1`. Scope is the original periodic Wilson action with common bare β, not the β-dependent level-zero effective action. The identity controls a partition-function defect, not the density-ratio second moment.
+- Exact unresolved sufficient inequality:
+  `sup_N max_{r∈{L,2L}} [ ∫F_{N,r}²/G_r / ∫G_r - 2∫F_{N,r}/∫G_r + 1 ] ≤ 1/144000000`.
+  No bound on this quantity or on `K(2)-2K(1)` for the actual blocked Wilson trajectory is present in the local corpus. Exact block maps/reference densities are also not recovered locally. D150 (free-kernel periodization) and D248 (conditional UV bookkeeping) do not supply this fluctuation estimate.
+- Original allocation recovered: D265 `27/16384`, D248 `1/320`, D271 `16/12000 + 1/11999`. Exact sum: `456310483/73721856000`; exact margin below `1/160`: `4451117/73721856000`. The D271 matching transfer is already included once in its allocation; `1/700` is only a coarser bound and must not be added again.
+- Targeted Lean certificate added at `formal/YM001/D271Budget.lean`: `D271_residual_budget`, `D271_total_budget`, `D271_positive_margin`, `D271_strict_entry_budget`, all by `norm_num`. This certifies arithmetic only.
+- The 2026-12-16 20:49 chat fixes normalized geometric targets: initial error at most `1/24000`, residual `j` at most `2^(-(j+1))/24000`; exact L1 contraction then gives `(2-2^-J)/24000 < 1/12000` for finite `J`. Use `r_j = Fhat_(j+1) - K_j Fhat_j`; the sign does not change the norm estimate.
+- The recovered 2026-12-13 polymer estimate is `|Δz_P| ≤ C_* B_P sqrt(s_P) exp(-3 c n_P/4)`. Its Hellinger–Fisher form, explicit reported `C_*`, and weighted condition are transcribed in the later D258/D271 entry below. Earlier D194–D251 ledger entries contain partial H-loc/R1-a derivations, several conditional on external manuscript lemmas; they do not supply the complete definitions/hypotheses needed here or the actual-residual estimate `||r_j||_1/Z_ref ≤ Σ_{P∈P_j}|Δz_P| ≤ 2^(-(j+1))/24000`. Lemma 11.14's complete source text, the full polymer domain and activity-to-residual proof remain unavailable; exact block maps/reference densities are not recovered. Thus weighted summation and physical-trajectory application remain unproved.
+- Recovery scope checked: tracked YM-001 documents, all local Git branches/history, repository manuscript drafts, and available `/root/.plumme/outputs` and `/root/.claude/file-history` exports. No exact original proof source was found. The precise source material needed is the full manuscript containing Lemma 11.14/13.4–13.6 with definitions and hypotheses, the exact Wilson blocking/reference-density construction, and the proof identifying each polymer activity defect with the normalized L1 residual uniformly in cutoff and both volumes.
+- Applicability remains OPEN: exact blocking maps/reference densities are not recovered in the local corpus, and no proof shows the D265, D248 and D271 estimates apply to the same physical Wilson trajectory. No matching theorem is certified.
+- Status: budget arithmetic certified; D271 analytic closure, R3 entry, M1′, B-COMPAT/T1-α, and Theorem A remain open.
+
+## D258/D271 — recovered Hellinger–Fisher and polymer majorant (2026-12-17)
+
+**Provenance:** user-recovered passages from research conversation 2026-12-13 03:16:18 UTC and 03:20:07 UTC. The excerpts are chat evidence; they were not recovered as a primary source file or independently reproduced from the original derivation.
+
+- Recovered local estimate:
+  `|Δz_P| ≤ B_P sqrt(||Δm||²/λ + ||ΔΓ||_F²/(2λ²))`.
+- Under `||ΔΓ_P||_op ≤ C_Γ exp(-3cn/4)`, `d_P ≤ K s_P`, and `Δm=0`, using `||A||_F ≤ sqrt(d_P)||A||_op` gives:
+  `|Δz_P| ≤ B_P C_Γ sqrt(K s_P)/(sqrt(2) λ) exp(-3cn/4)`.
+- Recovered extended form and explicit constant:
+  `|Δz_P| ≤ C_* B_P sqrt(s_P) exp(-3cn/4)`,
+  `C_* = 2M sqrt(K [W(L M_f + ν^{-1})²/λ + L²/(2λ²)])`,
+  `L = 2 W r H/ν²`.
+- Recovered weighted condition:
+  `S_τ := sup_x Σ_{P∋x} exp(τ s_P) B_P sqrt(s_P) < ∞`.
+  For `τ ≥ 0`, `s_P ≥ 0`, and a common lower bound `n_P ≥ n`, these formulas imply conditionally `sup_x Σ_{P∋x}|Δz_P| ≤ C_* S_τ exp(-3cn/4)`.
+- Missing definitions/verification: admissible ranges and meanings of `M,K,W,M_f,ν,λ,r,H,c,n`, `d_P`, the hypotheses and derivation of the Hellinger–Fisher estimate, and the connection between the two displayed constant forms. No proof that `S_τ` is finite uniformly on the actual Wilson trajectory was recovered.
+- D271 still requires the separate estimate `||r_j||₁/Z_ref ≤ Σ_{P∈P_j}|Δz_P| ≤ 2^{-(j+1)}/24000`, for the actual `r_j = Fhat_(j+1)-K_j Fhat_j`, with exact block kernels/reference densities, absolute normalization, volume factors, and uniformity in cutoff and both volumes. The initial error `||F_0-Fhat_0||₁/Z_ref ≤ 1/24000` is also unproved. A local activity bound or local sum is not by itself a global normalized density bound.
+- Status: Hellinger–Fisher / local polymer forms **CHAT-RECOVERED**; assumptions and constants fully sourced **OPEN**; weighted summability **OPEN**; activity-to-residual transfer **OPEN**; D271 matching and R3 entry **OPEN**. No Lean certificate or build was added for these analytic claims. See manuscript §13.6.
+
+**Refuter result (2026-12-17): rooted local activity control is not a global density bound.** For fair product measure on \(\{-1,1\}^{\mathbb N}\), let \(F_M=\prod_{i=1}^M(1+\delta x_i)\), \(G_M=1\), with fixed \(0<\delta<1\). Then \(F_M>0\), \(\mathbb E F_M=1\), and every site has the same bounded singleton perturbation \(\delta\). But by the strong law \(M^{-1}\log F_M\to\frac12\log(1-\delta^2)<0\), so \(F_M\to0\) almost surely; hence \(\mathbb E|F_M-G_M|=2(1-\mathbb E\min(F_M,1))\to2\). This refutes the inference from a uniform rooted/per-site activity bound alone to uniform global L¹ matching. It is not a counterexample to Wilson YM. Summing a rooted estimate directly can incur \(|\Lambda_j|\); the exact cluster/global-norm estimate removing or controlling this factor and identifying it with \(\|r_j\|_1/Z_{ref}\) is absent. Thus it is a precise obstruction to the proposed derivation from the recovered excerpt, not a proof that no Wilson-specific bridge exists.
+- Dependency disposition: without the actual-trajectory residual theorem, D271 matching is unproved and R3's strict entry does not follow. M1′ still lacks the uniform accumulated error identity on the same physical RG trajectory; B-COMPAT lacks equality/analytic compatibility with the external construction's witnesses; T1-α lacks the cutoff/volume-uniform transfer-operator inequality. The separate open leaves listed in `YM-FINAL-DEPENDENCIES.md`—(IR_Q), (ρ_fib), (O1), (E1′), and (AVG_G) for non-SU(2)—also remain. No main theorem or Lean kernel certification follows from this counterexample.
+
+## Astra/D237 relevance to D271 (2026-12-17)
+
+- Recovered exact grouped criterion from `literature/ASTRA-2026-12-13-exact-locality-reconstruction.md` §§9–10, 18: for grouping length `m0`, contraction `theta`, support cost `S(m0,B)`, terminal-block count `N(m0,B)`, and normalized derivative factor `Cq(m0)`, require `N Cq exp(v S) theta^m0 < 1`, equivalently `m0 |log theta| > v S + log N + log Cq`. A perturbative residual needs the stronger quantitative bound `N Cq exp(v S) theta^m0 ≤ C t`.
+- Scope: this is a sufficient criterion for a grouped operator/determinant or connected-activity expansion under the stated finite-dependency, contraction, support and jet hypotheses. It is not itself a bound on the actual Wilson density ratio or on `||r_j||₁/Z_ref`. Astra §1 explicitly warns that unrestricted exponentiated disconnected contributions generally grow with volume; an anchored connected estimate alone cannot control the global density uniformly.
+- D237 supplies conditional local control of `R`, Gaussian quadratic terms and `½ Tr log(I+R)` from Lemma 11.13, but its exact local decomposition of the sector-dependent main determinant `−½ log det A_Y` remains open in the ledger. Even completing that determinant localization would still require the global normalized-density/cluster transfer to the exact D271 block residual.
+- The reported `K_BF(4)=4.836`, `K_BF(8)=2.890`, `K_BF(16)≥2.468` are Gaussian/Maxwell control calculations (T208), not interacting Wilson bounds. D178 is a scalar partition-defect identity; D179 concerns RG scalar bookkeeping; D237 and D248–D251 are conditional UV results; D263–D265 are conditional or scale-restricted. None currently proves the D271 residual target along the same physical trajectory.
+- Status unchanged: D271 matching, R3 entry, M1′ trajectory control, B-COMPAT and T1-α remain open; the additional `(IR_Q)`, `(ρ_fib)`, `(O1)`, `(E1′)` and general-group `(AVG_G)` obligations remain. No unconditional Theorem A certificate.
+
+## R3 early-strand recovery: D168 entropy identities and D143/D149 (2026-12-17)
+
+**D168, local source recovered and cross-checked.** For the same-link Wilson measures `P,Q` and cross-plaquette observable `Φ`, the ledger at D168 gives the exact identities
+
+```text
+D4 = D_KL(P || Q) + E_P[Φ] = E_Q[Φ] - D_KL(Q || P)
+D4 = β N_L w_L - D_KL(Q || P)
+   = D_KL(P || Q) - β N_L w_2L
+D_KL(P || Q) + D_KL(Q || P) = β N_L (w_L + w_2L).
+```
+
+The SU(2) reductions follow from the D168 cross-plaquette expectation calculations. These are exact finite-volume rewritings, not a small-defect estimate. D168 states that R3 still requires an independent absolute estimate of one KL term (equivalently the boundary free-energy cancellation); the symmetrized KL is large in the weak-coupling/large-volume regime, so small-KL/Pinsker perturbation is not a valid route. Thus this can avoid a separate D271 density-matching proof only if a new quantitative KL bound is actually established.
+
+**Direct R3 target, chat-recovered, not fully defined locally.** User recovered
+
+```text
+limsup_{a↓0} [16 log I0^(p)(a) - log I0^(q)(a) + Σ_m Δ_m(a)] < log(450/449)
+```
+
+and the IR subtarget
+
+```text
+16 L_p^4 (v_sc^(p)-v_sc^(q)) + 16 log J_Lp - log J_2Lp
+  < log(450/449) - B_UV.
+```
+
+D149 locally supports the decomposition into UV scalar defects and a stage-zero integral defect, with R3 residing in the latter. The checked local sources do not provide full definitions/normalizations for `I0^(p,q)`, `J`, `v_sc`, the precise `B_UV` identification, or a proof of the strict limsup inequality. Classification: recovered target equation, analytical statement OPEN.
+
+**D143 tail cross-check.** D143 locally records, conditionally on cited manuscript lemmas,
+
+```text
+the D143 weighted wrapping-error series ≤ (e^(σ+3)/64) · e^(-K L_p) / (1 - e^(-K L_p(√3-1))).
+```
+
+Its scope is the identified wrapping-error class; direct winding contributions vanish by the cited `q_f = 0` convention. The uniform lower bound on the exponent is still noted as unchecked, and D143's endpoint coupling requires cross-volume locality. This tail does not bound the full difference between RG trajectories or the stage-zero IR term. The new user-recovered expression `C e^(-K L_p)/(1-e^(-K L_p(√3-1)))` is consistent as a shorthand only if `C` subsumes the recorded prefactor and all its hypotheses hold.
+
+**Disposition:** the local D168 identities and D143 tail are corroborated. The direct `I0,J` limsup target is chat evidence with unresolved definitions and proof. No R3 closure, D271 closure or Theorem A certification follows. Theorem A remains OPEN.
+
+## KS/Schur versus direct Wilson-transfer route (T060/T063/T065 and D265; 2026-12-17)
+
+The operator domains of these results are distinct. T060 and T063 concern the finite-lattice Kogut–Susskind Hamiltonian and its Feshbach/Schur decomposition. T060's high-representation Casimir estimate is local to the stated finite lattice; T063's Schur criterion needs uniform coercivity inputs and is gap-equivalent up to constants. Neither result proves a comparison with the Wilson transfer Hamiltonian.
+
+D265 instead states its residual/spectral certificate directly for the Wilson transfer operator (A=P_GT^L), under its stated finite-volume KP, reflection-positivity and trace-class hypotheses in the strong-coupling regime. The identity (H_W=-a^{-1}\log(T_W/\lambda_0)) defines the Wilson Hamiltonian spectrally; it does not imply (H_W\succeq c\,U(H_{KS}-E_0)U^\dagger). Such a comparison is not needed when pursuing D265 directly.
+
+The unresolved step is the quantitative verification of D265's residual/spectral hypotheses for the actual weak-coupling physical continuum trajectory, with uniformity in cutoff and required volumes and with the absolute partition-function normalization retained. In particular, the available D248 UV range and D265 strong-coupling range have not been connected by a verified norm- and normalization-preserving RG estimate. This is a trajectory/application gap in the direct Wilson route, not a missing KS-to-Wilson operator inequality.
+
+**Disposition:** the route distinction is corroborated by the cited local sources. This correction does not close R3, M1′, B-COMPAT or T1-α, and does not establish Theorem A. No Lean build, kernel check, axiom audit, commit or push was performed for this documentation update.
