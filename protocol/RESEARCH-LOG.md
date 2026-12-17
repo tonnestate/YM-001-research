@@ -9629,3 +9629,36 @@ n = 1 Kernel-Lauf + 1 sauberer Neubau.
 - hgap, hzζ, hL53 und hV werden hergeleitet.
 - Die Gitterlücke stammt aus R3entry (O-1, OFFEN); Nicht-Leerheit ist nur trivial; hhalf erzwingt ein physikalisches Volumen → ∞.
 - Konfidenz 0.85. Bestätigt die erste Rücklesung.
+
+## D289 — Tiefenrecherche Literatur zu (O-1) (2026-12-17)
+
+**Frage.** Liefert Literatur oder Technik bis 2026 eine kleine Defekt-/Clusterbedingung auf fester physikalischer Skala ℓ₀, gleichmäßig in a, für 4D SU(N) Wilson?
+
+**Vorhersage.** Nein (Prior 0.9). Sonst wäre die Clay-Frage gelöst.
+
+**Durchführung.** Vier unabhängige Recherchen:
+- Balaban-RG;
+- probabilistische Massenlücke;
+- Bootstrap und computergestützte Beweise;
+- RP geblockter Maße und behauptete Beweise.
+
+Notizen: `research_notes/YM O1 Einstieg Literatur/`. Bericht: `reports/YM O1 Einstieg Literatur.md`.
+
+**Ergebnis.** Vorhersage bestätigt. Gesamtkonfidenz ≈ 0.93; das Residuum sind ungelesene Primärquellen (Balaban CMP, Dokumente A1/A2 der Arbeitsgruppe).
+- **UV-Seite:** Balaban, Dimock, MRS und die OpenAI-Lean-Konstruktion 2026 (BEHAUPTET) kontrollieren nur bis zu einer Einheitsskala mit kleinem ḡ.
+- **Starke Kopplung:** Alle probabilistischen Sätze gelten nur dort, bis höchstens β_W ~ N²/48 bzw. N²/24. Die β-Umrechnung ist ungeklärt und gegen SZZ Gl. (1.2) zu prüfen.
+- **Bootstrap:** nicht zertifiziert, nur Einpunktfunktionen, Kosten doppelt exponentiell in β.
+- **(M1′)(b):** ist äquivalent schwer wie Confinement; deckt sich mit D267.
+- **(M1′)(c):** RP ist für halbraumlokale Push-forwards unkritisch (HEURISTIK).
+- **Behauptete Beweise:**
+  - Tomboulis 2007: Lücke bei t*, U(1)-Negativkontrolle.
+  - Faizal–Shabir 2026: ≤ 0.03, nur Unterschranke im Interlacing.
+- **Reduktion (HEURISTIK):** Ist die UV-Konstruktion 2026 korrekt, wird (O-1) zu einer nichtperturbativen Aussage über *ein* festes endliches effektives Modell bei ḡ² = O(1). Dafür existiert kein rigoroses Werkzeug.
+
+**DO-NOT-RE-ATTACK** (neu):
+- Bakry–Émery auf einer Skala bei großem β in 4D;
+- Übertragung der Endliche-Gruppen-Resultate (Adhikari–Cao) auf SU(N);
+- Bootstrap als Clusterbeweis;
+- Tomboulis-Interpolation ohne neues Argument für t*.
+
+**Status.** O-1 OFFEN. Theorem A NICHT BEWIESEN.
