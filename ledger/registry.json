@@ -11598,6 +11598,18 @@
       "statement": "Widerlegt an der OpenAI-Konstruktion 3456e5e: Ebene 0 schwach gekoppelt (β̄ ≳ e^14), effektive Wirkung + Polymere (kein Wilson-Modell), Volumen L_p unbeschränkt, kein RG-Schritt über der Einheitsskala. Finites Eintrittszertifikat ohne Gegenstand.",
       "deps": [],
       "file": "protocol/RESEARCH-LOG.md"
+    },
+    {
+      "id": "D294-FLUXNEC",
+      "type": "theorem",
+      "status": "BEWIESEN",
+      "label": "O-1 erzwingt Flusssektor-Lücke (Lean)",
+      "statement": "Lesart von zperp_le: Familie s mit Gewicht >= q gibt Reinheitsfaktor >= log(1+|s|q); D4 <= 1/160 => je 7 Zustände q <= 1/8953 (lE >= 9.1). U(1)-Kontrolle formal. Inhalt bekannt aus D141 §4/D178-4; D294-Torelonmessung = Duplikat von NATURE-SCAN-001. O-1 OFFEN.",
+      "deps": [
+        "D288-BOUNDED",
+        "D178-MAXWELL"
+      ],
+      "file": "formal/YM001/FluxNecessity.lean"
     }
   ]
 }

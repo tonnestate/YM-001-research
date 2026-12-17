@@ -9833,3 +9833,58 @@ n = 1 Kernel-Lauf + sauberer Neubau. Keine blinde Rücklesung durch Subagenten (
 - Ein 3D-Port der eigenen Kette wäre eine Umformulierung ohne neue Aussage über 4D-Dynamik (Gate „no reformulations“). Er wird nicht gebaut.
 
 **DO-NOT-RE-ATTACK:** 4D aus 3D-stochastischer Quantisierung ableiten.
+
+## D294 — O-1 direkt: nichtabelsche Masse (Theorie) + Rust-Messung der D₄-bestimmenden Spektren (2026-12-17)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+Ledger zuerst: D141 (D₄ = −Σ w_k log P_k hängt nur von normierten Spektren der 4 Boxformen ab, exakt; Modell-Schwelle ℓ*√σ ≈ 3.3, dominiert von den 7 elektrischen Flusssektoren; kleine Box ⇒ D₄ bis 15 ln 2), D178-4 (Maxwell D₄ → ∞), D292 (Femto-Box unrein). Direkte MC-Messung von D₄ selbst ist nicht bezahlbar (Thermodynamische Integration: Streuung ≈ 8L² pro Konfiguration gegen Ziel 6·10⁻³; Snake-Kette ~192L³ Schritte; vgl. D69 §10.5, Kosten ∝ a⁻⁷). Gemessen werden daher die Eingaben, die D₄ nach D141 exakt bestimmen.
+
+**Teil T (Theorie, Vorhersage vor Herleitung).** H-T: Die Wurzelmoden-Masse im Toron-Hintergrund (Vorschlag „NG-1“) liefert O-1 nicht, weil sie die elektrischen Flusssektoren nicht trennt. Prior 0.8. Kill-Bedingung: ein Argument, dass Flusssektor-Energien im kleinen Volumen durch die Wurzelmoden-Masse ≳ 10/ℓ werden.
+
+**Teil M (Messung, EMPIRISCH).** Rust, SU(2) Wilson, Kennedy–Pendleton-Heatbath + Überrelaxation; Torelon-Korrelatoren (räumlich gewundene Polyakov-Schleifen, APE-geschmiert) auf L³×T; Fit E(L) = σL − π/(3L). Negativkontrolle: kompaktes U(1) bei β = 1.1 (Coulomb-Phase), Metropolis, gleicher Code.
+n: SU(2) β ∈ {2.3, 2.4}, je 3 Volumina; U(1) 3 Volumina; je ≥ 1000 Messungen nach Thermalisierung, Jackknife über 20 Blöcke. Positivkontrolle: Plaquette SU(2) β = 2.3/2.4 ≈ 0.602/0.630 (EXTERN, Gedächtnis).
+
+| Ergebnis | Prior | Schluss | Nächstes |
+|---|---|---|---|
+| A: SU(2) E·L wächst ≈ σL², NG-Form innerhalb 10 %, ℓ*√σ aus gemessenem Spektrum ∈ [3.0, 3.6] bei beiden β | 0.7 | D141-Eingaben EMPIRISCH bestätigt; O-1 numerisch gestützt mit benannter Box | Lean-Schwelle 1/160 im Modell nachziehen |
+| B: Flusssektoren deutlich tiefer (> 10 %) | 0.2 | Schwelle wandert nach oben, O-1 braucht größere Box | Schwelle neu bestimmen |
+| C: kein lineares Anwachsen (kein Confinement-Signal) bei SU(2) | 0.03 | O-1 empirisch gefährdet | Befund an Owner, Messung prüfen |
+| U(1): E·L fällt/bleibt O(g²), D₄ aus Spektrum ≫ 1/160 | 0.95 | Negativkontrolle besteht | — |
+| U(1) zeigt dasselbe Wachstum wie SU(2) | 0.03 | Messung/Code defekt | Code prüfen |
+
+### D294 Teil T — Ergebnis (2026-12-17)
+
+1. **Zentrumsinvarianz des Toron-Potentials (BEWIESEN, Hand, elementar).** Für SU(2) ist α(θ) = 2θ. Eine Zentrumsverschiebung θ_μ → θ_μ + π verschiebt α(n·θ) um 2π·n_μ. Jedes Potential der Form Σ_n c_n cos(α(n·θ)) (auch das im Vorschlag zitierte V_eff, jede Schleifenordnung) ist daher invariant. Die 8 Zentrumsbilder von θ = 0 sind entartete Minima. Die Wurzelmoden-Masse lokalisiert um jedes gleich stark.
+   - Die elektrischen Flusssektoren e ∈ Z₂³ sind die Zentrums-Fourier-Kombinationen dieser Minima. Ihre Aufspaltung ist in jeder Ordnung der Störungstheorie null und entsteht nur durch Tunneln (Größe e^{−c/g(ℓ)}, van Baal–Koller, EXTERN).
+2. **Notwendigkeit (BEWIESEN, Lean, `formal/YM001/FluxNecessity.lean`, 4 Sätze, Axiome nur propext/Classical.choice/Quot.sound).**
+   - `flux_necessity`: Jede Familie s von Zuständen mit Gewicht (λ/λ₀)^ℓ ≥ q gibt einen Reinheitsfaktor d ≥ log(1 + |s|q). Grundlage ist `zperp_le` (D288).
+   - `entry_forces_flux_gap`: D₄ = 8d₁ + 4d₂ + 2d₃ + d₄ ≤ 1/160 ⇒ jede Familie von 7 Zuständen hat q ≤ 1/8953. Für die 7 nichttrivialen Flusssektoren heißt das ℓ·E ≥ log 8953 ≈ 9.1 für mindestens einen.
+   - `light_flux_violates_entry`: Haben 7 Zustände Gewicht > 1/8953, gilt D₄ > 1/160. Das ist die U(1)-Negativkontrolle in formaler Form. Bei Coulomb-Flussenergien ℓE ≈ g²e²/2 ist sie erfüllt; die physikalische Einsetzung ist EXTERN.
+3. **Folgerung.**
+   - Aus 1 und 2: Die Wurzelmoden-Masse („NG-1“) kann O-1 nicht liefern. In jeder Box, in der der Toron-Mechanismus kontrolliert ist (ℓΛ ≪ 1), sind die Flusssektoren bis auf Tunnelterme entartet, und D₄ ist groß (D141 §3).
+   - O-1 verlangt notwendig eine Flusssektor-Lücke ℓE ≳ 9 auf der Einstiegsskala, also endlichskaliges Confinement (Zentrumsstruktur, „NG-4“).
+   - Ausweg geprüft und verworfen: Verdrillte Randbedingungen gehen unter der Verdopplung verloren (Fluss ×4 ≡ 0 mod 2 für SU(2)); die Kette `chain_seq` braucht aber dieselbe Größe auf jeder Skala.
+4. **Urteil H-T: CONFIRMED (0.85).** Exakt sind die Zentrumsinvarianz und die Lean-Notwendigkeit. Das Residuum ist die Identifikation der Gewichte mit Flusssektor-Grundzuständen (Standard, 't Hooft; EXTERN) und die Tunnelgröße (EXTERN).
+5. **Was das ist und was nicht.** Ein Satz in Notwendigkeitsrichtung: O-1 ⇒ endlichskalige Flusslücke. O-1 selbst wird dadurch nicht bewiesen. Es ist keine Umformulierung, sondern eine Ausschlussaussage: Jeder O-1-Beweis muss die Flusssektoren trennen, und der Toron-Mechanismus scheidet aus.
+   - Refuter inline: (a) Wird `lam` als Spektrum über alle Gauss-Gesetz-Zustände genommen? Ja, die Torus-Spur enthält alle e-Sektoren, weil Zentrumstransformationen keine Eichtransformationen sind. (b) Ist der Satz trivial? Er ist nur eine Lesart von `zperp_le`, inhaltlich aber neu: Die Schwelle ist quantitativ (9.1), und die U(1)-Kontrolle ist formalisiert. Urteil prototype → confirmed für die Lean-Aussage, research (0.7) für die physikalische Lesart.
+
+### D294 — Audit (Owner: „Das haben wir alles schon untersucht“) (2026-12-17)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+Der Owner-Befund trifft zu. Abgleich gegen den Ledger:
+
+| D294-Teil | Schon vorhanden | Neu |
+|---|---|---|
+| ~~Teil M: Torelon-Messung SU(2) β=2.3/2.4 + U(1)-Kontrolle~~ | YM-NATURE-SCAN-001 (2026-12-12, `solver/ym_nscan001`): Torelons SU(2) β=2.3/2.4/2.5, U(1) Coulomb + konfiniert; Athenodorou–Teper gelesen (M₀/√σ = 3.781) | nichts. Läufe abgebrochen (6/9 fertig, Werte deckungsgleich: aE(β=2.3, L=6/8) = 0.60/0.94, aE(β=2.4, L=8) = 0.39). [D294-R: Duplikat, „Ledger zuerst“ unvollständig ausgeführt — NATURE-SCAN beim Suchen nach „Monte/heatbath“ übersehen] |
+| Teil T.1 (Toron-Mechanismus trennt Flusssektoren nicht) | D141 §3 (kleine Box: fast entartete Fluss-/Toronzustände ⇒ D₄ bis 15 ln 2); Z. 1729 (Twist hilft nur in kleinen Boxen, Misumi) | nur die explizite Zentrumsinvarianz-Begründung (eine Zeile) |
+| Teil T.2 (O-1 ⇒ Flusslücke ℓE ≳ 9) | D141 §4 („A2 äquivalent zu Endlichvolumen-Lücke E·ℓ* ≳ 10 in allen Zentrumssektoren“), D178-4 (Maxwell, Hand) | Lean-Fassung `FluxNecessity.lean` (4 Sätze, Standardaxiome) als Lesart von `zperp_le`; formale U(1)-Kontrolle |
+| Schwelle | D141: ℓ*√σ = 3.31–3.35 bei ln(450/449) | bei der Lean-Schwelle 1/160: 3.14–3.17 (`threshold.rs`), Diagonalsektoren ohne Einfluss |
+
+**Urteil.** D294 liefert keinen Fortschritt auf O-1. Neu sind nur die Lean-Formalisierung einer bekannten Notwendigkeit und die Schwellen-Aktualisierung auf 1/160. Status O-1: OFFEN, unverändert.
+**DO-NOT-RE-ATTACK:** Torelon-/Flusssektor-Spektroskopie als „O-1-Test“ (NATURE-SCAN-001 + D294); Wurzelmoden-/Toron-Masse als O-1-Mechanismus (D141 §3 + D294 T.1).
