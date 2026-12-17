@@ -9348,3 +9348,45 @@ The unresolved step is the quantitative verification of D265's residual/spectral
 
 **Nebenbefund (discovery, nicht bearbeitet).** T143 Satz 25 (BEWIESEN von Hand) leitet aus derselben Momentenform 1 − P(Dy) ≤ ε²/(2(1−ε)²) her, also x' ≤ F(x). Das ist genau der Ein-Richtungs-Schritt `hstep` von `WeightedGrover.rectangular_chain_inputs`. Damit könnte auch (O-2) auf die Transferdarstellung zurückgehen.
 - Nächste Prüfung: Satz 25 in Lean als `one_direction_step` formalisieren, in `rectangular_chain_inputs` einsetzen und prüfen, ob `hsmall` (rectDefect ≤ 3/50) aus `chain` folgt.
+
+
+## D285 — O-2 aus der Transferdarstellung: T143 Satz 25 in Lean, hsmall sequentiell (2026-12-17)
+
+**Auftrag (Owner):** O-2 schließen. Satz 25 formalisieren (1 − p′ ≤ (1−p)²/(2p²) für abzählbare nichtnegative Gewichte), daraus d′ ≤ F(d) herleiten, hsmall sequentiell mit den Schranken aus `step_exact` (D/200, D/50, D/10) ableiten, alle vier Richtungen für dieselbe Wilson-Funktion Z belegen, GroverStep aus TheoremAChain entfernen. Physikalische Annahme und zertifizierte Implikation trennen.
+
+**Vorhersage (vor dem Lauf).**
+- Homogene Form: Für a ≥ 0 gilt 2((Σa²)² − Σa⁴) ≤ ((Σa)² − Σa²)². Endlich per Induktion (Hilfsaussage Σa² ≤ (Σa)²), abzählbar per Grenzwert der Partialsummen. Mit aₙ = μₙ^ℓ ist das genau Satz 25 (Prior 0.85, dass das in Lean ohne Zusatzannahmen geht).
+- d′ ≤ F(d) braucht nur 1 − (e^d − 1)²/2 > 0. Das gilt für 0 ≤ d ≤ 3/50.
+- hsmall: Es genügt D ≤ 1/160 auf der Ausgangsskala. Die vier Kleinheitsbedingungen folgen nacheinander (Prior 0.9). **Erwartete Schwierigkeit:** Der Einstieg D_j ≤ 1/160 auf Skala j kommt selbst erst aus der Kette, deshalb sind die Schritte bedingt; das braucht eine Variante von `chain` mit bedingten Schritten.
+- Quantorfalle: Die Transferdarstellung darf nur für Rechtecke mit positiven ganzzahligen Seiten verlangt werden. Für Seite 0 oder nicht-ganzzahlige Seiten wäre sie unerfüllbar und der Satz leer. Die Prüfung erfolgt durch die blinde Rücklesung.
+- Ausgangstabelle: alles kompiliert → GroverStep entfällt, offen bleiben O-1, O-4 und die Transferdarstellung (EXTERN). Teilerfolg → genau benennen, welcher Schritt fehlt; GroverStep bleibt.
+
+**Ergebnis.**
+- `TransferGap.lean` Teil B/C:
+  - `satz25_finset`, `satz25_tsum`: T143 Satz 25 in homogener, abzählbarer Form, ohne Paarsummen;
+  - `F_dom`, `one_direction_step`: d′ ≤ F(d);
+  - `side`, `dbl`, `IsTransferSpectrum`, `TransferRep`, `PosNatRect`;
+  - `spectral_defect`: d ≥ 0 und der Schritt;
+  - `rect_step_seq`: alle vier Richtungen, Kleinheit sequentiell über D/200, D/50, D/10; `hsmall` entfällt;
+  - `next_eq_at`;
+  - `chain_seq`: Kette mit bedingten Schritten;
+  - `uniform_gap_spectral`;
+  - `hypotheses_satisfiable` (Kontrolle gegen Leerheit).
+- `TheoremAChain.lean` Part IV: Die Hypothesen `GroverStep` und x-Folgen entfallen. Es bleiben `TransferRep` (angenommen), `R3entry` (O-1) und `Continuum` (O-4).
+- Lean-Kernel, Neubau aus leerem Verzeichnis: 5 Dateien, 42 `#print axioms`-Zeilen, alle [propext, Classical.choice, Quot.sound] (transitiv), 0 Fehler. Kein `axiom`, `sorry`, `native_decide`, `implemented_by` in den fünf Quellen.
+- Die Fehlversuche in diesem Lauf waren nur Taktikdetails: ein überflüssiges `ring`, `congr 1` schloss schon, `tsum_ite_eq`-Signatur.
+- Blinde Rücklesung (`formal/READBACK-D285.md`): Grover-Schritt, Kleinheit und Lückenkriterium sind hergeleitet, nicht angenommen. Dieselbe Funktion Z gilt für alle Boxen. Nicht leer. Die Wilson-Anbindung ist genau die angenommene Transferdarstellung.
+
+**Urteil.** Die Vorhersage ist bestätigt.
+- O-2 ist eliminiert, O-3 war schon eliminiert (D284).
+- Die Kette lautet jetzt (O-1) ∧ Transferdarstellung ⇒ gleichmäßige Lücke, und dann (O-4) ⇒ Theorem A.
+- Theorem A bleibt NICHT BEWIESEN.
+
+**Refuter (inline).**
+- *Neue Pflicht durch Umbenennung?* Nein. `TransferRep` ist T143 Satz 24 (BEWIESEN von Hand, Standard EXTERN) und war schon seit D284 Annahme. Es wurde eine offene Aussage entfernt und keine hinzugefügt.
+- *Versteckte Annahme?* Die Kleinheit ist jetzt hergeleitet. Die einzigen Zahlenannahmen sind der Einstieg ≤ 1/160 und a·L₀ ≤ ℓ₀.
+- *Gegenbeispielsuche:*
+  - Für Maxwell und kompaktes U(1) im Coulomb-Bereich (masselos) würde der Satz eine Lücke erzwingen. Also muss der Einstieg (O-1) dort scheitern, denn die Transferdarstellung gilt für kompaktes U(1) ebenfalls. Das passt zu `maxwell_excludes`.
+  - Damit trägt (O-1) jetzt **allein** die gesamte Unterscheidung zwischen gapped und masselos auf dem Gitter. Das ist kein Widerspruch, sondern macht (O-1) zur Kernaussage.
+- *Tragweite:* Die mathematischen Bausteine (Satz 24, Satz 25, D67.1) waren im Programm vorhanden. Neu sind die vollständige Formalisierung und der Nachweis, dass keine weitere Annahme gebraucht wird. Kein Fortschritt bei (O-1) oder (O-4).
+- *Urteil:* confirmed (Formalisierung/Reduktion). Konfidenz 0.94. Residuum: Satz 24 ist von Hand bewiesen, nicht in Lean; die Wilson-Normierung auf periodischen Boxen ist nicht formalisiert.

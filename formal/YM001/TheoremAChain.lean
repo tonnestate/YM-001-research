@@ -15,10 +15,11 @@ that nothing else is missing** for the quantitative lattice chain.
 * Part II — the two ways the stage-0 entry `D₀ + B_UV < 1/160` can be discharged:
   (M1′) via D265 on the effective measure, or the D271 budget route.
 * Part III — weighted Grover chain: entry ⇒ defect below `log(450/449)` after two doublings.
-* Part IV — `uniform_physical_gap` (D284): the former obligation O-3 (`GapCriterion`) is now a
-  theorem: entry + steps + transfer representation ⇒ physical gap `≥ log(32/15)/ℓ₀` at every
-  cutoff and every dyadic volume. `theoremA_conditional`: Theorem A from R3entry, GroverStep,
-  the transfer representation (EXTERN, standard) and Continuum.
+* Part IV — `uniform_physical_gap` (D284/D285): the former obligations O-3 (`GapCriterion`) and
+  O-2 (`GroverStep`) are theorems: entry + transfer representation ⇒ physical gap
+  `≥ log(32/15)/ℓ₀` at every cutoff and every dyadic volume. `theoremA_conditional`: Theorem A
+  from R3entry (O-1), the transfer representation (assumed physical input, EXTERN) and
+  Continuum (O-4).
 
 Nothing here is an `axiom` and nothing uses `sorry`. Every open obligation is a *hypothesis of a
 theorem*; physical objects that Mathlib cannot express (Wilson measure, transfer operator,
@@ -113,91 +114,54 @@ theorem entry_is_needed : ¬ ((75 : ℝ) ^ 3 * (1 / 100) ^ 4 < log (450 / 449)) 
   norm_num at h ⊢
   linarith
 
-/-! ## Part IV — uniform physical gap (O-3 eliminated, D284) and Theorem A -/
+/-! ## Part IV — uniform physical gap from entry + transfer representation (D284, D285)
 
-/-- **Uniform physical transfer gap.** `Θ` indexes the cutoff: lattice spacing `a θ`, entry box
-`L0 θ` with physical size `a θ · L0 θ ≤ ℓ₀` (this is where uniformity in `a` lives; it is a
-condition on the entry, O-1). `Z θ` is the Wilson log-partition function on rectangles,
-`lam θ j` the gauge-invariant spectrum of the direction-0 transfer matrix on the spatial torus
-`(2^j L0 θ)³`, and `Transfer` is the transfer representation at the boxes `A1 (2^j L0 θ)`
-(EXTERN, standard: T143 Satz 24; Lüscher 1977; Osterwalder–Seiler 1978). Conclusion: for every
-cutoff, every dyadic volume and every excited level, `λₖ ≤ λ₀·exp(−a·m*)`, `m* = log(32/15)/ℓ₀`,
-i.e. `E_k − E_0 ≥ m*` for `H = −a⁻¹ log T`. -/
+D284 eliminated O-3 (`GapCriterion`); D285 eliminates O-2 (`GroverStep`): every Grover step is
+derived from T143 Satz 25 (`TransferGap.satz25_tsum`, `one_direction_step`) with sequential
+smallness (`rect_step_seq`, `chain_seq`). Remaining inputs:
+* `TransferRep` — ASSUMED physical input (T143 Satz 24; EXTERN Lüscher 1977, Osterwalder–Seiler
+  1978): positive-transfer form of the fixed-coupling Wilson log-partition function `Z θ` on every
+  periodic box with positive integer sides, in every direction;
+* `R3entry` — O-1, on a box of physical size `a·L₀ ≤ ℓ₀`;
+* `Continuum` — O-4. -/
+
+/-- **Uniform physical transfer gap.** For every cutoff `θ`, every dyadic cube `A1(2^j L₀)` and
+every spectral representation `μ` of its direction-0 transfer matrix, every excited level obeys
+`μ_k ≤ μ₀·exp(−a·m*)` with `m* = log(32/15)/ℓ₀`. -/
 theorem uniform_physical_gap {Θ : Type*}
     (a : Θ → ℝ) (L0 : Θ → ℕ) (ℓ0 : ℝ) (ha : ∀ θ, 0 < a θ) (hL0 : ∀ θ, 0 < L0 θ)
     (hphys : ∀ θ, a θ * L0 θ ≤ ℓ0)
-    (x1 x2 x3 x4 : Θ → ℕ → ℝ)
-    (h1 : ∀ θ j, 0 ≤ x1 θ j) (h2 : ∀ θ j, 0 ≤ x2 θ j)
-    (h3 : ∀ θ j, 0 ≤ x3 θ j) (h4 : ∀ θ j, 0 ≤ x4 θ j)
-    (BUV : Θ → ℝ) (hBUV : ∀ θ, 0 ≤ BUV θ)
-    (R3entry : ∀ θ, wD (x1 θ) (x2 θ) (x3 θ) (x4 θ) 0 + BUV θ < 1 / 160)
-    (GroverStep : ∀ θ,
-      (∀ j, x1 θ (j+1) ≤ WeightedGrover.F (8 * x1 θ j + 4 * x2 θ j + 2 * x3 θ j + x4 θ j)) ∧
-      (∀ j, x2 θ (j+1) ≤ WeightedGrover.F (8 * x2 θ j + 4 * x3 θ j + 2 * x4 θ j + x1 θ (j+1))) ∧
-      (∀ j, x3 θ (j+1) ≤ WeightedGrover.F (8 * x3 θ j + 4 * x4 θ j + 2 * x1 θ (j+1) + x2 θ (j+1))) ∧
-      (∀ j, x4 θ (j+1) ≤ WeightedGrover.F (8 * x4 θ j + 4 * x1 θ (j+1) + 2 * x2 θ (j+1) + x3 θ (j+1))))
     (Z : Θ → WeightedGrover.Rect → ℝ)
-    (hx1 : ∀ θ j, x1 θ j = WeightedGrover.x1at (Z θ) ((2 : ℝ) ^ j * L0 θ))
-    (lam : Θ → ℕ → ℕ → ℝ) (c : Θ → ℕ → ℝ)
-    (Transfer : ∀ θ j, (∀ n, 0 ≤ lam θ j n) ∧ (∀ n, lam θ j n ≤ lam θ j 0) ∧ 0 < lam θ j 0 ∧
-      Summable (fun n => lam θ j n ^ (2 ^ j * L0 θ)) ∧
-      Summable (fun n => lam θ j n ^ (2 * (2 ^ j * L0 θ))) ∧
-      Z θ (WeightedGrover.A1 ((2 : ℝ) ^ j * L0 θ)) =
-        ((2 : ℝ) ^ j * L0 θ) * c θ j + log (∑' n, lam θ j n ^ (2 ^ j * L0 θ)) ∧
-      Z θ (WeightedGrover.doubleA (WeightedGrover.A1 ((2 : ℝ) ^ j * L0 θ))) =
-        2 * ((2 : ℝ) ^ j * L0 θ) * c θ j + log (∑' n, lam θ j n ^ (2 * (2 ^ j * L0 θ)))) :
-    ∀ θ j k, k ≠ 0 → lam θ j k ≤ lam θ j 0 * exp (-(a θ * (log (32 / 15) / ℓ0))) := by
-  intro θ j k hk
-  obtain ⟨s1, s2, s3, s4⟩ := GroverStep θ
-  have hd : ∀ i, x1 θ i = 2 * log (∑' n, lam θ i n ^ (2 ^ i * L0 θ))
-      - log (∑' n, lam θ i n ^ (2 * (2 ^ i * L0 θ))) := fun i => by
-    obtain ⟨-, -, -, -, -, hZ1, hZ2⟩ := Transfer θ i
-    rw [hx1]
-    exact TransferGap.defect_of_transfer _ _ _ _ _ hZ1 hZ2
-  have hr := TransferGap.dyadic_transfer_gap (x1 θ) (x2 θ) (x3 θ) (x4 θ)
-    (h1 θ) (h2 θ) (h3 θ) (h4 θ) s1 s2 s3 s4
-    (by have := R3entry θ; have := hBUV θ; unfold wD at *; linarith)
-    (L0 θ) (lam θ) (fun i => (Transfer θ i).1) (fun i => (Transfer θ i).2.1)
-    (fun i => (Transfer θ i).2.2.1) (fun i => (Transfer θ i).2.2.2.1)
-    (fun i => (Transfer θ i).2.2.2.2.1) hd j k hk
-  obtain ⟨hnn, -, hpos, -⟩ := Transfer θ j
+    (TransferRep : ∀ θ i R, TransferGap.PosNatRect R → TransferGap.TransferRep (Z θ) i R)
+    (BUV : Θ → ℝ) (hBUV : ∀ θ, 0 ≤ BUV θ)
+    (R3entry : ∀ θ, WeightedGrover.rectDefect (Z θ) (WeightedGrover.A1 (L0 θ : ℝ)) + BUV θ < 1 / 160) :
+    ∀ θ j (μ : ℕ → ℝ) ℓ c,
+      TransferGap.IsTransferSpectrum (Z θ) 0 (WeightedGrover.A1 ((2 ^ j * L0 θ : ℕ) : ℝ)) μ ℓ c →
+      ∀ k, k ≠ 0 → μ k ≤ μ 0 * exp (-(a θ * (log (32 / 15) / ℓ0))) := by
+  intro θ j μ ℓ c hspec k hk
+  have hr := TransferGap.uniform_gap_spectral (Z θ) (L0 θ) (hL0 θ) (TransferRep θ)
+    (by have := R3entry θ; have := hBUV θ; linarith) j μ ℓ c hspec k hk
+  obtain ⟨-, hnn, -, hpos, -⟩ := hspec
   have hg := TransferGap.physical_gap _ (a θ) ℓ0 (L0 θ) (hL0 θ) (ha θ) (hphys θ)
     (div_nonneg (hnn k) hpos.le) hr
   rw [div_le_iff₀ hpos] at hg
   linarith
 
-/-- **Theorem A, conditional (D284 form).** Open obligations: `R3entry` (with the physical-size
-quantifier `a·L0 ≤ ℓ₀`), `GroverStep`, and `Continuum`. `Transfer` is EXTERN (standard).
-The former `GapCriterion` (O-3) is no longer a hypothesis: `uniform_physical_gap` proves it.
-`Continuum` receives a concrete spectral statement, not an opaque proposition. -/
+/-- **Theorem A, conditional (D285 form).** Open: `R3entry` (O-1) and `Continuum` (O-4).
+Assumed physical input: `TransferRep`. No `GapCriterion` (D284) and no `GroverStep` (D285).
+`Continuum` receives a concrete spectral statement. -/
 theorem theoremA_conditional {Θ : Type*} (TheoremA : Prop)
     (a : Θ → ℝ) (L0 : Θ → ℕ) (ℓ0 : ℝ) (ha : ∀ θ, 0 < a θ) (hL0 : ∀ θ, 0 < L0 θ)
     (hphys : ∀ θ, a θ * L0 θ ≤ ℓ0)
-    (x1 x2 x3 x4 : Θ → ℕ → ℝ)
-    (h1 : ∀ θ j, 0 ≤ x1 θ j) (h2 : ∀ θ j, 0 ≤ x2 θ j)
-    (h3 : ∀ θ j, 0 ≤ x3 θ j) (h4 : ∀ θ j, 0 ≤ x4 θ j)
-    (BUV : Θ → ℝ) (hBUV : ∀ θ, 0 ≤ BUV θ)
-    (R3entry : ∀ θ, wD (x1 θ) (x2 θ) (x3 θ) (x4 θ) 0 + BUV θ < 1 / 160)
-    (GroverStep : ∀ θ,
-      (∀ j, x1 θ (j+1) ≤ WeightedGrover.F (8 * x1 θ j + 4 * x2 θ j + 2 * x3 θ j + x4 θ j)) ∧
-      (∀ j, x2 θ (j+1) ≤ WeightedGrover.F (8 * x2 θ j + 4 * x3 θ j + 2 * x4 θ j + x1 θ (j+1))) ∧
-      (∀ j, x3 θ (j+1) ≤ WeightedGrover.F (8 * x3 θ j + 4 * x4 θ j + 2 * x1 θ (j+1) + x2 θ (j+1))) ∧
-      (∀ j, x4 θ (j+1) ≤ WeightedGrover.F (8 * x4 θ j + 4 * x1 θ (j+1) + 2 * x2 θ (j+1) + x3 θ (j+1))))
     (Z : Θ → WeightedGrover.Rect → ℝ)
-    (hx1 : ∀ θ j, x1 θ j = WeightedGrover.x1at (Z θ) ((2 : ℝ) ^ j * L0 θ))
-    (lam : Θ → ℕ → ℕ → ℝ) (c : Θ → ℕ → ℝ)
-    (Transfer : ∀ θ j, (∀ n, 0 ≤ lam θ j n) ∧ (∀ n, lam θ j n ≤ lam θ j 0) ∧ 0 < lam θ j 0 ∧
-      Summable (fun n => lam θ j n ^ (2 ^ j * L0 θ)) ∧
-      Summable (fun n => lam θ j n ^ (2 * (2 ^ j * L0 θ))) ∧
-      Z θ (WeightedGrover.A1 ((2 : ℝ) ^ j * L0 θ)) =
-        ((2 : ℝ) ^ j * L0 θ) * c θ j + log (∑' n, lam θ j n ^ (2 ^ j * L0 θ)) ∧
-      Z θ (WeightedGrover.doubleA (WeightedGrover.A1 ((2 : ℝ) ^ j * L0 θ))) =
-        2 * ((2 : ℝ) ^ j * L0 θ) * c θ j + log (∑' n, lam θ j n ^ (2 * (2 ^ j * L0 θ))))
-    (Continuum : (∀ θ j k, k ≠ 0 →
-      lam θ j k ≤ lam θ j 0 * exp (-(a θ * (log (32 / 15) / ℓ0)))) → TheoremA) :
+    (TransferRep : ∀ θ i R, TransferGap.PosNatRect R → TransferGap.TransferRep (Z θ) i R)
+    (BUV : Θ → ℝ) (hBUV : ∀ θ, 0 ≤ BUV θ)
+    (R3entry : ∀ θ, WeightedGrover.rectDefect (Z θ) (WeightedGrover.A1 (L0 θ : ℝ)) + BUV θ < 1 / 160)
+    (Continuum : (∀ θ j (μ : ℕ → ℝ) ℓ c,
+      TransferGap.IsTransferSpectrum (Z θ) 0 (WeightedGrover.A1 ((2 ^ j * L0 θ : ℕ) : ℝ)) μ ℓ c →
+      ∀ k, k ≠ 0 → μ k ≤ μ 0 * exp (-(a θ * (log (32 / 15) / ℓ0)))) → TheoremA) :
     TheoremA :=
-  Continuum (uniform_physical_gap a L0 ℓ0 ha hL0 hphys x1 x2 x3 x4 h1 h2 h3 h4 BUV hBUV
-    R3entry GroverStep Z hx1 lam c Transfer)
+  Continuum (uniform_physical_gap a L0 ℓ0 ha hL0 hphys Z TransferRep BUV hBUV R3entry)
 
 end YM001.TheoremAChain
 

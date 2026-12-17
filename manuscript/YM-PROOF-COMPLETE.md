@@ -3,13 +3,14 @@
 - Research Author: Björn Tonn
 - AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
 - Formal Verification: Lean 4
-- Stand: 2026-12-17 (D283, D284). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`.
+- Stand: 2026-12-17 (D283, D284, D285). Lean: `formal/YM001/TheoremAChain.lean`, `formal/YM001/TransferGap.lean`.
 
 > **STATUS: THEOREM A IST NICHT BEWIESEN.**
 > Dieses Dokument enthält (1) alles, was in YM-001 tatsächlich bewiesen ist, mit Beweis,
 > (2) eine in Lean geprüfte Bedingungskette zu Theorem A und (3) die offenen Aussagen im Wortlaut.
-> **D284:** Die frühere offene Aussage (O-3) ist jetzt ein Lean-Satz (`uniform_physical_gap`).
-> Offen bleiben (O-1), (O-2), (O-4); dazu kommt die Transferdarstellung als EXTERN-Standardannahme.
+> **D284/D285:** Die früheren offenen Aussagen (O-3) und (O-2) sind jetzt Lean-Sätze (`uniform_physical_gap`).
+> Offen bleiben nur (O-1) und (O-4). Dazu kommt eine **angenommene physikalische Eingabe**: die Transferdarstellung der
+> Wilson-Zustandssumme (T143 Satz 24; EXTERN Lüscher 1977, Osterwalder–Seiler 1978). Sie ist in Lean Hypothese, nicht Satz.
 > Lean prüft, dass diese genügen. Lean prüft nicht, dass sie wahr sind.
 
 Status-Labels (Projektstandard): **BEWIESEN** (Lean ohne `sorry`/Zusatzaxiome oder nachvollzogene Herleitung),
@@ -34,8 +35,10 @@ Theorem A
             Route II (D-Serie, in Lean formalisiert):
               ⇐ uniform_physical_gap: E_k − E_0 ≥ log(32/15)/ℓ₀ für alle a, alle L_j = 2^j L₀   [BEWIESEN, Lean, D284]
                    ⇐ Transferdarstellung Z = ℓc + log Σλ^ℓ (positives T)  [EXTERN Standard; T143 Satz 24]
-                   ⇐ WeightedGrover.chain: 75 D_j ≤ (75 D₀)^{2^j}      [BEWIESEN, Lean]
-                        ⇐ (O-2) GroverStep: Schrittungleichungen je Skala   [D263; ZITAT 2611.07400]
+                   ⇐ chain_seq: 75 D_j ≤ (75 D₀)^{2^j}, D_j ≤ 1/160     [BEWIESEN, Lean, D285]
+                        ⇐ rect_step_seq: alle vier Richtungsschritte, Kleinheit sequentiell  [BEWIESEN, Lean, D285]
+                             ⇐ one_direction_step d′ ≤ F(d) ⇐ Satz 25 (satz25_tsum)  [BEWIESEN, Lean, D285]
+                             ⇐ Transferdarstellung (dieselbe Annahme wie oben)
                         ⇐ (O-1) R3entry: D₀ + B_UV < 1/160 auf Boxen der physikalischen Größe a·L₀ ≤ ℓ₀
                                ⇐ entry_M1   unter (M1′)(a)–(d)              [Implikation BEWIESEN, Lean]
                                ⇐ entry_D271 unter dem D271-Matching          [Implikation BEWIESEN, Lean]
@@ -43,7 +46,7 @@ Theorem A
 ```
 
 Route I und Route II sind zwei unabhängige Wege zur gleichmäßigen Gitterlücke. Beide enden an offenen Aussagen:
-Route I an (IR_Q) und (ρ_fib), Route II an (O-1) und (O-2). Die Kontinuumsstufe (O-4) brauchen beide.
+Route I an (IR_Q) und (ρ_fib), Route II nur noch an (O-1) (plus Transferdarstellung). Die Kontinuumsstufe (O-4) brauchen beide.
 Dieses Dokument formalisiert Route II, weil sie die zuletzt bearbeitete und quantitativ schärfste ist.
 
 ## 3. Was bewiesen ist
@@ -105,10 +108,13 @@ Nach zwei Schritten ist wD₂ ≤ 75³·wD₀⁴ ≤ 75·(75·(1/160)²)² < log
   Die Zweischrittschranke schließt also nicht ohne einen Einstieg dieser Größenordnung; die Schwelle 1/160 trägt Last. (Kein Notwendigkeitsbeweis, siehe Abschnitt 6.)
 - **Maxwell** (`maxwell_excludes`) scheitert korrekt; **U(1) bei starker Kopplung** besteht korrekt (siehe 3.1).
 
-### 3.5 Die Bedingungskette (BEWIESEN, Lean `theoremA_conditional`, Fassung D284)
+### 3.5 Die Bedingungskette (BEWIESEN, Lean `theoremA_conditional`, Fassung D285)
 
-Θ indiziert den Cutoff: Gitterabstand a(θ), Einstiegsbox L₀(θ) mit a(θ)·L₀(θ) ≤ ℓ₀.
-Gelten **für alle θ** (O-1), (O-2) und die Transferdarstellung, und gilt (O-4), dann gilt Theorem A.
+Θ indiziert den Cutoff: Gitterabstand a(θ), Einstiegsbox L₀(θ) mit a(θ)·L₀(θ) ≤ ℓ₀, Wilson-Funktion Z_θ
+(feste Kopplung, dieselbe Funktion auf allen Boxen und in allen Richtungen).
+Gilt **für alle θ** (O-1) und die Transferdarstellung auf allen periodischen Boxen mit positiven ganzzahligen Seiten,
+und gilt (O-4), dann gilt Theorem A. Es gibt keine Hypothese `GroverStep` und keine Hypothese `GapCriterion` mehr.
+*Fassung D284 (überholt):* ~~Gelten für alle θ (O-1), (O-2) und die Transferdarstellung …~~ [D285-R: (O-2) hergeleitet, 3.7.]
 (O-4) erhält als Prämisse die **konkrete** Spektralaussage aus 3.6, keine undurchsichtige Aussage.
 Nur `TheoremA` selbst ist in Lean undurchsichtig, weil Mathlib weder Wilson-Maß noch OS-Rekonstruktion kennt
 (`formal/OBLIGATIONS.md` F1–F3).
@@ -118,7 +124,8 @@ Nur `TheoremA` selbst ist in Lean undurchsichtig, weil Mathlib weder Wilson-Maß
 
 ### 3.6 O-3 aus der Kette: gleichmäßige Transferlücke (BEWIESEN unter Transferdarstellung; Lean `TransferGap`, D284)
 
-**Satz.** Es gelte für einen Cutoff a: (O-1) wD₀ ≤ 1/160 auf der Box L₀, (O-2) die Schrittungleichungen für alle j,
+**Satz.** Es gelte für einen Cutoff a: (O-1) wD₀ ≤ 1/160 auf der Box L₀, (O-2) die Schrittungleichungen für alle j
+(seit D285 selbst hergeleitet, 3.7),
 und die Transferdarstellung auf den Würfeln L_j⁴, L_j = 2^j L₀. Dann gilt für jede Skala j und jedes angeregte
 Niveau k ≠ 0 des eichinvarianten Transferoperators T_j auf dem räumlichen Torus L_j³:
 
@@ -148,7 +155,7 @@ Niveau k ≠ 0 des eichinvarianten Transferoperators T_j auf dem räumlichen Tor
   Volumina und der Limes L → ∞ sind nicht abgedeckt; der Übergang zur Theorie in unendlichem Volumen gehört zu (O-4)
   (B-COMPAT(ii)).
 - *Richtung:* Lean nutzt nur die Richtung 0 (Zeit) auf Würfeln. Wegen der hyperkubischen Symmetrie ist das keine
-  Einschränkung, und die übrigen Richtungen gehen nur über (O-2) in die Kette ein.
+  Einschränkung. Die übrigen Richtungen gehen über die Schritte (3.7) in die Kette ein.
 - *Kein Dimensionskriterium:* Weder die Schwelle log(450/449) noch ein 4D-Volumenkriterium (§12 (R3)) wird gebraucht.
   Die Volumenextensivität (D67.1, Produkt-Gegenbeispiel) wird durch die doppelt-exponentielle Abnahme von Dⱼ bei
   nur linearem Wachstum von L_j aufgefangen.
@@ -164,7 +171,51 @@ Niveau k ≠ 0 des eichinvarianten Transferoperators T_j auf dem räumlichen Tor
   `chain` auf allen Skalen (abzählbares Spektrum, Normierungskonstante, physikalischer Quantor).
   Damit war (O-3) in D283 als eigene offene Aussage **überzeichnet**.
 
-## 4. Die vier offenen Aussagen
+### 3.7 O-2 aus der Transferdarstellung: T143 Satz 25, Ein-Richtungs-Schritt, sequentielle Kleinheit (BEWIESEN unter Transferdarstellung; Lean `TransferGap`, D285)
+
+**Getrennt nach Status.**
+- *Angenommene physikalische Eingabe (Hypothese in Lean, EXTERN):* `TransferRep Z i R` für jede periodische Box R mit
+  positiven ganzzahligen Seiten und jede Richtung i. Es gibt ein Spektrum μ ≥ 0 (größter Wert zuerst, μ₀ > 0), die Seite
+  ℓ = R_i und eine Konstante c pro Zeitscheibe mit
+  Z(R) = ℓc + log Σμ^ℓ, Z(2_iR) = 2ℓc + log Σμ^{2ℓ}, Z(4_iR) = 4ℓc + log Σμ^{4ℓ} (dieselbe Funktion Z, dasselbe μ, weil
+  sich der Querschnitt beim Verdoppeln in Richtung i nicht ändert). Das ist der Inhalt von T143 Satz 24 (Transferpositivität
+  für jede kompakte Gruppe und jede Richtung; Lüscher 1977, Osterwalder–Seiler 1978).
+- *Zertifizierte spektrale Implikation (Lean, Standardaxiome):* alles Folgende.
+
+**Satz 25, abzählbar (`satz25_finset`, `satz25_tsum`).** Für a ≥ 0 mit summierbaren a, a², a⁴:
+2((Σa²)² − Σa⁴) ≤ ((Σa)² − Σa²)². Mit wₙ = aₙ/Σa, p = Σw², p′ = Σw⁴/p² ist das genau
+1 − p′ = 2Σ_{k<l}(w_kw_l)²/p² ≤ (1−p)²/(2p²).
+*Beweis.* Endlich per Induktion über die Indexmenge, mit der mitgeführten Hilfsaussage Σa² ≤ (Σa)².
+Beim Hinzufügen von x ≥ 0 wächst die linke Seite um 4x²B, die rechte um 4xA(A²−B) + 4x²A² ≥ 4x²B,
+wobei A = Σa und B = Σa² ≤ A². Abzählbar folgt es als Grenzwert der Partialsummen, weil die Ungleichung abgeschlossen ist.
+Diese homogene Form vermeidet Paarsummen und gilt für unnormierte Gewichte.
+
+**Ein-Richtungs-Schritt (`one_direction_step`, `F_dom`, `spectral_defect`).** Mit d = 2 log S₁ − log S₂ und
+d′ = 2 log S₂ − log S₄ (S_k = Σμ^{kℓ}) gilt e^{−d′} = S₄/S₂² ≥ 1 − (e^d − 1)²/2. Ist dieser Ausdruck positiv, was für
+0 ≤ d ≤ 3/50 zutrifft, so folgt d′ ≤ F(d). Außerdem ist d ≥ 0 (S₂ ≤ S₁²). Die Konstante c hebt sich exakt weg.
+
+**Sequentielle Kleinheit (`rect_step_seq`), ersetzt `hsmall`.** Auf einer Skala n genügt D = rectDefect(A1 n) ≤ 1/160:
+- s₁ = D ≤ 3/50, also x′₁ ≤ F(s₁) ≤ (3/5)D² ≤ D/200;
+- s₂ ≤ 2D + D/200 ≤ 3/50, also x′₂ ≤ (3/5)(2.01D)² ≤ D/50;
+- s₃ ≤ 4D + D/100 + D/50 ≤ 3/50, also x′₃ ≤ (3/5)(4.03D)² ≤ D/10;
+- s₄ ≤ 8.17D ≤ 3/50.
+
+Jede Vergleichsbox-Ungleichung u_i ≤ s_i stammt aus den vorhandenen Pfadidentitäten von `WeightedGrover`
+(`rectDefect_path*`, `s_geometry`, `next_is_doubled_comparison_box`), mit Nichtnegativität aus der Transferdarstellung.
+
+**Alle Skalen (`chain_seq`).** Der Einstieg auf Skala j kommt erst aus der Kette. Deshalb sind die Schritte bedingt:
+D_j ≤ 1/160 ⇒ (Schritte auf Skala j) ⇒ `step_exact` ⇒ D_{j+1} ≤ 75D_j² und D_{j+1} ≤ 1/160. Per Induktion gilt das für
+alle j, und `iterate` liefert 75D_j ≤ (75D₀)^{2^j}. Die Indexierung stimmt: x_i^{next}(n) = x_i(2n).
+
+**Lücke (`uniform_gap_spectral`).** Mit 3.6 folgt (μ_k/μ₀)^{L₀} ≤ 15/32 für jede Spektraldarstellung μ der
+Richtung-0-Transfermatrix am Würfel A1(2^j L₀).
+
+**Kontrolle gegen Leerheit (`hypotheses_satisfiable`, Lean).** Die triviale Theorie Z ≡ 0 mit μ = (1,0,0,…) erfüllt die
+Transferdarstellung auf allen positiven ganzzahligen Boxen in allen Richtungen und den Einstieg. Die Annahmen sind also
+gemeinsam erfüllbar, der Satz ist nicht leer. Zur Physik sagt diese Kontrolle nichts.
+Der Quantor über *positive ganzzahlige* Seiten ist nötig: Bei Seite 0 wäre Σμ⁰ nicht summierbar und die Hypothese unerfüllbar.
+
+## 4. Die offenen Aussagen (ursprünglich vier; seit D285 nur noch O-1 und O-4)
 
 ### (O-1) R3entry — Einstieg auf der physikalischen Trajektorie — OFFEN (trägt seit D284 die Gleichmäßigkeit in a)
 
@@ -186,11 +237,13 @@ die exakten Blockkerne und Referenzdichten im lokalen Korpus, und lokale Aktivit
 globale Dichteschranke (Refuter-Gegenbeispiel D271, Produktmaß). D266 (Röhrenaktivität, Entropiebarriere) und
 D267 (kein kleiner Parameter bei ḡ² = O(1)) schließen die naheliegenden Wege aus.
 
-### (O-2) GroverStep — Schrittungleichungen je Skala — BEDINGT/ZITAT
+### ~~(O-2) GroverStep — Schrittungleichungen je Skala — BEDINGT/ZITAT~~ [D285-R: ELIMINIERT, siehe 3.7]
 
 **Aussage.** Für jedes θ und jedes j gelten x_i(j+1) ≤ F(…) in der gewichteten Reihenfolge von §3.2.
-**Stand.** D263 leitet sie aus der Grover-Quadrierung ab (ZITAT arXiv 2611.07400). Ihre Anwendbarkeit auf die
-physikalische Trajektorie gleichmäßig in a und L ist nicht separat bewiesen.
+~~**Stand.** D263 leitet sie aus der Grover-Quadrierung ab (ZITAT arXiv 2611.07400). Ihre Anwendbarkeit auf die
+physikalische Trajektorie gleichmäßig in a und L ist nicht separat bewiesen.~~ [D285-R: Die Schritte folgen auf jeder Skala
+und für jeden Cutoff aus der Transferdarstellung und dem Einstieg (O-1), siehe 3.7. Grover wird nicht mehr zitiert,
+sondern ist durch T143 Satz 25 in Lean ersetzt.]
 
 ### ~~(O-3) GapCriterion — vom kleinen Defekt zur gleichmäßigen Lücke — OFFEN in d = 4~~ [D284-R: ELIMINIERT, siehe 3.6]
 
@@ -259,6 +312,24 @@ Volltext: `formal/READBACK-TransferGap.md`. Der Auditor sah nur den kommentarfre
 
 Ergebnis: keine Abweichung von der Absicht.
 
+### 6.3 Rücklesung D285 (Satz 25, `rect_step_seq`, `chain_seq`, D285-Fassung der Kette)
+
+Volltext: `formal/READBACK-D285.md` (blind, nur kommentarfreier Code).
+- In `uniform_physical_gap` steht keine Hypothese mit Grover-Schritt x′ ≤ F(…), keine Kleinheit ≤ 3/50 außerhalb des
+  Einstiegs und kein Lückenkriterium; alle drei sind hergeleitet. Es bleiben die Hypothesen a > 0, L₀ > 0, a·L₀ ≤ ℓ₀,
+  `TransferRep` und der Einstieg.
+- Es ist dieselbe Funktion Z je θ für alle Boxen und Richtungen (feste Kopplung). Der Bezug von Z zur Wilson-Wirkung ist
+  **nicht** formalisiert; er ist genau die angenommene Transferdarstellung.
+- Das Spektrum μ darf je Box verschieden gewählt werden. Das ist eine *schwächere* Annahme als „ein Transferoperator je
+  Querschnitt“, der Satz ist damit eher stärker. Verlangt wird die Darstellung auf allen positiven ganzzahligen Boxen,
+  mehr als je Skala gebraucht wird; physikalisch deckt T143 Satz 24 das ab.
+- Die Schlussfolgerung gilt für jede Darstellung μ und ist nicht leer, weil `TransferRep` mindestens eine liefert.
+- `hypotheses_satisfiable` ist nur das entartete Beispiel Z ≡ 0. Ein nichttriviales Beispiel mit echter Lücke hat der
+  Auditor von Hand angegeben, ich habe es nachgeprüft: Z(R) = log(1 + q^{abcd}), 0 < q < 1, also ein Zwei-Niveau-System
+  mit μ = (1, q^{Querschnitt}). Es erfüllt die Darstellung, für kleines q auch den Einstieg. Dieses Beispiel ist nicht in Lean.
+- `satz25_tsum` (Grenzwert) und die Arithmetik in `rect_step_seq` sind nach Auditor korrekt.
+- `theoremA_conditional` bleibt Modus ponens; der gesamte Inhalt von Theorem A über das Gitter hinaus liegt in (O-4).
+
 ## 7. Reproduzieren
 
 ```bash
@@ -276,8 +347,9 @@ Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`/opt/lean-mathlib`). Datum: 2026-12-17
 ## 8. Zusammenfassung
 
 - **Bewiesen:** Satz C (Gitter, starke Kopplung, BEDINGT auf KP/Jensen/Hoeffding), die gewichtete Grover-Kette, beide
-  Einstiegsimplikationen, die gleichmäßige Transferlücke aus Kette und Reinheit (3.6, BEDINGT auf die
-  Standard-Transferdarstellung) und die Bedingungskette in Lean.
-- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe, (O-2) Schrittungleichungen (ZITAT), (O-4) Kontinuumsübertragung.
-  ~~(O-3) 4D-Volumenkriterium~~ [D284-R: eliminiert].
+  Einstiegsimplikationen, die Grover-Schritte aus Satz 25 (3.7) und die gleichmäßige Transferlücke (3.6).
+  Die beiden letzten sind BEDINGT auf die Standard-Transferdarstellung. Dazu kommt die Bedingungskette in Lean.
+- **Angenommene physikalische Eingabe:** Transferdarstellung der Wilson-Zustandssumme (T143 Satz 24, EXTERN).
+- **Offen:** (O-1) Einstieg auf Boxen fester physikalischer Größe, (O-4) Kontinuumsübertragung.
+  ~~(O-3) 4D-Volumenkriterium~~ [D284-R: eliminiert]. ~~(O-2) Schrittungleichungen (ZITAT)~~ [D285-R: eliminiert].
 - **Theorem A: NICHT BEWIESEN.**
