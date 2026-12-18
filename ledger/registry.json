@@ -11663,8 +11663,8 @@
       "id": "D303-RGHIST",
       "type": "theorem",
       "status": "BEWIESEN",
-      "label": "OpenAI-Historie: jede Stufe β>1/2 (D265 unanschließbar); exakte Stufe-0-Identifikation mit B_UV=0",
-      "statement": "Aus Conv.band und Fits.delayed folgt β_{N,p,m} > 1/2 an jeder Stufe; D265-SC (β ≤ 4.3e-4) gilt an keiner Stufe (Lean D265_inapplicable). partition_eq für zwei Historien mit gemeinsamer nackter Kopplung ergibt D₄^W = Stufe-0-Defekt der vollständigen Dichten exakt (Lean exact_entry_of_histories, B_UV=0). Vierkomponentenvergleich (H-W) ist nicht zertifiziert und für O-1 nicht entscheidend. Lücke bleibt D255-R3X. Begriffsklärung O-1 vs. (O1)/D204-O1/OBL-JOINT-O1.",
+      "label": "OpenAI-Historie: jede Stufe β>1/2 (D265 nicht direkt anwendbar); Identität unter vorausgesetzten Gleichheiten",
+      "statement": "Aus Conv.band und Fits.delayed folgt β_{N,p,m} > 1/2 an jeder Stufe; D265-SC (β ≤ 4.3e-4) gilt an keiner Stufe (Lean D265_inapplicable). partition_eq für zwei Historien mit gemeinsamer nackter Kopplung ergibt D₄^W = Stufe-0-Defekt der vollständigen Dichten exakt (Lean exact_entry_of_histories, B_UV=0). Vierkomponentenvergleich (H-W) ist nicht zertifiziert und für O-1 nicht entscheidend. Lücke bleibt D255-R3X. Begriffsklärung O-1 vs. (O1)/D204-O1/OBL-JOINT-O1. [D304-R: nur direkte Anwendung ausgeschlossen; Übertragung über Referenzvergleich nicht ausgeschlossen; Existenz der Historien nicht zertifiziert.]",
       "deps": [
         "D265-SC",
         "D248-UV",
@@ -11675,6 +11675,22 @@
         "D206-O1"
       ],
       "file": "formal/YM001/RGHistoryEntry.lean"
+    },
+    {
+      "id": "D304-REFTRANSFER",
+      "type": "theorem",
+      "status": "BEWIESEN",
+      "label": "Referenzvergleich mit gemeinsamem Skalar ⇔ Zielübertragung; D271-Anpassung bei Maxwell falsch",
+      "statement": "Lean: 16a_L−a_{2L} = D₄^W−D₄^ref für jedes c; |D₄^W−D₄^ref| ≤ 17 max|a_r|; c=A_L/|L| realisiert a_L=0. Maxwell (D₄≥0.02192) mit D₄^ref≤27/16384 erzwingt Toleranz >1/12000. Implikation {D248, H-W, D154, D141, exakte Identität} ⇒ D271-Anpassung falsch (gruppenblinde Prämissen gelten bei Maxwell; Rest betrifft nur ΣΔ_m). Fehlend: nichtabelsche Schranke an D₄^(0) relativ zur Referenz = (M1′)/D255-R3X.",
+      "deps": [
+        "D303-RGHIST",
+        "D265-SC",
+        "D248-UV",
+        "D149-R1",
+        "D252-R3",
+        "D255-R3X"
+      ],
+      "file": "formal/YM001/ReferenceTransfer.lean"
     }
   ]
 }

@@ -10280,13 +10280,13 @@ Kein neuer Ledger-Knoten. O-1 OFFEN. Die einzige offene Abschätzung bleibt D255
 - An jeder Stufe m ≤ N gilt `Conv.band`: β_{N,p,m} ≥ β̂_m/2. Außerdem gilt `Fits.delayed`: β̂_m > 1. Also ist β_{N,p,m} > 1/2 an jeder Stufe, einschließlich der nackten Stufe N.
 - Die Normierung stimmt mit D265 überein: Gewicht exp(−β Σ(1 − Re tr U/N)), `MatrixGroup.lean:112`, gegenüber e^{(β/N)Re tr U} in D265.
 - D265-SC verlangt β ≤ 4.3·10⁻⁴ (`D265_inapplicable`). Die KP-Scheibe D36/D37 verlangt |β| < 0.0163.
-- ⇒ D265 lässt sich an **keine** Stufe einer `Selected`-Historie anschließen. Die Kette bricht zwischen D252 und D265, unabhängig von jedem Volumenvergleich. Mit `Bar` (D291) ist sogar β̄ ≳ 10⁶.
+- ⇒ D265 lässt sich an **keiner** Stufe einer `Selected`-Historie ~~anschließen~~ [D304-R: *direkt anwenden*]. ~~Die Kette bricht zwischen D252 und D265, unabhängig von jedem Volumenvergleich.~~ [D304-R: nicht gezeigt; eine Übertragung über einen kontrollierten Referenzvergleich ist durch Befund 1 nicht ausgeschlossen, siehe D304.] Mit `Bar` (D291) ist sogar β̄ ≳ 10⁶.
 
 **Befund 2 (BEWIESEN, Lean `exact_entry_of_histories`; Inhalt bekannt aus D141 §1/D156): Die Identifikation ist exakt, B_UV = 0.**
 - Es gibt zwei Historien zu den Perioden p und q (Seite verdoppelt) mit gemeinsamer nackter Kopplung. Ihr Ziel auf Stufe 0 ist β̄ bzw. b_q (Schießparameter D154/D206; Existenz über `SelectedAt b`, `Extension/UV/Initial.lean:23`, EXTERN).
 - Für diese Historien gibt `partition_eq` exakt: D₄^W(ℓ₀) = 16 log ∫R_p^{(0)} − log ∫R_q^{(0)}.
 - Für diese Identität braucht es keinen Vergleich von v, P, A und G. Der Vergleich (H-W bzw. D248) wird nur nötig, wenn man die Dichten auf Stufe 0 durch ein periodenunabhängiges Referenzmodell ersetzt (D149 h₀, D271 G_r).
-- Eine einzige `Selected`-Historie genügt nicht: `reaches` setzt β_{N,p,0} = β̄ für jedes p, also gilt im Allgemeinen β_{N,p,N} ≠ β_{N,q,N}. Dann enthält D₄ eine extensive Kopplungsverschiebung (D204-DIVERGE).
+- ~~Eine einzige `Selected`-Historie genügt nicht:~~ [D304-R: nicht bewiesen; `reaches` erzwingt keine verschiedenen nackten Kopplungen. `exact_entry_of_histories` ist eine algebraische Identität unter zwei vorausgesetzten Gleichheiten; die Existenz geeigneter Historien ist nicht zertifiziert.] `reaches` setzt β_{N,p,0} = β̄ für jedes p, also gilt im Allgemeinen β_{N,p,N} ≠ β_{N,q,N}. Dann enthält D₄ eine extensive Kopplungsverschiebung (D204-DIVERGE).
 
 **Befund 3 (Bestätigung der Owner-Lücke, Ledger): der Vierkomponentenvergleich ist nicht zertifiziert.**
 - H-W (T145) ist genau dieser Vergleich. Stand T146 §12/§15 je Bestandteil:
@@ -10320,10 +10320,72 @@ Kein neuer Ledger-Knoten. O-1 OFFEN. Die einzige offene Abschätzung bleibt D255
 
 **Urteil.**
 - (a) CONFIRMED (0.9; direkt an Quellzeilen).
-- (b) CONFIRMED (0.85). Residuum: Existenz der Historien mit Ziel b_q ist EXTERN (`SelectedAt`); die Werte von β̄ hängen an `Bar` (D291).
+- (b) ~~CONFIRMED (0.85).~~ [D304-R: nur für die direkte Anwendung; als Aussage über die Kette INCONCLUSIVE, geklärt in D304.] Residuum: Existenz der Historien mit Ziel b_q ist EXTERN (`SelectedAt`); die Werte von β̄ hängen an `Bar` (D291).
 - Lean: `RGHistoryEntry.lean` exit 0, 2 Axiomzeilen (Standard).
 - O-1 OFFEN. Theorem A NICHT BEWIESEN.
 
 **DO-NOT-RE-ATTACK:**
-- D265 bzw. Starkkopplungszertifikate auf einer Stufe einer `Selected`-Historie (β > 1/2 an jeder Stufe);
+- D265 bzw. Starkkopplungszertifikate *direkt* auf einer Stufe einer `Selected`-Historie (β > 1/2 an jeder Stufe) [D304-R: Präzisierung „direkt“];
 - ein Vierkomponenten-Volumenvergleich als Weg zu O-1. Er gibt nur B_UV, und B_UV = 0 ist mit exakten Dichten ohnehin erreichbar.
+
+## D304 — Übertragung von D265 über einen Referenzvergleich: Rekonstruktion des Wilson-Eintritts mit vollständigen Dichten (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Owner-Korrekturen an D303 (übernommen, D304-R oben).**
+1. D303 schließt nur die *direkte* Anwendung von D265 auf eine RG-Stufe aus. Die Übertragung über einen kontrollierten Referenzvergleich schließt es nicht aus.
+2. Nicht bewiesen ist, dass eine gemeinsame Historie unmöglich ist. `exact_entry_of_histories` ist Algebra unter vorausgesetzten Gleichheiten; die Existenz geeigneter Historien ist nicht zertifiziert.
+
+**Auftrag.** Die Vergleichsargumente D248–D252–D271 sollen zusammen mit H-W (T145/T146), D141, D156 und D204 gelesen werden, mit vollständigen Dichten und derselben nackten Wilson-Kopplung. Ziel ist der fehlende quantitative Vergleich für R3entry oder die genaue Implikation, die versagt. Keine Wiederholung von Budget-Arithmetik, Positivität, Kartenidentitäten oder Spektralrekursion.
+
+**Vorhersage.** Der Vergleich ist nicht schwächer als das Ziel. Die vorhandenen Vergleichssätze kontrollieren nur Stufen- bzw. Periodendifferenzen, nicht den Quotienten auf Stufe 0 (Prior 0.75).
+
+**Rekonstruierter Vergleich (D271, Quelle Log Z. 9207 ff.).**
+- Gegeben sind die tatsächlichen geblockten Dichten F_r und die Referenz G_r = e^{c r⁴}W_r mit *einem* gemeinsamen Skalar c, auf den Boxen r ∈ {L, 2L}.
+- Anpassung: ε_r = ∫|F_r − G_r|/∫G_r. Hinreichend dafür ist die χ²-Form ≤ 1/144000000.
+- Zuteilung: D265 27/16384, D248 1/320, Anpassung 16/12000 + 1/11999.
+- Mit vollständigen Dichten und Massenerhaltung der Blockabbildungen (`partition_eq` bzw. (5.7), D156 Pkt. 2) gilt ∫F_r = Z_W(r) bei der nackten Kopplung. Also D₄^F = D₄^W (Ziel).
+- Schreibe A_r = log ∫F_r − log ∫W_r und a_r = A_r − c|r|. Die Anpassung ε_r erzwingt |∫F_r/∫G_r − 1| ≤ ε_r, also |a_r| ≤ −log(1 − ε_r).
+
+**Satz D304 (BEWIESEN, Lean `ReferenceTransfer.lean`, exit 0, 3 Axiomzeilen, Standard).**
+1. `defect_difference`: 16a_L − a_{2L} = 16A_L − A_{2L} = D₄^W − D₄^{ref}, für *jedes* c. Der gemeinsame Skalar fällt exakt heraus (vgl. D141 §1).
+2. `transfer_of_matching`: Aus |a_L|, |a_{2L}| ≤ e folgt |D₄^W − D₄^{ref}| ≤ 17e. Das ist die gültige Richtung, genau die D271-Zuteilung.
+3. `matching_forces_target`: Für jedes c gilt |D₄^W − D₄^{ref}| ≤ 17·max(|a_L|, |a_{2L}|).
+4. `scalar_realises`: Umgekehrt liefert c = A_L/|L| genau a_L = 0 und a_{2L} = −(D₄^W − D₄^{ref}).
+   - ⇒ Der Normierungsanteil jeder Anpassung mit gemeinsamem Skalar ist *äquivalent* zur Zielübertragung |D₄^W − D₄^{ref}| ≲ 17e.
+   - Mit D₄^{ref} ≤ 27/16384 (D265) ist die Anpassung damit R3entry mit verschobener Konstante. Sie ist keine schwächere Eingabe.
+   - Der Gestaltanteil (Abstand der normierten Maße) kommt nur zusätzlich hinzu.
+5. `maxwell_matching_fails`: Gilt D₄^F ≥ 0.02192 (freies Maxwell, D263-CTRL, `RelEntropy.maxwell_excludes`) und D₄^{ref} ≤ 27/16384, dann hat jede Anpassungstoleranz e > 1/12000.
+
+**Gegenprobe: welche Vergleichssätze sind mit dem Versagen der Anpassung verträglich?**
+- Exakte Massenerhaltung bzw. Identität (`partition_eq`, (5.7)): gilt für jede Blockabbildung, auch für Maxwell (Villain-Photonsektor exakt Gauß, Log Z. 5008).
+- Skalarauslöschung (D141 §1, D304 Pkt. 1): algebraisch, gruppenblind.
+- Gauß-Wrap-Lokalität (T146 S37, BEWIESEN) und log-det (S39/S39′): Für jeden Blockschritt sind die Fluktuationskovarianzen lokal. Die Masselosigkeit tritt erst im Stufe-0-Modell auf (T146: „block step Δ per site 5e-14 … vs massless power law“). Also ΣΔ_m klein, auch bei Maxwell.
+- Gemeinsame nackte Kopplung (D154/D206): Schießargument, für Maxwell trivial.
+- Damit gelten bei Maxwell alle gruppenblinden Vergleichssätze, und die D271-Anpassung ist dort nach Pkt. 5 falsch.
+- Die nichtabelschen Teile von H-W (Gas S42 modulo KP, Auslesungen über (G-iter), β-Lipschitz (S)) und D248/D251 sind Aussagen über Stufendifferenzen Δ_m. In der exakten Zerlegung D₄^W = ΣΔ_m + D₄^{(0)} (D149-R1, D157) beschränken sie nur ΣΔ_m. Über den Stufe-0-Quotienten Q₄ = I_q/I_p^{16} (D156) macht keiner von ihnen eine Aussage.
+- D204: nur die Majorante divergiert bei gemeinsamem Endpunkt; das betrifft ΣΔ_m. D252: exakte Stufe-0-Formulierung, R3 OFFEN.
+
+**Genau versagende Implikation.**
+
+  {D248/D251 (ΣΔ_m ≤ B_UV), H-W (S37, S39, S42), D154/D206, D141 §1, exakte Identität} ⇒ D271-Anpassung (|a_r| ≤ ~1/12000 für ein c)
+
+ist **falsch als Implikation**:
+- Ihre gruppenblinden Prämissen gelten im Maxwell-Modell, ihre Konklusion dort nicht (Lean).
+- Die übrigen Prämissen betreffen nur ΣΔ_m.
+- Die Konklusion ist nach Pkt. 3–4 gleichwertig mit |D₄^{(0)} + ΣΔ_m − D₄^{ref}| ≤ 17e, also mit einer Schranke an den Stufe-0-Quotienten.
+
+Die fehlende Eingabe ist daher nicht ein weiterer Vergleich zwischen Volumina oder Stufen. Gebraucht wird eine nichtabelsch-dynamische Schranke an D₄^{(0)} relativ zur Referenz. Inhaltlich heißt das: Die geblockte Dichte auf der Anpassungsskala ist eine KP-kleine Störung der Starkkopplungsreferenz. Das ist (M1′)(a)–(c) bzw. D255-R3X.
+
+**Einordnung (keine Widerlegung der Strategie).**
+- Die Kette entry_D271 ist gültig: hmatch ⇒ R3entry, über Pkt. 2.
+- Offen ist genau hmatch. Nach Pkt. 3–4 ist hmatch zur Zielaussage gleichwertig, bis auf den Faktor 17 und die D265-Zahl.
+- Ein Referenzvergleich kann O-1 nur liefern, wenn er F/G *direkt* kontrolliert, etwa durch eine relative Clusterentwicklung. Dann beweist er das Ziel selbst. Kein vorhandener Satz liefert das.
+
+**Urteil.** Vorhersage CONFIRMED.
+- Konfidenz 0.85. Herleitung: Pkt. 1–5 sind in Lean bewiesen (LR ≫ 10). Abzug für die Zuordnung „nichtabelsche H-W-Teile betreffen nur ΣΔ_m“. Sie stützt sich auf die Ledger-Zerlegung D149-R1/D157 (BEDINGT, EXTERN-Manuskript) und ist nicht formal.
+- Kein Zertifikat, das das Ziel annimmt. O-1 OFFEN. Theorem A NICHT BEWIESEN.
+
+**DO-NOT-RE-ATTACK:** die D271-Anpassung aus UV-, Perioden- oder Skalarvergleichen ableiten (Lean `maxwell_matching_fails`, `matching_forces_target`).
