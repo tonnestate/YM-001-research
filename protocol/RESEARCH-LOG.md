@@ -10239,3 +10239,25 @@ Die einzige offene Abschätzung ist in allen Fällen D255-R3X: a-gleichmäßige 
 Ein nicht ausgeschlossener, mathematisch begründeter nächster Schritt innerhalb dieser Schwerpunkte ist im Korpus nicht vorhanden. O-1 OFFEN; O-2/O-3 unberührt.
 
 **DO-NOT-RE-ATTACK:** Grenzflächen- bzw. Casimir-Energie ΔE₀ und V als Eintrittsquelle (D301).
+
+### D302 — Durchlauf ohne neuen Ansatz (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Vorhersage.** Ein weiterer Durchlauf über die Owner-Schwerpunkte findet keinen Ansatz, der nicht schon ausgeschlossen ist. Prior 0.8.
+
+**Geprüft.** Jeder Kandidat wurde gegen das Ledger und den Vorfilter D174/D79 §16 gehalten: Ein Mechanismus muss für SU(2), SU(3) und G₂ bestehen und für Maxwell und 5D versagen.
+
+| Kandidat | Ergebnis | Fundstelle |
+|---|---|---|
+| Kleinvolumen bzw. Seitenverhältnis (Eintritt in der perturbativen Box) | ℓΔ ~ g^{2/3} → 0, daher muss ℓ* außerhalb des kontrollierten Bereichs liegen | Z. 2233, D116–D119, D149 |
+| Log-Konvexität der Wärmespur in t | gruppenblind, besteht Maxwell, scheitert am Vorfilter | — |
+| Minorisierung bzw. Doeblin-Bedingung für den Wilson-Transferkern | Konstante ~ e^{−β·#Links} | Z. 1235 |
+| Korrelationsungleichungen (Ginibre/FKG) | nichtabelsche Vorzeichenstruktur widerlegt V9; FKG für SU(2)-Gittereichtheorie OFFEN | Z. 3970, T197 §6 |
+| Endliche zertifizierte D₄-Rechnung bei einem festen β | gleichmäßig in a nur über die Stufe-0-Übergabe; das ist D255-R3X | D255, D248 |
+
+**Urteil.** CONFIRMED (Konfidenz 0.85). Abzug, weil der Vorfilter nur gegen die im Ledger vorhandenen Ansätze geprüft wurde. Ungesucht ist eine nach 2026-06 erschienene Literatur.
+
+Kein neuer Ledger-Knoten. O-1 OFFEN. Die einzige offene Abschätzung bleibt D255-R3X.
