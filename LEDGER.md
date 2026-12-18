@@ -48,8 +48,8 @@ Lean-VERIFIED heißt immer: Die **Implikation** ist geprüft, nicht die Wahrheit
 | R16 | Gleichmäßige Lücke und summierbare Thermik erzwingen keine Konvergenz | VERIFIED | | `formal/YM001/Recombination.lean` (`marked_not_from_gap`) | Lean-Kernel |
 | R17 | Lemma 5.3 für unbeschränkte Felder der Konstruktion (Rate m_*/2), in der in Lean benutzten Form `hL53`. Präzisiert 2026-12-18: (i) auf jedem festen Gitter (F beschränkte Funktion der Linkvariablen, ‖F‖ ~ a^{−k}; Transfermatrix ≥ 0, spurklasse) gelten (a)–(d); (ii) die Form `hL53` braucht zusätzlich eine in N und p gleichmäßige Schranke B(F,t) für C_L und Z_L·M_{4,L} | CONDITIONAL(X1) | R4, R1, X1 | `protocol/second-checks/2026-12-18_R17_lemma53_codex.md`, `manuscript/YM-FINAL-PROOF.md` Z. 117–140, `formal/YM001/TheoremAChain.lean` Z. 165–166, 193–197 | Zweitprüfung: Codex (read-only), 2026-12-18. Rechenschritte (a)–(d): prototype 0.94, gültig unter Spur- und Bereichsannahmen. Diese sind auf festem Gitter erfüllt (F beschränkt, RECON-D20); Quellabgleich 2026-12-18, Konfidenz 0.85. Gleichmäßiges B ist in Lean Hypothese („the moment bound is what `Converges` gives“, also X1). Codex-„kill“ betrifft nur die Manuskriptfassung „PROVED für unbeschränktes F“ ohne benannte Annahmen |
 | R18 | (R1)∧(R2) vom 10.12. ⇒ volumengleichmäßige Lücke | NEGATIVE | | `formal/YM001/FinalChain.lean` (`cex_R1`, `cex_R2`), `manuscript/YM-FINAL-PROOF.md` §12 | Owner-Gegenbeispiel, Lean |
-| R19 | RECON-D17: Vakuumnorm und Clustering im iterierten Limes für t ≥ t₀ | CONDITIONAL(T1, X1) | T1, X1 | `manuscript/YM-FINAL-PROOF.md` (Addendum RECON D16–D19) | Refuter 0.80 |
-| R20 | RECON-D19: Phasenkollaps, eine Phase, Spektrum ⊆ {0} ∪ [μ,∞), Wightman-Lücke ≥ μ. Kern (stetiges A mit ∫A² = (∫A)² auf kompaktem Raum mit vollem Träger ist konstant) in Lean | CONDITIONAL(T1, X1, R19) | R19, R21, R22, X1 | `formal/YM001/PhaseCollapse.lean` (`collapse`, RECON-LEAN-PC, Build PASS 2026-12-17), `manuscript/YM-FINAL-PROOF.md` (RECON-D19, Addendum D20–D22) | Lean-Kernel für den Kern; Refuter 0.60 (2026-12-11) betraf den Stand vor (B-ch)/(E1-tok)-Schluss |
+| R19 | RECON-D17: Vakuumnorm und Clustering im iterierten Limes für t ≥ t₀ | CONDITIONAL(T1, X1) | T1, X1 | `manuscript/YM-FINAL-PROOF.md` (Addendum RECON D16–D19) | Refuter 0.80. Zweitprüfung Codex 2026-12-18: research 0.90 (Darstellungslücken, s. Log); von Hand geschlossen, Schließungen nicht erneut unabhängig geprüft. Datei `protocol/second-checks/2026-12-18_R19_codex.md` |
+| R20 | RECON-D19: Phasenkollaps, eine Phase, Spektrum ⊆ {0} ∪ [μ,∞), Wightman-Lücke ≥ μ. Kern (stetiges A mit ∫A² = (∫A)² auf kompaktem Raum mit vollem Träger ist konstant) in Lean | CONDITIONAL(T1, X1, R19) | R19, R21, R22, X1 | `formal/YM001/PhaseCollapse.lean` (`collapse`, RECON-LEAN-PC, Build PASS 2026-12-17), `manuscript/YM-FINAL-PROOF.md` (RECON-D19, Addendum D20–D22) | Lean-Kernel für den Kern; Refuter 0.60 (2026-12-11) betraf den Stand vor (B-ch)/(E1-tok)-Schluss. Zweitprüfung Codex 2026-12-18: prototype 0.78 (Darstellungslücken, s. Log); von Hand geschlossen, Schließungen nicht erneut unabhängig geprüft. Datei `protocol/second-checks/2026-12-18_R20_codex.md` |
 | R21 | RECON-D22 (E1-tok): Tokenabschluss unter Spiegelung und Konjugation: Quell-Lemmata reality/oriented/real_eval/token_adjoint + G_{θ̄F} = G* | VERIFIED | R1 | `REGISTER.md` (RECON-D22-E1TOK BEWIESEN), `manuscript/YM-FINAL-PROOF.md` Z. 351, `protocol/RESEARCH-LOG.md` (D295: „der Punkt war BEWIESEN in D22“) | D22-Reparatur 2026-12-11, D295-Abgleich |
 | R22 | (B-ch): correlation(some i) = useAt(ensemble i) = Gram/Halbgruppe der Kammer i (Aussage über den Quellcode) | VERIFIED | | `REGISTER.md` (RECON-BCH BEWIESEN), `manuscript/YM-FINAL-PROOF.md` Z. 350 | Refuter 0.80, 2026-12-11 |
 | R23 | Tok-YM-Labels: Labelraum = eichinvariante lokale Polynome in D^kF (Fock–Schwinger, Bijektion, Resteichung) | VERIFIED | | `REGISTER.md` (RECON-D22-LABELS BEWIESEN) | D22.1, 2026-12-11 |
@@ -72,7 +72,7 @@ Lean-VERIFIED heißt immer: Die **Implikation** ist geprüft, nicht die Wahrheit
 
 | ID | Target statement | Would give | Depends on | Why hard / barrier |
 |---|---|---|---|---|
-| T1 | 4D-Wilson, G kompakt einfach, Trajektorie β(a) → ∞: ∃ℓ₀ ∃L₀(a) mit a·L₀ ≤ ℓ₀, sodass für alle kleinen a gilt: 16 log Z(L₀⁴) − log Z((2L₀)⁴) < 1/160. Äquivalent (R8): endlichvolumige Lücke auf Skala ℓ₀ gleichmäßig in a. Nach R15: Integral über den Crossover-Abschnitt. Frühere Namen: OBL-1/OBL-Ω, H_start^it, A, R3, O-1, R3entry | R7 (mit X1, X2) | R1 | B1, B2, B3, B4 |
+| T1 | 4D-Wilson, G kompakt einfach, Trajektorie β(a) → ∞: ∃ℓ₀ ∃L₀(a) mit a·L₀ ≤ ℓ₀, sodass für alle kleinen a gilt: 16 log Z(L₀⁴) − log Z((2L₀)⁴) < 1/160. Äquivalent (R8): endlichvolumige Lücke auf Skala ℓ₀ gleichmäßig in a. Nach R15: Integral über den Crossover-Abschnitt. Frühere Namen: OBL-1/OBL-Ω, ~~H_start^it~~ [2026-12-18: H_start^it ist nach D297-R eine andere Bedingung (RECON-Route) und kein Name von T1; für R7 nicht gebraucht, siehe Log], A, R3, O-1, R3entry. **Kopplung und Quantoren (2026-12-18; nur dokumentiert, Aussage unverändert, nicht verschärft):** In der Konstruktion (X1) ist β = C.beta N p = `C.path.β N p N` (YM/Source/Construction.lean:38) mit a = a_N. β darf vom Volumenindex p abhängen; fixiert ist nur β/log(1/a) → slope, gleichmäßig in p (ChallengeSpec.lean:13–14). Für jedes feste p ist a ↦ C.beta N p eine Trajektorie im Sinne von T1. Die Kette zu R7 wendet T1 auf diese Trajektorien an, in der Lean-Form `R3entry`: für jedes p, schließlich in N, rectDefect(Z N p, L0 N p) + BUV N p < 1/160 mit a_N·L0 N p ≤ ℓ₀. Gebraucht wird das nach D17 nur für schließlich alle p entlang `volumeOrder`. Ist β von p unabhängig, fallen beide Formen zusammen. Ist β von p abhängig, ist T1 für jede dieser Trajektorien zu zeigen; das ist dieselbe Aussage, mehrfach angewandt, keine stärkere | R7 (mit X1, X2) | R1 | B1, B2, B3, B4 |
 | X1 | OpenAI-YM-Konstruktion @3456e5e korrekt: Wightman-QFT für jede einfache kompakte G | Existenzteil | | EXTERN; Lean-Rebuild durch Dritte; Gutachter: „do not fully understand the proof yet“. Vom Owner als Grundlage akzeptiert |
 | X2 | ~~(Tok-YM) als eigene Lücke~~ (2026-12-18 korrigiert: Label-Teil BEWIESEN = R23; der Rest `Sound.projects`/`Makes.calibrated` ist Teil der Quellkorrektheit X1, keine zusätzliche Voraussetzung) | — | X1 | in X1 enthalten |
 | X3 | Kernexaktheit und Manuskriptlemmata 11.12–13.19 der Konstruktion | R9, R10 | X1 | EXTERN; nur für die Stufe-0-Route nötig, nicht für R7 |
@@ -208,3 +208,57 @@ Vorschlag; Bestätigung durch den Owner steht aus.
   - Log: `protocol/second-checks/2026-12-18_TheoremAChain_build.log`. sha256 der neuen Datei beginnt mit 823db82cf300d3b8; Sicherung der alten Fassung im Scratchpad `TheoremAChain.before-2026-12-18.lean`.
   - Folge: Die Hypothese hat jetzt genau die Form, die X1 nach D17 liefert. R6 bleibt VERIFIED (schwächere Hypothese, gleiche Folgerung), R17 bleibt CONDITIONAL(X1), R7 ist unverändert.
   - Hinweis zum Reproduce-Befehl: `cd /opt/lean-mathlib && PATH=/opt/lean/lean-4.35.0-linux/bin:$PATH LEAN_PATH=$(lake env printenv LEAN_PATH):<YM-001>/formal/.build lean -o <out>.olean <YM-001>/formal/YM001/TheoremAChain.lean`.
+- 2026-12-18 **Elimination von „O-1 ⇒ H_start^it“ für R7** (Owner-Auftrag, mit Prüfung von Trajektorie, Quantoren und Volumenabhängigkeit). Der D297-„nächste Schritt“ (Herleitung O-1 ⇒ H_start^it) wird für die Kette zu Theorem A nicht gebraucht. Er bleibt nur als Frage der älteren RECON-Route stehen.
+  - Was D17 (R19) von H_start^it tatsächlich benutzt (Codex-Zweitprüfung Frage 2, confirmed 0.94):
+    - eine von N und p unabhängige physikalische Lücke;
+    - eine Spurrestschranke z_{L_p}, deren limsup_N für p → ∞ gegen 0 geht;
+    - beides nur entlang `volumeOrder` für schließlich alle p und je p für schließlich alle N, bei β = C.beta N p.
+    - Keine gemeinsame sup_{a,L}-Schranke, keine Gleichmäßigkeit für alle p.
+  - Was `every_period` (Continuum.lean:518) mit den Hypothesen von `theoremA_allperiods` liefert:
+    - Lücke: (μ_i/μ₀)^{2L₀} ≤ 15/32, also Lücke ≥ log(32/15)/(2aL₀) ≥ log(32/15)/(2ℓ₀) wegen `hphys`, gleichmäßig.
+    - Spurrest: z_n ≤ (15/32)^{2^k} mit 2^k ≥ n/(2L₀) ≥ Λ p → ∞ (`hΛ`, `hΛinf`).
+    - Für die Konstruktion gilt n/L₀ ≈ period p/ℓ₀ → ∞ (`periodStrict`).
+  - Quantoren: Lean verlangt `R3entry` für jedes p, schließlich in N. Das ist stärker als das, was D17 braucht, und liefert es; `volumeOrder` ist eine Instanziierung k ↦ volumeOrder k. Die Konstanten δ_M bzw. q von D16 sind für D17 unerheblich, denn dort gehen nur Lücke > 0 und z → 0 ein.
+  - Trajektorie und Volumen (Codex Frage 3, „kill“ nur für „exakte Übereinstimmung“):
+    - In der Quelle ist β = C.beta N p = `C.path.β N p N` (YM/Source/Construction.lean:38) und darf von p abhängen. `WilsonRegularity` fixiert nur β/log(1/a) → slope, gleichmäßig in p (ChallengeSpec.lean:13–14).
+    - T1 wird deshalb so gelesen, wie die Lean-Kette ihn seit D286/D287 verbraucht: `R3entry` an den Wilson-Zustandssummen der Konstruktion bei β = C.beta N p, für jeden Volumenindex p, schließlich in N.
+    - Das ist keine neue oder stärkere Annahme und keine Umbenennung, sondern die vorhandene Form von T1 in R6/R7. Die Bindung der abstrakten Z N p, L0 N p, n N p an die Wilson-Größen ist wie bisher die Modellidentifikation (R1, `TransferFamily`).
+  - Urteil: Für R7 ist die Elimination CONFIRMED, Konfidenz 0.85.
+    - Herleitung: Codex bestätigt die Bedarfsliste (0.94), Lean liefert jede Position, und Quantoren und Kopplung sind abgeglichen.
+    - Residuum: die Lesart von T1 bei p-abhängigem β. Sie stimmt mit `R3entry` überein, ist aber in der T1-Zeile („Trajektorie β(a)“) nicht ausgeschrieben.
+- 2026-12-18 **Zweitprüfungen R19 (D17) und R20 (D19)** durch zwei read-only Codex-Instanzen (reuse-first §7b). Aufträge und Berichte: `protocol/second-checks/2026-12-18_R19_*`, `2026-12-18_R20_*`. Konkrete Abweichungen und ihre Auflösung (von Hand, ohne neue Verpflichtung):
+  - (1) Paarweise Verschiedenheit innerhalb eines Wortes (beide Berichte; D17.1 und D19:893).
+    - Einwand: Zeitabstand trennt nur die Blöcke.
+    - Auflösung (Präzisierung): Die Wörter in D17/D19 sind Token-Wörter, verschmiert mit einem `SeparatedTest` (Träger kompakt in `separated n`, also intern injektiv), dessen Träger in der Zeitschicht [ε, s] liegt.
+    - Dann haben die Produkte θF·F, θF·τ_tF, die Vierpunkt-Momente M₄ und die Zweipunkt-Momente M₂ Testfunktionen mit kompaktem Träger in `separated`: intern injektiv durch den Träger von f, zwischen den Blöcken durch Zeitabstände ≥ ε, auch bei t = 0.
+    - Das sind genau die Objekte, für die `Converges` und `mixture`/`characterContinuity` (nur auf `separated`) gelten. Der Text von D17/D19 hatte die Klasse nicht ausgeschrieben.
+  - (2) D17.2 schreibt |Z_L C_L − V| statt |C_L − V|: harmloser Schreibfehler, denn Z_L C_L − V = R_L ist durch den Wurzelterm aus Lemma 5.3(a) beschränkt (Codex ebenso).
+  - (3) Allgemeines t (D17-Refuter (b), Codex: „nicht hergeleitet“).
+    - Auflösung: Mit t_N := ⌊t/a_N⌋a_N wird der Rest δ_N < a_N in die Testfunktion verschoben. smear(N,p,v,·) sind stetige lineare Funktionale auf D_K (K kompakt in `separated`), die für jede Testfunktion konvergieren. Nach Banach–Steinhaus sind sie gleichstetig, und mit g_N → g in D_K folgt smear_N(g_N) → row(p)(g).
+    - Lemma 5.3 für zwei verschiedene Wörter gilt mit |A_nn|² ≤ (AA*)_nn; das zugehörige Moment ist wieder ein getrenntes Wort.
+    - Konfidenz 0.8, von Hand.
+  - (4) D17.3, „Satz 166 verbraucht nur die Grenzaussage“: von Codex nicht unabhängig belegt. Für R7 unerheblich, denn die Lean-Kette (R6) verbraucht die iterierten Formen ausdrücklich über `hconvN`, `hconvp` und `hL53`. R19 geht in R20 nur über das Mischungs-Clustering im Limes ein.
+  - (5) R20, `collapse` nur für reelles einzelnes A (Codex confirmed 0.98 als Kern). Komplexe Werte gehen über Re/Im, und die Momentgleichheit leitet D19(i) aus dem Clustering her.
+    - Verschmiert statt punktweise: Das Varianzargument für A_i(f) über eine abzählbare dichte Menge von f gibt für μ-fast alle i Gleichheit als Distributionen, mit `smooth` je i also punktweise auf `separated`. Danach folgt mit `characterContinuity` und `fullSupport` die Gleichheit für alle i.
+    - Messbarkeit: Carathéodory (stetig in i, glatt in x). Majorante: Refuter-Korrektur 2 (Cauchy–Schwarz).
+    - Konfidenz 0.75, von Hand.
+  - (6) R20 (iii), Lorentz-Schritt (D19:872): „Einteilchenmasse ins Ruhesystem“ reicht als Begründung nicht.
+    - Auflösung über den Träger des gemeinsamen Spektralmaßes, das lorentzinvariant ist und im abgeschlossenen Vorwärtskegel liegt: Jedes p ≠ 0 mit p² < μ² lässt sich auf 0 < p⁰ < μ boosten, lichtartige p auf beliebig kleines p⁰ > 0. Das widerspricht spec(P⁰|Ω^⊥) ⊆ [μ, ∞), also gilt supp ⊆ {0} ∪ {p² ≥ μ²}.
+    - Damit sind kontinuierliche und lichtartige Anteile erfasst. Das ist ein Standardargument (Spektralbedingung, EXTERN-Lehrbuch).
+  - (7) Tokenlabels gegen renormierte Felder (YM-FINAL-PROOF.md:368): Teil von X1, wie bisher.
+  - Statusfolge:
+    - R19 bleibt CONDITIONAL(T1, X1), R20 bleibt CONDITIONAL(T1, X1, R19); keine Hochstufung.
+    - Die Schließungen (1), (3), (5), (6) sind von Hand und nicht erneut unabhängig geprüft.
+    - R7 ist unverändert: bedingt bewiesen, T1 ⇒ Theorem A, Grundlage X1. Kein Ergebnis wieder geöffnet, keine neue Verpflichtung.
+- 2026-12-18 **Lean-Neubau und transitive Axiomprüfung** (Owner-Auftrag).
+  - Veraltet war nur `TheoremAChain` in `formal/.build`. Ersetzt durch das gegen die vorhandenen Abhängigkeiten gebaute Kompilat; das alte `.olean` ist im Scratchpad `old-build-olean/` gesichert.
+  - Sauberer Neubau aller 14 im Ledger zitierten Module (WeightedGrover, ResidualCert, D271Budget, TransferGap, Continuum, TheoremAChain, PhaseCollapse, RelEntropy, ReferenceTransfer, FinalChain, D282Winding, InterfaceEnergy, Recombination, RGHistoryEntry) in einem frischen Verzeichnis: 14/14 Exit 0.
+  - Ergebnis: 109/109 Axiomzeilen = [propext, Classical.choice, Quot.sound]. 105 stammen aus dem `#print axioms` der Module, 4 aus der Zusatzdatei für `PhaseCollapse.collapse` und `D282.*`, die selbst kein `#print` enthalten.
+  - Kein `sorry`, keine `axiom`/`opaque`/`extern`-Deklarationen. Warnungen nur vom Linter.
+  - Nachweis: `protocol/second-checks/2026-12-18_axiom_audit.md`.
+- 2026-12-18 Status der vier Handkorrekturen an R19/R20 (Log-Eintrag „Zweitprüfungen R19 (D17) und R20 (D19)“, Punkte 1, 3, 5, 6):
+  - (K1) Paarweise Verschiedenheit über `SeparatedTest`-Wörter: ERLEDIGT, unabhängige Nachprüfung AUSSTEHEND.
+  - (K2) Allgemeines t über Banach–Steinhaus: ERLEDIGT, unabhängige Nachprüfung AUSSTEHEND.
+  - (K3) Verschmierter Phasenkollaps (abzählbare dichte Testfamilie, `smooth`, `characterContinuity`, `fullSupport`): ERLEDIGT, unabhängige Nachprüfung AUSSTEHEND.
+  - (K4) Lorentz-Schritt über den Träger des gemeinsamen Spektralmaßes: ERLEDIGT, unabhängige Nachprüfung AUSSTEHEND.
+  - Nachprüfung: nur diese vier Punkte, durch eine read-only Codex-Instanz (Owner: Codex ist das „Second Brain“), ohne die vollständigen Beweise D17/D19 wieder zu öffnen. Auftrag: `protocol/second-checks/2026-12-18_K1-K4_prompt.md`. Das Ergebnis wird nachgetragen.
