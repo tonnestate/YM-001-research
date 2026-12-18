@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1050 nodes, 1407 dependency edges. Status counts: BEWIESEN 544, BEDINGT 174, OFFEN 116, WIDERLEGT 54, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1051 nodes, 1411 dependency edges. Status counts: BEWIESEN 545, BEDINGT 174, OFFEN 116, WIDERLEGT 54, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -1259,3 +1259,4 @@ graph LR
 | D294-FLUXNEC | theorem | BEWIESEN | Lesart von zperp_le: Familie s mit Gewicht >= q gibt Reinheitsfaktor >= log(1+\|s\|q); D4 <= 1/160 => je 7 Zustände q <= 1/8953 (lE >= 9.1). U(1)-Kontrolle formal. Inhalt bekannt aus D141 §4/D178-4; D294-Torelonmessung = Duplikat von NATURE-SCAN-001. O-1 OFFEN. [D296: Inhalt = D23.2 (BEWIESEN von Hand, 2026-12-11) bzw. D14 (L4)/D16.5; D294 liefert nur die Lean-Fassung.] | D288-BOUNDED, D178-MAXWELL | formal/YM001/FluxNecessity.lean |
 | D298-WEIGHTINF | theorem | BEWIESEN | Für nichtnegative Einflussmatrizen mit C_ij=0 für d>1: sup_i Σ_j C_ij ≤ κ<1 ⟺ sup_i Σ_j e^{η d}C_ij ≤ 1−ε (η=log((1+κ)/(2κ)), ε=(1−κ)/2). Der Auftrag 'renormiertes DS' reduziert sich auf (B-inv)_bare (T091 §6, OFFEN); Lücke ⇒ O-1-Spurkontrolle nicht hergeleitet. |  | formal/YM001/WeightedInfluence.lean |
 | D299-HEATTRACE | theorem | BEWIESEN | Lean: Σe^{−tΔ} ≤ e^{−m(t−t₀)}Σe^{−t₀Δ}; f(t₀) ≤ 4CVt₀; hinreichend je Karte: log(1+S_k(t₀)) + log 9600 < m_k(L₀−t₀) ⇒ S_k(L₀) < 1/9600 ⇒ (d_k ≤ 2S_k, B_UV ≤ 1/320) D₄+B_UV < 1/160. Nur NOTWENDIG für die grobe UV-Majorante: m/μ ≥ 13.1·C^{1/3} (kein Ausschluss des Verfahrens). D248 impliziert keine cutoff-gleichmäßige Wärmespur. O-1 OFFEN. | D248-UV, D298-WEIGHTINF | formal/YM001/HeatTraceSplit.lean |
+| D300-CHARTS | theorem | BEWIESEN | Lean: Kozykel 2d_i(R)+d_j(2_iR)=2d_j(R)+d_i(2_jR); Z=log(1+q^{vol}) erfüllt TransferRep in jeder Richtung, aber D4>1/160 für q^{vol}≥1/2; Kanalungleichung log(1+S(2_jC)) ≤ 2log(1+S(C)) + nΔE0. Wilson-spezifische Überlappungsinformation (lokale Isomorphie, D90/D168/D255) ist quantitativ nur über konvergente Clusterentwicklung nutzbar → D255-R3X (O-cross, OFFEN). Keine neue schwächere Obligation. | D168-ENTROPY, D255-CANCEL, D255-R3X, D299-HEATTRACE | formal/YM001/ChartOverlap.lean |

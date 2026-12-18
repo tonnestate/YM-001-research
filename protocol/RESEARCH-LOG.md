@@ -10125,3 +10125,68 @@ Das ist RECON (Gap-L₀) ∧ (N-s′), jetzt mit expliziter Kopplung beider Teil
 **D299-R Lean-Update.** HeatTraceSplit.lean neu gebaut: exit 0, 8 Axiomzeilen (Standard), kein `sorry`.
 
 **Nächster Auftrag (Owner).** Untersuchen, ob die gemeinsame Struktur der vier Transferdarstellungen (Querschnitte n³, (2n,n,n), (2n,2n,n), (2n)³ derselben Wilson-Theorie) eine stärkere Abschätzung erlaubt als vier getrennte Karten. O-1 bleibt OFFEN; O-2 und O-3 bleiben unangetastet.
+
+## D300 — Kartenstruktur: Was liefern die gemeinsamen Überlappungen der vier Transferdarstellungen? (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Owner-Frage.** Lässt sich die exakte Kompatibilität 2d_i(R) + d_j(2_iR) = 2d_j(R) + d_i(2_jR) (beide Seiten = 4 log Z(R) − log Z(2_i2_jR)) von skalaren Defekten auf Transferkerne und Spektralgewichte erweitern? Negativkontrolle ist Z(R) = 1 + q^{|R|}. Gesucht ist Wilson-spezifische Information auf den Überlappungen.
+
+**Ledger-Abgleich** (grep über Log, REGISTER, manuscript, formal):
+- Lean `TransferFamily`/`chain_seq`: Die vier Richtungsdarstellungen desselben Z werden schon gemeinsam benutzt; daher kommt die Elimination von O-2/O-3. Die Geometrie ist damit ausgeschöpft.
+- D90/D91: Q₄ = ⟨e^{−ΔS}⟩ unter dem Produktmaß der 16 kleinen Tori (gleiche 64n⁴ Links, 192n³ − 96n² Grenzflächenplaketten). Jensen ist trivial.
+- **D168-ENTROPY (BEWIESEN):** Gleiche Linkmenge. Es gilt D₄ = D_KL(P|Q) + E_PΦ = E_QΦ − D_KL(Q|P), und die symmetrisierte KL ist ≈ 384βL³. Die beiden Maße auf der Überlappung liegen also extrem weit auseinander; Störungsansätze sind ausgeschlossen.
+- **D255-CANCEL (BEDINGT):** Lokale Isomorphie hebt alle kontrahierbaren Cluster auf. D₄ ist dann die Summe der nicht L-guten (wickelnden) Cluster, aber nur unter einer absolut konvergenten Clusterentwicklung. Das ist die Wilson-spezifische Überlappungs-Information.
+- D255-R3X und D253 (O-cross): Eine konvergente Entwicklung fehlt genau im O(1)-Fenster.
+- D254: RP/Schachbrett liefern nur Oberschranken und drücken r_k gegen 0, nicht gegen 1.
+- `cex_R1` (Lean): Zwei-Niveau-Rechnung.
+
+**Vorhersage.**
+
+| | Aussage | Prior |
+|---|---|---|
+| (V1) | Die Kozykel-Identität ist rein algebraisch (Lean, trivial). | 0.99 |
+| (V2) | Z = log(1 + q^{vol}) erfüllt `TransferRep` in jeder Richtung und die Kozykel; trotzdem gilt D₄ > 1/160 für q^{vol} ≥ 1/2. Die Negativkontrolle ist also in Lean gegen die echte Definition bestätigt. | 0.9 |
+| (V3) | Spektrale Erweiterung über Kanal-Dualität: d_j ≥ 0, in Karte i ausgedrückt, ergibt log(1+S_i(2_jC;n)) ≤ 2 log(1+S_i(C;n)) + n·ΔE₀ mit ΔE₀ = E₀(2_jC) − 2E₀(C). Das Zwei-Niveau-Modell erfüllt auch das (ΔE₀ = 0). Wilson-spezifisch sind dann nur ΔE₀ und die Lokalität der S, quantitativ aber nur über D255 (O-cross). | 0.8 |
+
+| Ausgang | Schluss | nächster Schritt |
+|---|---|---|
+| V1–V3 bestätigt | Die Kartenstruktur liefert ohne Lokalitätsabschätzung nichts; die fehlende Information ist eine Überlappungsschranke im O(1)-Fenster | Bericht, Owner-Entscheid |
+| V2 scheitert | Die Negativkontrolle trifft die Lean-Hypothesen nicht | prüfen |
+
+**D300 Ergebnis.** V1–V3 sind bestätigt. `formal/YM001/ChartOverlap.lean`: exit 0, 4 Axiomzeilen (Standard), kein `sorry`.
+- `defect_cocycle` (V1).
+- `twolevel_transferRep` (V2): Z = log(1+q^{vol}) erfüllt die echte Definition `TransferRep` in jeder Richtung i (Spektrum {1, q^{vol/side}}, c = 0).
+- `twolevel_entry_fails` (V2): D₄ > 1/160 für q^{vol} ≥ 1/2.
+- `channel_inequality` (V3): spektrale Form von d_j ≥ 0 in Karte i.
+
+**Schluss 1 (BEWIESEN, Lean).** Alles, was aus der Kartengeometrie folgt, gilt auch im Zwei-Niveau-Modell:
+- Kozykel;
+- Kanal-Dualität Tr_{H_i}T_i^{n_i} = Tr_{H_j}T_j^{n_j};
+- Kanalungleichung mit ΔE₀ = 0;
+- alle Hypothesen von `chain_seq` bis auf den Eintritt.
+
+Die Geometrie allein kann den Eintritt also nicht erzwingen. Die Owner-Negativkontrolle ist gegen die Lean-Definitionen bestätigt.
+
+**Schluss 2 (Ledger).** Die Wilson-spezifische Information auf den Überlappungen ist die **lokale Isomorphie**: gleiche Linkmenge, Unterschied nur auf den Grenzflächen. Das Zwei-Niveau-Modell verletzt sie, denn es hat keine lokale Struktur. Ihre bekannten exakten Formen sind:
+- Q₄ = ⟨e^{−ΔS}⟩ (D90/D91);
+- D₄ = E_QΦ − D_KL(Q|P) (D168).
+
+Quantitativ gibt es nur drei Wege, und alle drei enden im O(1)-Fenster:
+- **Nähe der Überlappungsmaße:** ausgeschlossen, denn die symmetrisierte KL ist ≈ 384βL³ (D168).
+- **Aufhebung kontrahierbarer Cluster:** D₄ wird zur Wickelcluster-Summe (D255-CANCEL). Das braucht eine konvergente Clusterentwicklung und endet im O(1)-Fenster (D255-R3X, O-cross, OFFEN).
+- **RP/Schachbrett auf den Überlappungen:** gibt nur Oberschranken an die Quotienten (D254).
+
+**In spektraler Form** (V3) sind die einzigen nicht-geometrischen Überlappungsgrößen:
+- die Grenzflächen- bzw. Casimir-Energie ΔE₀ = E₀(2_jC) − 2E₀(C);
+- das Verhältnis der Anregungsgewichte S_i(2_jC) : S_i(C).
+
+Vermutung (nicht bewiesen, heuristisch aus der Lokalität): In einem lokalen Modell gilt S_i(2_jC) ≳ 2S_i(C), im Zwei-Niveau-Modell dagegen S(2C) = S(C)². Die Lokalität drückt die Spurgewichte auf größeren Querschnitten also NACH OBEN und erleichtert den Eintritt nicht. Eine stärkere Abschätzung aus den Überlappungen muss deshalb aus IR-Dynamik kommen, nämlich aus der Unterdrückung der Wickelbeiträge auf der Skala L₀.
+
+**Fehlende Abschätzung (präzise, bekannt).** Eine a-gleichmäßige Schranke für den wickelnden (nicht kontrahierbaren) Anteil von log Z auf den vier Karten der Skala L₀. Das ist D255-R3X (OFFEN). Eine neue, schwächere Obligation entsteht durch die Kartenstruktur nicht.
+
+**Status.** O-1 OFFEN; O-2 und O-3 unberührt.
+
+**DO-NOT-RE-ATTACK:** Kozykel, Kanal-Dualität und Kartengeometrie als Eintrittsquelle (Lean D300 gegen das Zwei-Niveau-Modell).

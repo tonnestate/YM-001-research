@@ -11630,6 +11630,20 @@
     "D298-WEIGHTINF"
    ],
    "file": "formal/YM001/HeatTraceSplit.lean"
+  },
+  {
+   "id": "D300-CHARTS",
+   "type": "theorem",
+   "status": "BEWIESEN",
+   "label": "Kartengeometrie (Kozykel, Kanal-Dualität) erzwingt keinen Eintritt; Wilson-Information = lokale Isomorphie",
+   "statement": "Lean: Kozykel 2d_i(R)+d_j(2_iR)=2d_j(R)+d_i(2_jR); Z=log(1+q^{vol}) erfüllt TransferRep in jeder Richtung, aber D4>1/160 für q^{vol}≥1/2; Kanalungleichung log(1+S(2_jC)) ≤ 2log(1+S(C)) + nΔE0. Wilson-spezifische Überlappungsinformation (lokale Isomorphie, D90/D168/D255) ist quantitativ nur über konvergente Clusterentwicklung nutzbar → D255-R3X (O-cross, OFFEN). Keine neue schwächere Obligation.",
+   "deps": [
+    "D168-ENTROPY",
+    "D255-CANCEL",
+    "D255-R3X",
+    "D299-HEATTRACE"
+   ],
+   "file": "formal/YM001/ChartOverlap.lean"
   }
  ],
  "edges": [
@@ -18666,6 +18680,26 @@
   {
    "from": "D298-WEIGHTINF",
    "to": "D299-HEATTRACE",
+   "type": "depends_on"
+  },
+  {
+   "from": "D168-ENTROPY",
+   "to": "D300-CHARTS",
+   "type": "depends_on"
+  },
+  {
+   "from": "D255-CANCEL",
+   "to": "D300-CHARTS",
+   "type": "depends_on"
+  },
+  {
+   "from": "D255-R3X",
+   "to": "D300-CHARTS",
+   "type": "depends_on"
+  },
+  {
+   "from": "D299-HEATTRACE",
+   "to": "D300-CHARTS",
    "type": "depends_on"
   }
  ],
