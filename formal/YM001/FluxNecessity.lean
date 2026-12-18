@@ -9,8 +9,8 @@ physikalischen Hilbertraum enthält alle elektrischen Flusssektoren. `d = 2 log 
 ist ein Reinheitsfaktor von D₄ (D91: Q₄ = P₁⁸P₂⁴P₃²P₄, `doubling_purity_factorisation`).
 Aus `zperp_le` (Continuum, D288): jede Familie s von Zuständen mit Gewicht (λ/λ₀)^ℓ ≥ q gibt
 d ≥ log(1 + |s|·q). Folgerung: D₄ ≤ 1/160 ⇒ für je 7 Zustände q ≤ 1/8953, d.h. ℓ·ΔE ≥ log 8953 ≈ 9.1
-für mindestens einen — für die 7 nichttrivialen Flusssektoren von SU(2): endlichskaliges Confinement
-ist NOTWENDIG für O-1. U(1)-Kontrolle: Coulomb-Flussenergien ℓ·E ≲ g²/2 ⇒ O-1 falsch.
+für mindestens einen — für die 7 nichttrivialen Flusssektoren von SU(2): Flusslücken auf der Skala ℓ₀
+sind NOTWENDIG für O-1 (für G mit trivialem Zentrum, z.B. G₂, ist die Bedingung leer; D297). U(1)-Kontrolle: Coulomb-Flussenergien ℓ·E ≲ g²/2 ⇒ O-1 falsch.
 -/
 import Mathlib
 import YM001.Continuum

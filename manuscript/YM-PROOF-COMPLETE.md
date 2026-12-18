@@ -9,8 +9,8 @@
 > Dieses Dokument enthält (1) alles, was in YM-001 tatsächlich bewiesen ist, mit Beweis,
 > (2) eine in Lean geprüfte Bedingungskette zu Theorem A und (3) die offenen Aussagen im Wortlaut.
 > **D284/D285:** Die früheren offenen Aussagen (O-3) und (O-2) sind jetzt Lean-Sätze (`uniform_physical_gap`).
-> Offen bleiben nur (O-1) und (O-4). Dazu kommt eine **angenommene physikalische Eingabe**: die Transferdarstellung der
-> Wilson-Zustandssumme (T143 Satz 24; EXTERN Lüscher 1977, Osterwalder–Seiler 1978). Sie ist in Lean Hypothese, nicht Satz.
+> ~~Offen bleiben nur (O-1) und (O-4).~~ [D297-R: zu stark. Offen sind außerdem die Beziehung O-1 ↔ H_start^it der RP-Route, die Brückenschritte von Hand (RECON-D17/D19/D22) und (Tok-YM); siehe `YM-001-GESAMTFASSUNG-2026-12-18.md` §5.] Dazu kommt eine **angenommene physikalische Eingabe**: die Transferdarstellung der
+> Wilson-Zustandssumme (T143 Satz 24; ~~EXTERN Lüscher 1977, Osterwalder–Seiler 1978~~ [D297-R: von Hand bewiesen für jede kompakte G, RECON-D20, Refuter 0.82; Lüscher/OS sind die Herkunft]). Sie ist in Lean Hypothese, nicht Satz.
 >
 > **D286:** Die undurchsichtige Aussage `Continuum` (O-4) ist ersetzt durch den Lean-Satz `theoremA_concrete`.
 > - Aus der Lücke folgen die Gitterschranke 0 ≤ C(t) ≤ e^{−m_* t}C(0), die thermische Unterdrückung, der iterierte Kontinuumslimes und die OS-Spektralaussage E_H([0,m_*))P_⊥ = 0.
@@ -396,7 +396,7 @@ in d = 4 unbewiesen. Es muss Reflexionspositivität und Schachbrettstruktur nutz
   - **Phase ξ / B-COMPAT(iii):** Einphasigkeit (T130 Schritt 2) BEDINGT auf (E1′).
   - ~~**Lemma 5.3(b,c)** und **D20-Spektralform:** von Hand BEWIESEN, nicht in Lean.~~ [D288-R: Für beschränkte Observable ist Lemma 5.3 ein Lean-Satz (`theoremA_bounded`, 3.10). Von Hand bleiben die D20-Spektralform (`hT`) und Lemma 5.3 für unbeschränkte Token. Ob die beschränkten Observablen renormiert konvergieren (`Converges`), bleibt EXTERN.]
   - **(AVG_G)** nur für G ≠ SU(2); Maßklausel BEWIESEN (T202), Rest OFFEN.
-- **Dynamisch offen ist nur (O-1).** O-4 enthält keine dynamische Abschätzung und seit D287 keine offene Verträglichkeitsbedingung mehr. Es bleiben die externe Konstruktion (E1′) mit Einphasigkeit, die von Hand bewiesenen Bausteine (D20, Lemma 5.3) und Standardsätze (OS, Spektralsatz, Wightman), die in Mathlib fehlen.
+- ~~**Dynamisch offen ist nur (O-1).**~~ [D297-R: O-1 ist die zentrale dynamische Obligation; nicht dynamisch, aber offen bleiben (H5) für Torus-Korrelatoren, O-1 ↔ H_start^it und die Brückenschritte von Hand.] O-4 enthält keine dynamische Abschätzung und seit D287 keine offene Verträglichkeitsbedingung mehr. Es bleiben die externe Konstruktion (E1′) mit Einphasigkeit, die von Hand bewiesenen Bausteine (D20, Lemma 5.3) und Standardsätze (OS, Spektralsatz, Wightman), die in Mathlib fehlen.
 
 *Fassung vor D286 (überholt):* ~~Aus der in a und L gleichmäßigen Gitterlücke folgt Theorem A; Bestandteile B-COMPAT(ii), T1-α, (O1), (E1′), (AVG_G), alle OFFEN/EXTERN.~~ [D286-R: siehe oben.]
 

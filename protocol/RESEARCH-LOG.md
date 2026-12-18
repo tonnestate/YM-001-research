@@ -9941,4 +9941,187 @@ Der Owner-Befund trifft zu. Abgleich gegen den Ledger:
 **Ursache der Fehler D294–D295.** Der Ledger wurde nur über Stichworte im Log durchsucht. Die Addenda in YM-FINAL-PROOF.md und die RECON-Knoten im Register wurden nicht gelesen.
 - Prozessregel ab jetzt: vor jeder Aufgabe `grep` über `manuscript/*.md` und `REGISTER.md`, nicht nur über das Log.
 
-**Status.** THEOREM A: NICHT BEWIESEN. Einzige dynamische Lücke: O-1 = H_start^it.
+**Status.** THEOREM A: NICHT BEWIESEN. ~~Einzige dynamische Lücke: O-1 = H_start^it.~~ [D297-R: O-1 (Lean-Route) und H_start^it (RECON-Route, OBL-HSTART) sind verschiedene Bedingungen; O-1 ⇒ H_start^it ist nicht hergeleitet.]
+
+## D297 — Owner-Präzisierungen, Widerlegungsprüfung der Gesamtfassung, Korrekturen (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Owner-Präzisierungen (übernommen).**
+1. O-1 ist die zentrale dynamische Obligation, aber nicht die einzige offene Voraussetzung. Abzusichern bleiben die OpenAI-Kompatibilität ((Tok-YM), Quelle) und die Brückenschritte von Hand.
+2. Die Aussage „ein O-1-Beweis muss nichtabelsche Zentrumsstruktur benutzen“ (D294/D296) war zu stark. Die U(1)-Kontrolle zeigt nur, dass ein Schritt für kompaktes U(1) in der Coulomb-Phase falsch sein muss. Für Z(G) = 1 (G₂) ist die Flussbedingung leer. In YM-THEOREM-A-CONDITIONAL.md und FluxNecessity.lean (Kommentar) korrigiert.
+
+**Widerlegungsprüfung** (frischer Kontext, Rubrik scientific-method:refuter) der Gesamtfassung bis D296: Urteil prototype, Konfidenz 0.85, 22 Befunde. Die schweren Befunde wurden an der Quelle nachgeprüft und alle bestätigt:
+- REGISTER.md:307 (OBL-HSTART);
+- READBACK-D288 Z. 57–61;
+- Log 4367 (NATURE-SCAN-Zahlen);
+- Log 5039 (Maxwell nur bei festem n);
+- TheoremAChain.lean:255/267 (`hL53`, Rate m_*/2);
+- 3 leere Ausgaben;
+- REGISTER.md:648 (RECON-BCH BEWIESEN).
+
+**Wichtigste Korrektur: O-1 ≠ H_start^it.**
+- O-1 (Lean-Route, R3entry) und H_start^it (RECON-Route, OBL-HSTART: Δ_M(⌈L₀/a⌉) ≤ δ_M bei β = C.beta N p) sind verschiedene Bedingungen.
+- Die Gleichsetzung in D295/D296 war unbegründet; durchgestrichen (D297-R).
+- Plausible Brücke, nicht hergeleitet: `chain_seq` j = 2 gibt ≈ 6.4·10⁻⁴ < δ₂ = 2.02·10⁻³ bei Kantenlänge 4L₀. Offen sind die Herleitung und der Abgleich der Kopplungen.
+
+**Weitere Korrekturen in der Gesamtfassung:**
+- (H5) ist OFFEN für Torus-Korrelatoren; EXTERN ist es nur für die Felder der Konstruktion.
+- O-1 ist selbst eine Lückenbedingung auf endlicher Skala (READBACK 0.8).
+- `hypotheses_satisfiable` ist nur eine triviale Instanz von `chain_seq`.
+- Refuter-Werte je Schritt: RECON-D17 0.80, RECON-D19 prototype 0.60, RECON-D22 nach der Reparatur ungeprüft, RECON-D20 0.82.
+- Die Lücke der RP-Route ist μ, nicht m_*.
+- Unbeschränkte Observable: Lemma 5.3 ist Hypothese, die Rate ist m_*/2.
+- Toron: nur die Zentrumsinvarianz ist bewiesen, das Tunneln ist EXTERN.
+- Maxwell: Aussage nur bei festem n.
+- „≈ 5 %“ entfernt; tatsächliche Abweichungen −10 % bis +28 %.
+- Die 0.7 ist als subjektiver Prior markiert.
+- Glueball-Masse als ZITAT (arXiv:2106.00364).
+- √σ = 440 MeV ist EXTERN.
+- Flussschranken nur für Z(G) ≠ 1.
+- Fehlende RECON-Präfixe ergänzt.
+- D4Bootstrap ins Inventar und in den Reproduce-Block aufgenommen (9 Dateien, 95 Axiomzeilen, D4Bootstrap 21).
+- SHA256SUMS deckt nur main.rs und runs.txt ab.
+
+**Querverweise (D297-R):**
+- YM-THEOREM-A-CONDITIONAL §1: „4D-SU(2)“ → kompakte G.
+- YM-PROOF-COMPLETE: Statuszeilen „nur O-1 und O-4“, „EXTERN Lüscher“, „Dynamisch offen ist nur (O-1)“; der geschützte Kopf ist unverändert.
+- Log D296: Statuszeile „O-1 = H_start^it“.
+
+**Status.** THEOREM A: NICHT BEWIESEN. Die Gesamtfassung wurde auf Weisung des Owners nicht versandt und nicht committet.
+
+**Nächster Schritt (nur O-1, laut Owner-Empfehlung).** Herleitung „O-1 ⇒ H_start^it bei 4L₀ längs β = C.beta N p“, schriftlich oder in Lean. Probe: aus `chain_seq` (j = 2) und RECON-D7 (δ₂) prüfen, ob Δ₂(4L₀) ≤ 75⁻¹(75·D₀)⁴ die Definition von Δ_M in OBL-HSTART trifft (gleiche Kopplung, gleiches Δ).
+
+## D298 — Owner-Auftrag „renormiertes Dobrushin–Shlosman + Reflexionspositivität“: Ledger-Abgleich und Vorhersage (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Auftrag (Owner).** Für S_m = S_m^Wilson + Φ_m soll sup_i Σ_j e^{η d(i,j)} C_ij^(m) ≤ 1 − ε gelten, mit η, ε > 0 gleichmäßig im Cutoff, auf der tatsächlichen Trajektorie. Danach RP-Anschluss und Spurkontrolle für O-1.
+
+**Ledger-Abgleich (grep über manuscript/, REGISTER.md, theory/, Log).** Der Auftrag ist bereits untersucht:
+- T009: Für Blöcke fester physikalischer Größe geht der Flächeneinfluss beim massiven GFF gegen 1 (UV-Obstruktion BEWIESEN). Maxwell verletzt jede Blockbedingung.
+- T090: `FiniteSize.lean`; (B-inv) ist OFFEN (principal).
+- T091 §3: Jedes D-Normkriterium für S_eff scheitert auf jeder von Bałaban kontrollierten Skala (D_ij ≥ 4β_k − r). Zwischen ε_B und g ≈ √72 gibt es keinen kleinen Parameter.
+- T091 §4: Die Gibbs-Eigenschaft des exakten Blockmaßes (also die Summierbarkeit von Φ_m) ist OFFEN.
+- T091 §6 (Owner, geprüft): Die nackten Wilson-Blöcke der Seite ℓ haben endliche Reichweite (≤ 32 Nachbarn); Φ_m und Quasilokalität werden nicht gebraucht. Der Auftrag reduziert sich **exakt** auf
+  (B-inv)_bare: sup_i Σ_j c^inv_ij(ℓ, a) ≤ κ < 1, gleichmäßig in a.
+  Notwendig dafür ist die Abschirmung von Randfluss innerhalb eines Blocks. Status OFFEN.
+- T093 (C2): (B-inv)_bare ⟺ s(ℓ,a) < 1; diagonale Gewichte sind erschöpft.
+- T179: DO-NOT-RE-ATTACK für Einzellink-Dobrushin bei schwacher Kopplung.
+
+**Vorhersage vor der Lean-Prüfung (n = 1, deterministisch).** Für Einflussmatrizen endlicher Reichweite (C_ij = 0 für d > 1) ist die gewichtete Bedingung des Auftrags ÄQUIVALENT zur ungewichteten (B-inv)_bare:
+- (⇐) κ < 1 ⇒ mit η = log((1+κ)/(2κ)) und ε = (1−κ)/2;
+- (⇒) trivial wegen e^{ηd} ≥ 1.
+
+Prior 0.95.
+
+| Ausgang | Schluss | nächster Schritt |
+|---|---|---|
+| Lean bestätigt beide Richtungen | Das Gewicht bringt nichts; der Inhalt ist (B-inv)_bare (OFFEN) | Kein neuer Beweisauftrag; Bericht an Owner |
+| Lean scheitert | Rechnung prüfen | Korrektur datiert eintragen |
+
+**D298 Ergebnis.** Die Vorhersage ist bestätigt. `formal/YM001/WeightedInfluence.lean` kompiliert (exit 0) mit 2 Axiomzeilen `[propext, Classical.choice, Quot.sound]`, ohne `sorry`.
+- `weighted_of_unweighted` (BEWIESEN, Lean): Bei endlicher Reichweite folgt aus der ungewichteten Bedingung mit κ < 1 die gewichtete mit η = log((1+κ)/(2κ)) und ε = (1−κ)/2.
+- `unweighted_of_weighted` (BEWIESEN, Lean): die Umkehrung.
+
+**Schluss.**
+- Die verlangte gewichtete DS-Abschätzung ist für nackte Wilson-Blöcke äquivalent zu (B-inv)_bare (T091 §6). Diese Bedingung ist OFFEN.
+- Der Weg über Φ_m ist schwächer:
+  - die Gibbs-Eigenschaft ist OFFEN (T091 §4);
+  - das D-Kriterium scheitert auf Bałaban-Skalen (T091 §3).
+- Ein Beweis „auf der tatsächlichen Trajektorie ohne starke Kopplung und ohne Lücke“ liegt nicht vor. (B-inv)_bare ist selbst eine Abschirmungs- bzw. Mischungsbedingung auf fester physikalischer Skala, also von derselben Stärke wie O-1 (vgl. READBACK-D288 Q2).
+- Negativkontrolle: U(1) in der Coulomb-Phase verletzt (B-inv)_bare auf jeder Skala (T091 §6). Ein Beweis muss f^{abc} ≠ 0 benutzen (T090).
+
+**Anschluss über RP und Spur.**
+- (B-inv) ⇒ Lücke m_phys ≥ θs₀/τ₀ gilt nur über den EXTERN-Schritt Einfluss ⇒ Kovarianz (Dobrushin/RvH; `FiniteSize.lean`, T090).
+- Lücke ⇒ O-1 ist NICHT hergeleitet. O-1 verlangt Σ_{k≥1}(λ_k/λ₀)^ℓ ≤ e^{1/1280} − 1 über unendlich viele Niveaus, also eine Zustandsdichte-Schranke einschließlich der Flusssektoren (FluxNecessity). Eine Lückenschranke beschränkt jeden Term, nicht die Summe.
+- Dieses Glied ist OFFEN.
+
+**DO-NOT-RE-ATTACK:** gewichtete oder renormierte DS-Bedingung als „neue“ Route. Sie ist äquivalent zu (B-inv)_bare (Lean D298).
+
+**Offene Frage (nicht bearbeitet):** Folgt aus (B-inv)_bare plus D248-UV die Spurkontrolle von O-1?
+- Probe: Zustandszahl-Schranke für den Box-Transfer aus der Mischung bei ℓ, schriftlich.
+- Vorab zu klären: Liefert die Mischung Flussenergien ℓ₀E_e ≥ 7.15?
+
+## D299 — Audit von D248 auf eine cutoff-gleichmäßige Wärmespur Σ_{n≥1} e^{−t₀(E_n−E₀)} ≤ M (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Ledger-Abgleich.** Die Zerlegung des Owner-Auftrags existiert bereits:
+- T151 Satz 61: Rest ≤ e^{−(ℓ−t₀)E*}(e^{f(t₀)} − 1), mit f(t₀) = 2 ln Z(t₀) − ln Z(2t₀); Lean-Kern `zperp_le`.
+- T151 §4: Aus UV-Stabilität mit Volumen-Gegenterm folgt f(t₀) ≤ 4C·|box|·t₀. Das ist EXTERN und ungelesen. Vorbehalt: grobe Konstanten genügen nicht.
+- RECON (T*): (Gap-L₀) ∧ (N-s′).
+
+Neu ist nur der Teil, der D248 selbst betrifft, und die explizite Abhängigkeit von Volumen und Zeit.
+
+**Vorhersage.**
+
+| | Aussage | Prior |
+|---|---|---|
+| (A) | D248 impliziert die Schranke NICHT: B_UV beschränkt Zuwächse der isotropen 16-fach-Verdopplung über RG-Stufen, keine absolute einseitige Wärmespur. | 0.9 |
+| (B) | Die Kombination Σe^{−tΔ} ≤ e^{−m(t−t₀)}Σe^{−t₀Δ} und f ≤ 4CVt₀ (aus zweiseitiger Extensivität) kompilieren in Lean. | 0.9 |
+| (C) | Machbarkeit verlangt m³ ≥ (27/4)·a·b² mit a = 4C t₀ (V = L³) und b = ln(1/δ). Eine grobe M-Schranke im UV-Maßstab schließt O-1 also nicht. | 0.85 |
+
+| Ausgang | Schluss | nächster Schritt |
+|---|---|---|
+| A, B, C bestätigt | O-1 nicht geschlossen; fehlende Abschätzung benannt | Bericht |
+| A widerlegt | D248 trägt die Wärmespur | ausarbeiten |
+| B oder C scheitert | Rechnung korrigieren | datierte Korrektur |
+
+**D299 Ergebnis.**
+
+**(A) bestätigt (Prüfung am Text von D248, Log Z. 7058–7136).** D248 impliziert keine Wärmespur-Schranke:
+- B_UV = Σ_{m<N} Δ_m mit Δ_m = 16·sc^p − sc^q ist ein Budget für die **Zuwächse** der isotropen 4D-Verdopplung (Faktor 2⁴ = 16) von RG-Stufe zu Stufe. Es ist keine absolute Größe.
+- f(t₀) = 2 ln Z(t₀) − ln Z(2t₀) ist eine **einseitige** Verdopplung in Zeitrichtung bei fester Raumbox. Für diese Form gibt es in D248 weder Stufenzuwächse noch einen Ankerwert auf der letzten Stufe.
+- D248 ist zudem selbst nur BEDINGT (prototype 0.65).
+
+**Weitere Quellen tragen die Schranke ebenfalls nicht gleichmäßig:**
+- Darstellungstheoretische Multiplizitäten: Das Würfelgewicht ζ_β → ∞ für β → ∞ (RECON-D40-CUBEZETA, BEWIESEN), und die Peter–Weyl-Zählung läuft über (L/a)³ Links. Die Schranken divergieren also mit dem Cutoff.
+- Exakte Transferidentitäten (RECON-D20): Sie geben Spurklasse, also K_a(t₀) < ∞ für jedes a, aber keine Gleichmäßigkeit.
+- Einziger Kandidat bleibt die UV-Stabilität mit formgleichem Volumen-Gegenterm (T151 §4). Sie ist EXTERN und ungelesen; Bałaban CMP 122 (1989) ist in der Quelle selbst als „conditional“ geführt. Daraus folgte f(t₀) ≤ 4C·V·t₀.
+
+**(B) bestätigt.** `formal/YM001/HeatTraceSplit.lean`: exit 0, 5 Axiomzeilen (Standard), kein `sorry`.
+- `tail_gap`: Σe^{−tΔ} ≤ e^{−m(t−t₀)}Σe^{−t₀Δ} für Δ_n ≥ m und t ≥ t₀.
+- `f_of_stability`: f ≤ 4CVt₀.
+- `combined`: Rest(t) ≤ δ, falls m(t−t₀) ≥ F + ln(1/δ).
+- `amgm3`, `feasibility_necessary`: aus aL³ + b ≤ mL folgt m³ ≥ (27/4)ab².
+
+**(C) bestätigt.** Abhängigkeiten von Cutoff, Volumen und Zeit:
+
+| Größe | Abhängigkeit | Status |
+|---|---|---|
+| K_a(t₀) | endlich für jedes a | BEWIESEN (RECON-D20) |
+| ln M aus UV-Stabilität | ≤ 4Cμ⁴·V·t₀, a-unabhängig, für t₀ ≥ μ⁻¹ | EXTERN |
+| V | Querschnitte bis (2L₀)³, also V ≤ 8L₀³ | — |
+| Rest(t) | ≤ e^{−m(t−t₀)}(e^{4Cμ⁴Vt₀} − 1), mit m = Lücke derselben Box-Transfermatrix einschließlich Flusssektoren | BEWIESEN (Lean), sobald M und m vorliegen |
+
+**Physikalischer Hinweis (EMPIRISCH, Stefan–Boltzmann).** Die Volumenabhängigkeit ist intrinsisch, kein Artefakt: f(t₀) ∝ V/t₀³.
+
+**Machbarkeit.** Mit t = L, V = L³, a = 4Cμ⁴t₀ und b = ln(1/δ) = 7.154 (δ = e^{1/1280} − 1):
+- Eine passende Box existiert nur, wenn m³ ≥ (27/4)ab² gilt.
+- Mit t₀ ≥ μ⁻¹ heißt das: **m/μ ≥ 3·C^{1/3}·b^{2/3} ≈ 11.1·C^{1/3}**.
+- μ ist die Skala, auf der die UV-Stabilität gilt, also schwache Kopplung, während m die Lücke im Infraroten ist. ~~Eine grobe UV-Schranke kann O-1 deshalb nicht schließen.~~ [D299-R (Owner): Das ist nur eine NOTWENDIGE Bedingung für die verwendete grobe UV-Majorante, kein mathematischer Ausschluss des Verfahrens. Außerdem ist b = 7.154 (aus e^{1/1280} − 1, Flussnotwendigkeit) nur eine notwendige Teilbedingung. Mit der hinreichenden Konstante ln 9600 lautet die notwendige Schranke m/μ ≥ 3C^{1/3}(ln 9600)^{2/3} ≈ 13.1·C^{1/3}.] Das schärft den Vorbehalt aus T151 §4 quantitativ.
+
+**Schluss: O-1 ist NICHT geschlossen.** Die fehlende Abschätzung ist eine Aussage, gleichmäßig in a, über dieselben Wilson-Box-Transfermatrizen. Gefordert ist sie auf allen vier Querschnitten n³, (2n,n,n), (2n,2n,n) und (2n)³, mit allen Flusssektoren und für ein physikalisches t₀ < L₀:
+
+  ~~ln(1 + Σ_{n≥1} e^{−t₀(E_n−E₀)}) + 7.15 ≤ m(L₀)·(L₀ − t₀),~~ [D299-R (Owner): 7.15 ist nur notwendig, nicht hinreichend für den gewichteten Eintrittsdefekt. Hinreichend ist für jede der vier Karten k:
+
+  log(1 + S_k(t₀)) + log 9600 < m_k(L₀)·(L₀ − t₀),   mit log 9600 = 9.1695184… (gerundet 9.16952),
+
+  denn daraus folgt S_k(L₀) < 1/9600. Wegen d_k ≤ 2 S_k und der Gewichte 8+4+2+1 = 15 folgt D₄ < 30/9600 = 1/320; mit B_UV ≤ 1/320 ergibt sich D₄ + B_UV < 1/160, strikt. Lean: `purity_defect_le`, `entry_from_maps`, `map_sufficient` in HeatTraceSplit.lean; exakte Konstante log 9600, strikte Ungleichungen.]
+
+wobei m(L₀) die Lücke dieser Box-Transfermatrix ist.
+
+Das ist RECON (Gap-L₀) ∧ (N-s′), jetzt mit expliziter Kopplung beider Teile. Beide sind Infrarot-Aussagen auf der Skala L₀; D248 trägt zu keiner von beiden bei.
+
+**DO-NOT-RE-ATTACK:** D248 als Quelle einer Wärmespur-Schranke; ~~ein grobes UV-Stabilitäts-M als Schluss von O-1~~ [D299-R: nicht ausgeschlossen, nur durch die notwendige Bedingung m/μ ≳ 13.1·C^{1/3} belastet]; isolierte Suche nach Wärmespur- oder Lückenschranken (Owner).
+
+**D299-R Lean-Update.** HeatTraceSplit.lean neu gebaut: exit 0, 8 Axiomzeilen (Standard), kein `sorry`.
+
+**Nächster Auftrag (Owner).** Untersuchen, ob die gemeinsame Struktur der vier Transferdarstellungen (Querschnitte n³, (2n,n,n), (2n,2n,n), (2n)³ derselben Wilson-Theorie) eine stärkere Abschätzung erlaubt als vier getrennte Karten. O-1 bleibt OFFEN; O-2 und O-3 bleiben unangetastet.

@@ -16,7 +16,7 @@
 ## 1. Hauptsatz (Lean: `YM001.theoremA_bounded`, `formal/YM001/TheoremAChain.lean`)
 
 **Rahmen.**
-- 4D-SU(2)-Wilson-Gittereichtheorie längs einer Cutoff-Folge a_N → 0.
+- ~~4D-SU(2)-Wilson-Gittereichtheorie~~ [D297-R: Die Lean-Kette benutzt nur Z und (H1) und ist gruppenunabhängig; (H1) ist für jede kompakte G von Hand bewiesen (RECON-D20).] 4D-Wilson-Gittereichtheorie mit kompakter Eichgruppe G längs einer Cutoff-Folge a_N → 0.
 - Die Torusseiten sind L₀(N,p) mit a_N·L₀ ≤ ℓ₀; p indiziert das Volumen.
 - Z(N,p,R) ist der Logarithmus der Zustandssumme auf dem Rechteck-Torus R.
 - Der Defekt ist `rectDefect Z R = 16·Z(R) − Z(2R)` („D₄“).
@@ -53,7 +53,7 @@ Die RP-Route verbindet unsere Lücke mit der OpenAI-Konstruktion (`YM-FINAL-PROO
 2. **Korrektheit der OpenAI-Quelle** — EXTERN. Seit dem Gutachten vom 2026-11-10 ist sie **unabhängig validiert** (Clean Rebuild, Axiom-Audit, Comparator gegen `YMReview.Acceptance.combined_acceptance`). Wir haben die Quelle selbst nicht neu gebaut;
 3. **(Tok-YM)**: Tokens = renormierte Krümmungsfelder — BEDINGT/EXTERN auf `Sound.projects`/`Makes.calibrated` in der Quelle.
 
-Die Brückenschritte D17/D19/D22 sind von Hand bewiesen (Refuter 0.60–0.82), nicht in Lean. **Die einzige dynamische Lücke bleibt O-1.**
+Die Brückenschritte D17/D19/D22 sind von Hand bewiesen (Refuter 0.60–0.82), nicht in Lean. **Die einzige dynamische Lücke bleibt O-1.** O-1 ist aber nicht die einzige offene Voraussetzung: Die OpenAI-Kompatibilität und die von Hand bewiesenen Brückenschritte sind weiter abzusichern (D297, Owner).
 
 ## 2. Jede Hypothese einzeln
 
@@ -105,7 +105,7 @@ Dabei ist a·L₀ ≤ ℓ₀ fest; die Bedingung muss gleichmäßig für a → 0
 - **Reinheitszerlegung, Gitter.** D₄ = 8d₁ + 4d₂ + 2d₃ + d₄ mit d_k ≥ 0 (`doubling_purity_factorisation`, `purity_log_nonneg`, Lean). D₄ hängt nur von den normierten Spektren der vier Boxformen ab (D141, von Hand).
 - **Notwendigkeit** (zuerst D14 (L4)/D16.5; D23.2 BEWIESEN am 2026-12-11, von Hand; D24 Zwist-Form in Lean `TwistAverage.lean`; D294 Lean-Fassung `FluxNecessity.lean`). O-1 ⇒ jede Familie von 7 Zuständen hat Gewicht ≤ 1/8953. Für SU(2) heißt das: Mindestens einer der 7 nichttrivialen elektrischen Flusssektoren hat ℓ₀·E ≥ log 8953 ≈ 9.1. **O-1 verlangt also Confinement auf der Skala ℓ₀.**
 - **Ausschluss des Toron-Mechanismus.** Das effektive Toron-Potential ist zentrumsinvariant; die Flusssektoren spalten nur durch Tunneln auf (D294, van Baal–Koller EXTERN). Kleine Boxen verletzen O-1 (D141 §3, D292).
-- **U(1)-Kontrolle.** Maxwell: D₄ = (45/2)·log β + C → ∞ (D178-4, von Hand). Leichte Flusssektoren ⇒ D₄ > 1/160 (`light_flux_violates_entry`, Lean). Jeder Beweis von O-1 muss deshalb nichtabelsche Zentrumsstruktur benutzen.
+- **U(1)-Kontrolle.** Maxwell: D₄ = (45/2)·log β + C → ∞ (D178-4, von Hand). Leichte Flusssektoren ⇒ D₄ > 1/160 (`light_flux_violates_entry`, Lean). ~~Jeder Beweis von O-1 muss deshalb nichtabelsche Zentrumsstruktur benutzen.~~ [D297-R (Owner): zu stark. Die U(1)-Kontrolle zeigt nur: Ein Beweis von O-1 muss mindestens einen Schritt enthalten, der für kompaktes U(1) in der Coulomb-Phase falsch ist. Für G mit nichttrivialem Zentrum verlangt O-1 zusätzlich Lücken in den elektrischen Flusssektoren (RECON-D23.2). Für G mit trivialem Zentrum, etwa G₂, ist diese Bedingung leer; dort bindet nur die Lücke im trivialen Sektor. Dass jeder O-1-Beweis nichtabelsche Zentrumsstruktur benutzen muss, folgt daraus **nicht**.]
 
 **Evidenz (EMPIRISCH, kein Beweis).**
 - Torelon-Energien SU(2) β = 2.3/2.4 folgen σL − π/(3L) auf ≈ 5 % (YM-NATURE-SCAN-001, D294).
