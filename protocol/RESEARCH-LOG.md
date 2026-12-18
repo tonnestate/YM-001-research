@@ -10389,3 +10389,29 @@ Die fehlende Eingabe ist daher nicht ein weiterer Vergleich zwischen Volumina od
 - Kein Zertifikat, das das Ziel annimmt. O-1 OFFEN. Theorem A NICHT BEWIESEN.
 
 **DO-NOT-RE-ATTACK:** die D271-Anpassung aus UV-, Perioden- oder Skalarvergleichen ableiten (Lean `maxwell_matching_fails`, `matching_forces_target`).
+
+### Owner-Entscheidung zu D252/D271 (2026-12-18; Nachtrag zu D304, keine neue D-Nummer)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Owner-Befund (nachgeprüft).**
+- Exakte Identität: Mit P = F/Z_F, Q = G/Z_G und r = Z_F/Z_G gilt ∫(F−G)²/G / Z_G = (r−1)² + r²χ²(P‖Q). Ausmultipliziert: ∫F²/G = (Z_F²/Z_G)(1+χ²). ✓
+- Gegenbeispiel: Auf {±1}^M gleichverteilt seien G_M = 1 und F_M = Π(1 + 0.1x_i). Dann ist Z_F = Z_G = 1, der Partitionsdefekt verschwindet exakt, und χ²(P‖Q) = 1.01^M − 1 (M = 1000: ≈ 2.1·10⁴; M = 4096: ≈ 5.0·10¹⁷). ✓ Das ist die Owner-Form des D271-Refuter-Gegenbeispiels.
+- Budget: 1/160 − 1/320 − 27/16384 = 121/81920. ✓ (exakt, Fraction)
+
+**Entscheidung.**
+- Die D271-Dichteanpassung (χ²-Form) ist eine *hinreichende*, keine notwendige Bedingung. Sie wird nicht mehr als Beweisverpflichtung geführt.
+- Zurück zur D252-Form, Satz R3-0: 16 log J_{L_p} − log J_{2L_p} = D₄^W − Σ_mΔ_m. Das ist exakt relativ zur Kernexaktheit (EXTERN).
+- D248, D265 (im Gültigkeitsbereich β ≤ 4.3·10⁻⁴, Wilson) und D285 bleiben unverändert.
+- Konsistent mit D304 Pkt. 3–4: Allein der Normierungsanteil trägt.
+
+**Präzisierung des verbleibenden Rests (Arithmetik, keine neue Verpflichtung).**
+- 27/16384 + 121/81920 = 256/81920 = 1/320.
+- Gesucht ist die Übertragung |D₄^{(0)} − D₄^{ref}| ≤ 121/81920 mit D₄^{ref} ≤ 27/16384 (D265). Wird sie als direkte Schranke an D₄^{(0)} := 16 log J_{L_p} − log J_{2L_p} bewiesen, verlangt sie genau D₄^{(0)} ≤ 1/320. Das ist die ursprüngliche Stufe-0-Aufgabe R3 aus D252, ganz ohne Referenz.
+- Der D265-Platz im Budget hat nur dann Inhalt, wenn die Übertragung als *relative* Aussage bewiesen wird, die D₄^{(0)} nicht selbst beschränkt (etwa durch eine relative Clusterentwicklung von J gegen die Starkkopplungsreferenz).
+- J ist das Stufe-0-Maß bei β̂₀ ≥ 2^224 und kein Wilson-Maß. D265 ist darauf nicht direkt anwendbar (D303).
+- Für die Box ℓ* mit ℓ*√σ ≳ 3.3 braucht es L_p ~ e^{β̄/(2b₀)} (D149, D252 Pkt. 1, „Ehrliche Einordnung“).
+
+**Status.** D271-χ² gestrichen als notwendige Bedingung (sie bleibt hinreichend). R3 = D₄^{(0)} ≤ 1/320 bzw. die relative Übertragung ≤ 121/81920: OFFEN. O-1 OFFEN. Theorem A NICHT BEWIESEN.
