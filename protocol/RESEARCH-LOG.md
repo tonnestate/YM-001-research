@@ -10190,3 +10190,52 @@ Vermutung (nicht bewiesen, heuristisch aus der Lokalität): In einem lokalen Mod
 **Status.** O-1 OFFEN; O-2 und O-3 unberührt.
 
 **DO-NOT-RE-ATTACK:** Kozykel, Kanal-Dualität und Kartengeometrie als Eintrittsquelle (Lean D300 gegen das Zwei-Niveau-Modell).
+
+## D301 — Grenzflächenenergie als Eintrittsquelle: notwendig, nicht hinreichend (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Ledger-Abgleich.**
+- T198: Die Skalenübertragung s_{k+1} ≤ exp(8s_k² + 2n_kV_k) − 1 schließt genau dann, wenn V = 8 log λ₀(L) − log λ₀(2L) exponentiell fällt. „(V) ist von Lückenstärke“ steht dort nur EMPIRISCH.
+- T199: V zerfällt exakt in Wickel-Freie-Energien.
+- D172 / D253 / D254: Flussanteil = Tomboulis-Größe; RP gibt nur Oberschranken.
+- D255-CANCEL: D₄ = Wickelcluster.
+
+**Nicht im Ledger: die Rückrichtung O-1 ⇒ Grenzflächenenergie.**
+
+**Vorhersage** (Prior 0.9). In Karte i mit Zeit L₀ gilt
+d_j(R) = L₀ΔE₀ + 2 log(1+S_i(C)) − log(1+S_i(2_jC)), mit ΔE₀ = E₀(2_jC) − 2E₀(C).
+Wählt man j = erste und i = zweite Verdopplungsrichtung, so ist log(1+S_i(2_jC)) ≤ d₂ (zperp_le). Daraus folgt L₀ΔE₀ ≤ d₁ + d₂ ≤ D₄.
+
+**Folgerungen.**
+- O-1 ⇒ L₀·ΔE₀ < 1/160. Die Bedingung ist notwendig.
+- Das Zwei-Niveau-Modell hat ΔE₀ = 0 und verletzt trotzdem den Eintritt (D300). Die Bedingung ist also nicht hinreichend.
+- Damit ist der Grenzflächenweg als Eintrittsquelle erschöpft.
+
+**D301 Ergebnis.** Die Vorhersage ist bestätigt. `formal/YM001/InterfaceEnergy.lean`: exit 0, 2 Axiomzeilen (Standard), kein `sorry`.
+- `interface_le_defect`: L₀·ΔE₀ ≤ 8d₁ + 4d₂ + 2d₃ + d₄.
+- `entry_forces_interface`: O-1 ⇒ L₀·(E₀(2_jC) − 2E₀(C)) < 1/160.
+
+**Obstruktion, die den Grenzflächenweg erschöpft (BEWIESEN):**
+1. Die Grenzflächenenergie ist durch O-1 beschränkt; als unabhängige Eingabe ist sie notwendig.
+2. Sie ist nicht hinreichend: Das Zwei-Niveau-Modell hat ΔE₀ ≡ 0, erfüllt `TransferRep` und verletzt den Eintritt (D300, Lean).
+3. Jede Eintrittsschranke muss daher die Anregungsgewichte S_k der vier Karten direkt beschränken. Hinreichend ist S_k(L₀) < 1/9600 (D299-R).
+
+Zusammen mit T198 (V ist nur für die Skalenfortpflanzung nötig, die `chain_seq` ohnehin leistet) gilt: Grenzflächenenergien tragen zum Eintritt nichts bei, was nicht schon in den S_k steckt.
+
+**Stand der Owner-Schwerpunkte nach dem Ledger.** Alle vier enden in derselben offenen Abschätzung:
+
+| Schwerpunkt | Ergebnis | Fundstelle |
+|---|---|---|
+| Überlappungsdynamik | lokale Isomorphie; Maße weit getrennt; Clusteraufhebung nur bei Konvergenz | D168, D255 |
+| Grenzflächenenergien | notwendig, nicht hinreichend | D301, T198/T199 |
+| Wickelunterdrückung | Flussanteil = Tomboulis-Größe (RP nur Oberschranken); D₄ = Wickelcluster | D172, D254, D255 |
+| Transferkerne | Spektralschranke von T̂_W im O(1)-Fenster | T190, T202 (exakte Ränge, keine endliche Abdeckung); T118 |
+
+Die einzige offene Abschätzung ist in allen Fällen D255-R3X: a-gleichmäßige Unterdrückung der Wickelbeiträge bzw. S_k(L₀) < 1/9600 auf der Skala L₀ bei O(1)-Kopplung.
+
+Ein nicht ausgeschlossener, mathematisch begründeter nächster Schritt innerhalb dieser Schwerpunkte ist im Korpus nicht vorhanden. O-1 OFFEN; O-2/O-3 unberührt.
+
+**DO-NOT-RE-ATTACK:** Grenzflächen- bzw. Casimir-Energie ΔE₀ und V als Eintrittsquelle (D301).

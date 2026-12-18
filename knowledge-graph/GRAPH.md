@@ -1,6 +1,6 @@
 # YM-001 knowledge graph (generated from ledger/registry.json — do not edit by hand)
 
-1051 nodes, 1411 dependency edges. Status counts: BEWIESEN 545, BEDINGT 174, OFFEN 116, WIDERLEGT 54, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
+1052 nodes, 1414 dependency edges. Status counts: BEWIESEN 546, BEDINGT 174, OFFEN 116, WIDERLEGT 54, ZITAT 47, EMPIRISCH 32, EXTERN BEHAUPTET 22, UEBERHOLT 17, EXTERN 14, CITED 12, BEDINGT BEWIESEN 7, DEFINED 3, LEAN 2, NOT READ 1, NUMERISCH 1, INCOMPLETE_METHOD 1, CONDITIONAL 1, SUBSUMED 1, CHECKED 1
 
 ## Open obligations
 
@@ -1260,3 +1260,4 @@ graph LR
 | D298-WEIGHTINF | theorem | BEWIESEN | Für nichtnegative Einflussmatrizen mit C_ij=0 für d>1: sup_i Σ_j C_ij ≤ κ<1 ⟺ sup_i Σ_j e^{η d}C_ij ≤ 1−ε (η=log((1+κ)/(2κ)), ε=(1−κ)/2). Der Auftrag 'renormiertes DS' reduziert sich auf (B-inv)_bare (T091 §6, OFFEN); Lücke ⇒ O-1-Spurkontrolle nicht hergeleitet. |  | formal/YM001/WeightedInfluence.lean |
 | D299-HEATTRACE | theorem | BEWIESEN | Lean: Σe^{−tΔ} ≤ e^{−m(t−t₀)}Σe^{−t₀Δ}; f(t₀) ≤ 4CVt₀; hinreichend je Karte: log(1+S_k(t₀)) + log 9600 < m_k(L₀−t₀) ⇒ S_k(L₀) < 1/9600 ⇒ (d_k ≤ 2S_k, B_UV ≤ 1/320) D₄+B_UV < 1/160. Nur NOTWENDIG für die grobe UV-Majorante: m/μ ≥ 13.1·C^{1/3} (kein Ausschluss des Verfahrens). D248 impliziert keine cutoff-gleichmäßige Wärmespur. O-1 OFFEN. | D248-UV, D298-WEIGHTINF | formal/YM001/HeatTraceSplit.lean |
 | D300-CHARTS | theorem | BEWIESEN | Lean: Kozykel 2d_i(R)+d_j(2_iR)=2d_j(R)+d_i(2_jR); Z=log(1+q^{vol}) erfüllt TransferRep in jeder Richtung, aber D4>1/160 für q^{vol}≥1/2; Kanalungleichung log(1+S(2_jC)) ≤ 2log(1+S(C)) + nΔE0. Wilson-spezifische Überlappungsinformation (lokale Isomorphie, D90/D168/D255) ist quantitativ nur über konvergente Clusterentwicklung nutzbar → D255-R3X (O-cross, OFFEN). Keine neue schwächere Obligation. | D168-ENTROPY, D255-CANCEL, D255-R3X, D299-HEATTRACE | formal/YM001/ChartOverlap.lean |
+| D301-INTERFACE | theorem | BEWIESEN | Lean: L₀(E₀(2_jC)−2E₀(C)) ≤ 8d₁+4d₂+2d₃+d₄; mit O-1 < 1/160. Zwei-Niveau-Modell (ΔE₀=0, TransferRep, Eintritt verletzt, D300) zeigt Nicht-Hinreichung. Grenzflächenweg erschöpft; offen bleibt D255-R3X / S_k(L₀)<1/9600. | D300-CHARTS, D299-HEATTRACE, D255-R3X | formal/YM001/InterfaceEnergy.lean |

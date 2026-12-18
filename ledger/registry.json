@@ -11645,6 +11645,19 @@
         "D299-HEATTRACE"
       ],
       "file": "formal/YM001/ChartOverlap.lean"
+    },
+    {
+      "id": "D301-INTERFACE",
+      "type": "theorem",
+      "status": "BEWIESEN",
+      "label": "O-1 ⇒ L₀ΔE₀ < 1/160; Grenzflächenenergie notwendig, nicht hinreichend",
+      "statement": "Lean: L₀(E₀(2_jC)−2E₀(C)) ≤ 8d₁+4d₂+2d₃+d₄; mit O-1 < 1/160. Zwei-Niveau-Modell (ΔE₀=0, TransferRep, Eintritt verletzt, D300) zeigt Nicht-Hinreichung. Grenzflächenweg erschöpft; offen bleibt D255-R3X / S_k(L₀)<1/9600.",
+      "deps": [
+        "D300-CHARTS",
+        "D299-HEATTRACE",
+        "D255-R3X"
+      ],
+      "file": "formal/YM001/InterfaceEnergy.lean"
     }
   ]
 }
