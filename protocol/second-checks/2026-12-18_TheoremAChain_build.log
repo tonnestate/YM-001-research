@@ -1,0 +1,10 @@
+'YM001.TheoremAChain.theoremC_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.entry_M1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.entry_D271' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.entry_is_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.uniform_physical_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.theoremA_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.theoremA_allperiods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM001.TheoremAChain.theoremA_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+70.32 s

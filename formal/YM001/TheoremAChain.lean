@@ -191,7 +191,7 @@ theorem theoremA_concrete
     (V : ι → ℕ → ℕ → ℕ → ℝ)
     (hV : ∀ F N p τ, V F N p τ = ∑' n, c F N p (n + 1) * (μ N p (n + 1) / μ N p 0) ^ τ)
     (T : ι → ℝ → ℕ → ℕ → ℝ) (B : ι → ℝ → ℝ) (hB : ∀ F t, 0 ≤ B F t)
-    (hL53 : ∀ F t p, 0 ≤ t → ∀ᶠ N in atTop,
+    (hL53 : ∀ F t, 0 ≤ t → ∀ᶠ p in atTop, ∀ᶠ N in atTop,
       |T F t N p - V F N p ⌊t / a N⌋₊| ≤
         (∑' n, (μ N p (n + 1) / μ N p 0) ^ ℓ N p) * B F t +
           √((∑' n, (μ N p (n + 1) / μ N p 0) ^ ℓ N p) * B F t))
@@ -222,7 +222,7 @@ theorem theoremA_concrete
         (by linarith [hBUV N p]) (j N p) (μ N p) (ℓ N p) (cc N p) (hspec N p)) hΛ hΛinf
   exact Continuum.continuum_core a ha ha0 _ hm μ ℓ (fun N p => (hspec N p).2.1)
     (fun N p => (hspec N p).2.2.2.1) hgapNp _ (fun p => (rpow_pos_of_pos (by norm_num) _).le)
-    hzζ hζ c hc hcs V hV T B hB (fun F t ht => Eventually.of_forall fun p => hL53 F t p ht) row S
+    hzζ hζ c hc hcs V hV T B hB hL53 row S
     hconvN hconvp ν hint hOS ψ hD P hP
 
 /-! ## Part VI — every period (D287): (DYADIC) eliminated
@@ -252,7 +252,7 @@ theorem theoremA_allperiods
     (V : ι → ℕ → ℕ → ℕ → ℝ)
     (hV : ∀ F N p τ, V F N p τ = ∑' k, c F N p (k + 1) * (μ N p (k + 1) / μ N p 0) ^ τ)
     (T : ι → ℝ → ℕ → ℕ → ℝ) (B : ι → ℝ → ℝ) (hB : ∀ F t, 0 ≤ B F t)
-    (hL53 : ∀ F t p, 0 ≤ t → ∀ᶠ N in atTop,
+    (hL53 : ∀ F t, 0 ≤ t → ∀ᶠ p in atTop, ∀ᶠ N in atTop,
       |T F t N p - V F N p ⌊t / a N⌋₊| ≤
         (∑' k, (μ N p (k + 1) / μ N p 0) ^ n N p) * B F t +
           √((∑' k, (μ N p (k + 1) / μ N p 0) ^ n N p) * B F t))
@@ -300,7 +300,7 @@ theorem theoremA_allperiods
     (tendsto_rpow_atTop_of_base_lt_one _ (by norm_num) (by norm_num)).comp hΛinf
   exact Continuum.continuum_core a ha ha0 _ hm μ n (fun N p => (hfam N p).1)
     (fun N p => (hfam N p).2.2.1) hgap _ (fun p => (rpow_pos_of_pos (by norm_num) _).le)
-    hzζ hζ c hc hcs V hV T B hB (fun F t ht => Eventually.of_forall fun p => hL53 F t p ht) row S
+    hzζ hζ c hc hcs V hV T B hB hL53 row S
     hconvN hconvp ν hint hOS ψ hD P hP
 
 

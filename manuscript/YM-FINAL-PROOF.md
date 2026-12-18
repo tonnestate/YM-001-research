@@ -114,7 +114,7 @@ Then H ≥ m on Ω^⊥ with m = δ/(δK + (√ℓ+√K)²).
 - **Lemma 5.2 (T188 L164).** Torus expectation = Tr(e^{−L_tH}·)/Tr e^{−L_tH}. The torus truncation is the vacuum truncation plus O(e^{−m(L_t−t)}) plus a remainder controlled by Z_⊥ = Tr_{Ω^⊥}e^{−L_tH}.
 - Hence (M_W) ∧ (O1) ⇒ (UC_m^T) (torus clustering for t ≤ L_p/2, uniformly).
 
-**Lemma 5.3 (thermal-to-vacuum transfer without operator norms; owner derivation 2026-12-10, checked here) — PROVED.**
+**Lemma 5.3 (thermal-to-vacuum transfer without operator norms; owner derivation 2026-12-10, checked here) — ~~PROVED.~~ PROVED on each fixed lattice; cutoff-uniform use CONDITIONAL on X1 (scope correction 2026-12-18, see "Scope of Lemma 5.3" below).**
 Setting and notation:
 - Torus with time extent L, Z_L = Tr e^{−LH} = 1 + z_L, z_L = Tr_{Ω^⊥}e^{−LH}.
 - C_L(t) = Z_L⁻¹Tr(e^{−(L−t)H}F*e^{−tH}F), V(t) = ⟨Ω,F*e^{−tH}FΩ⟩, and Z_LC_L = V + R_L.
@@ -133,6 +133,22 @@ Let ε > 0 with L > 2(t+ε), and A := e^{−εH/2}F*e^{−tH}Fe^{−εH/2} ≥ 0
 - (d) Spectral measure of ψ = (F−⟨F⟩)Ω on [m,∞). ∎
 
 **Lean status of Lemma 5.3.** `lemma53a/b/d` (FinalChain.lean) certify the finite-spectrum Cauchy–Schwarz, the algebra of (b) and the decay of (d); the trace identity R_L = Σ_{n≠0}e^{−(L−t−ε)E_n}A_nn, A_nn² ≤ (A²)_nn and the trace-class passage to countable spectrum are hand-checked (refuter 2026-12-10), not formalised.
+
+**Scope of Lemma 5.3 (correction 2026-12-18; the statement and proof above are unchanged).**
+The label PROVED was stated without the hypotheses the proof uses. An independent read-only second check (Codex, 2026-12-18, `protocol/second-checks/2026-12-18_R17_lemma53_codex.md`) confirmed the steps (a)–(d) (0.94) but showed that they fail for general unbounded F with only H ≥ 0 and e^{−LH} trace class. Counterexample: H|n⟩ = n|n⟩, F|n⟩ = e^{n²}|n⟩; the moments diverge. The two levels are therefore separated:
+
+- **(i) Fixed lattice: PROVED.**
+  - Hypotheses: on a fixed lattice (mesh a, torus period L) the Hilbert space is L² over a product of compact groups, and the transfer matrix is ≥ 0 and trace class at every period (RECON-D20).
+  - Every token, including the curvature tokens, is there a bounded function of the link variables (‖F‖ ~ a^{−k}). A word smeared in a time slab [ε, s] has a bounded transfer-matrix representative G.
+  - Then every trace in (a)–(d) is finite, cyclicity holds (bounded operators times a trace-class factor), and A_nn² ≤ (A²)_nn holds in the eigenbasis of the compact operator e^{−H}.
+  - "Unbounded" in this manuscript means *not bounded uniformly in a*, not an unbounded operator at fixed a.
+- **(ii) Cutoff-uniform moment control (M-sep): CONDITIONAL on X1.**
+  - What it means: in the form used downstream (Lean hypothesis `hL53`; `Continuum.continuum_core` consumes it as ∀ᶠ p ∀ᶠ N), (b) needs one bound B(F,t), independent of N and p, with C_L(t) ≤ B and Z_L·M_{4,L} ≤ B.
+  - Where it is supplied: by RECON D17.1–D17.2 (refuter 0.80). For slab-smeared words F, the words C, M₄ and M₂ are token words at pairwise distinct points (every pair of insertions is separated by at least 2ε, for every t ≥ 0). `Converges` (X1, PublicWilson.lean @3456e5e) therefore gives their iterated limits, hence bounded values for all large p (along `volumeOrder`) and, for each such p, all large N. The supremum of the convergent rows gives B.
+  - Further inputs, none new: (E1-tok) (BEWIESEN, D22) for θ-closure, and boundedness of Z_L = 1 + z_L, which follows from the entry condition through the gap chain (z_L → 0).
+  - Not supplied, and not consumed: the joint form sup_{a,L} (D17.3), and sharp-time (unsmeared) insertions.
+  - Statement-form remark: `theoremA_allperiods` states `hL53` for all p, which is stronger than the ∀ᶠ p form X1 supplies. Its consumer `continuum_core` needs only ∀ᶠ p. A single reindexing p ↦ p + p₁ does not close this gap, because Lemma 5.3 needs L_p > 2(t+ε), so p₁ depends on t (and on F). The correct form is the one already used by `continuum_core` and by `theoremA_bounded`, namely ∀ F t, ∀ᶠ p, ∀ᶠ N. `theoremA_allperiods` passes `Eventually.of_forall` to `continuum_core` (TheoremAChain.lean:225/303). Weakening its hypothesis to the ∀ᶠ p form only changes how the wrapper is stated; the mathematics is unchanged and no new obligation arises. **Done 2026-12-18 (owner approval):** `theoremA_concrete` and `theoremA_allperiods` now take `hL53 : ∀ F t, 0 ≤ t → ∀ᶠ p, ∀ᶠ N, …` and pass it to `continuum_core` directly. Rebuild: exit 0, no `sorry`, all nine `#print axioms` = [propext, Classical.choice, Quot.sound] (log `protocol/second-checks/2026-12-18_TheoremAChain_build.log`).
+- For bounded observables (Wilson loops, characters, smeared loops), level (ii) is not needed: Lemma 5.3 is replaced there by the Lean theorem `theoremA_bounded` (D288).
 
 **Consequence for (O1).**
 - The operator-norm clause (O1a-F) is **not needed**. It is replaced by:
