@@ -11658,6 +11658,23 @@
         "D255-R3X"
       ],
       "file": "formal/YM001/InterfaceEnergy.lean"
+    },
+    {
+      "id": "D303-RGHIST",
+      "type": "theorem",
+      "status": "BEWIESEN",
+      "label": "OpenAI-Historie: jede Stufe β>1/2 (D265 unanschließbar); exakte Stufe-0-Identifikation mit B_UV=0",
+      "statement": "Aus Conv.band und Fits.delayed folgt β_{N,p,m} > 1/2 an jeder Stufe; D265-SC (β ≤ 4.3e-4) gilt an keiner Stufe (Lean D265_inapplicable). partition_eq für zwei Historien mit gemeinsamer nackter Kopplung ergibt D₄^W = Stufe-0-Defekt der vollständigen Dichten exakt (Lean exact_entry_of_histories, B_UV=0). Vierkomponentenvergleich (H-W) ist nicht zertifiziert und für O-1 nicht entscheidend. Lücke bleibt D255-R3X. Begriffsklärung O-1 vs. (O1)/D204-O1/OBL-JOINT-O1.",
+      "deps": [
+        "D265-SC",
+        "D248-UV",
+        "D149-R3",
+        "D252-R3",
+        "D255-R3X",
+        "D154-R2CLOSE",
+        "D206-O1"
+      ],
+      "file": "formal/YM001/RGHistoryEntry.lean"
     }
   ]
 }

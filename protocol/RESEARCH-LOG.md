@@ -10261,3 +10261,69 @@ Ein nicht ausgeschlossener, mathematisch begründeter nächster Schritt innerhal
 **Urteil.** CONFIRMED (Konfidenz 0.85). Abzug, weil der Vorfilter nur gegen die im Ledger vorhandenen Ansätze geprüft wurde. Ungesucht ist eine nach 2026-06 erschienene Literatur.
 
 Kein neuer Ledger-Knoten. O-1 OFFEN. Die einzige offene Abschätzung bleibt D255-R3X.
+
+## D303 — Owner-Abgleich: Kette D248 → D252 → D265 → D271 → D285 auf der vollständigen OpenAI-Dichte (2026-12-18)
+
+- Research Author: Björn Tonn
+- AI-assisted Research: OpenAI ChatGPT and Anthropic Claude
+- Formal Verification: Lean 4
+
+**Auftrag (Owner, Stand cd427864).** Die bestehenden Abschätzungen sollen auf dieselbe RG-Historie, dieselben Volumina und dieselbe vollständige effektive Dichte R = e^{v|Λ| − P − A}·G (`YM/RG/History.lean`) bezogen werden, und zwar unter den tatsächlichen Hypothesen von TheoremAChain.lean. Zusätzlich ist die Doppelbelegung O1 / O-1 zu klären.
+
+**Vorhersage.**
+- (a) Die gemeinsame Volumenvergleichsschranke aller vier Bestandteile steht im Ledger schon als H-W (T145/T146) und ist nicht zertifiziert (Prior 0.8).
+- (b) Die Kette bricht nicht am Volumenvergleich, sondern an der Kopplung (Prior 0.7).
+
+**Quellen (gelesen, primär).** OpenAI `YM/RG/History.lean` Z. 64–131 (Calendar, Fits) und Z. 165–251 (Rep, Conv, Selected, `partition_eq`); `YM/FullVolume/Scalar.lean`; `YM/SectorNext/LARGE_FIELD_REMAINDERS/Grant.lean` Z. 36; `YM/Gauge/MatrixGroup.lean` Z. 112; TheoremAChain.lean Z. 60–90, 319–330; Log D149, D154, D206, D248, D265, D271, D291; T145, T146 §12–15.
+
+**Befund 1 (BEWIESEN, Lean `RGHistoryEntry.lean`): keine Stufe der Historie ist stark gekoppelt.**
+- An jeder Stufe m ≤ N gilt `Conv.band`: β_{N,p,m} ≥ β̂_m/2. Außerdem gilt `Fits.delayed`: β̂_m > 1. Also ist β_{N,p,m} > 1/2 an jeder Stufe, einschließlich der nackten Stufe N.
+- Die Normierung stimmt mit D265 überein: Gewicht exp(−β Σ(1 − Re tr U/N)), `MatrixGroup.lean:112`, gegenüber e^{(β/N)Re tr U} in D265.
+- D265-SC verlangt β ≤ 4.3·10⁻⁴ (`D265_inapplicable`). Die KP-Scheibe D36/D37 verlangt |β| < 0.0163.
+- ⇒ D265 lässt sich an **keine** Stufe einer `Selected`-Historie anschließen. Die Kette bricht zwischen D252 und D265, unabhängig von jedem Volumenvergleich. Mit `Bar` (D291) ist sogar β̄ ≳ 10⁶.
+
+**Befund 2 (BEWIESEN, Lean `exact_entry_of_histories`; Inhalt bekannt aus D141 §1/D156): Die Identifikation ist exakt, B_UV = 0.**
+- Es gibt zwei Historien zu den Perioden p und q (Seite verdoppelt) mit gemeinsamer nackter Kopplung. Ihr Ziel auf Stufe 0 ist β̄ bzw. b_q (Schießparameter D154/D206; Existenz über `SelectedAt b`, `Extension/UV/Initial.lean:23`, EXTERN).
+- Für diese Historien gibt `partition_eq` exakt: D₄^W(ℓ₀) = 16 log ∫R_p^{(0)} − log ∫R_q^{(0)}.
+- Für diese Identität braucht es keinen Vergleich von v, P, A und G. Der Vergleich (H-W bzw. D248) wird nur nötig, wenn man die Dichten auf Stufe 0 durch ein periodenunabhängiges Referenzmodell ersetzt (D149 h₀, D271 G_r).
+- Eine einzige `Selected`-Historie genügt nicht: `reaches` setzt β_{N,p,0} = β̄ für jedes p, also gilt im Allgemeinen β_{N,p,N} ≠ β_{N,q,N}. Dann enthält D₄ eine extensive Kopplungsverschiebung (D204-DIVERGE).
+
+**Befund 3 (Bestätigung der Owner-Lücke, Ledger): der Vierkomponentenvergleich ist nicht zertifiziert.**
+- H-W (T145) ist genau dieser Vergleich. Stand T146 §12/§15 je Bestandteil:
+  - Gauß-Teil: BEWIESEN (S37);
+  - globale log-det-Terme: BEWIESEN unter den Quellhypothesen (S39, S39′);
+  - Polymergas: BEWIESEN modulo KP (S42b);
+  - Ausleseterme v, δ, α, τ: research, nur über (G-iter);
+  - β-Lipschitz (S): research.
+- D248/D251 führen R1-a BEDINGT auf EXTERN-Manuskriptlemmata. Das ist kein Lean-Satz.
+- OpenAI selbst: `Grant.lean:36` sagt „R.scalar remains, unconstrained by Lawful“, und `Scalar.lean` beweist `field_independent`: v → −∞ für N → ∞. Der Skalar wird von `Lawful` also nicht kontrolliert. Sein Periodenvergleich verlangt Kopplung der Historien (H-W, Auslesungen).
+
+**Folge für O-1.**
+- Nach Befund 2 ist O-1 auf der Box ℓ₀ = n_p·a₀ *gleich* dem Defekt der vollständigen Dichte auf Stufe 0. Dort ist die Kopplung β̄ ≳ 10⁶ und der Torus hat n_p Plätze.
+- Für ℓ₀ oberhalb der Korrelationslänge braucht man n_p ~ e^{β̄/(2b₀)}. Die Theorie auf Stufe 0 muss dann den Übergang zu O(1)-Kopplung ohne weiteren RG-Schritt durchlaufen (D149-R3, D252-R3, D291).
+- Nach Befund 1 erreicht keine Stufe den Bereich von D265.
+- D271 verlangt eine Anpassung (Matching) der geblockten Dichte an eine stark gekoppelte Referenz. Die OpenAI-Historie hat keine solche Stufe. Die Blockabbildungen jenseits von Stufe 0 fehlen; das ist D271 „exact block maps … not recovered“.
+- D285 verbraucht O-1 und liefert es nicht.
+- Die Rekonstruktion ist damit als Buchhaltung exakt (B_UV = 0). Die Lücke bleibt D255-R3X: der Defekt auf Stufe 0 bzw. das O(1)-Fenster.
+
+**Begriffsklärung O1 / O-1 (Owner-Hinweis, bestätigt).** Es gibt mehrere Bedeutungen:
+- **O-1** (seit D286, TheoremAChain `R3entry`): rectDefect(Z_W) + B_UV < 1/160 auf der Box a·L₀ ≤ ℓ₀.
+- **(O1)** in YM-FINAL-PROOF/YM-FINAL-DEPENDENCIES/YM-FINAL-VERIFICATION: Kontinuumsbedingung mit Vakuumnormklausel für die Familie der Krümmungs-Tokens, neben (IR_Q), (ρ_fib), (E1′).
+- **O1** in REGISTER D204-DIVERGE/D204-OBSTR: gleiche nackte Kopplung; erledigt durch D154/D206.
+- **OBL-JOINT-O1**: gemeinsames sup_{a,L}, wird nicht verbraucht.
+- Regel ab D303: „O-1“ nur für R3entry; die anderen Bedeutungen immer mit Kennung ((O1)-Kontinuum, D204-O1, OBL-JOINT-O1). Bestehende Einträge bleiben unverändert (Audit-Spur).
+
+**Nebenbefund TheoremAChain (Lesart).** In `theoremA_bounded` ist BUV ein freier, nichtnegativer Parameter. Er wird nur über linarith als Abschwächung benutzt. Der tatsächlich verbrauchte Inhalt ist rectDefect(Z) < 1/160.
+- entry_M1 und entry_D271 liefern „D0 + BUV < 1/160“ mit freiem D0.
+- Die Gleichsetzung D0 = rectDefect(Z_W) ist genau der Anschluss, den der Owner vermisst. Nach Befund 2 ist sie mit den exakten Dichten auf Stufe 0 richtig (BUV = 0).
+- Ihre Prämissen (D265 bzw. die D271-Anpassung) sind auf diesen Dichten nach Befund 1 nicht erfüllbar.
+
+**Urteil.**
+- (a) CONFIRMED (0.9; direkt an Quellzeilen).
+- (b) CONFIRMED (0.85). Residuum: Existenz der Historien mit Ziel b_q ist EXTERN (`SelectedAt`); die Werte von β̄ hängen an `Bar` (D291).
+- Lean: `RGHistoryEntry.lean` exit 0, 2 Axiomzeilen (Standard).
+- O-1 OFFEN. Theorem A NICHT BEWIESEN.
+
+**DO-NOT-RE-ATTACK:**
+- D265 bzw. Starkkopplungszertifikate auf einer Stufe einer `Selected`-Historie (β > 1/2 an jeder Stufe);
+- ein Vierkomponenten-Volumenvergleich als Weg zu O-1. Er gibt nur B_UV, und B_UV = 0 ist mit exakten Dichten ohnehin erreichbar.
